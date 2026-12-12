@@ -436,6 +436,18 @@
       "discountPct": 54,
       "rating": 4.9,
       "sold": 768
+    },
+    "58252439827": {
+      "postedAt": "2026-12-12T11:29:59.436Z",
+      "price": 28.6,
+      "title": "Creatina Monohidratada ORIGINAL 120 cápsulas Academia Musculação Fitness Massa Magra",
+      "category": "fitness",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-81ztc-mjq11axhy58jd2",
+      "affiliateUrl": "https://s.shopee.com.br/3B9g4Nuw0Z",
+      "originalPrice": 28.6,
+      "discountPct": 52,
+      "rating": 4.9,
+      "sold": 71
     }
   },
   "queue": [
@@ -460,37 +472,15 @@
       "lastPrice": 46.55,
       "lastCheckedAt": "2026-12-12T06:10:05.102Z",
       "sourceDetail": "api"
-    },
-    {
-      "id": "shopee:58252439827",
-      "source": "shopee",
-      "itemId": "58252439827",
-      "title": "Creatina Monohidratada ORIGINAL 120 cápsulas Academia Musculação Fitness Massa Magra",
-      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-81ztc-mjq11axhy58jd2",
-      "price": 28.6,
-      "originalPrice": 28.6,
-      "discountPct": 52,
-      "rating": 4.9,
-      "sold": 71,
-      "commissionRate": 9,
-      "commission": 2.574,
-      "affiliateUrl": "https://s.shopee.com.br/3B9g4Nuw0Z",
-      "keyword": "fitness",
-      "category": "fitness",
-      "score": 64,
-      "firstSeenAt": "2026-12-12T03:10:04.200Z",
-      "lastPrice": 28.6,
-      "lastCheckedAt": "2026-12-12T03:10:04.200Z",
-      "sourceDetail": "api"
     }
   ],
   "failures": 0,
   "paused": false,
   "postsToday": {
     "date": "2026-12-12",
-    "count": 2
+    "count": 3
   },
-  "lastRunAt": "2026-12-12T11:09:58.881Z",
+  "lastRunAt": "2026-12-12T11:29:59.436Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -725,11 +715,17 @@
         "price": 41,
         "at": "2026-12-12T10:40:00.749Z"
       }
+    ],
+    "58252439827": [
+      {
+        "price": 28.6,
+        "at": "2026-12-12T11:29:59.436Z"
+      }
     ]
   },
-  "nextPostAfter": "2026-12-12T11:19:00.749Z",
+  "nextPostAfter": "2026-12-12T12:08:59.436Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-12T11:09:58.881Z"
+    "checkedAt": "2026-12-12T11:29:59.436Z"
   }
 }
