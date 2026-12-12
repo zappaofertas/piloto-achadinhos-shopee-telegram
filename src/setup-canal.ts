@@ -6,9 +6,12 @@
  *    a landing troca o botão do Telegram conforme o utm_content, e cada
  *    entrada fica atribuível ao anúncio (join_count do link).
  * 2. Mensagem de boas-vindas fixada, se ainda não houver nenhuma fixada.
+ *    Com FORCE_WELCOME=true (input force_welcome do workflow), a fixada
+ *    atual é desfixada e substituída pela WELCOME vigente.
  *
  * Idempotente: links já gravados em data/invite-links.json são reusados;
- * boas-vindas só é enviada se o canal não tiver mensagem fixada.
+ * boas-vindas só é enviada se o canal não tiver mensagem fixada
+ * (ou sempre, quando forçado).
  * Roda via workflow manual (setup-canal.yml) com os secrets do Telegram.
  */
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
@@ -21,9 +24,9 @@ const SOURCES = ['anuncio_c', 'anuncio_e', 'anuncio_f', 'anuncio_g', 'organico']
 const WELCOME = [
   '⚡ <b>Bem-vindo ao Zappa — Ofertas Shopee!</b>',
   '',
-  'Aqui você recebe <b>ofertas da Shopee conferidas todo dia</b>, sempre com o preço conferido antes de postar. Só desconto de verdade, sem desconto inventado.',
+  'Aqui você recebe ofertas da Shopee todo dia, sempre com o preço conferido antes de postar. Só desconto de verdade, sem desconto inventado.',
   '',
-  '🔔 Para não perder as boas, ative as notificações do canal. Se preferir, silencie e passe aqui quando quiser — as ofertas ficam no histórico.',
+  '🔔 Para não perder as boas, deixe as notificações ligadas. Se preferir, silencie o grupo e passe aqui quando quiser — as ofertas ficam no histórico.',
   '',
   '🛒 Tocou numa oferta, você compra direto na Shopee. O preço é conferido na postagem e pode mudar na loja.',
   '',
@@ -60,10 +63,22 @@ async function main(): Promise<void> {
   }
   if (Object.keys(links).length > 0) writeFileSync(LINKS_PATH, JSON.stringify(links, null, 2) + '\n', 'utf-8');
 
+  const forceWelcome = process.env['FORCE_WELCOME'] === 'true';
   const chat = (await callBotApi(token, 'getChat', { chat_id: chatId })) as Record<string, unknown>;
-  if (chat['pinned_message']) {
+  const pinned = chat['pinned_message'] as Record<string, unknown> | undefined;
+  if (pinned && !forceWelcome) {
     console.log('[setup] canal já tem mensagem fixada; boas-vindas não enviada.');
     return;
+  }
+  if (pinned && forceWelcome) {
+    const pinnedId = pinned['message_id'];
+    if (typeof pinnedId === 'number') {
+      await callBotApi(token, 'unpinChatMessage', { chat_id: chatId, message_id: pinnedId });
+      console.log(`[setup] mensagem fixada anterior (id ${pinnedId}) desfixada.`);
+    } else {
+      await callBotApi(token, 'unpinAllChatMessages', { chat_id: chatId });
+      console.log('[setup] mensagens fixadas anteriores desfixadas (sem id na resposta).');
+    }
   }
   const sent = await sendText(token, chatId, WELCOME, {});
   if (!sent.messageId) throw new Error('boas-vindas enviada sem message_id');
@@ -72,7 +87,7 @@ async function main(): Promise<void> {
     message_id: sent.messageId,
     disable_notification: true,
   });
-  console.log('[setup] boas-vindas enviada e fixada.');
+  console.log(`[setup] boas-vindas enviada e fixada (message_id ${sent.messageId}).`);
 }
 
 main().catch((err) => {

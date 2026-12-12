@@ -6,6 +6,11 @@ name: setup-canal
 
 on:
   workflow_dispatch:
+    inputs:
+      force_welcome:
+        description: 'Substituir a mensagem fixada atual pelas boas-vindas vigentes'
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -26,6 +31,7 @@ jobs:
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          FORCE_WELCOME: ${{ inputs.force_welcome }}
         run: node dist/setup-canal.js
       - name: Commitar links de convite
         run: |
