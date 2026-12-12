@@ -463,13 +463,13 @@
     }
   },
   "queue": [],
-  "failures": 0,
+  "failures": 1,
   "paused": false,
   "postsToday": {
     "date": "2026-12-12",
     "count": 4
   },
-  "lastRunAt": "2026-12-12T12:10:00.606Z",
+  "lastRunAt": "2026-12-12T12:39:59.244Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -721,6 +721,6 @@
   "nextPostAfter": "2026-12-12T12:39:00.606Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-12T12:10:00.606Z"
+    "checkedAt": "2026-12-12T12:39:59.244Z"
   }
 }
