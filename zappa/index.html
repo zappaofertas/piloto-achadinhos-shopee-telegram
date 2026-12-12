@@ -32,6 +32,16 @@
   .modal-confirm { display: block; background: #25D366; color: #fff; font-size: 18px; font-weight: 900; text-decoration: none; text-align: center; padding: 16px 20px; border-radius: 999px; margin-bottom: 10px; }
   .modal-cancel { display: block; background: #eee; color: #111; font-size: 16px; font-weight: 700; text-decoration: none; text-align: center; padding: 14px 20px; border-radius: 999px; cursor: pointer; border: none; width: 100%; font-family: inherit; }
   .free { font-size: 14px; font-weight: 700; margin-bottom: 30px; }
+  .vitrine { margin: 0 0 26px; }
+  .vitrine h2 { font-size: 20px; font-weight: 900; margin-bottom: 4px; }
+  .vitrine .hint { font-size: 14px; font-weight: 600; margin-bottom: 14px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; text-align: left; }
+  .card { background: #fff; border-radius: 14px; overflow: hidden; text-decoration: none; color: #111; display: block; }
+  .card img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; background: #eee; }
+  .card .info { padding: 10px 12px 12px; }
+  .card .t { font-size: 13.5px; font-weight: 700; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .card .p { font-size: 17px; font-weight: 900; margin-top: 6px; }
+  .card .d { background: #111; color: #FDDA02; font-size: 12px; font-weight: 800; padding: 2px 7px; border-radius: 6px; margin-left: 6px; vertical-align: 2px; }
   .steps { background: #111; color: #fff; border-radius: 16px; padding: 22px 20px; text-align: left; margin-bottom: 22px; }
   .steps h2 { color: #FDDA02; font-size: 17px; margin-bottom: 12px; text-align: center; }
   .steps ol { list-style: none; }
@@ -102,6 +112,40 @@
   })();
   </script>
   <p class="free">⚡ Achou. Conferiu. Zappa.</p>
+
+  <div class="vitrine" id="vitrine" hidden>
+    <h2>🛒 Ofertas de hoje</h2>
+    <p class="hint">Viu um produto no Instagram? Ele está aqui — toca para comprar na Shopee.</p>
+    <div class="grid" id="vitrine-grid"></div>
+  </div>
+  <script>
+  // Vitrine: últimas ofertas postadas no canal (snapshot do robô).
+  (function () {
+    fetch('https://raw.githubusercontent.com/zappaofertas/piloto-achadinhos-shopee-telegram/main/data/state.json')
+      .then(function (r) { return r.json(); })
+      .then(function (state) {
+        var items = Object.values(state.posted || {})
+          .filter(function (i) { return i && i.affiliateUrl && i.imageUrl; })
+          .sort(function (a, b) { return (b.postedAt || '').localeCompare(a.postedAt || ''); })
+          .slice(0, 12);
+        if (!items.length) return;
+        var grid = document.getElementById('vitrine-grid');
+        items.forEach(function (i) {
+          var a = document.createElement('a');
+          a.className = 'card'; a.href = i.affiliateUrl; a.rel = 'noopener';
+          var price = i.price.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+          a.innerHTML = '<img loading="lazy" alt="">' +
+            '<div class="info"><div class="t"></div><div class="p">' + price +
+            (i.discountPct ? '<span class="d">-' + i.discountPct + '%</span>' : '') + '</div></div>';
+          a.querySelector('img').src = i.imageUrl;
+          a.querySelector('.t').textContent = i.title || 'Oferta Shopee';
+          grid.appendChild(a);
+        });
+        document.getElementById('vitrine').hidden = false;
+      })
+      .catch(function () { /* sem vitrine, página segue normal */ });
+  })();
+  </script>
 
   <div class="steps">
     <h2>Como funciona</h2>
