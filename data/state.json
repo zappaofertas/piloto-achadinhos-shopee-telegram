@@ -460,16 +460,28 @@
       "discountPct": 22,
       "rating": 4.9,
       "sold": 1036
+    },
+    "54451442718": {
+      "postedAt": "2026-12-12T13:09:56.622Z",
+      "price": 34.99,
+      "title": "Fones De Ouvido Invisíveis-Bluetooth SK19 Esportivos 5.3 Intra-Fones de ouvido para dormir Mini fones de ouvido",
+      "category": "fone de ouvido",
+      "imageUrl": "https://cf.shopee.com.br/file/cn-11134207-820l4-moulzq0pkxkw69",
+      "affiliateUrl": "https://s.shopee.com.br/5VXZ3HUgzP",
+      "originalPrice": 36.99,
+      "discountPct": 56,
+      "rating": 4.9,
+      "sold": 50
     }
   },
   "queue": [],
-  "failures": 1,
+  "failures": 0,
   "paused": false,
   "postsToday": {
     "date": "2026-12-12",
-    "count": 4
+    "count": 5
   },
-  "lastRunAt": "2026-12-12T12:39:59.244Z",
+  "lastRunAt": "2026-12-12T13:09:56.622Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -716,11 +728,17 @@
         "price": 46.55,
         "at": "2026-12-12T12:10:00.606Z"
       }
+    ],
+    "54451442718": [
+      {
+        "price": 34.99,
+        "at": "2026-12-12T13:09:56.622Z"
+      }
     ]
   },
-  "nextPostAfter": "2026-12-12T12:39:00.606Z",
+  "nextPostAfter": "2026-12-12T13:40:56.622Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-12T12:39:59.244Z"
+    "checkedAt": "2026-12-12T13:09:56.622Z"
   }
 }
