@@ -21,7 +21,7 @@ const SOURCES = ['anuncio_c', 'anuncio_e', 'anuncio_f', 'anuncio_g', 'organico']
 const WELCOME = [
   '⚡ <b>Bem-vindo ao Zappa — Ofertas Shopee!</b>',
   '',
-  'Aqui você recebe até <b>20 ofertas da Shopee por dia</b>, sempre com o preço conferido antes de postar. Só desconto de verdade, sem desconto inventado.',
+  'Aqui você recebe <b>ofertas da Shopee conferidas todo dia</b>, sempre com o preço conferido antes de postar. Só desconto de verdade, sem desconto inventado.',
   '',
   '🔔 Para não perder as boas, ative as notificações do canal. Se preferir, silencie e passe aqui quando quiser — as ofertas ficam no histórico.',
   '',
