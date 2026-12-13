@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Zappa — Ofertas da Shopee com preço conferido</title>
-<meta name="description" content="Ofertas da Shopee com preço conferido antes de postar. Só desconto de verdade, todo dia, no canal Zappa no Telegram ou no WhatsApp. Entrada grátis.">
+<meta name="description" content="Ofertas da Shopee com preço conferido antes de postar. Só desconto de verdade, todo dia, no canal Zappa no WhatsApp ou no Telegram. Entrada grátis.">
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
   body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; background: #FDDA02; color: #111; text-align: center; }
@@ -13,24 +13,15 @@
   .brand { font-size: 15px; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; }
   h1 { font-size: 40px; line-height: 1.05; font-weight: 900; margin: 22px 0 14px; letter-spacing: -0.01em; }
   .sub { font-size: 18px; line-height: 1.45; font-weight: 600; margin-bottom: 26px; }
-  /* Um botão dominante (Telegram): três destinos iguais diluem a decisão
-     (melhoria de 2026-12-12). WhatsApp/Instagram viram links discretos. */
-  .cta { display: block; background: #111; color: #FDDA02; font-size: 23px; font-weight: 900; text-decoration: none; padding: 24px 20px; border-radius: 999px; margin: 0 0 14px; box-shadow: 0 6px 0 rgba(0,0,0,.25); }
+  /* Um botão dominante (canal do WhatsApp, direto, sem conversa — formato
+     dos grupos grandes, 2026-12-13). Telegram/Instagram são alternativas. */
+  .cta { display: block; background: #25D366; color: #fff; font-size: 23px; font-weight: 900; text-decoration: none; padding: 24px 20px; border-radius: 999px; margin: 0 0 14px; box-shadow: 0 6px 0 rgba(0,0,0,.25); }
   .cta small { display: block; font-size: 14px; font-weight: 600; color: #fff; margin-top: 5px; }
   .alt-label { font-size: 15px; font-weight: 700; margin: 0 0 8px; }
   .alt { display: flex; gap: 10px; margin: 0 0 12px; }
   .alt a { flex: 1; display: block; text-decoration: none; font-size: 16px; font-weight: 900; padding: 15px 10px; border-radius: 999px; }
-  .alt .whats { background: #25D366; color: #fff; }
+  .alt .tg { background: #111; color: #FDDA02; }
   .alt .ig { background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); color: #fff; }
-  .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,.65); display: none; align-items: center; justify-content: center; padding: 20px; z-index: 10; }
-  .modal-overlay.open { display: flex; }
-  .modal { background: #fff; color: #111; border-radius: 16px; padding: 24px 22px; max-width: 480px; width: 100%; text-align: left; }
-  .modal h2 { font-size: 21px; font-weight: 900; margin-bottom: 12px; text-align: center; }
-  .modal p, .modal li { font-size: 15.5px; line-height: 1.55; }
-  .modal ul { padding-left: 20px; margin: 10px 0 18px; }
-  .modal li { margin-bottom: 8px; }
-  .modal-confirm { display: block; background: #25D366; color: #fff; font-size: 18px; font-weight: 900; text-decoration: none; text-align: center; padding: 16px 20px; border-radius: 999px; margin-bottom: 10px; }
-  .modal-cancel { display: block; background: #eee; color: #111; font-size: 16px; font-weight: 700; text-decoration: none; text-align: center; padding: 14px 20px; border-radius: 999px; cursor: pointer; border: none; width: 100%; font-family: inherit; }
   .free { font-size: 14px; font-weight: 700; margin-bottom: 30px; }
   .vitrine { margin: 0 0 26px; }
   .vitrine h2 { font-size: 20px; font-weight: 900; margin-bottom: 4px; }
@@ -61,12 +52,12 @@
   <div class="brand">Zappa — Ofertas Shopee</div>
 
   <h1>O preço caiu.<br>A gente avisou primeiro.</h1>
-  <p class="sub">Ofertas da Shopee com preço conferido antes de postar. Só desconto de verdade, todo dia, no Telegram ou no WhatsApp.</p>
+  <p class="sub">Ofertas da Shopee com preço conferido antes de postar. Só desconto de verdade, todo dia, no WhatsApp ou no Telegram.</p>
 
-  <a class="cta" id="telegram-btn" href="https://t.me/zappaoficial">⚡ Entrar no canal grátis<small>Ofertas com preço conferido, todo dia no Telegram</small></a>
+  <a class="cta" id="whats-btn" href="https://whatsapp.com/channel/0029VbASsIuJpe8X9jxDxV2Z">⚡ Entrar no canal de ofertas<small>Grátis, direto no WhatsApp — sem conversa, só tocar e seguir</small></a>
   <p class="alt-label">Prefere outro canal?</p>
   <div class="alt">
-    <a class="whats" id="whats-btn" href="https://chat.whatsapp.com/I5bFUbSpmHbHf4riXdj11W">Grupo no WhatsApp</a>
+    <a class="tg" id="telegram-btn" href="https://t.me/zappaoficial">Telegram</a>
     <a class="ig" href="https://www.instagram.com/zappa.ofertas/">Instagram</a>
   </div>
   <script>
@@ -82,33 +73,6 @@
     };
     var utm = new URLSearchParams(location.search).get('utm_content');
     if (utm && links[utm]) document.getElementById('telegram-btn').href = links[utm];
-  })();
-  </script>
-  <div class="modal-overlay" id="join-modal" role="dialog" aria-modal="true" aria-labelledby="join-modal-title">
-    <div class="modal">
-      <h2 id="join-modal-title">Antes de entrar no grupo</h2>
-      <p>Você está prestes a entrar no grupo <b>Zappa — Ofertas Shopee</b> no WhatsApp. Confirme que você quer entrar:</p>
-      <ul>
-        <li>Você vai receber as ofertas da Shopee com preço conferido, todo dia.</li>
-        <li><b>Seu número de telefone fica visível para os outros membros do grupo.</b></li>
-        <li>Só os administradores podem enviar mensagens no grupo.</li>
-        <li>Você pode sair do grupo a qualquer momento.</li>
-      </ul>
-      <a class="modal-confirm" href="https://chat.whatsapp.com/I5bFUbSpmHbHf4riXdj11W">Sim, quero entrar no grupo</a>
-      <button class="modal-cancel" id="join-modal-cancel" type="button">Voltar</button>
-    </div>
-  </div>
-  <script>
-  (function () {
-    var btn = document.getElementById('whats-btn');
-    var overlay = document.getElementById('join-modal');
-    var cancel = document.getElementById('join-modal-cancel');
-    if (!btn || !overlay) return;
-    btn.addEventListener('click', function (e) { e.preventDefault(); overlay.classList.add('open'); });
-    function close() { overlay.classList.remove('open'); }
-    if (cancel) cancel.addEventListener('click', close);
-    overlay.addEventListener('click', function (e) { if (e.target === overlay) close(); });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
   })();
   </script>
   <p class="free">⚡ Achou. Conferiu. Zappa.</p>
@@ -159,9 +123,9 @@
   <p class="seal"><span>✓ PREÇO CONFERIDO</span><br><br>
   O preço é conferido no momento da postagem e pode mudar na loja. O Zappa não vende produtos: os links levam para a Shopee.</p>
 
-  <p class="privacy" id="privacidade"><b>Privacidade:</b> esta página não coleta, armazena ou compartilha nenhum dado seu. Ao tocar num botão, você é levado ao canal Zappa no Telegram (@zappaoficial), ao grupo Zappa no WhatsApp ou ao perfil @zappa.ofertas no Instagram, onde valem os termos e a política de privacidade de cada aplicativo. No grupo do WhatsApp, seu número fica visível para os outros membros; só os administradores enviam mensagens. Para deixar de receber as ofertas, basta sair do canal ou do grupo a qualquer momento. Dúvidas: fale com o canal pelo Telegram.</p>
+  <p class="privacy" id="privacidade"><b>Privacidade:</b> esta página não coleta, armazena ou compartilha nenhum dado seu. Ao tocar num botão, você é levado ao canal Zappa no WhatsApp, ao canal Zappa no Telegram (@zappaoficial) ou ao perfil @zappa.ofertas no Instagram, onde valem os termos e a política de privacidade de cada aplicativo. No canal do WhatsApp, seu número não fica visível para os outros seguidores. Para deixar de receber as ofertas, basta deixar de seguir o canal a qualquer momento. Dúvidas: fale com o canal pelo Telegram.</p>
 
-  <footer>Zappa — Ofertas Shopee · Telegram: @zappaoficial · WhatsApp: grupo Zappa — Ofertas Shopee · Instagram: @zappa.ofertas<br>
+  <footer>Zappa — Ofertas Shopee · WhatsApp: canal Zappa — Ofertas Shopee · Telegram: @zappaoficial · Instagram: @zappa.ofertas<br>
   Ofertas e preços são da Shopee e podem mudar sem aviso.</footer>
 </div>
 </body>
