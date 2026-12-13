@@ -484,39 +484,28 @@
       "discountPct": 27,
       "rating": 5,
       "sold": 15389
-    }
-  },
-  "queue": [
-    {
-      "id": "shopee:20199206047",
-      "source": "shopee",
-      "itemId": "20199206047",
-      "title": "Air Fryer Britânia 4,2L Dura Mais 1500W BFR38",
-      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-8258f-mudi8zi45c034a",
+    },
+    "20199206047": {
+      "postedAt": "2026-12-13T13:40:06.028Z",
       "price": 199,
+      "title": "Air Fryer Britânia 4,2L Dura Mais 1500W BFR38",
+      "category": "air fryer",
+      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-8258f-mudi8zi45c034a",
+      "affiliateUrl": "https://s.shopee.com.br/3VmZLfTGIn",
       "originalPrice": 199,
       "discountPct": 20,
       "rating": 4.9,
-      "sold": 15184,
-      "commissionRate": 3,
-      "commission": 5.97,
-      "affiliateUrl": "https://s.shopee.com.br/3VmZLfTGIn",
-      "keyword": "air fryer",
-      "category": "air fryer",
-      "score": 70,
-      "firstSeenAt": "2026-12-13T13:01:53.674Z",
-      "lastPrice": 199,
-      "lastCheckedAt": "2026-12-13T13:01:53.674Z",
-      "sourceDetail": "api"
+      "sold": 15184
     }
-  ],
+  },
+  "queue": [],
   "failures": 0,
   "paused": false,
   "postsToday": {
     "date": "2026-12-13",
-    "count": 1
+    "count": 2
   },
-  "lastRunAt": "2026-12-13T13:01:28.627Z",
+  "lastRunAt": "2026-12-13T13:40:06.028Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -775,11 +764,17 @@
         "price": 349.9,
         "at": "2026-12-13T13:01:28.627Z"
       }
+    ],
+    "20199206047": [
+      {
+        "price": 199,
+        "at": "2026-12-13T13:40:06.028Z"
+      }
     ]
   },
-  "nextPostAfter": "2026-12-13T13:02:28.627Z",
+  "nextPostAfter": "2026-12-13T14:20:06.028Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-13T13:01:28.627Z"
+    "checkedAt": "2026-12-13T13:40:06.028Z"
   }
 }
