@@ -56,6 +56,8 @@ import type { Offer } from './types.js';
 export const WHATSAPP_UTM_SOURCE = 'whatsapp';
 /** Meio do UTM do pacote WhatsApp (grupo, não mensagem 1:1). */
 export const WHATSAPP_UTM_MEDIUM = 'group';
+/** Meio do UTM quando o destino é o canal do WhatsApp (2026-12-13: grupo suspenso, fluxo virou canal). */
+export const WHATSAPP_CHANNEL_UTM_MEDIUM = 'channel';
 
 /** Título no máximo 200 caracteres (o WhatsApp não tem o limite de 1024 do Telegram). */
 export const WHATSAPP_TITLE_MAX = 200;
@@ -73,6 +75,8 @@ export interface WhatsAppPack {
 export interface WhatsAppPackOptions {
   /** Gancho da primeira linha. Padrão: `⚡ {desconto}% OFF — Zappa achou`. */
   hook?: string;
+  /** utm_medium do link. Padrão: 'group'; página de pacotes usa 'channel' no texto de copiar. */
+  medium?: string;
 }
 
 function isHttpUrl(url: string): boolean {
@@ -85,11 +89,11 @@ function isHttpUrl(url: string): boolean {
  * Sem link http válido, devolve '' (o pacote sai sem o bloco do link,
  * como o Telegram sai sem botão quando não há link).
  */
-export function whatsappLink(offer: Offer): string {
+export function whatsappLink(offer: Offer, medium: string = WHATSAPP_UTM_MEDIUM): string {
   const base = offerLink(offer);
   if (!isHttpUrl(base)) return '';
   const sep = base.includes('?') ? '&' : '?';
-  return `${base}${sep}utm_source=${WHATSAPP_UTM_SOURCE}&utm_medium=${WHATSAPP_UTM_MEDIUM}`;
+  return `${base}${sep}utm_source=${WHATSAPP_UTM_SOURCE}&utm_medium=${medium}`;
 }
 
 /**
@@ -107,7 +111,7 @@ export function formatWhatsAppPack(offer: Offer, opts: WhatsAppPackOptions = {})
       : discountFromPrices(offer.originalPrice, offer.price);
   const hook =
     opts.hook ?? (discount > 0 ? `⚡ ${discount}% OFF — Zappa achou` : '⚡ Zappa achou na Shopee');
-  const link = whatsappLink(offer);
+  const link = whatsappLink(offer, opts.medium);
   const imageUrl = isHttpUrl(offer.imageUrl) ? offer.imageUrl : '';
 
   const lines: string[] = [];

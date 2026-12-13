@@ -57,11 +57,13 @@ import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { DEFAULT_STATE_PATH, loadState } from './state.js';
 import { escapeHtml, formatBRL, truncate } from './templates.js';
-import { formatWhatsAppPack } from './whatsapp-pack.js';
+import { formatWhatsAppPack, WHATSAPP_CHANNEL_UTM_MEDIUM } from './whatsapp-pack.js';
 import type { Offer, PilotState } from './types.js';
 
 /** Grupo do WhatsApp da Zappa (criado pelo Fábio em 10/12/2026; antes era um canal). */
 export const PACKS_GROUP_URL = 'https://chat.whatsapp.com/I5bFUbSpmHbHf4riXdj11W';
+/** Canal do WhatsApp da Zappa (criado pelo Fábio em 13/12/2026, após a suspensão do grupo). */
+export const PACKS_CHANNEL_URL = 'https://whatsapp.com/channel/0029VbASsIuJpe8X9jxDxV2Z';
 /** URL pública da página de pacotes (GitHub Pages, pasta zappa/). */
 export const PACKS_PAGE_URL =
   'https://zappaofertas.github.io/piloto-achadinhos-shopee-telegram/zappa/pacotes/';
@@ -184,11 +186,15 @@ export interface PackCardData {
 /** Monta os dados de um cartão a partir da oferta e do mapa de imagens locais. */
 export function packCardData(offer: Offer, imageFiles: Map<string, string>): PackCardData {
   const pack = formatWhatsAppPack(offer);
+  // Copiar = fluxo do canal (13/12/2026): texto pronto para colar no
+  // canal, com utm_medium=channel e sem o bloco da imagem (a foto vai
+  // anexada à parte no canal; a URL no texto seria ruído).
+  const channelPack = formatWhatsAppPack(offer, { medium: WHATSAPP_CHANNEL_UTM_MEDIUM });
   const local = imageFiles.get(offer.itemId);
   return {
     img: local !== undefined ? `${PACKS_IMAGE_DIR}/${local}` : pack.imageUrl,
     shareText: stripImageBlock(pack.text),
-    copyText: pack.text,
+    copyText: stripImageBlock(channelPack.text),
   };
 }
 
@@ -215,6 +221,7 @@ export function renderPacksPage(
   imageFiles: Map<string, string>,
   opts: {
     groupUrl?: string;
+    channelUrl?: string;
     generatedAt?: string;
     /** true = mantém a ordem recebida (postadas: mais nova primeiro). */
     preserveOrder?: boolean;
@@ -225,7 +232,7 @@ export function renderPacksPage(
   const sorted = opts.preserveOrder
     ? [...offers]
     : [...offers].sort((a, b) => b.score - a.score || b.discountPct - a.discountPct);
-  const groupUrl = opts.groupUrl ?? PACKS_GROUP_URL;
+  const channelUrl = opts.channelUrl ?? PACKS_CHANNEL_URL;
   const generatedAt = opts.generatedAt ?? new Date().toISOString();
   const cards = sorted.map((offer, i) => packCardData(offer, imageFiles));
   const dataJson = JSON.stringify(cards).replace(/</g, '\\u003c');
@@ -251,8 +258,8 @@ ${imgHtml}
 <h2>${title}</h2>
 <p class="price">${formatBRL(offer.price)} ${discount}</p>
 <pre>${escapeHtml(card.copyText)}</pre>
+<button type="button" class="copy" data-copy="${i}">📋 Copiar texto para o canal</button>
 <button type="button" class="share" data-share="${i}">📲 Compartilhar no WhatsApp</button>
-<button type="button" class="copy" data-copy="${i}">📋 Copiar texto</button>
 <p class="status" data-status="${i}"></p>
 </div>
 </article>`;
@@ -265,7 +272,7 @@ ${imgHtml}
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Zappa — Pacotes prontos para o WhatsApp</title>
-<meta name="description" content="Ofertas da Shopee com preço conferido, prontas para postar no grupo Zappa no WhatsApp em um toque: imagem + texto juntos.">
+<meta name="description" content="Ofertas da Shopee com preço conferido, prontas para copiar e colar no canal Zappa no WhatsApp.">
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
   body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; background: #FDDA02; color: #111; }
@@ -289,8 +296,8 @@ ${imgHtml}
   .off { background: #111; color: #FDDA02; font-size: 13px; padding: 2px 8px; border-radius: 6px; vertical-align: middle; }
   pre { white-space: pre-wrap; word-break: break-word; background: #f3f4f6; padding: 12px; border-radius: 10px; font-size: 13.5px; line-height: 1.5; font-family: inherit; margin-bottom: 12px; }
   button { display: block; width: 100%; border: none; border-radius: 999px; font-size: 17px; font-weight: 900; padding: 14px 16px; margin-bottom: 8px; cursor: pointer; }
-  button.share { background: #25D366; color: #fff; }
-  button.copy { background: #111; color: #FDDA02; }
+  button.share { background: #111; color: #FDDA02; }
+  button.copy { background: #25D366; color: #fff; }
   .status { font-size: 13.5px; line-height: 1.45; color: #333; min-height: 1.2em; }
   .empty { background: #fff; border-radius: 16px; padding: 24px 18px; font-size: 16px; line-height: 1.5; text-align: center; }
   footer { font-size: 12.5px; line-height: 1.6; color: #333; text-align: center; border-top: 1px solid rgba(0,0,0,.2); padding-top: 16px; }
@@ -316,20 +323,20 @@ window.__packsGeneratedAt = ${JSON.stringify(generatedAt)};
   <img class="logo" src="../logo-zappa.webp?v=3" alt="Zappa — etiqueta preta com raio amarelo">
   <div class="brand">Zappa — Ofertas Shopee</div>
   <h1>Pacotes prontos para o WhatsApp</h1>
-  <p class="sub">${opts.source === 'posted' ? 'As ofertas que acabaram de sair no Telegram, prontas para o grupo: um toque e a imagem e o texto vão juntos para o WhatsApp.' : 'Um toque por oferta: a imagem e o texto vão juntos para o WhatsApp, direto para o grupo.'}</p>
+  <p class="sub">${opts.source === 'posted' ? 'As ofertas que acabaram de sair no Telegram, prontas para o canal: copie o texto, cole no canal e anexe a foto.' : 'Copie o texto da oferta, cole no canal e anexe a foto do cartão.'}</p>
 
   <div class="howto">
-    <h2>Como postar no grupo</h2>
+    <h2>Como postar no canal</h2>
     <ol>
-      <li><b>1.</b> Toque em <b>Compartilhar no WhatsApp</b> no cartão da oferta.</li>
-      <li><b>2.</b> O WhatsApp abre uma lista de conversas — escolha o grupo <b>Zappa — Ofertas Shopee</b> e envie.</li>
-      <li><b>3.</b> Pronto — a oferta entra no grupo como uma única mensagem, com foto e texto.</li>
+      <li><b>1.</b> Toque em <b>Copiar texto para o canal</b> no cartão da oferta.</li>
+      <li><b>2.</b> Abra o canal <b>Zappa — Ofertas Shopee</b> no WhatsApp, anexe a foto do cartão (segure a foto aqui e salve, ou use Compartilhar) e cole o texto na legenda.</li>
+      <li><b>3.</b> Envie — a oferta sai no canal com foto, preço conferido e link.</li>
     </ol>
   </div>
 
 ${cardsHtml}
 
-  <footer>Atualizado em ${formatGeneratedAt(generatedAt)} (horário de Brasília) · Grupo no WhatsApp: <a href="${escapeHtml(groupUrl)}">Zappa — Ofertas Shopee</a><br>
+  <footer>Atualizado em ${formatGeneratedAt(generatedAt)} (horário de Brasília) · Canal no WhatsApp: <a href="${escapeHtml(channelUrl)}">Zappa — Ofertas Shopee</a><br>
   O piloto nunca posta sozinho no WhatsApp — não existe API oficial para isso. Esta página só deixa o encaminhamento pronto.<br>
   Ofertas e preços são da Shopee e podem mudar sem aviso.</footer>
 </div>
@@ -362,7 +369,7 @@ ${cardsHtml}
         return false;
       }
     }
-    if (!silent) setStatus(i, 'Texto copiado — cole no WhatsApp e anexe a imagem do cartão.');
+    if (!silent) setStatus(i, 'Texto copiado — cole no canal Zappa no WhatsApp e anexe a foto do cartão.');
     return true;
   }
   async function sharePack(i) {
@@ -376,16 +383,16 @@ ${cardsHtml}
         var file = new File([blob], 'oferta-zappa.jpg', { type: blob.type || 'image/jpeg' });
         if (navigator.canShare && navigator.canShare({ files: [file] })) {
           await navigator.share({ files: [file], text: p.shareText });
-          setStatus(i, 'Compartilhado — escolha o WhatsApp e o grupo Zappa — Ofertas Shopee.');
+          setStatus(i, 'Compartilhado — escolha o WhatsApp. Para o canal, use Copiar texto.');
           return;
         }
       }
       await navigator.share({ text: p.shareText });
-      setStatus(i, 'Compartilhado (só texto) — escolha o WhatsApp e o grupo Zappa — Ofertas Shopee.');
+      setStatus(i, 'Compartilhado (só texto) — para o canal, use Copiar texto.');
     } catch (e) {
       if (e && e.name === 'AbortError') return;
       var copied = await copyPack(i, true);
-      setStatus(i, copied ? 'Não deu para compartilhar a imagem — texto copiado. Cole no WhatsApp e anexe a imagem do cartão.' : 'Não deu para compartilhar — copie o texto do cartão manualmente.');
+      setStatus(i, copied ? 'Não deu para compartilhar a imagem — texto copiado. Cole no canal e anexe a foto do cartão.' : 'Não deu para compartilhar — copie o texto do cartão manualmente.');
     }
   }
   document.querySelectorAll('[data-share]').forEach(function (btn) {
