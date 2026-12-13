@@ -50,7 +50,8 @@ test('página traz foto, preço, % off, nota/vendidos, botão e filtro por categ
   assert.match(html, /✓ Preço conferido/);
   assert.match(html, /class="sticky-cta"><a href="https:\/\/t\.me\/zappaoficial">⚡ Entrar no Telegram grátis/);
   // Botão secundário do Instagram no hero, abaixo do Telegram.
-  assert.match(html, /class="cta-instagram" href="https:\/\/www\.instagram\.com\/zappa\.ofertas\/">📸 Seguir no Instagram/);
+  assert.match(html, /class="cta-instagram" href="https:\/\/www\.instagram\.com\/zappa\.ofertas\/"><svg[^>]*>.*Seguir no Instagram/);
+  assert.match(html, /linear-gradient\(45deg, #833AB4, #FD1D1D, #FCB045\)/);
 });
 
 test('gera a página das postadas com snapshot, mais nova primeiro', async () => {
