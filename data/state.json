@@ -472,16 +472,51 @@
       "discountPct": 56,
       "rating": 4.9,
       "sold": 50
+    },
+    "58204705757": {
+      "postedAt": "2026-12-13T13:01:28.627Z",
+      "price": 349.9,
+      "title": "Air Fryer Oven Philco 11L 8 Funções Visor 1800W PAF11B",
+      "category": "air fryer",
+      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-825bb-muw81q77356v3f",
+      "affiliateUrl": "https://s.shopee.com.br/3qPPkHRzct",
+      "originalPrice": 349.9,
+      "discountPct": 27,
+      "rating": 5,
+      "sold": 15389
     }
   },
-  "queue": [],
+  "queue": [
+    {
+      "id": "shopee:20199206047",
+      "source": "shopee",
+      "itemId": "20199206047",
+      "title": "Air Fryer Britânia 4,2L Dura Mais 1500W BFR38",
+      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-8258f-mudi8zi45c034a",
+      "price": 199,
+      "originalPrice": 199,
+      "discountPct": 20,
+      "rating": 4.9,
+      "sold": 15184,
+      "commissionRate": 3,
+      "commission": 5.97,
+      "affiliateUrl": "https://s.shopee.com.br/3VmZLfTGIn",
+      "keyword": "air fryer",
+      "category": "air fryer",
+      "score": 70,
+      "firstSeenAt": "2026-12-13T13:01:53.674Z",
+      "lastPrice": 199,
+      "lastCheckedAt": "2026-12-13T13:01:53.674Z",
+      "sourceDetail": "api"
+    }
+  ],
   "failures": 0,
   "paused": false,
   "postsToday": {
     "date": "2026-12-13",
-    "count": 0
+    "count": 1
   },
-  "lastRunAt": "2026-12-13T12:58:53.635Z",
+  "lastRunAt": "2026-12-13T13:01:28.627Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -734,11 +769,17 @@
         "price": 34.99,
         "at": "2026-12-12T13:09:56.622Z"
       }
+    ],
+    "58204705757": [
+      {
+        "price": 349.9,
+        "at": "2026-12-13T13:01:28.627Z"
+      }
     ]
   },
-  "nextPostAfter": "2026-12-12T13:40:56.622Z",
+  "nextPostAfter": "2026-12-13T13:02:28.627Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-13T12:58:53.635Z"
+    "checkedAt": "2026-12-13T13:01:28.627Z"
   }
 }
