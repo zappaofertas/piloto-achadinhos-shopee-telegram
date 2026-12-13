@@ -109,7 +109,8 @@ ${btn}
   h1 { font-size: 36px; line-height: 1.08; font-weight: 900; margin: 18px 0 10px; text-align: center; }
   .sub { font-size: 16.5px; line-height: 1.45; font-weight: 600; text-align: center; margin-bottom: 18px; }
   .cta-telegram { display: block; max-width: 460px; margin: 0 auto 10px; text-align: center; background: #229ED9; color: #fff; font-weight: 900; font-size: 19px; text-decoration: none; padding: 17px 20px; border-radius: 999px; border: 3px solid #111; box-shadow: 0 4px 0 #111; }
-  .cta-note { text-align: center; font-size: 13.5px; font-weight: 700; margin-bottom: 18px; }
+  .cta-note { text-align: center; font-size: 13.5px; font-weight: 700; margin-bottom: 12px; }
+  .cta-instagram { display: block; max-width: 460px; margin: 0 auto 18px; text-align: center; background: #fff; color: #111; font-weight: 800; font-size: 16px; text-decoration: none; padding: 13px 20px; border-radius: 999px; border: 2px solid #111; }
   .seals { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 22px; }
   .seal { background: #111; color: #FDDA02; font-size: 13px; font-weight: 800; padding: 7px 13px; border-radius: 999px; }
   .sticky-cta { position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; background: rgba(17,17,17,.96); padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); }
@@ -152,6 +153,7 @@ window.__vitrineGeneratedAt = ${JSON.stringify(generatedAt)};
   <p class="sub">Preço conferido antes de postar. Desconto de verdade, sem desconto inventado — o preço pode mudar na loja.</p>
   <a class="cta-telegram" href="https://t.me/zappaoficial">⚡ Entrar no Telegram grátis</a>
   <p class="cta-note">Ofertas novas direto no seu celular, sem spam.</p>
+  <a class="cta-instagram" href="https://www.instagram.com/zappa.ofertas/">📸 Seguir no Instagram</a>
   <div class="seals">
     <span class="seal">✓ Preço conferido</span>
     <span class="seal">✓ Desconto oficial Shopee</span>
