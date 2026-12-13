@@ -103,11 +103,17 @@ ${btn}
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
   body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; background: #FDDA02; color: #111; }
-  .wrap { max-width: 720px; margin: 0 auto; padding: 24px 16px 40px; }
-  .logo { width: 96px; height: auto; display: block; margin: 0 auto 8px; }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 24px 16px 110px; }
+  .logo { width: 120px; height: auto; display: block; margin: 0 auto 8px; }
   .brand { font-size: 14px; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; text-align: center; }
-  h1 { font-size: 32px; line-height: 1.1; font-weight: 900; margin: 18px 0 10px; text-align: center; }
-  .sub { font-size: 16px; line-height: 1.45; font-weight: 600; text-align: center; margin-bottom: 20px; }
+  h1 { font-size: 36px; line-height: 1.08; font-weight: 900; margin: 18px 0 10px; text-align: center; }
+  .sub { font-size: 16.5px; line-height: 1.45; font-weight: 600; text-align: center; margin-bottom: 18px; }
+  .cta-telegram { display: block; max-width: 460px; margin: 0 auto 10px; text-align: center; background: #229ED9; color: #fff; font-weight: 900; font-size: 19px; text-decoration: none; padding: 17px 20px; border-radius: 999px; border: 3px solid #111; box-shadow: 0 4px 0 #111; }
+  .cta-note { text-align: center; font-size: 13.5px; font-weight: 700; margin-bottom: 18px; }
+  .seals { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 22px; }
+  .seal { background: #111; color: #FDDA02; font-size: 13px; font-weight: 800; padding: 7px 13px; border-radius: 999px; }
+  .sticky-cta { position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; background: rgba(17,17,17,.96); padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); }
+  .sticky-cta a { display: block; max-width: 460px; margin: 0 auto; text-align: center; background: #229ED9; color: #fff; font-weight: 900; font-size: 17px; text-decoration: none; padding: 14px 18px; border-radius: 999px; }
   .search { width: 100%; border: 2px solid #111; border-radius: 999px; padding: 14px 18px; font-size: 16px; margin-bottom: 12px; background: #fff; }
   .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; justify-content: center; }
   .chip { border: 2px solid #111; background: #fff; color: #111; border-radius: 999px; padding: 7px 14px; font-size: 14px; font-weight: 800; cursor: pointer; text-transform: capitalize; }
@@ -142,8 +148,15 @@ window.__vitrineGeneratedAt = ${JSON.stringify(generatedAt)};
 <div class="wrap">
   <img class="logo" src="../logo-zappa.webp?v=3" alt="Zappa — etiqueta preta com raio amarelo">
   <div class="brand">Zappa — Ofertas Shopee</div>
-  <h1>Vitrine de ofertas</h1>
-  <p class="sub">Tudo que já passou pela conferência da Zappa, mais novo primeiro. ✓ Preço conferido na postagem — pode mudar na loja.</p>
+  <h1>Ofertas da Shopee conferidas todo dia</h1>
+  <p class="sub">Preço conferido antes de postar. Desconto de verdade, sem desconto inventado — o preço pode mudar na loja.</p>
+  <a class="cta-telegram" href="https://t.me/zappaoficial">⚡ Entrar no Telegram grátis</a>
+  <p class="cta-note">Ofertas novas direto no seu celular, sem spam.</p>
+  <div class="seals">
+    <span class="seal">✓ Preço conferido</span>
+    <span class="seal">✓ Desconto oficial Shopee</span>
+    <span class="seal">✓ Grátis</span>
+  </div>
 
   <input class="search" id="search" type="search" placeholder="Buscar produto…" aria-label="Buscar produto">
   <div class="chips" id="chips">
@@ -158,6 +171,7 @@ ${cards}
   <footer>⚡ Achou. Conferiu. Zappa. · Ofertas novas todo dia no <a href="https://t.me/zappaoficial">Telegram @zappaoficial</a> e no <a href="https://www.instagram.com/zappa.ofertas/">Instagram @zappa.ofertas</a>.<br>
   O Zappa não vende produtos: os botões levam para a Shopee, onde a compra é feita. Preços e descontos são da Shopee e podem mudar sem aviso.</footer>
 </div>
+<div class="sticky-cta"><a href="https://t.me/zappaoficial">⚡ Entrar no Telegram grátis</a></div>
 <script>
 (function () {
   var search = document.getElementById('search');

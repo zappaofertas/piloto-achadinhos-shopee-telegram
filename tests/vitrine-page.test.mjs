@@ -43,6 +43,12 @@ test('página traz foto, preço, % off, nota/vendidos, botão e filtro por categ
   assert.match(html, /data-cat="air fryer"/);
   assert.match(html, /id="search"/);
   assert.doesNotMatch(html, /20 ofertas/i);
+  // Mini landing: hero, CTA dominante do Telegram, selos e sticky.
+  assert.match(html, /Ofertas da Shopee conferidas todo dia/);
+  assert.match(html, /logo-zappa\.webp/);
+  assert.match(html, /class="cta-telegram" href="https:\/\/t\.me\/zappaoficial">⚡ Entrar no Telegram grátis/);
+  assert.match(html, /✓ Preço conferido/);
+  assert.match(html, /class="sticky-cta"><a href="https:\/\/t\.me\/zappaoficial">⚡ Entrar no Telegram grátis/);
 });
 
 test('gera a página das postadas com snapshot, mais nova primeiro', async () => {
