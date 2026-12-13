@@ -498,14 +498,37 @@
       "sold": 15184
     }
   },
-  "queue": [],
+  "queue": [
+    {
+      "id": "shopee:21998006263",
+      "source": "shopee",
+      "itemId": "21998006263",
+      "title": "Kit 2 Melatonina BeautyLiffe em Gotas Rápida Absorção, Qualidade no Sono - Sabor Maracujá",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-7r98o-maj4w8py4e4vd9",
+      "price": 29.97,
+      "originalPrice": 29.97,
+      "discountPct": 76,
+      "rating": 4.9,
+      "sold": 606,
+      "commissionRate": 21,
+      "commission": 6.2937,
+      "affiliateUrl": "https://s.shopee.com.br/W8xqq2Ogw",
+      "keyword": "sono",
+      "category": "sono",
+      "score": 87,
+      "firstSeenAt": "2026-12-13T14:10:05.192Z",
+      "lastPrice": 29.97,
+      "lastCheckedAt": "2026-12-13T14:10:05.192Z",
+      "sourceDetail": "api"
+    }
+  ],
   "failures": 0,
   "paused": false,
   "postsToday": {
     "date": "2026-12-13",
     "count": 2
   },
-  "lastRunAt": "2026-12-13T13:40:06.028Z",
+  "lastRunAt": "2026-12-13T14:10:00.229Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -775,6 +798,6 @@
   "nextPostAfter": "2026-12-13T14:20:06.028Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-13T13:40:06.028Z"
+    "checkedAt": "2026-12-13T14:10:00.229Z"
   }
 }
