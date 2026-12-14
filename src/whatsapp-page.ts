@@ -61,7 +61,7 @@ import { formatWhatsAppPack, WHATSAPP_CHANNEL_UTM_MEDIUM } from './whatsapp-pack
 import type { Offer, PilotState } from './types.js';
 
 /** Grupo do WhatsApp da Zappa (criado pelo Fábio em 10/12/2026; antes era um canal). */
-export const PACKS_GROUP_URL = 'https://chat.whatsapp.com/I5bFUbSpmHbHf4riXdj11W';
+export const PACKS_GROUP_URL = 'https://chat.whatsapp.com/DzDu0OBWP9JFYavammdHAk';
 /** Canal do WhatsApp da Zappa (criado pelo Fábio em 13/12/2026, após a suspensão do grupo). */
 export const PACKS_CHANNEL_URL = 'https://whatsapp.com/channel/0029VbASsIuJpe8X9jxDxV2Z';
 /** URL pública da página de pacotes (GitHub Pages, pasta zappa/). */

@@ -61,7 +61,7 @@ test('página traz foto, preço, % off, nota/vendidos, botão e filtro por categ
   // Sem botão de Instagram: quem abre pela bio já está no Instagram.
   assert.doesNotMatch(html, /cta-instagram|Seguir no Instagram/);
   assert.match(html, /grátis · direto no seu Telegram · sem spam/);
-  assert.match(html, /class="cta-whatsapp" href="https:\/\/chat\.whatsapp\.com\/I5bFUbSpmHbHf4riXdj11W"><svg viewBox="0 0 16 16" fill="currentColor"[^>]*>.*Grupo de ofertas no WhatsApp/);
+  assert.match(html, /class="cta-whatsapp" href="https:\/\/chat\.whatsapp\.com\/DzDu0OBWP9JFYavammdHAk"><svg viewBox="0 0 16 16" fill="currentColor"[^>]*>.*Grupo de ofertas no WhatsApp/);
   assert.doesNotMatch(html, /💬 Grupo de ofertas no WhatsApp/);
   assert.match(html, /\.cta-whatsapp \{[^}]*background: #25D366; color: #fff/);
   assert.match(html, /✓ Preço conferido/);

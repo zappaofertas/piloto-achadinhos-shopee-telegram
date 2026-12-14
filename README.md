@@ -268,7 +268,7 @@ só deixa o encaminhamento pronto:
 1. Crie o grupo **"Zappa — Ofertas Shopee"** no aplicativo do WhatsApp
    (Novo grupo, foto = logo Zappa, envio só por admins). Só você faz
    isso, no celular. ✅ Criado em 10/12/2026:
-   https://chat.whatsapp.com/I5bFUbSpmHbHf4riXdj11W
+   https://chat.whatsapp.com/DzDu0OBWP9JFYavammdHAk
    (Antes era um canal — https://whatsapp.com/channel/0029VbECgQrFsn0by81D5s0c —
    trocado por grupo a pedido do Fábio em 10/12/2026, para o pacote ir
    direto ao destino no compartilhamento. O canal deve ser apagado.)
