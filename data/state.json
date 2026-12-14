@@ -568,6 +568,18 @@
       "discountPct": 50,
       "rating": 4.9,
       "sold": 30334
+    },
+    "23294797242": {
+      "postedAt": "2026-12-14T18:09:58.439Z",
+      "price": 11.29,
+      "title": "Kit Saco de Lixo Perfumado Lavanda 10L Anti Odor Banheiro Pia Cozinha Lixeira 40 Sacos por Rolo",
+      "category": "cozinha",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820mb-mu8rl42h6dq8ee",
+      "affiliateUrl": "https://s.shopee.com.br/1qeNEyc8eN",
+      "originalPrice": 35.49,
+      "discountPct": 53,
+      "rating": 4.9,
+      "sold": 19012
     }
   },
   "queue": [
@@ -593,29 +605,6 @@
       "lastCheckedAt": "2026-12-14T17:18:27.081Z",
       "sourceDetail": "api",
       "shopName": "L'Oréal Paris - Loja Oficial"
-    },
-    {
-      "id": "shopee:23294797242",
-      "source": "shopee",
-      "itemId": "23294797242",
-      "title": "Kit Saco de Lixo Perfumado Lavanda 10L Anti Odor Banheiro Pia Cozinha Lixeira 40 Sacos por Rolo",
-      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820mb-mu8rl42h6dq8ee",
-      "price": 11.29,
-      "originalPrice": 35.49,
-      "discountPct": 53,
-      "rating": 4.9,
-      "sold": 19012,
-      "commissionRate": 13,
-      "commission": 1.4677,
-      "affiliateUrl": "https://s.shopee.com.br/1qeNEyc8eN",
-      "keyword": "cozinha",
-      "category": "cozinha",
-      "score": 90,
-      "firstSeenAt": "2026-12-14T17:18:30.826Z",
-      "lastPrice": 11.29,
-      "lastCheckedAt": "2026-12-14T17:18:30.826Z",
-      "sourceDetail": "api",
-      "shopName": "evolutecommerce"
     },
     {
       "id": "shopee:23794353497",
@@ -760,9 +749,9 @@
   "paused": false,
   "postsToday": {
     "date": "2026-12-14",
-    "count": 5
+    "count": 6
   },
-  "lastRunAt": "2026-12-14T17:54:58.297Z",
+  "lastRunAt": "2026-12-14T18:09:58.439Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -1063,12 +1052,18 @@
         "price": 39.9,
         "at": "2026-12-14T17:39:59.453Z"
       }
+    ],
+    "23294797242": [
+      {
+        "price": 11.29,
+        "at": "2026-12-14T18:09:58.439Z"
+      }
     ]
   },
-  "nextPostAfter": "2026-12-14T18:07:59.453Z",
+  "nextPostAfter": "2026-12-14T18:41:58.439Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-14T17:54:58.297Z"
+    "checkedAt": "2026-12-14T18:09:58.439Z"
   },
   "channelMembersHistory": [
     {
