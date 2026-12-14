@@ -46,8 +46,9 @@ test('página traz foto, preço, % off, nota/vendidos, botão e filtro por categ
   // Mini landing: hero, CTA dominante do WhatsApp, Telegram, selos e sticky.
   assert.match(html, /Ofertas da Shopee conferidas todo dia/);
   assert.match(html, /logo-zappa\.webp/);
-  assert.match(html, /class="cta-whatsapp" href="https:\/\/chat\.whatsapp\.com\/I5bFUbSpmHbHf4riXdj11W">💬 Entrar no grupo de ofertas/);
-  assert.match(html, /\.cta-whatsapp \{[^}]*background: #25D366/);
+  assert.match(html, /class="cta-whatsapp" href="https:\/\/chat\.whatsapp\.com\/I5bFUbSpmHbHf4riXdj11W"><svg viewBox="0 0 16 16" fill="currentColor"[^>]*>.*Entrar no grupo de ofertas/);
+  assert.doesNotMatch(html, /💬 Entrar no grupo de ofertas/);
+  assert.match(html, /\.cta-whatsapp \{[^}]*background: #25D366; color: #fff/);
   assert.ok(
     html.indexOf('class="cta-whatsapp"') < html.indexOf('class="cta-telegram"'),
     'WhatsApp vem antes do Telegram no hero',

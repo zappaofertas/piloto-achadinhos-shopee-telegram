@@ -108,7 +108,8 @@ ${btn}
   .brand { font-size: 14px; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; text-align: center; }
   h1 { font-size: 36px; line-height: 1.08; font-weight: 900; margin: 18px 0 10px; text-align: center; }
   .sub { font-size: 16.5px; line-height: 1.45; font-weight: 600; text-align: center; margin-bottom: 18px; }
-  .cta-whatsapp { display: block; max-width: 460px; margin: 0 auto 10px; text-align: center; background: #25D366; color: #111; font-weight: 900; font-size: 20px; text-decoration: none; padding: 18px 20px; border-radius: 999px; border: 3px solid #111; box-shadow: 0 4px 0 #111; }
+  .cta-whatsapp { display: flex; align-items: center; justify-content: center; gap: 10px; max-width: 460px; margin: 0 auto 10px; text-align: center; background: #25D366; color: #fff; font-weight: 900; font-size: 20px; text-decoration: none; padding: 18px 20px; border-radius: 999px; border: 3px solid #111; box-shadow: 0 4px 0 #111; }
+  .cta-whatsapp svg { width: 24px; height: 24px; flex: none; }
   .cta-telegram { display: block; max-width: 460px; margin: 0 auto 10px; text-align: center; background: #229ED9; color: #fff; font-weight: 900; font-size: 19px; text-decoration: none; padding: 17px 20px; border-radius: 999px; border: 3px solid #111; box-shadow: 0 4px 0 #111; }
   .cta-note { text-align: center; font-size: 13.5px; font-weight: 700; margin-bottom: 12px; }
   .cta-instagram { display: flex; align-items: center; justify-content: center; gap: 9px; max-width: 460px; margin: 0 auto 18px; text-align: center; background: linear-gradient(45deg, #833AB4, #FD1D1D, #FCB045); color: #fff; font-weight: 800; font-size: 16px; text-decoration: none; padding: 13px 20px; border-radius: 999px; border: 2px solid #111; box-shadow: 0 3px 0 #111; }
@@ -153,7 +154,7 @@ window.__vitrineGeneratedAt = ${JSON.stringify(generatedAt)};
   <div class="brand">Zappa — Ofertas Shopee</div>
   <h1>Ofertas da Shopee conferidas todo dia</h1>
   <p class="sub">Preço conferido antes de postar. Desconto de verdade, sem desconto inventado — o preço pode mudar na loja.</p>
-  <a class="cta-whatsapp" href="https://chat.whatsapp.com/I5bFUbSpmHbHf4riXdj11W">💬 Entrar no grupo de ofertas</a>
+  <a class="cta-whatsapp" href="https://chat.whatsapp.com/I5bFUbSpmHbHf4riXdj11W"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M11.42 9.49c-.19-.09-1.1-.54-1.27-.61s-.29-.09-.42.1-.48.6-.59.73-.21.14-.4 0a5.13 5.13 0 0 1-1.49-.92 5.25 5.25 0 0 1-1-1.29c-.11-.18 0-.28.08-.38s.18-.21.28-.32a1.39 1.39 0 0 0 .18-.31.38.38 0 0 0 0-.33c0-.09-.42-1-.58-1.37s-.3-.32-.41-.32h-.4a.72.72 0 0 0-.5.23 2.1 2.1 0 0 0-.65 1.55A3.59 3.59 0 0 0 5 8.2 8.32 8.32 0 0 0 8.19 11c.44.19.78.3 1.05.39a2.53 2.53 0 0 0 1.17.07 1.93 1.93 0 0 0 1.26-.88 1.67 1.67 0 0 0 .11-.88c-.05-.07-.17-.12-.36-.21z"/><path d="M13.29 2.68A7.36 7.36 0 0 0 8 .5a7.44 7.44 0 0 0-6.41 11.15l-1 3.85 3.94-1a7.4 7.4 0 0 0 3.55.9H8a7.44 7.44 0 0 0 5.29-12.72zM8 14.12a6.12 6.12 0 0 1-3.15-.87l-.22-.13-2.34.61.62-2.28-.14-.23a6.18 6.18 0 0 1 9.6-7.65 6.12 6.12 0 0 1 1.81 4.37A6.19 6.19 0 0 1 8 14.12z"/></svg> Entrar no grupo de ofertas</a>
   <a class="cta-telegram" href="https://t.me/zappaoficial">⚡ Entrar no Telegram grátis</a>
   <p class="cta-note">Ofertas novas direto no seu celular, sem spam.</p>
   <a class="cta-instagram" href="https://www.instagram.com/zappa.ofertas/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor"/></svg> Seguir no Instagram</a>
