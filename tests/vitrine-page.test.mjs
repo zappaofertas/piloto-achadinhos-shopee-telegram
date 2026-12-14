@@ -4,7 +4,13 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { emptyState } from '../dist/state.js';
-import { generateVitrinePage, renderVitrinePage, vitrineLink } from '../dist/vitrine-page.js';
+import {
+  dedupeSimilarOffers,
+  generateVitrinePage,
+  renderVitrinePage,
+  strongSocialProof,
+  vitrineLink,
+} from '../dist/vitrine-page.js';
 import { makeOffer, makeTempDir } from './helpers.mjs';
 
 test('vitrineLink adiciona UTM instagram/vitrine e rejeita link inválido', () => {
@@ -101,4 +107,48 @@ test('gera a página das postadas com snapshot, mais nova primeiro', async () =>
   assert.ok(existsSync(result.pagePath));
   const html = readFileSync(result.pagePath, 'utf-8');
   assert.ok(html.indexOf('Produto novo') < html.indexOf('Produto antigo'));
+});
+
+test('prova social só com nota >= 4,9 E >= 1.000 vendidos (regra do Telegram)', () => {
+  // Casos reais do print de Fábio (2026-12-14): 4,7/136 e 4,5/172 não aparecem.
+  const fraca1 = makeOffer({ itemId: 'f1', title: 'Organizador Bolsas Acrílico Multiuso', rating: 4.7, sold: 136 });
+  const fraca2 = makeOffer({ itemId: 'f2', title: 'Máscara de Dormir Cetim', rating: 4.5, sold: 5000 });
+  const poucaVenda = makeOffer({ itemId: 'f3', title: 'Creatina Cápsulas Academia', rating: 4.9, sold: 71 });
+  const forte = makeOffer({ itemId: 'f4', title: 'Air Fryer Philco 11L', rating: 5, sold: 15389 });
+  assert.equal(strongSocialProof(fraca1), false);
+  assert.equal(strongSocialProof(fraca2), false);
+  assert.equal(strongSocialProof(poucaVenda), false);
+  assert.equal(strongSocialProof(forte), true);
+  const html = renderVitrinePage([fraca1, fraca2, poucaVenda, forte]);
+  assert.doesNotMatch(html, /⭐ 4,7|⭐ 4,5|⭐ 4,9/);
+  assert.doesNotMatch(html, /136 vendidos/);
+  assert.doesNotMatch(html, /71 vendidos/);
+  assert.match(html, /⭐ 5,0 · .* vendidos/);
+  assert.equal((html.match(/class="social"/g) ?? []).length, 1);
+});
+
+test('dedup: produtos muito similares viram um só, fica o melhor', () => {
+  // Títulos reais que apareceram lado a lado na vitrine (2026-12-14).
+  const longo = makeOffer({
+    itemId: 'org1',
+    title: 'Organizador Bolsas Acrílico Multiuso 3 Divisorias Qualidade Premium Variedade De Cores Transparente Preto Branco',
+    price: 49.89, discountPct: 38, rating: 4.7, sold: 136, score: 62,
+  });
+  const curto = makeOffer({
+    itemId: 'org2',
+    title: 'Organizador Bolsas Acrílico Transparente Multiuso 3 Divisórias',
+    price: 35.49, discountPct: 53, rating: 4.5, sold: 172, score: 71,
+  });
+  const outro = makeOffer({ itemId: 'af1', title: 'Air Fryer Britânia 4,2L Dura Mais 1500W BFR38', score: 80 });
+  const outro2 = makeOffer({ itemId: 'af2', title: 'Air Fryer Oven Philco 11L 8 Funções Visor 1800W PAF11B', score: 85 });
+  const deduped = dedupeSimilarOffers([longo, curto, outro, outro2]);
+  assert.equal(deduped.length, 3);
+  // Fica o de melhor score (curto, 71), na posição da primeira ocorrência.
+  assert.equal(deduped[0].itemId, 'org2');
+  // Air fryers de marcas/modelos diferentes coexistem.
+  assert.deepEqual(deduped.slice(1).map((o) => o.itemId), ['af1', 'af2']);
+  const html = renderVitrinePage([longo, curto]);
+  assert.equal((html.match(/class="card"/g) ?? []).length, 1);
+  assert.match(html, /R\$\s?35,49/);
+  assert.doesNotMatch(html, /R\$\s?49,89/);
 });

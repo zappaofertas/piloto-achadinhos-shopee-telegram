@@ -4,8 +4,10 @@
  *
  * Gerada a cada ciclo do piloto (mesmo fluxo best-effort da página de
  * pacotes) a partir do snapshot de `posted` em data/state.json: grade
- * com foto, título, preço, % off oficial da Shopee, nota/vendidos
- * quando houver e botão "Ver na Shopee" com link de afiliado + UTM
+ * com foto, título, preço, % off oficial da Shopee, nota/vendidos só
+ * quando a prova social é forte (≥4,9 e ≥1.000 vendidos, como no
+ * Telegram), sem produtos quase iguais repetidos e botão "Ver na
+ * Shopee" com link de afiliado + UTM
  * utm_source=instagram&utm_medium=vitrine. Busca por texto e filtro
  * por categoria no próprio navegador (sem servidor).
  *
@@ -23,6 +25,7 @@ import { fileURLToPath } from 'node:url';
 import { DEFAULT_STATE_PATH, loadState } from './state.js';
 import { escapeHtml, formatBRL, formatCompactNumber, offerLink, truncate } from './templates.js';
 import { postedOffersForPacks } from './whatsapp-page.js';
+import { normalizeTitle } from './dedup.js';
 import type { Offer } from './types.js';
 
 export const VITRINE_PAGE_URL =
@@ -39,6 +42,69 @@ export function vitrineLink(offer: Offer): string {
   return `${base}${sep}utm_source=instagram&utm_medium=vitrine`;
 }
 
+/**
+ * Prova social só quando é forte (mesma regra do Telegram, decisão de
+ * Fábio 2026-12-11, cobrada na vitrine em 2026-12-14): nota ≥ 4,9 E
+ * ≥ 1.000 vendidos. Abaixo disso, nota e vendidos NÃO aparecem no cartão
+ * — nota fraca na vitrine derruba a confiança em vez de ajudar.
+ */
+export function strongSocialProof(offer: Offer): boolean {
+  return offer.rating >= 4.9 && offer.sold >= 1000;
+}
+
+/**
+ * Similaridade de títulos por sobreposição (intersection / menor conjunto).
+ * Jaccard subestima quando um título é a versão longa do outro — foi o
+ * caso dos dois "Organizador Bolsas Acrílico…" lado a lado na vitrine
+ * (Jaccard ~0,54, sobreposição 1,0). Produtos diferentes do mesmo tipo
+ * (air fryer Britânia × Philco) ficam em ~0,2 e coexistem.
+ */
+export function titleOverlap(a: string, b: string): number {
+  const setA = new Set(normalizeTitle(a));
+  const setB = new Set(normalizeTitle(b));
+  if (setA.size === 0 || setB.size === 0) return 0;
+  let shared = 0;
+  for (const t of setA) if (setB.has(t)) shared++;
+  if (shared < 3) return 0;
+  return shared / Math.min(setA.size, setB.size);
+}
+
+export const VITRINE_DEDUP_OVERLAP = 0.6;
+
+/** Ranking para escolher qual dos similares fica (score; snapshot sem score cai p/ nota/vendidos/desconto/preço). */
+function offerRank(offer: Offer): number[] {
+  return [offer.score, offer.rating, offer.sold, offer.discountPct, -offer.price];
+}
+
+function isBetter(a: Offer, b: Offer): boolean {
+  const ra = offerRank(a);
+  const rb = offerRank(b);
+  for (let i = 0; i < ra.length; i++) {
+    if (ra[i] !== rb[i]) return ra[i] > rb[i];
+  }
+  return false;
+}
+
+/**
+ * Dedup de produtos muito similares na vitrine (regra de Fábio,
+ * 2026-12-14: nunca dois quase iguais lado a lado). Mantém o de melhor
+ * score/ranking, na posição da primeira ocorrência.
+ */
+export function dedupeSimilarOffers(offers: Offer[]): Offer[] {
+  const kept: Offer[] = [];
+  for (const offer of offers) {
+    const idx = kept.findIndex(
+      (k) => titleOverlap(k.title, offer.title) >= VITRINE_DEDUP_OVERLAP,
+    );
+    if (idx === -1) {
+      kept.push(offer);
+    } else if (isBetter(offer, kept[idx])) {
+      kept[idx] = offer;
+    }
+  }
+  return kept;
+}
+
 function normalize(text: string): string {
   return text
     .normalize('NFD')
@@ -52,6 +118,7 @@ export function renderVitrinePage(
   opts: { generatedAt?: string } = {},
 ): string {
   const generatedAt = opts.generatedAt ?? new Date().toISOString();
+  offers = dedupeSimilarOffers(offers);
   const categories = [...new Set(offers.map((o) => o.category).filter(Boolean))].sort((a, b) =>
     a.localeCompare(b, 'pt-BR'),
   );
@@ -71,10 +138,9 @@ export function renderVitrinePage(
             const link = vitrineLink(offer);
             const discount =
               offer.discountPct > 0 ? `<span class="off">−${offer.discountPct}%</span>` : '';
-            const social =
-              offer.rating > 0 || offer.sold > 0
-                ? `<p class="social">${offer.rating > 0 ? `⭐ ${offer.rating.toLocaleString('pt-BR')}` : ''}${offer.rating > 0 && offer.sold > 0 ? ' · ' : ''}${offer.sold > 0 ? `${formatCompactNumber(offer.sold)} vendidos` : ''}</p>`
-                : '';
+            const social = strongSocialProof(offer)
+              ? `<p class="social">⭐ ${offer.rating.toFixed(1).replace('.', ',')} · ${formatCompactNumber(offer.sold)} vendidos</p>`
+              : '';
             const img = /^https?:\/\//i.test(offer.imageUrl)
               ? `<img src="${escapeHtml(offer.imageUrl)}" alt="${title}" loading="lazy">`
               : '<div class="noimg">Sem foto</div>';
@@ -240,7 +306,7 @@ export async function generateVitrinePage(
   const statePath = opts.statePath ?? DEFAULT_STATE_PATH;
   const outDir = resolve(opts.outDir ?? DEFAULT_VITRINE_OUT_DIR);
   const state = loadState(statePath);
-  const offers = postedOffersForPacks(state, VITRINE_LIMIT);
+  const offers = dedupeSimilarOffers(postedOffersForPacks(state, VITRINE_LIMIT));
   const html = renderVitrinePage(offers, {
     generatedAt: (opts.now ?? new Date()).toISOString(),
   });
