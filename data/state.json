@@ -592,31 +592,43 @@
       "discountPct": 39,
       "rating": 5,
       "sold": 43028
+    },
+    "23794353497": {
+      "postedAt": "2026-12-14T19:24:57.804Z",
+      "price": 16.99,
+      "title": "Batedor Misturador Mixer Elétrico portátil Recarregável Para Bebi Leite Café Ovo 2 em 1",
+      "category": "utensílios de cozinha",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-81z1k-me30svo2yc5c2b",
+      "affiliateUrl": "https://s.shopee.com.br/AUwLYu594C",
+      "originalPrice": 16.99,
+      "discountPct": 58,
+      "rating": 4.8,
+      "sold": 7670
     }
   },
   "queue": [
     {
-      "id": "shopee:23794353497",
+      "id": "shopee:58251051428",
       "source": "shopee",
-      "itemId": "23794353497",
-      "title": "Batedor Misturador Mixer Elétrico portátil Recarregável Para Bebi Leite Café Ovo 2 em 1",
-      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-81z1k-me30svo2yc5c2b",
-      "price": 16.99,
-      "originalPrice": 16.99,
-      "discountPct": 58,
-      "rating": 4.8,
-      "sold": 7670,
-      "commissionRate": 7.000000000000001,
-      "commission": 1.1893,
-      "affiliateUrl": "https://s.shopee.com.br/AUwLYu594C",
-      "keyword": "utensílios de cozinha",
-      "category": "utensílios de cozinha",
-      "score": 89,
-      "firstSeenAt": "2026-12-14T17:18:47.532Z",
-      "lastPrice": 16.99,
-      "lastCheckedAt": "2026-12-14T17:18:47.532Z",
+      "itemId": "58251051428",
+      "title": "De 100-300pcs Faixas De Cabelo Para Crianças Em Nylon Colorido Scrunchie Hair Ties Rubber Band Kids Elástica Acessórios",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820m3-mqetvu9b3s3l18",
+      "price": 10,
+      "originalPrice": 19.99,
+      "discountPct": 67,
+      "rating": 4.9,
+      "sold": 5750,
+      "commissionRate": 3,
+      "commission": 0.3,
+      "affiliateUrl": "https://s.shopee.com.br/7KzJn44TRT",
+      "keyword": "faixa elástica",
+      "category": "faixa elástica",
+      "score": 87,
+      "firstSeenAt": "2026-12-14T19:25:02.612Z",
+      "lastPrice": 10,
+      "lastCheckedAt": "2026-12-14T19:25:02.612Z",
       "sourceDetail": "api",
-      "shopName": "M&D Brasil Atacadista"
+      "shopName": "MIYA Primeiro"
     },
     {
       "id": "shopee:58258562285",
@@ -640,6 +652,29 @@
       "lastCheckedAt": "2026-12-14T17:40:11.821Z",
       "sourceDetail": "api",
       "shopName": "BORASHOP1"
+    },
+    {
+      "id": "shopee:52512182846",
+      "source": "shopee",
+      "itemId": "52512182846",
+      "title": "10 Peças Laços De Cabelo Elásticos Macios E Largos Sem Dor Suporte De Rabo De Cavalo Faixas De Tom Neutro Para Mulheres",
+      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-824hc-mpg6rb7u1p8gfa",
+      "price": 11.67,
+      "originalPrice": 11.67,
+      "discountPct": 51,
+      "rating": 4.8,
+      "sold": 8885,
+      "commissionRate": 11,
+      "commission": 1.2837,
+      "affiliateUrl": "https://s.shopee.com.br/8AYQmb1IkI",
+      "keyword": "faixa elástica",
+      "category": "faixa elástica",
+      "score": 86,
+      "firstSeenAt": "2026-12-14T19:25:02.612Z",
+      "lastPrice": 11.67,
+      "lastCheckedAt": "2026-12-14T19:25:02.612Z",
+      "sourceDetail": "api",
+      "shopName": "Meique.br"
     },
     {
       "id": "shopee:22192647025",
@@ -784,9 +819,9 @@
   "paused": false,
   "postsToday": {
     "date": "2026-12-14",
-    "count": 7
+    "count": 8
   },
-  "lastRunAt": "2026-12-14T19:10:00.240Z",
+  "lastRunAt": "2026-12-14T19:24:57.804Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -1099,12 +1134,18 @@
         "price": 69.9,
         "at": "2026-12-14T18:55:00.700Z"
       }
+    ],
+    "23794353497": [
+      {
+        "price": 16.99,
+        "at": "2026-12-14T19:24:57.804Z"
+      }
     ]
   },
-  "nextPostAfter": "2026-12-14T19:24:00.700Z",
+  "nextPostAfter": "2026-12-14T19:45:57.804Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-14T19:10:00.240Z"
+    "checkedAt": "2026-12-14T19:24:57.804Z"
   },
   "channelMembersHistory": [
     {
