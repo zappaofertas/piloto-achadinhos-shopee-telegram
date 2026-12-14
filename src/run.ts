@@ -28,7 +28,7 @@ import { canPostNow, isRepostEligible, nextPostTime, recordFailure, isWithinWind
 import { scoreOffer } from './scoring.js';
 import { isTransientShopeeError, ShopeeClient } from './shopee.js';
 import { loadState, markPosted, recordPrice, resetDailyCounterIfNeeded, saveState, todayInSaoPaulo, DEFAULT_STATE_PATH } from './state.js';
-import { createOfferSender, getChatMemberCount } from './telegram.js';
+import { createOfferSender, getChatMemberCount, sendText } from './telegram.js';
 import type { Offer, OfferSender, PilotState, RunCycleOptions, RunCycleResult } from './types.js';
 
 export const DEFAULT_KEYWORDS_PATH = resolve('data/keywords.json');
@@ -121,6 +121,40 @@ async function refreshChannelMembers(
   }
 }
 
+/**
+ * ALERTA DE PAUSA AUTOMÁTICA (2026-12-14): pausa automática nunca pode
+ * ser silenciosa — o robô pausou em 12/12 e 13/12 sem ninguém saber e o
+ * canal ficou ~1 dia sem postar. Na transição para pausado, avisa cada
+ * admin (TELEGRAM_ADMIN_IDS) na hora, pelo próprio bot.
+ */
+export async function alertAutoPause(
+  cfg: PilotConfig,
+  dryRun: boolean,
+  reason: string,
+  failures: number,
+  log: (msg: string) => void,
+  alertSender?: (adminId: string, text: string) => Promise<void>,
+): Promise<void> {
+  const text =
+    `⚠️ <b>Zappa: robô de ofertas PAUSOU sozinho</b>\n` +
+    `Motivo: ${reason}\nFalhas consecutivas: ${failures}.\n` +
+    `O canal @zappaoficial parou de postar. Para retomar: /agora no bot ou despausar o estado.`;
+  if (cfg.telegramAdminIds.length === 0) {
+    log('[piloto] ALERTA: pausa automática sem TELEGRAM_ADMIN_IDS — ninguém avisado!');
+    return;
+  }
+  for (const adminId of cfg.telegramAdminIds) {
+    try {
+      if (alertSender) await alertSender(adminId, text);
+      else if (!dryRun && cfg.telegramBotToken) await sendText(cfg.telegramBotToken, adminId, text);
+      else log(`[piloto] [dry-run] alerta de pausa para admin ${adminId}: ${text.slice(0, 100)}…`);
+      log(`[piloto] Alerta de pausa automática enviado ao admin ${adminId}.`);
+    } catch (err) {
+      log(`[piloto] Falha ao alertar admin ${adminId}: ${err instanceof Error ? err.message : String(err)}`);
+    }
+  }
+}
+
 export async function runCycle(opts: RunCycleOptions = {}): Promise<RunCycleResult> {
   const log = opts.log ?? ((msg: string) => console.log(msg));
   const cfg = opts.cfg ?? defaultConfig;
@@ -189,7 +223,9 @@ export async function runCycle(opts: RunCycleOptions = {}): Promise<RunCycleResu
           // Falha de busca fora da janela não conta para a pausa automática
           // (correção 2026-12-12: erro [10000] da Shopee de madrugada
           // pausou o piloto e o canal amanheceu sem postar).
-          if (isWithinWindow(cfg, now)) recordFailure(state, cfg);
+          if (isWithinWindow(cfg, now) && recordFailure(state, cfg)) {
+            await alertAutoPause(cfg, dryRun, `busca Shopee falhando (${msg.slice(0, 160)})`, state.failures, log, opts.alertSender);
+          }
           // CORREÇÃO 2026-12-10: a busca falhar (ex.: [10000] intermitente,
           // mesmo após os 3 retries) NÃO pode travar a postagem da fila — as
           // ofertas enfileiradas já passaram pelos filtros e são revalidadas
@@ -286,7 +322,7 @@ export async function runCycle(opts: RunCycleOptions = {}): Promise<RunCycleResu
     if (!next) {
       log('[piloto] Sem postagem neste ciclo: diversidade — categorias na fila já atingiram o limite do dia.');
     } else {
-      const posted = await tryPostOffer(next, { cfg, client, state, dryRun, sender: opts.sender, log, now });
+      const posted = await tryPostOffer(next, { cfg, client, state, dryRun, sender: opts.sender, log, now, alertSender: opts.alertSender });
       if (posted === 'posted') {
         state.queue = rest;
         result.posted = 1;
@@ -329,6 +365,7 @@ async function tryPostOffer(
     state: ReturnType<typeof loadState>;
     dryRun: boolean;
     sender?: (offer: Offer, opts?: { priceDropFrom?: number }) => Promise<void>;
+    alertSender?: (adminId: string, text: string) => Promise<void>;
     log: (msg: string) => void;
     now: Date;
   },
@@ -405,7 +442,9 @@ async function tryPostOffer(
   } catch (err) {
     const msg = err instanceof Error ? err.message : String(err);
     log(`[piloto] Falha ao enviar "${offer.title.slice(0, 60)}": ${msg}`);
-    recordFailure(state, cfg);
+    if (recordFailure(state, cfg)) {
+      await alertAutoPause(cfg, ctx.dryRun, `envio ao Telegram falhando (${msg.slice(0, 160)})`, state.failures, log, ctx.alertSender);
+    }
     return 'failed';
   }
 

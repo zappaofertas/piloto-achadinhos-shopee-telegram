@@ -71,12 +71,18 @@ export function canPostNow(
   return null;
 }
 
-/** Registra uma falha; pausa o piloto ao atingir o limite. */
-export function recordFailure(state: PilotState, cfg: PilotConfig): void {
+/**
+ * Registra uma falha; pausa o piloto ao atingir o limite.
+ * Devolve true SOMENTE na transição para pausado (para o alerta
+ * imediato ao admin — pausa automática nunca pode ser silenciosa).
+ */
+export function recordFailure(state: PilotState, cfg: PilotConfig): boolean {
+  const wasPaused = state.paused;
   state.failures += 1;
   if (state.failures >= cfg.maxConsecutiveFailures) {
     state.paused = true;
   }
+  return !wasPaused && state.paused;
 }
 
 /** Zera falhas e despausa — só por /agora manual ou intervenção humana. */

@@ -81,11 +81,12 @@ test('teto diário zera quando o dia vira', () => {
 
 test('pausa automática após 3 falhas; resetFailures só manual despausa', () => {
   const state = emptyState();
-  recordFailure(state, CFG);
-  recordFailure(state, CFG);
+  assert.equal(recordFailure(state, CFG), false);
+  assert.equal(recordFailure(state, CFG), false);
   assert.equal(state.paused, false);
-  recordFailure(state, CFG);
-  assert.equal(state.failures, 3);
+  assert.equal(recordFailure(state, CFG), true, 'transição para pausado sinaliza alerta');
+  assert.equal(recordFailure(state, CFG), false, 'já pausado não realerta');
+  assert.equal(state.failures, 4);
   assert.equal(state.paused, true);
   resetFailures(state);
   assert.equal(state.failures, 0);

@@ -142,6 +142,8 @@ export interface RunCycleOptions {
   client?: ShopeeClientLike;
   /** "Agora" injetável (testes: relógio simulado). Default: new Date(). */
   now?: Date;
+  /** Alerta de pausa automática injetável (testes). Default: sendText aos admins. */
+  alertSender?: (adminId: string, text: string) => Promise<void>;
 }
 
 /** Resultado de um ciclo, para logs e para o dashboard. */

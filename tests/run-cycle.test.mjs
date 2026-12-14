@@ -181,12 +181,18 @@ test('3 falhas seguidas na busca pausam o piloto; ciclo pausado não busca mais'
   const dir = makeTempDir();
   const paths = setupPaths(dir);
   const client = new MockShopeeClient({ failSearch: new Error('Shopee fora do ar') });
+  const alerts = [];
+  const alertSender = async (adminId, text) => alerts.push({ adminId, text });
   for (let i = 1; i <= 3; i++) {
-    const r = await runCycle({ ...paths, now: NOW, log: silent, cfg: testConfig(), client, sender: makeMockSender() });
+    const r = await runCycle({ ...paths, now: NOW, log: silent, cfg: testConfig(), client, sender: makeMockSender(), alertSender });
     assert.equal(r.failures, i);
     if (i < 3) assert.equal(r.paused, false);
   }
   assert.equal(loadState(paths.statePath).paused, true);
+  // Alerta de pausa automática: 1 aviso por admin (111,222), só na transição.
+  assert.equal(alerts.length, 2);
+  assert.deepEqual(alerts.map((a) => a.adminId), ['111', '222']);
+  assert.match(alerts[0].text, /PAUSOU sozinho/);
   const callsBefore = client.searchCalls.length;
   const r4 = await runCycle({ ...paths, now: NOW, log: silent, cfg: testConfig(), client, sender: makeMockSender() });
   assert.equal(r4.paused, true);
