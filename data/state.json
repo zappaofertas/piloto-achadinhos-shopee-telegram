@@ -508,16 +508,51 @@
       "discountPct": 76,
       "rating": 4.9,
       "sold": 606
+    },
+    "58262444816": {
+      "postedAt": "2026-12-14T12:43:33.446Z",
+      "price": 35.49,
+      "title": "Organizador Bolsas Acrílico Transparente Multiuso 3 Divisórias",
+      "category": "organizador",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820ma-mraarnmbun7r2d",
+      "affiliateUrl": "https://s.shopee.com.br/1Ciks8CcZ",
+      "originalPrice": 35.49,
+      "discountPct": 53,
+      "rating": 4.5,
+      "sold": 172
     }
   },
-  "queue": [],
+  "queue": [
+    {
+      "id": "shopee:20699841419",
+      "source": "shopee",
+      "itemId": "20699841419",
+      "title": "Organizador Bolsas Acrílico Multiuso 3 Divisorias Qualidade Premium Variedade De Cores Transparente Preto Branco",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820lp-mqz1dhlk9ddz40",
+      "price": 49.89,
+      "originalPrice": 198.89,
+      "discountPct": 38,
+      "rating": 4.7,
+      "sold": 136,
+      "commissionRate": 16,
+      "commission": 7.9824,
+      "affiliateUrl": "https://s.shopee.com.br/20xn8Y0aZ1",
+      "keyword": "organizador",
+      "category": "organizador",
+      "score": 65,
+      "firstSeenAt": "2026-12-14T12:43:37.910Z",
+      "lastPrice": 49.89,
+      "lastCheckedAt": "2026-12-14T12:43:37.910Z",
+      "sourceDetail": "api"
+    }
+  ],
   "failures": 0,
   "paused": false,
   "postsToday": {
     "date": "2026-12-14",
-    "count": 0
+    "count": 1
   },
-  "lastRunAt": "2026-12-14T12:41:54.371Z",
+  "lastRunAt": "2026-12-14T12:43:33.446Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -788,11 +823,17 @@
         "price": 29.97,
         "at": "2026-12-13T14:39:58.773Z"
       }
+    ],
+    "58262444816": [
+      {
+        "price": 35.49,
+        "at": "2026-12-14T12:43:33.446Z"
+      }
     ]
   },
-  "nextPostAfter": "2026-12-13T15:23:58.773Z",
+  "nextPostAfter": "2026-12-14T12:44:33.446Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-14T12:41:54.371Z"
+    "checkedAt": "2026-12-14T12:43:33.446Z"
   }
 }
