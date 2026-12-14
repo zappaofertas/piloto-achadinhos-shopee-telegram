@@ -628,6 +628,18 @@
       "discountPct": 46,
       "rating": 4.9,
       "sold": 6435
+    },
+    "52512182846": {
+      "postedAt": "2026-12-14T20:25:14.256Z",
+      "price": 11.67,
+      "title": "10 Peças Laços De Cabelo Elásticos Macios E Largos Sem Dor Suporte De Rabo De Cavalo Faixas De Tom Neutro Para Mulheres",
+      "category": "faixa elástica",
+      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-824hc-mpg6rb7u1p8gfa",
+      "affiliateUrl": "https://s.shopee.com.br/8AYQmb1IkI",
+      "originalPrice": 11.67,
+      "discountPct": 51,
+      "rating": 4.8,
+      "sold": 8704
     }
   },
   "queue": [
@@ -653,29 +665,6 @@
       "lastCheckedAt": "2026-12-14T17:40:11.821Z",
       "sourceDetail": "api",
       "shopName": "BORASHOP1"
-    },
-    {
-      "id": "shopee:52512182846",
-      "source": "shopee",
-      "itemId": "52512182846",
-      "title": "10 Peças Laços De Cabelo Elásticos Macios E Largos Sem Dor Suporte De Rabo De Cavalo Faixas De Tom Neutro Para Mulheres",
-      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-824hc-mpg6rb7u1p8gfa",
-      "price": 11.67,
-      "originalPrice": 11.67,
-      "discountPct": 51,
-      "rating": 4.8,
-      "sold": 8885,
-      "commissionRate": 11,
-      "commission": 1.2837,
-      "affiliateUrl": "https://s.shopee.com.br/8AYQmb1IkI",
-      "keyword": "faixa elástica",
-      "category": "faixa elástica",
-      "score": 86,
-      "firstSeenAt": "2026-12-14T19:25:02.612Z",
-      "lastPrice": 11.67,
-      "lastCheckedAt": "2026-12-14T19:25:02.612Z",
-      "sourceDetail": "api",
-      "shopName": "Meique.br"
     },
     {
       "id": "shopee:22192647025",
@@ -722,6 +711,29 @@
       "lastCheckedAt": "2026-12-14T18:18:36.511Z",
       "sourceDetail": "api",
       "shopName": "KCR__SHOP"
+    },
+    {
+      "id": "shopee:58200907807",
+      "source": "shopee",
+      "itemId": "58200907807",
+      "title": "Touca Terapia Fria Quente – Alívio Dor de Cabeça, Máscara Confortável",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-81z1k-mheixpidbxmtdb",
+      "price": 17.9,
+      "originalPrice": 48.71,
+      "discountPct": 40,
+      "rating": 4.9,
+      "sold": 1794,
+      "commissionRate": 7.000000000000001,
+      "commission": 1.253,
+      "affiliateUrl": "https://s.shopee.com.br/1gKxFdqhzb",
+      "keyword": "máscara de dormir",
+      "category": "máscara de dormir",
+      "score": 75,
+      "firstSeenAt": "2026-12-14T20:25:19.987Z",
+      "lastPrice": 17.9,
+      "lastCheckedAt": "2026-12-14T20:25:19.987Z",
+      "sourceDetail": "api",
+      "shopName": "Haishop_lampadas"
     },
     {
       "id": "shopee:21197690424",
@@ -816,6 +828,29 @@
       "shopName": "GOLDEN VISION !"
     },
     {
+      "id": "shopee:22393211276",
+      "source": "shopee",
+      "itemId": "22393211276",
+      "title": "Almofada Em Forma H Adulto E Infantil Com Apoio Para Pescoço De Dormir Para Viagens Descanso",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-7r98o-m0s08dydr1cwd8",
+      "price": 39.46,
+      "originalPrice": 59.9,
+      "discountPct": 34,
+      "rating": 4.8,
+      "sold": 3793,
+      "commissionRate": 3,
+      "commission": 1.1838,
+      "affiliateUrl": "https://s.shopee.com.br/1W1X3KrLKW",
+      "keyword": "máscara de dormir",
+      "category": "máscara de dormir",
+      "score": 68,
+      "firstSeenAt": "2026-12-14T20:25:19.987Z",
+      "lastPrice": 39.46,
+      "lastCheckedAt": "2026-12-14T20:25:19.987Z",
+      "sourceDetail": "api",
+      "shopName": "Martins Enxovais"
+    },
+    {
       "id": "shopee:58266712658",
       "source": "shopee",
       "itemId": "58266712658",
@@ -843,9 +878,9 @@
   "paused": false,
   "postsToday": {
     "date": "2026-12-14",
-    "count": 9
+    "count": 10
   },
-  "lastRunAt": "2026-12-14T20:09:58.947Z",
+  "lastRunAt": "2026-12-14T20:25:14.256Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -1176,12 +1211,18 @@
         "price": 169.14,
         "at": "2026-12-14T20:09:58.947Z"
       }
+    ],
+    "52512182846": [
+      {
+        "price": 11.67,
+        "at": "2026-12-14T20:25:14.256Z"
+      }
     ]
   },
-  "nextPostAfter": "2026-12-14T20:24:58.947Z",
+  "nextPostAfter": "2026-12-14T20:40:14.256Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-14T20:09:58.947Z"
+    "checkedAt": "2026-12-14T20:25:14.256Z"
   },
   "channelMembersHistory": [
     {
