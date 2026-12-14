@@ -26,6 +26,14 @@ export const DEFAULT_PONTE_OUT_DIR = 'zappa/ponte';
 export const WHATSAPP_GROUP_URL = 'https://chat.whatsapp.com/DzDu0OBWP9JFYavammdHAk';
 export const TELEGRAM_URL = 'https://t.me/zappaoficial';
 
+/**
+ * Trio fixado aprovado por Fábio (2026-12-14): caixa de som do churrasco
+ * (INOVA, criativo que mais gerou conversa), air fryer oven 11L (maior
+ * desejo/melhor orgânico) e mixer elétrico (impulso uau). Entram sempre
+ * que o snapshot postado existir, nesta ordem, fora do ranking/janela.
+ */
+export const PINNED_ITEM_IDS = ['19199870733', '58204705757', '22392992790'];
+
 /** Data (YYYY-MM-DD) em America/Sao_Paulo de um instante ISO. */
 export function spDate(iso: string): string {
   return new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo' }).format(new Date(iso));
@@ -122,14 +130,17 @@ export function dayRank(o: Offer, now = new Date()): number {
  * genérica/item fraco, categorias variadas. Fallback amplia a janela.
  */
 export function topOffersOfDay(offers: Offer[], now = new Date(), limit = 3): Offer[] {
-  const deduped = dedupeSimilarOffers(offers);
+  const byId = new Map(offers.map((o) => [String(o.itemId), o]));
+  const pinned = PINNED_ITEM_IDS.map((id) => byId.get(id)).filter((o): o is Offer => !!o);
+  if (pinned.length >= limit) return pinned.slice(0, limit);
+  const deduped = dedupeSimilarOffers(offers.filter((o) => !PINNED_ITEM_IDS.includes(String(o.itemId))));
   const ranked = (list: Offer[]) => [...list].sort((a, b) => dayRank(b, now) - dayRank(a, now));
   const recent = ranked(deduped.filter((o) => {
     if (!o.postedAt || isGenericUtility(o) || isWeakAppeal(o) || o.price > 120) return false;
     const ageH = (now.getTime() - Date.parse(o.postedAt)) / 3_600_000;
     return ageH >= -1 && ageH <= 120;
   }));
-  const picked: Offer[] = [];
+  const picked: Offer[] = [...pinned];
   for (const pass of [true, false]) {
     for (const o of recent) {
       if (picked.length >= limit) break;

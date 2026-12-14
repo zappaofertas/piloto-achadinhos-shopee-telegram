@@ -66,3 +66,16 @@ test('apelo máximo: gadget diferenciado vence faixa/garrafa/commodity (caso rea
   const top = topOffersOfDay(offers, NOW);
   assert.deepEqual(top.map((o) => o.itemId), ['1', '2', '3']);
 });
+
+test('trio fixado aprovado: caixa de som, air fryer oven, mixer (nesta ordem)', () => {
+  const offers = [
+    makeOffer({ itemId: '22392992790', title: 'Batedor Misturador Mixer Elétrico 2 em 1', price: 18.69, discountPct: 79, postedAt: today }),
+    makeOffer({ itemId: '9', title: 'Smartwatch S20 Ultra 7 em 1', price: 59.88, discountPct: 73, postedAt: today }),
+    makeOffer({ itemId: '58204705757', title: 'Air Fryer Oven Philco 11L 8 Funções', price: 349.9, discountPct: 27, postedAt: yesterday }),
+    makeOffer({ itemId: '19199870733', title: 'INOVA Caixa De Som Bluetooth Portátil', price: 99.99, discountPct: 54, postedAt: '2026-12-10T17:39:59.000Z' }),
+  ];
+  const top = topOffersOfDay(offers, NOW);
+  assert.deepEqual(top.map((o) => o.itemId), ['19199870733', '58204705757', '22392992790']);
+  const html = renderPontePage(offers, { generatedAt: NOW.toISOString() });
+  assert.match(html, /99,99/); assert.match(html, /349,90/); assert.match(html, /18,69/);
+});
