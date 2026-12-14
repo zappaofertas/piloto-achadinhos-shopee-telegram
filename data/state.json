@@ -640,6 +640,18 @@
       "discountPct": 51,
       "rating": 4.8,
       "sold": 8704
+    },
+    "58256439593": {
+      "postedAt": "2026-12-14T20:54:59.524Z",
+      "price": 16.49,
+      "title": "Percarbonato Calisul Tira Manchas Roupas Brancas e Coloridas",
+      "category": "decoração",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820lm-mqdb9tob0xdu3d",
+      "affiliateUrl": "https://s.shopee.com.br/AKcvZdZM26",
+      "originalPrice": 52.99,
+      "discountPct": 48,
+      "rating": 4.9,
+      "sold": 60162
     }
   },
   "queue": [
@@ -665,29 +677,6 @@
       "lastCheckedAt": "2026-12-14T17:40:11.821Z",
       "sourceDetail": "api",
       "shopName": "BORASHOP1"
-    },
-    {
-      "id": "shopee:58256439593",
-      "source": "shopee",
-      "itemId": "58256439593",
-      "title": "Percarbonato Calisul Tira Manchas Roupas Brancas e Coloridas",
-      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820lm-mqdb9tob0xdu3d",
-      "price": 16.49,
-      "originalPrice": 52.99,
-      "discountPct": 48,
-      "rating": 4.9,
-      "sold": 60162,
-      "commissionRate": 9,
-      "commission": 1.4841,
-      "affiliateUrl": "https://s.shopee.com.br/AKcvZdZM26",
-      "keyword": "decoração",
-      "category": "decoração",
-      "score": 86,
-      "firstSeenAt": "2026-12-14T20:26:19.285Z",
-      "lastPrice": 16.49,
-      "lastCheckedAt": "2026-12-14T20:26:19.285Z",
-      "sourceDetail": "api",
-      "shopName": "Papel fotografico e Papelaria"
     },
     {
       "id": "shopee:16692338189",
@@ -924,9 +913,9 @@
   "paused": false,
   "postsToday": {
     "date": "2026-12-14",
-    "count": 10
+    "count": 11
   },
-  "lastRunAt": "2026-12-14T20:39:04.784Z",
+  "lastRunAt": "2026-12-14T20:54:59.524Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -1263,12 +1252,18 @@
         "price": 11.67,
         "at": "2026-12-14T20:25:14.256Z"
       }
+    ],
+    "58256439593": [
+      {
+        "price": 16.49,
+        "at": "2026-12-14T20:54:59.524Z"
+      }
     ]
   },
-  "nextPostAfter": "2026-12-14T20:40:14.256Z",
+  "nextPostAfter": "2026-12-14T21:13:59.524Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-14T20:39:04.784Z"
+    "checkedAt": "2026-12-14T20:54:59.524Z"
   },
   "channelMembersHistory": [
     {
