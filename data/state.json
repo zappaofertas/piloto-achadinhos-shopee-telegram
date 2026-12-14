@@ -664,6 +664,29 @@
       "shopName": "BORASHOP1"
     },
     {
+      "id": "shopee:22192647025",
+      "source": "shopee",
+      "itemId": "22192647025",
+      "title": "caneca Kit Garrafa Térmica Vacuum Bottle Inox 500ml + 3 Xícaras Bebidas Fria ou Quente",
+      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-7rfgr-m9srcfiqmq8s1a",
+      "price": 29.98,
+      "originalPrice": 34.98,
+      "discountPct": 50,
+      "rating": 4.7,
+      "sold": 13720,
+      "commissionRate": 3,
+      "commission": 0.8994,
+      "affiliateUrl": "https://s.shopee.com.br/3g61T0CyOu",
+      "keyword": "garrafa térmica",
+      "category": "garrafa térmica",
+      "score": 81,
+      "firstSeenAt": "2026-12-14T17:55:07.155Z",
+      "lastPrice": 29.98,
+      "lastCheckedAt": "2026-12-14T17:55:07.155Z",
+      "sourceDetail": "api",
+      "shopName": "XIXI-STORE3"
+    },
+    {
       "id": "shopee:21197690424",
       "source": "shopee",
       "itemId": "21197690424",
@@ -685,6 +708,29 @@
       "lastCheckedAt": "2026-12-14T17:18:30.826Z",
       "sourceDetail": "api",
       "shopName": "AB Midia"
+    },
+    {
+      "id": "shopee:58201874378",
+      "source": "shopee",
+      "itemId": "58201874378",
+      "title": "Tampa com canudo para Copo Termico 1200ML, com canudo Flip para Drinks (NAO VEM COPO)",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820m7-mqxqqzgzl5vqe3",
+      "price": 10,
+      "originalPrice": 15.99,
+      "discountPct": 37,
+      "rating": 4.9,
+      "sold": 9233,
+      "commissionRate": 3,
+      "commission": 0.3,
+      "affiliateUrl": "https://s.shopee.com.br/3qPRfJCL3x",
+      "keyword": "garrafa térmica",
+      "category": "garrafa térmica",
+      "score": 71,
+      "firstSeenAt": "2026-12-14T17:55:07.155Z",
+      "lastPrice": 10,
+      "lastCheckedAt": "2026-12-14T17:55:07.155Z",
+      "sourceDetail": "api",
+      "shopName": "KONBANWA"
     },
     {
       "id": "shopee:58266712658",
@@ -716,7 +762,7 @@
     "date": "2026-12-14",
     "count": 5
   },
-  "lastRunAt": "2026-12-14T17:39:59.453Z",
+  "lastRunAt": "2026-12-14T17:54:58.297Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -1022,7 +1068,7 @@
   "nextPostAfter": "2026-12-14T18:07:59.453Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-14T17:39:59.453Z"
+    "checkedAt": "2026-12-14T17:54:58.297Z"
   },
   "channelMembersHistory": [
     {
