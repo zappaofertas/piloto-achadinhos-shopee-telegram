@@ -58,7 +58,7 @@ test('searchOffers envia o header Authorization documentado, assinando o body ex
   const body = JSON.parse(captured.init.body);
   assert.equal(body.variables.keyword, 'teste');
   assert.equal(body.variables.listType, 0);
-  assert.equal(body.variables.sortType, 1);
+  assert.equal(body.variables.sortType, 2); // vendidos primeiro (impulso, 2026-12-14)
   assert.ok(body.query.includes('priceMin'));
   assert.ok(body.query.includes('priceMax'));
   assert.ok(body.query.includes('sellerCommissionRate'));

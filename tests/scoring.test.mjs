@@ -60,3 +60,14 @@ test('score nunca passa de 100 mesmo com números extremos', () => {
   const extrema = { discountPct: 99, commission: 999, sold: 999999, rating: 5.0 };
   assert.equal(scoreOffer(extrema), 100);
 });
+
+import { impulsePoints } from '../dist/scoring.js';
+
+test('impulso/uau: ticket baixo + desconto forte + vendas + comissão + título diferenciado', () => {
+  const uau = { price: 24.9, discountPct: 60, sold: 8000, commissionRate: 12, title: 'Mini Organizador Magnético Dobrável LED USB' };
+  assert.equal(impulsePoints(uau), 12); // teto do bônus
+  const comum = { price: 349.9, discountPct: 27, sold: 200, commissionRate: 3, title: 'Air Fryer Oven 11L' };
+  assert.equal(impulsePoints(comum), 0);
+  const base = { discountPct: 40, commission: 2, sold: 1000, rating: 4.7 };
+  assert.ok(scoreOffer({ ...base, price: 29.9, commissionRate: 10, title: 'Mini massageador portátil' }) > scoreOffer(base));
+});

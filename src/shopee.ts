@@ -321,11 +321,11 @@ export class ShopeeClient {
 
   /**
    * Busca ofertas por palavra-chave (página 1-based, até 50 por página).
-   * listType 0=Recomendados, sortType 1=Relevância (padrões neutros, iguais
-   * ao comportamento anterior, que não ordenava). Lança
+   * listType 0=Recomendados, sortType 2=Vendidos (2026-12-14, pedido do
+   * Fábio: muitas vendas/compra por impulso primeiro; antes relevância). Lança
    * ShopeeCredentialsError sem credenciais; nunca devolve dados falsos.
    */
-  async searchOffers(keyword: string, page = 1, limit = 50, listType = 0, sortType = 1): Promise<Offer[]> {
+  async searchOffers(keyword: string, page = 1, limit = 50, listType = 0, sortType = 2): Promise<Offer[]> {
     this.requireCredentials();
     const data = await this.graphql<{ productOfferV2?: { nodes?: RawNode[] } }>(
       PRODUCT_OFFER_QUERY,
