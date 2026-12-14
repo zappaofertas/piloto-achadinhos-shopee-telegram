@@ -556,32 +556,21 @@
       "discountPct": 79,
       "rating": 4.8,
       "sold": 13149
-    }
-  },
-  "queue": [
-    {
-      "id": "shopee:41557489268",
-      "source": "shopee",
-      "itemId": "41557489268",
-      "title": "MEGA HIDRATAÇÃO OURO MARROQUINO EFEITO TEIA | ANTIFRIZZ | ÓLEOS MILAGROSOS | FINA MARIA PROFESSIONAL",
-      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-8259h-mvrwlketvcw589",
+    },
+    "41557489268": {
+      "postedAt": "2026-12-14T17:39:59.453Z",
       "price": 39.9,
+      "title": "MEGA HIDRATAÇÃO OURO MARROQUINO EFEITO TEIA | ANTIFRIZZ | ÓLEOS MILAGROSOS | FINA MARIA PROFESSIONAL",
+      "category": "cabelo",
+      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-8259h-mvrwlketvcw589",
+      "affiliateUrl": "https://s.shopee.com.br/LpZSCV7dU",
       "originalPrice": 39.9,
       "discountPct": 50,
       "rating": 4.9,
-      "sold": 30334,
-      "commissionRate": 22,
-      "commission": 8.778,
-      "affiliateUrl": "https://s.shopee.com.br/LpZSCV7dU",
-      "keyword": "cabelo",
-      "category": "cabelo",
-      "score": 100,
-      "firstSeenAt": "2026-12-14T17:18:27.082Z",
-      "lastPrice": 39.9,
-      "lastCheckedAt": "2026-12-14T17:18:27.082Z",
-      "sourceDetail": "api",
-      "shopName": "Distribuidora Oficial Fina Maria"
-    },
+      "sold": 30334
+    }
+  },
+  "queue": [
     {
       "id": "shopee:58219972030",
       "source": "shopee",
@@ -652,6 +641,29 @@
       "shopName": "M&D Brasil Atacadista"
     },
     {
+      "id": "shopee:58258562285",
+      "source": "shopee",
+      "itemId": "58258562285",
+      "title": "Suporte Organizador De Ovos Dispenser Para Geladeira Prático Anti-Queda Utensílios De Cozinha Original",
+      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-81zvu-mmvetjba5xq9cb",
+      "price": 15.99,
+      "originalPrice": 37.49,
+      "discountPct": 51,
+      "rating": 4.9,
+      "sold": 5946,
+      "commissionRate": 9,
+      "commission": 1.4391,
+      "affiliateUrl": "https://s.shopee.com.br/9pgelg7gQ8",
+      "keyword": "utensílios de cozinha",
+      "category": "utensílios de cozinha",
+      "score": 87,
+      "firstSeenAt": "2026-12-14T17:40:11.821Z",
+      "lastPrice": 15.99,
+      "lastCheckedAt": "2026-12-14T17:40:11.821Z",
+      "sourceDetail": "api",
+      "shopName": "BORASHOP1"
+    },
+    {
       "id": "shopee:21197690424",
       "source": "shopee",
       "itemId": "21197690424",
@@ -702,9 +714,9 @@
   "paused": false,
   "postsToday": {
     "date": "2026-12-14",
-    "count": 4
+    "count": 5
   },
-  "lastRunAt": "2026-12-14T17:18:14.647Z",
+  "lastRunAt": "2026-12-14T17:39:59.453Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -999,12 +1011,18 @@
         "price": 18.69,
         "at": "2026-12-14T17:18:14.647Z"
       }
+    ],
+    "41557489268": [
+      {
+        "price": 39.9,
+        "at": "2026-12-14T17:39:59.453Z"
+      }
     ]
   },
-  "nextPostAfter": "2026-12-14T17:19:14.647Z",
+  "nextPostAfter": "2026-12-14T18:07:59.453Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-14T17:18:14.647Z"
+    "checkedAt": "2026-12-14T17:39:59.453Z"
   },
   "channelMembersHistory": [
     {
