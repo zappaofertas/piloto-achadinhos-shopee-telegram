@@ -688,6 +688,18 @@
       "discountPct": 72,
       "rating": 4.9,
       "sold": 5435
+    },
+    "23692811799": {
+      "postedAt": "2026-12-14T22:15:57.767Z",
+      "price": 30.99,
+      "title": "Massageador Corporal Elétrico  Massagem Relaxante Alivia Tensao Profissional Muscular",
+      "category": "massageador elétrico",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-7r98o-lzhu6t4cucnp97",
+      "affiliateUrl": "https://s.shopee.com.br/BW9aUuwYw",
+      "originalPrice": 35.99,
+      "discountPct": 69,
+      "rating": 4.9,
+      "sold": 2148
     }
   },
   "queue": [
@@ -830,6 +842,29 @@
       "shopName": "Tudo Barato e Bom-_"
     },
     {
+      "id": "shopee:40417489995",
+      "source": "shopee",
+      "itemId": "40417489995",
+      "title": "Massageador Sucção Ventosa a Vácuo - Corporal Elétrico Ventosaterapia",
+      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-820ml-mo426kpqnrb6f8",
+      "price": 46.99,
+      "originalPrice": 47.99,
+      "discountPct": 33,
+      "rating": 4.8,
+      "sold": 3588,
+      "commissionRate": 3,
+      "commission": 1.4097,
+      "affiliateUrl": "https://s.shopee.com.br/LpZmnuJDx",
+      "keyword": "massageador elétrico",
+      "category": "massageador elétrico",
+      "score": 71,
+      "firstSeenAt": "2026-12-14T22:16:10.335Z",
+      "lastPrice": 46.99,
+      "lastCheckedAt": "2026-12-14T22:16:10.335Z",
+      "sourceDetail": "api",
+      "shopName": "Link&LinkShop_Brasil"
+    },
+    {
       "id": "shopee:58269277355",
       "source": "shopee",
       "itemId": "58269277355",
@@ -857,9 +892,9 @@
   "paused": false,
   "postsToday": {
     "date": "2026-12-14",
-    "count": 14
+    "count": 15
   },
-  "lastRunAt": "2026-12-14T22:13:55.248Z",
+  "lastRunAt": "2026-12-14T22:15:57.767Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -1220,12 +1255,18 @@
         "price": 33.88,
         "at": "2026-12-14T22:13:55.248Z"
       }
+    ],
+    "23692811799": [
+      {
+        "price": 30.99,
+        "at": "2026-12-14T22:15:57.767Z"
+      }
     ]
   },
-  "nextPostAfter": "2026-12-14T22:14:55.248Z",
+  "nextPostAfter": "2026-12-14T22:16:57.767Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-14T22:13:55.248Z"
+    "checkedAt": "2026-12-14T22:15:57.767Z"
   },
   "channelMembersHistory": [
     {
