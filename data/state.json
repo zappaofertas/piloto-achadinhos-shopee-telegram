@@ -511,8 +511,8 @@
     }
   },
   "queue": [],
-  "failures": 3,
-  "paused": true,
+  "failures": 0,
+  "paused": false,
   "postsToday": {
     "date": "2026-12-14",
     "count": 0
