@@ -724,32 +724,21 @@
       "discountPct": 59,
       "rating": 4.9,
       "sold": 3309
-    }
-  },
-  "queue": [
-    {
-      "id": "shopee:19697980846",
-      "source": "shopee",
-      "itemId": "19697980846",
-      "title": "Ventilador Luminária Led 6 ou 5 Pás Lâmpada Soquete Bocal E27 Teto 3 Cores Luz Branco Amarelo Bivolt",
-      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-81z1k-mhqkzkrt4w03ba",
+    },
+    "19697980846": {
+      "postedAt": "2026-12-14T23:09:59.505Z",
       "price": 43.99,
+      "title": "Ventilador Luminária Led 6 ou 5 Pás Lâmpada Soquete Bocal E27 Teto 3 Cores Luz Branco Amarelo Bivolt",
+      "category": "luminária led",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-81z1k-mhqkzkrt4w03ba",
+      "affiliateUrl": "https://s.shopee.com.br/9fNEwcsyaL",
       "originalPrice": 149.99,
       "discountPct": 51,
       "rating": 4.8,
-      "sold": 13038,
-      "commissionRate": 15,
-      "commission": 6.5985,
-      "affiliateUrl": "https://s.shopee.com.br/9fNEwcsyaL",
-      "keyword": "luminária led",
-      "category": "luminária led",
-      "score": 97,
-      "firstSeenAt": "2026-12-14T22:55:03.907Z",
-      "lastPrice": 43.99,
-      "lastCheckedAt": "2026-12-14T22:55:03.907Z",
-      "sourceDetail": "api",
-      "shopName": "SKY MALL"
-    },
+      "sold": 13038
+    }
+  },
+  "queue": [
     {
       "id": "shopee:14689060688",
       "source": "shopee",
@@ -935,6 +924,29 @@
       "shopName": "Link&LinkShop_Brasil"
     },
     {
+      "id": "shopee:58255620498",
+      "source": "shopee",
+      "itemId": "58255620498",
+      "title": "Suporte Magnético 360° para Celular Carro, Base a Vácuo Ajustável, Dobrável Universal e Seguro",
+      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-820mz-mnio684xxb7ld5",
+      "price": 19.99,
+      "originalPrice": 23.99,
+      "discountPct": 43,
+      "rating": 4.7,
+      "sold": 3549,
+      "commissionRate": 3,
+      "commission": 0.5997,
+      "affiliateUrl": "https://s.shopee.com.br/AKcvksifLb",
+      "keyword": "suporte magnético celular",
+      "category": "suporte magnético celular",
+      "score": 70,
+      "firstSeenAt": "2026-12-14T23:10:03.995Z",
+      "lastPrice": 19.99,
+      "lastCheckedAt": "2026-12-14T23:10:03.995Z",
+      "sourceDetail": "api",
+      "shopName": "COOLSTORE888"
+    },
+    {
       "id": "shopee:58213432141",
       "source": "shopee",
       "itemId": "58213432141",
@@ -979,15 +991,38 @@
       "lastCheckedAt": "2026-12-14T22:10:21.264Z",
       "sourceDetail": "api",
       "shopName": "Multi Living"
+    },
+    {
+      "id": "shopee:58216194800",
+      "source": "shopee",
+      "itemId": "58216194800",
+      "title": "Suporte Magnético Forte Para Telefone Carro 360 ° Design Dobrável Vácuo Ajustável/Mesa/Uso Universal",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820lk-mtjagn536ayqc2",
+      "price": 15.99,
+      "originalPrice": 50,
+      "discountPct": 43,
+      "rating": 4.6,
+      "sold": 3793,
+      "commissionRate": 3,
+      "commission": 0.4797,
+      "affiliateUrl": "https://s.shopee.com.br/AAJVYZjIgW",
+      "keyword": "suporte magnético celular",
+      "category": "suporte magnético celular",
+      "score": 68,
+      "firstSeenAt": "2026-12-14T23:10:03.994Z",
+      "lastPrice": 15.99,
+      "lastCheckedAt": "2026-12-14T23:10:03.994Z",
+      "sourceDetail": "api",
+      "shopName": "TAYANSHOPPING"
     }
   ],
   "failures": 0,
   "paused": false,
   "postsToday": {
     "date": "2026-12-14",
-    "count": 17
+    "count": 18
   },
-  "lastRunAt": "2026-12-14T22:54:56.495Z",
+  "lastRunAt": "2026-12-14T23:09:59.505Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -1366,12 +1401,18 @@
         "price": 68.4,
         "at": "2026-12-14T22:39:59.418Z"
       }
+    ],
+    "19697980846": [
+      {
+        "price": 43.99,
+        "at": "2026-12-14T23:09:59.505Z"
+      }
     ]
   },
-  "nextPostAfter": "2026-12-14T22:56:59.418Z",
+  "nextPostAfter": "2026-12-14T23:23:59.505Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-14T22:54:56.495Z"
+    "checkedAt": "2026-12-14T23:09:59.505Z"
   },
   "channelMembersHistory": [
     {
