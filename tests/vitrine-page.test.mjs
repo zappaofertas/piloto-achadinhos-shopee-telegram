@@ -49,26 +49,35 @@ test('página traz foto, preço, % off, nota/vendidos, botão e filtro por categ
   assert.match(html, /data-cat="air fryer"/);
   assert.match(html, /id="search"/);
   assert.doesNotMatch(html, /20 ofertas/i);
-  // Mini landing: hero, CTA dominante do Telegram, WhatsApp, selos e sticky.
-  assert.match(html, /Achadinhos da Shopee antes de acabar/);
+  // Topo compacto (teste real 2026-12-14): quem entra tem que entender
+  // na primeira tela que é vitrine/loja — comprar aqui ou entrar nos grupos,
+  // com a grade de produtos visível sem rolar muito. Sem barra fixa.
+  assert.match(html, /Vitrine de ofertas: compre aqui ou entre nos grupos/);
+  assert.match(html, /Toque num produto abaixo para comprar na Shopee/);
   assert.match(html, /logo-zappa\.webp/);
-  assert.match(html, /class="cta-telegram" href="https:\/\/t\.me\/zappaoficial"><svg viewBox="0 0 24 24" fill="currentColor"[^>]*>.*Grupo de ofertas no Telegram/);
-  assert.match(html, /\.cta-telegram \{[^}]*background: #229ED9; color: #fff; font-weight: 900; font-size: 20px/);
+  assert.match(html, /\.logo \{ width: 46px/);
+  assert.match(html, /class="cta-row"/);
+  assert.match(html, /\.cta-row \{ display: flex; gap: 8px/);
+  assert.match(html, /class="cta-telegram" href="https:\/\/t\.me\/zappaoficial"><svg viewBox="0 0 24 24" fill="currentColor"[^>]*>.*Grupo no Telegram/);
+  assert.match(html, /\.cta-telegram \{ flex: 1;[^}]*background: #229ED9; color: #fff; font-weight: 900; font-size: 15px/);
   assert.ok(
     html.indexOf('class="cta-telegram"') < html.indexOf('class="cta-whatsapp"'),
-    'Telegram vem antes do WhatsApp no hero',
+    'Telegram vem antes do WhatsApp, lado a lado',
   );
   // Sem botão de Instagram: quem abre pela bio já está no Instagram.
   assert.doesNotMatch(html, /cta-instagram|Seguir no Instagram/);
-  assert.match(html, /grátis · direto no seu Telegram · sem spam/);
-  assert.match(html, /class="cta-whatsapp" href="https:\/\/chat\.whatsapp\.com\/DzDu0OBWP9JFYavammdHAk"><svg viewBox="0 0 16 16" fill="currentColor"[^>]*>.*Grupo de ofertas no WhatsApp/);
-  assert.doesNotMatch(html, /💬 Grupo de ofertas no WhatsApp/);
-  assert.match(html, /\.cta-whatsapp \{[^}]*background: #25D366; color: #fff/);
-  assert.match(html, /✓ Preço conferido/);
-  assert.match(html, /class="sticky-cta" id="sticky-cta"><a href="https:\/\/t\.me\/zappaoficial">⚡ Grupo de ofertas no Telegram/);
-  // Sticky escondido na primeira tela; só aparece depois de rolar.
-  assert.match(html, /\.sticky-cta \{[^}]*transform: translateY\(110%\); visibility: hidden/);
-  assert.match(html, /sticky\.classList\.toggle\('visible', window\.scrollY > window\.innerHeight \* 0\.6\)/);
+  assert.match(html, /class="cta-whatsapp" href="https:\/\/chat\.whatsapp\.com\/DzDu0OBWP9JFYavammdHAk"><svg viewBox="0 0 16 16" fill="currentColor"[^>]*>.*Grupo no WhatsApp/);
+  assert.doesNotMatch(html, /💬 Grupo/);
+  assert.match(html, /\.cta-whatsapp \{ flex: 1;[^}]*background: #25D366; color: #fff/);
+  // Selos em uma linha só.
+  assert.match(html, /<div class="seals">✓ Preço conferido · ✓ Desconto oficial Shopee · ✓ Grátis<\/div>/);
+  assert.match(html, /\.seals \{ white-space: nowrap/);
+  // Grade logo depois da busca/filtro, com título de loja.
+  assert.match(html, /Ofertas para comprar agora/);
+  assert.ok(html.indexOf('id="search"') < html.indexOf('class="grid"'));
+  assert.ok(html.indexOf('class="seals"') < html.indexOf('id="search"'));
+  // Sem barra fixa no rodapé (removida a pedido de Fábio).
+  assert.doesNotMatch(html, /sticky-cta|position: fixed/);
 });
 
 test('gera a página das postadas com snapshot, mais nova primeiro', async () => {
