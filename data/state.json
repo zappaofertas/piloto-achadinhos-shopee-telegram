@@ -656,6 +656,29 @@
   },
   "queue": [
     {
+      "id": "shopee:23694425028",
+      "source": "shopee",
+      "itemId": "23694425028",
+      "title": "Prateleira Sapateira 9 Andares De Metal E Plastico Organizador Multiuso Prata Para Sapatos Calçados a",
+      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-7rdvo-mcb1mf1khcohec",
+      "price": 39.99,
+      "originalPrice": 65.98,
+      "discountPct": 60,
+      "rating": 4.9,
+      "sold": 9710,
+      "commissionRate": 4,
+      "commission": 1.5996,
+      "affiliateUrl": "https://s.shopee.com.br/7fcARjwi7P",
+      "keyword": "livros",
+      "category": "livros",
+      "score": 92,
+      "firstSeenAt": "2026-12-14T21:10:03.849Z",
+      "lastPrice": 39.99,
+      "lastCheckedAt": "2026-12-14T21:10:03.849Z",
+      "sourceDetail": "api",
+      "shopName": "Bom DMS Brasil"
+    },
+    {
       "id": "shopee:58258562285",
       "source": "shopee",
       "itemId": "58258562285",
@@ -677,6 +700,29 @@
       "lastCheckedAt": "2026-12-14T17:40:11.821Z",
       "sourceDetail": "api",
       "shopName": "BORASHOP1"
+    },
+    {
+      "id": "shopee:21797631048",
+      "source": "shopee",
+      "itemId": "21797631048",
+      "title": "Sapateira 4 ou 5 Andares Multiuso Desmontável Organizadora Multiuso Sapatos Livros Brinquedos",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-7r98o-m275pnv5hbnq94",
+      "price": 19.98,
+      "originalPrice": 26.98,
+      "discountPct": 60,
+      "rating": 4.6,
+      "sold": 15606,
+      "commissionRate": 3,
+      "commission": 0.5994,
+      "affiliateUrl": "https://s.shopee.com.br/80F0nLiElo",
+      "keyword": "livros",
+      "category": "livros",
+      "score": 84,
+      "firstSeenAt": "2026-12-14T21:10:03.849Z",
+      "lastPrice": 19.98,
+      "lastCheckedAt": "2026-12-14T21:10:03.849Z",
+      "sourceDetail": "api",
+      "shopName": "DonaLarana_Casa"
     },
     {
       "id": "shopee:16692338189",
@@ -915,7 +961,7 @@
     "date": "2026-12-14",
     "count": 11
   },
-  "lastRunAt": "2026-12-14T20:54:59.524Z",
+  "lastRunAt": "2026-12-14T21:09:59.333Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -1263,7 +1309,7 @@
   "nextPostAfter": "2026-12-14T21:13:59.524Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-14T20:54:59.524Z"
+    "checkedAt": "2026-12-14T21:09:59.333Z"
   },
   "channelMembersHistory": [
     {
