@@ -143,7 +143,9 @@ export function recordChannelMembers(
   const before = state.channelMembers?.count ?? null;
   const delta = before === null ? 0 : count - before;
   state.channelMembers = { count, checkedAt: at };
-  if (before === null || delta !== 0) {
+  if (before === null || delta !== 0 || !state.channelMembersHistory?.length) {
+    // Sem histórico ainda (estado antigo): a leitura atual vira a linha
+    // de base antes/depois, mesmo sem mudança neste ciclo.
     const history = state.channelMembersHistory ?? [];
     history.push({ count, checkedAt: at, delta });
     state.channelMembersHistory = history.slice(-500);
