@@ -748,32 +748,21 @@
       "discountPct": 71,
       "rating": 4.8,
       "sold": 2545
-    }
-  },
-  "queue": [
-    {
-      "id": "shopee:14689060688",
-      "source": "shopee",
-      "itemId": "14689060688",
-      "title": "Maquina De Barbear Aparador e Depilador de Pelos Elétrico 3 Em 1",
-      "imageUrl": "https://cf.shopee.com.br/file/2d057615f70fa443efd4993017efb565",
+    },
+    "14689060688": {
+      "postedAt": "2026-12-14T23:54:59.737Z",
       "price": 47.88,
+      "title": "Maquina De Barbear Aparador e Depilador de Pelos Elétrico 3 Em 1",
+      "category": "3 em 1",
+      "imageUrl": "https://cf.shopee.com.br/file/2d057615f70fa443efd4993017efb565",
+      "affiliateUrl": "https://s.shopee.com.br/20xnlT2Wzc",
       "originalPrice": 47.88,
       "discountPct": 47,
       "rating": 4.8,
-      "sold": 9642,
-      "commissionRate": 3,
-      "commission": 1.4364,
-      "affiliateUrl": "https://s.shopee.com.br/20xnlT2Wzc",
-      "keyword": "3 em 1",
-      "category": "3 em 1",
-      "score": 84,
-      "firstSeenAt": "2026-12-14T22:10:21.264Z",
-      "lastPrice": 47.88,
-      "lastCheckedAt": "2026-12-14T22:10:21.264Z",
-      "sourceDetail": "api",
-      "shopName": "Vancron"
-    },
+      "sold": 9642
+    }
+  },
+  "queue": [
     {
       "id": "shopee:22092880647",
       "source": "shopee",
@@ -842,6 +831,29 @@
       "lastCheckedAt": "2026-12-14T22:18:11.984Z",
       "sourceDetail": "api",
       "shopName": "KARINA_Life Store"
+    },
+    {
+      "id": "shopee:22198068260",
+      "source": "shopee",
+      "itemId": "22198068260",
+      "title": "Mini Liquidificador Portátil Shake 6 Laminas + Cabo USB-SE3095",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-7r98o-m326ai6rx4gl9c",
+      "price": 23.88,
+      "originalPrice": 26.88,
+      "discountPct": 51,
+      "rating": 4.7,
+      "sold": 2865,
+      "commissionRate": 4,
+      "commission": 0.9552,
+      "affiliateUrl": "https://s.shopee.com.br/20xnsf2LXu",
+      "keyword": "mini liquidificador portátil",
+      "category": "mini liquidificador portátil",
+      "score": 77,
+      "firstSeenAt": "2026-12-14T23:55:06.168Z",
+      "lastPrice": 23.88,
+      "lastCheckedAt": "2026-12-14T23:55:06.168Z",
+      "sourceDetail": "api",
+      "shopName": "Super store!"
     },
     {
       "id": "shopee:58220921041",
@@ -1005,6 +1017,29 @@
       "shopName": "Casa Quentinho"
     },
     {
+      "id": "shopee:22792122271",
+      "source": "shopee",
+      "itemId": "22792122271",
+      "title": "Mini Liquidificador Portátil Recarregável USB 6 Lâminas Copo Mixer Sucos e Vitaminas",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-7r98o-m68bay0bhj68dc",
+      "price": 23.99,
+      "originalPrice": 26.99,
+      "discountPct": 59,
+      "rating": 4.6,
+      "sold": 309,
+      "commissionRate": 3,
+      "commission": 0.7197,
+      "affiliateUrl": "https://s.shopee.com.br/3VmbfPwdVL",
+      "keyword": "mini liquidificador portátil",
+      "category": "mini liquidificador portátil",
+      "score": 69,
+      "firstSeenAt": "2026-12-14T23:55:06.168Z",
+      "lastPrice": 23.99,
+      "lastCheckedAt": "2026-12-14T23:55:06.168Z",
+      "sourceDetail": "api",
+      "shopName": "LUOLAN"
+    },
+    {
       "id": "shopee:58269277355",
       "source": "shopee",
       "itemId": "58269277355",
@@ -1055,9 +1090,9 @@
   "paused": false,
   "postsToday": {
     "date": "2026-12-14",
-    "count": 19
+    "count": 20
   },
-  "lastRunAt": "2026-12-14T23:40:01.353Z",
+  "lastRunAt": "2026-12-14T23:54:59.737Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -1448,12 +1483,18 @@
         "price": 28.99,
         "at": "2026-12-14T23:24:58.858Z"
       }
+    ],
+    "14689060688": [
+      {
+        "price": 47.88,
+        "at": "2026-12-14T23:54:59.737Z"
+      }
     ]
   },
-  "nextPostAfter": "2026-12-14T23:44:58.858Z",
+  "nextPostAfter": "2026-12-15T00:11:59.737Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-14T23:40:01.353Z"
+    "checkedAt": "2026-12-14T23:54:59.737Z"
   },
   "channelMembersHistory": [
     {
