@@ -667,6 +667,52 @@
       "shopName": "BORASHOP1"
     },
     {
+      "id": "shopee:58256439593",
+      "source": "shopee",
+      "itemId": "58256439593",
+      "title": "Percarbonato Calisul Tira Manchas Roupas Brancas e Coloridas",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820lm-mqdb9tob0xdu3d",
+      "price": 16.49,
+      "originalPrice": 52.99,
+      "discountPct": 48,
+      "rating": 4.9,
+      "sold": 60162,
+      "commissionRate": 9,
+      "commission": 1.4841,
+      "affiliateUrl": "https://s.shopee.com.br/AKcvZdZM26",
+      "keyword": "decoração",
+      "category": "decoração",
+      "score": 86,
+      "firstSeenAt": "2026-12-14T20:26:19.285Z",
+      "lastPrice": 16.49,
+      "lastCheckedAt": "2026-12-14T20:26:19.285Z",
+      "sourceDetail": "api",
+      "shopName": "Papel fotografico e Papelaria"
+    },
+    {
+      "id": "shopee:16692338189",
+      "source": "shopee",
+      "itemId": "16692338189",
+      "title": "Jogo de Lençol 400 Fios Micropercal Com Fronha em Ponto Palito",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820m5-mo7pypmcmww19c",
+      "price": 15.9,
+      "originalPrice": 42.9,
+      "discountPct": 47,
+      "rating": 4.9,
+      "sold": 58826,
+      "commissionRate": 5,
+      "commission": 0.795,
+      "affiliateUrl": "https://s.shopee.com.br/AUwLlwYih9",
+      "keyword": "decoração",
+      "category": "decoração",
+      "score": 82,
+      "firstSeenAt": "2026-12-14T20:26:19.285Z",
+      "lastPrice": 15.9,
+      "lastCheckedAt": "2026-12-14T20:26:19.285Z",
+      "sourceDetail": "api",
+      "shopName": "Casa_Completa_Enxovais"
+    },
+    {
       "id": "shopee:22192647025",
       "source": "shopee",
       "itemId": "22192647025",
@@ -880,7 +926,7 @@
     "date": "2026-12-14",
     "count": 10
   },
-  "lastRunAt": "2026-12-14T20:25:14.256Z",
+  "lastRunAt": "2026-12-14T20:26:07.302Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -1222,7 +1268,7 @@
   "nextPostAfter": "2026-12-14T20:40:14.256Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-14T20:25:14.256Z"
+    "checkedAt": "2026-12-14T20:26:07.302Z"
   },
   "channelMembersHistory": [
     {
