@@ -46,7 +46,7 @@ test('página traz foto, preço, % off, nota/vendidos, botão e filtro por categ
   // Mini landing: hero, CTA dominante do Telegram, WhatsApp, selos e sticky.
   assert.match(html, /Achadinhos da Shopee antes de acabar/);
   assert.match(html, /logo-zappa\.webp/);
-  assert.match(html, /class="cta-telegram" href="https:\/\/t\.me\/zappaoficial"><svg viewBox="0 0 24 24" fill="currentColor"[^>]*>.*Quero receber as ofertas/);
+  assert.match(html, /class="cta-telegram" href="https:\/\/t\.me\/zappaoficial"><svg viewBox="0 0 24 24" fill="currentColor"[^>]*>.*Grupo de ofertas no Telegram/);
   assert.match(html, /\.cta-telegram \{[^}]*background: #229ED9; color: #fff; font-weight: 900; font-size: 20px/);
   assert.ok(
     html.indexOf('class="cta-telegram"') < html.indexOf('class="cta-whatsapp"'),
@@ -55,11 +55,11 @@ test('página traz foto, preço, % off, nota/vendidos, botão e filtro por categ
   // Sem botão de Instagram: quem abre pela bio já está no Instagram.
   assert.doesNotMatch(html, /cta-instagram|Seguir no Instagram/);
   assert.match(html, /grátis · direto no seu Telegram · sem spam/);
-  assert.match(html, /class="cta-whatsapp" href="https:\/\/chat\.whatsapp\.com\/I5bFUbSpmHbHf4riXdj11W"><svg viewBox="0 0 16 16" fill="currentColor"[^>]*>.*Grupo no WhatsApp/);
-  assert.doesNotMatch(html, /💬 Grupo no WhatsApp/);
+  assert.match(html, /class="cta-whatsapp" href="https:\/\/chat\.whatsapp\.com\/I5bFUbSpmHbHf4riXdj11W"><svg viewBox="0 0 16 16" fill="currentColor"[^>]*>.*Grupo de ofertas no WhatsApp/);
+  assert.doesNotMatch(html, /💬 Grupo de ofertas no WhatsApp/);
   assert.match(html, /\.cta-whatsapp \{[^}]*background: #25D366; color: #fff/);
   assert.match(html, /✓ Preço conferido/);
-  assert.match(html, /class="sticky-cta" id="sticky-cta"><a href="https:\/\/t\.me\/zappaoficial">⚡ Quero receber as ofertas/);
+  assert.match(html, /class="sticky-cta" id="sticky-cta"><a href="https:\/\/t\.me\/zappaoficial">⚡ Grupo de ofertas no Telegram/);
   // Sticky escondido na primeira tela; só aparece depois de rolar.
   assert.match(html, /\.sticky-cta \{[^}]*transform: translateY\(110%\); visibility: hidden/);
   assert.match(html, /sticky\.classList\.toggle\('visible', window\.scrollY > window\.innerHeight \* 0\.6\)/);
