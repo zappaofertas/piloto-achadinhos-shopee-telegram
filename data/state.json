@@ -608,29 +608,6 @@
   },
   "queue": [
     {
-      "id": "shopee:45054396139",
-      "source": "shopee",
-      "itemId": "45054396139",
-      "title": "Ração Úmida Friskies 85g - Caixa com 15 unidades",
-      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820l6-mqce0aqfsikhfd",
-      "price": 39.9,
-      "originalPrice": 39.9,
-      "discountPct": 50,
-      "rating": 5,
-      "sold": 18780,
-      "commissionRate": 6,
-      "commission": 2.394,
-      "affiliateUrl": "https://s.shopee.com.br/1Li6nvQ4zZ",
-      "keyword": "pet",
-      "category": "pet",
-      "score": 91,
-      "firstSeenAt": "2026-12-14T19:40:07.438Z",
-      "lastPrice": 39.9,
-      "lastCheckedAt": "2026-12-14T19:40:07.438Z",
-      "sourceDetail": "api",
-      "shopName": "LeluPets"
-    },
-    {
       "id": "shopee:58251051428",
       "source": "shopee",
       "itemId": "58251051428",
@@ -698,29 +675,6 @@
       "lastCheckedAt": "2026-12-14T19:25:02.612Z",
       "sourceDetail": "api",
       "shopName": "Meique.br"
-    },
-    {
-      "id": "shopee:22996121313",
-      "source": "shopee",
-      "itemId": "22996121313",
-      "title": "Areia Catbio Biodegradável 4 Kg - Max Clean - Grãos Finos",
-      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-824i5-meirt0lhhr0m31",
-      "price": 49.9,
-      "originalPrice": 49.9,
-      "discountPct": 29,
-      "rating": 5,
-      "sold": 35666,
-      "commissionRate": 10,
-      "commission": 4.99,
-      "affiliateUrl": "https://s.shopee.com.br/1W1X0EPRea",
-      "keyword": "pet",
-      "category": "pet",
-      "score": 84,
-      "firstSeenAt": "2026-12-14T19:40:07.438Z",
-      "lastPrice": 49.9,
-      "lastCheckedAt": "2026-12-14T19:40:07.438Z",
-      "sourceDetail": "api",
-      "shopName": "petpremier"
     },
     {
       "id": "shopee:22192647025",
@@ -865,9 +819,9 @@
   "paused": false,
   "postsToday": {
     "date": "2026-12-14",
-    "count": 8
+    "count": 7
   },
-  "lastRunAt": "2026-12-14T19:40:02.267Z",
+  "lastRunAt": "2026-12-14T19:41:49.297Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -1191,7 +1145,7 @@
   "nextPostAfter": "2026-12-14T19:45:57.804Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-14T19:40:02.267Z"
+    "checkedAt": "2026-12-14T19:24:57.804Z"
   },
   "channelMembersHistory": [
     {

@@ -13,6 +13,7 @@
  * Categoria = offer.category (na prática, a keyword que originou a
  * oferta) ou offer.keyword; vazio vira 'outros'.
  */
+import { isSimilarTitle } from './dedup.js';
 import type { Offer } from './types.js';
 
 /** Máximo de ofertas da mesma categoria na fila viva. */
@@ -37,7 +38,12 @@ export function countByCategory(offers: Pick<Offer, 'category' | 'keyword'>[]): 
   return counts;
 }
 
-/** Insere ofertas na fila, ordenando por score decrescente, sem duplicar itemId. */
+/**
+ * Insere ofertas na fila, ordenando por score decrescente, sem duplicar
+ * itemId NEM título similar (tokens centrais — regra enrijecida
+ * 2026-12-14: dois itens diferentes do mesmo produto não coexistem na
+ * fila; fica o de maior score).
+ */
 export function enqueue(queue: Offer[], offers: Offer[]): Offer[] {
   const seen = new Set(queue.map((o) => o.itemId));
   const merged = [...queue];
@@ -47,7 +53,12 @@ export function enqueue(queue: Offer[], offers: Offer[]): Offer[] {
     merged.push(offer);
   }
   merged.sort((a, b) => b.score - a.score || b.discountPct - a.discountPct);
-  return merged;
+  const kept: Offer[] = [];
+  for (const offer of merged) {
+    if (kept.some((k) => isSimilarTitle(offer.title, k.title))) continue;
+    kept.push(offer);
+  }
+  return kept;
 }
 
 /** Remove da fila e devolve o próximo (maior score). */

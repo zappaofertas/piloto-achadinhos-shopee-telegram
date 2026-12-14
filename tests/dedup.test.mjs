@@ -1,14 +1,22 @@
-/** Dedup: por itemId (5 dias) e por título similar (>= 0,8). */
+/** Dedup enrijecido (2026-12-14): itemId e título por tokens centrais
+ * (>= 0,6 do título mais curto, >= 3 em comum), janela de 7 dias,
+ * contra postados E contra a fila. Caso real: mixer elétrico postado
+ * 14:18 e repetido 16:24 com outro itemId (Jaccard antigo ~0,58). */
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
+  commonCoreTokens,
+  coreTitleTokens,
   dedupReason,
   isDuplicateById,
   isDuplicateByTitle,
+  isSimilarTitle,
   jaccardSimilarity,
   normalizeTitle,
+  pruneDuplicateQueue,
   titleSimilarity,
 } from '../dist/dedup.js';
+import { enqueue } from '../dist/queue.js';
 import { emptyState } from '../dist/state.js';
 import { makeOffer, spDate } from './helpers.mjs';
 
@@ -28,12 +36,60 @@ test('titleSimilarity: títulos iguais = 1; bem diferentes < 0,8', () => {
   assert.equal(jaccardSimilarity(['a', 'b'], ['a', 'b', 'c']), 2 / 3);
 });
 
-test('similaridade no limiar: 4/5 tokens iguais = 0,8 (bloqueia); 4/6 = 0,67 (libera)', () => {
+test('tokens centrais: título curto contido no longo é o mesmo produto (regra nova)', () => {
   const a = 'Organizador de cozinha para gaveta e armário';
   const quaseIgual = 'Organizador de cozinha para gaveta e armário com divisória';
   const diferente = 'Organizador de cozinha para gaveta e armário com divisória ajustável';
-  assert.ok(titleSimilarity(a, quaseIgual) >= 0.8);
-  assert.ok(titleSimilarity(a, diferente) < 0.8);
+  // Antes (Jaccard) o "diferente" passava; agora os 4 tokens centrais de
+  // `a` estão todos no outro título -> bloqueia.
+  assert.equal(titleSimilarity(a, quaseIgual), 1);
+  assert.equal(titleSimilarity(a, diferente), 1);
+  assert.ok(isSimilarTitle(a, diferente));
+  assert.ok(!isSimilarTitle('Air Fryer Britânia 4,2L 1500W BFR38', 'Air Fryer Oven Philco 11L Visor 1800W PAF11B'));
+});
+
+test('CASO REAL 2026-12-14: mixer elétrico repetido é barrado (outro itemId)', () => {
+  const postado1418 = 'Batedor Misturador Mixer Elétrico para Bebidas Leite Café Clara de Ovo 2 em 1';
+  const repetido1624 = 'Batedor Misturador Mixer Elétrico portátil Recarregável Para Bebi Leite Café Ovo 2 em 1';
+  // A regra antiga (Jaccard >= 0,8) deixava passar:
+  assert.ok(jaccardSimilarity(normalizeTitle(postado1418), normalizeTitle(repetido1624)) < 0.8);
+  // A nova: 7 tokens centrais em comum, similaridade 0,875 -> bloqueia.
+  assert.equal(commonCoreTokens(postado1418, repetido1624), 7);
+  assert.ok(titleSimilarity(postado1418, repetido1624) >= 0.6);
+  assert.ok(isSimilarTitle(postado1418, repetido1624));
+  assert.ok(!coreTitleTokens(repetido1624).includes('portatil'));
+  const state = emptyState();
+  state.posted['22392992790'] = { postedAt: new Date(NOW.getTime() - 2 * 60 * 60 * 1000).toISOString(), price: 18.69, title: postado1418 };
+  const repetido = makeOffer({ itemId: '23794353497', title: repetido1624 });
+  const postedTitles = [{ title: postado1418, postedAt: state.posted['22392992790'].postedAt }];
+  assert.match(dedupReason(repetido, state, postedTitles, 7, NOW), /similar/);
+});
+
+test('janela de 7 dias: similar postado há 6 dias bloqueia; há 8 dias libera', () => {
+  const titulo = 'Batedor Misturador Mixer Elétrico para Bebidas Leite Café Clara de Ovo 2 em 1';
+  const ha6 = [{ title: titulo, postedAt: new Date(NOW.getTime() - 6 * DAY).toISOString() }];
+  const ha8 = [{ title: titulo, postedAt: new Date(NOW.getTime() - 8 * DAY).toISOString() }];
+  assert.equal(isDuplicateByTitle(titulo, ha6, 7, 0.6, NOW), true);
+  assert.equal(isDuplicateByTitle(titulo, ha8, 7, 0.6, NOW), false);
+});
+
+test('fila: enqueue não deixa dois similares coexistirem (fica maior score)', () => {
+  const a = makeOffer({ itemId: '1', score: 80, title: 'Batedor Misturador Mixer Elétrico para Bebidas Leite Café Clara de Ovo 2 em 1' });
+  const b = makeOffer({ itemId: '2', score: 90, title: 'Batedor Misturador Mixer Elétrico portátil Recarregável Para Bebi Leite Café Ovo 2 em 1' });
+  const c = makeOffer({ itemId: '3', score: 70, title: 'Fone bluetooth sem fio esportivo' });
+  const q = enqueue([a], [b, c]);
+  assert.deepEqual(q.map((o) => o.itemId), ['2', '3']);
+});
+
+test('pruneDuplicateQueue: remove similar a postado (7d) e duplicata interna da fila', () => {
+  const state = emptyState();
+  state.posted['9'] = { postedAt: new Date(NOW.getTime() - 1 * DAY).toISOString(), price: 18.69, title: 'Batedor Misturador Mixer Elétrico para Bebidas Leite Café Clara de Ovo 2 em 1' };
+  const repetido = makeOffer({ itemId: '2', title: 'Batedor Misturador Mixer Elétrico portátil Recarregável Para Bebi Leite Café Ovo 2 em 1' });
+  const livre = makeOffer({ itemId: '3', title: 'Garrafa térmica inox 500ml academia' });
+  const livreDup = makeOffer({ itemId: '4', title: 'Garrafa Térmica Inox 500ml Portátil Academia' });
+  const { queue, removed } = pruneDuplicateQueue([repetido, livre, livreDup], state, 7, NOW);
+  assert.deepEqual(queue.map((o) => o.itemId), ['3']);
+  assert.deepEqual(removed.map((o) => o.itemId), ['2', '4']);
 });
 
 test('isDuplicateById: postado há 1 dia bloqueia; há 6 dias libera; exatamente 5 dias libera', () => {
@@ -47,7 +103,7 @@ test('isDuplicateById: postado há 1 dia bloqueia; há 6 dias libera; exatamente
   assert.equal(isDuplicateById('inexistente', state, 5, NOW), false);
 });
 
-test('isDuplicateByTitle: respeita a janela de 5 dias e ignora títulos antigos', () => {
+test('isDuplicateByTitle: respeita a janela e ignora títulos antigos', () => {
   const recentes = [{ title: 'Garrafa térmica inox 1 litro', postedAt: new Date(NOW.getTime() - 1 * DAY).toISOString() }];
   const antigos = [{ title: 'Garrafa térmica inox 1 litro', postedAt: new Date(NOW.getTime() - 6 * DAY).toISOString() }];
   assert.equal(isDuplicateByTitle('Garrafa termica inox 1 litro', recentes, 5, 0.8, NOW), true);

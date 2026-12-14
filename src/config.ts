@@ -109,7 +109,7 @@ export function loadConfig(envObj: Record<string, string | undefined> = process.
     windowStartHour: getInt('WINDOW_START_HOUR', 7),
     windowEndHour: getInt('WINDOW_END_HOUR', 22),
     maxPostsPerDay: getInt('MAX_POSTS_PER_DAY', 20),
-    dedupDays: getInt('DEDUP_DAYS', 5),
+    dedupDays: getInt('DEDUP_DAYS', 7),
     minDiscountPct: getInt('MIN_DISCOUNT_PCT', 20),
     minPrice: getInt('MIN_PRICE_BRL', 10),
     maxPrice: getInt('MAX_PRICE_BRL', 500),

@@ -285,9 +285,14 @@ test('dedup no MESMO lote: dois títulos idênticos na mesma busca — só 1 ent
 test('diversidade: no máximo 2 ofertas da mesma categoria entram na fila', async () => {
   const dir = makeTempDir();
   const paths = setupPaths(dir);
-  const fones = [51, 52, 53].map((n) =>
-    makeOffer({ itemId: String(n), title: `Fone modelo ${n} bluetooth sem fio`, category: 'fone de ouvido', keyword: 'fone de ouvido' }),
-  );
+  // Títulos bem distintos: com a regra anti-repetição enrijecida
+  // (2026-12-14), "Fone modelo N bluetooth sem fio" seria o mesmo
+  // produto e cairia no dedup antes da diversidade.
+  const fones = [
+    makeOffer({ itemId: '51', title: 'Fone intra-auricular esportivo gancho corrida', category: 'fone de ouvido', keyword: 'fone de ouvido' }),
+    makeOffer({ itemId: '52', title: 'Headphone over-ear estúdio cabo removível', category: 'fone de ouvido', keyword: 'fone de ouvido' }),
+    makeOffer({ itemId: '53', title: 'Earbuds gamer latência baixa microfone destacável', category: 'fone de ouvido', keyword: 'fone de ouvido' }),
+  ];
   const client = new MockShopeeClient({ search: fones });
   const sender = makeMockSender();
   const result = await runCycle({ ...paths, now: NOW, log: silent, cfg: testConfig(), client, sender });

@@ -21,7 +21,7 @@
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { canPostReally, config as defaultConfig, hasShopeeCredentials, loadKeywords, type PilotConfig } from './config.js';
-import { dedupReason } from './dedup.js';
+import { dedupReason, pruneDuplicateQueue } from './dedup.js';
 import { loadManualOffers } from './manual.js';
 import { categoryOf, countByCategory, dequeueDiverse, enqueue, MAX_PER_CATEGORY, MAX_PER_CATEGORY_PER_DAY } from './queue.js';
 import { canPostNow, isRepostEligible, nextPostTime, recordFailure, isWithinWindow } from './scheduler.js';
@@ -186,6 +186,16 @@ export async function runCycle(opts: RunCycleOptions = {}): Promise<RunCycleResu
 
   const state = loadState(statePath);
   resetDailyCounterIfNeeded(state, now);
+  // Fila limpa pela regra anti-repetição enrijecida: nada na fila pode
+  // ser similar a post dos últimos 7 dias nem a outro item da fila.
+  {
+    const pruned = pruneDuplicateQueue(state.queue, state, cfg.dedupDays, now,
+      (o) => isRepostEligible(o, state, cfg, now));
+    if (pruned.removed.length > 0) {
+      log(`[piloto] Dedup enrijecido removeu ${pruned.removed.length} duplicata(s) da fila: ${pruned.removed.map((o) => `"${o.title.slice(0, 50)}"`).join(', ')}.`);
+      state.queue = pruned.queue;
+    }
+  }
   const result: RunCycleResult = {
     keyword: '',
     found: 0,
@@ -230,7 +240,10 @@ export async function runCycle(opts: RunCycleOptions = {}): Promise<RunCycleResu
   const postedTitles = Object.values(state.posted)
     .filter((p) => typeof p.title === 'string' && p.title !== '')
     .map((p) => ({ title: p.title as string, postedAt: p.postedAt }));
-  const queuedTitles = state.queue.map((o) => ({ title: o.title, postedAt: o.lastCheckedAt }));
+  // Fila entra no dedup com postedAt=agora: item na fila NUNCA expira
+  // da janela (antes usava lastCheckedAt e um item velho na fila podia
+  // deixar passar um similar novo — regra enrijecida 2026-12-14).
+  const queuedTitles = state.queue.map((o) => ({ title: o.title, postedAt: now.toISOString() }));
   const batchTitles = [...postedTitles, ...queuedTitles];
   const categoryCounts = countByCategory(state.queue);
   const queuedItemIds = new Set(state.queue.map((o) => o.itemId));
