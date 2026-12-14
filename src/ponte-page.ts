@@ -45,15 +45,39 @@ const GENERIC_TERMS = [
 /** Termos extras de diferenciado/uau além dos WOW_TERMS do scoring. */
 const WOW_EXTRA_TERMS = [
   'eletrico', 'eletrica', 'eletronico', 'bluetooth', 'digital', 'smart',
-  'sensor', 'termica', 'termico', 'acrilico', 'transparente', 'ergonomico',
+  'sensor', 'acrilico', 'transparente', 'ergonomico',
   'memory', 'infravermelho', '2 em 1', 'portatil', 'recarregavel',
-  'magnetico', 'automatico', 'massageador', 'organizador', 'dobravel',
+  'magnetico', 'magsafe', 'automatico', 'massageador', 'organizador', 'dobravel',
   'giratorio', 'adesivo', 'sem fio', 'multifuncional', 'inteligente',
-  'mini', 'led', 'usb', '3 em 1',
+  'mini', 'led', 'usb', '3 em 1', '7 em 1',
+];
+
+/**
+ * Produtos-gadget de desejo imediato: foto/demonstração chamativa, efeito
+ * uau na primeira tela da ponte. Bônus forte (pedido do Fábio 2026-12-14:
+ * "produtos mais apelativos" — faixas de cabelo e garrafa são fracas).
+ */
+const APPEAL_TERMS: Array<[string, number]> = [
+  ['smartwatch', 45], ['relogio inteligente', 45], ['liquidificador portatil', 40],
+  ['mixer eletrico', 40], ['batedor', 25], ['capa magsafe', 35], ['magsafe', 30],
+  ['fone', 30], ['caixa de som', 35], ['massageador', 35], ['led', 20],
+  ['air fryer', 30], ['marca-texto', 15], ['estojo', 10],
+];
+
+/**
+ * Item fraco/commodity para vitrine de anúncio: vende, mas não gera desejo
+ * imediato nem foto chamativa. Penalidade pesada no top 3 da ponte.
+ */
+const WEAK_TERMS = [
+  'faixa de cabelo', 'faixas de cabelo', 'lacos de cabelo', 'elastico de cabelo',
+  'elasticos macios', 'scrunchie', 'garrafa termica', 'oleo', 'oleos',
+  'hidratacao', 'antifrizz', 'melatonina', 'creatina', 'whey', 'suplemento',
+  'travesseiro', 'magnesio', 'bcaa', 'termogenico', 'mascara de dormir',
+  'tapa olho', 'saco de lixo',
 ];
 
 function normalizeTitle(title: string): string {
-  return title.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+  return title.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 }
 
 export function isGenericUtility(o: Offer): boolean {
@@ -61,41 +85,53 @@ export function isGenericUtility(o: Offer): boolean {
   return GENERIC_TERMS.some((t) => title.includes(t));
 }
 
-/**
- * Ranking da ponte (2026-12-14, pedido do Fábio): achadinho uau/impulso/
- * diferenciado acima de utilidade genérica. Desconto e vendas contam com
- * teto (não dominam), impulso/uau e termos diferenciados pesam forte,
- * ticket de impulso premia e ticket alto penaliza.
- */
-export function dayRank(o: Offer): number {
+export function isWeakAppeal(o: Offer): boolean {
   const title = normalizeTitle(o.title);
-  const wowHits = new Set(WOW_EXTRA_TERMS.filter((t) => title.includes(t))).size;
-  const ticket = o.price <= 30 ? 25 : o.price <= 50 ? 15 : o.price <= 80 ? 5
-    : o.price > 200 ? -80 : o.price > 120 ? -40 : 0;
-  return Math.min(o.discountPct, 70) * 1.2
-    + Math.log10(Math.max(o.sold, 0) + 1) * 12
-    + o.rating * 4
-    + impulsePoints(o) * 6
-    + Math.min(wowHits, 3) * 15
-    + ticket;
+  return WEAK_TERMS.some((t) => title.includes(t));
 }
 
 /**
- * As 3 melhores ofertas reais do dia (postadas hoje em SP, sem similares,
- * sem utilidade genérica, categorias variadas). Se o dia ainda não tem 3,
- * completa com as postadas mais recentes pelo mesmo ranking.
+ * Ranking da ponte — apelo máximo de desejo imediato: gadget diferenciado
+ * e desconto forte dominam; vendas contam com teto baixo (commodity com
+ * 40 mil vendas não vence achadinho uau); ticket de impulso premia,
+ * ticket alto e item fraco penalizam pesado.
+ */
+export function dayRank(o: Offer, now = new Date()): number {
+  const title = normalizeTitle(o.title);
+  const wowHits = new Set(WOW_EXTRA_TERMS.filter((t) => title.includes(t))).size;
+  const appeal = Math.max(0, ...APPEAL_TERMS.filter(([t]) => title.includes(t)).map(([, v]) => v));
+  const ticket = o.price <= 30 ? 20 : o.price <= 60 ? 15 : o.price <= 80 ? 0
+    : o.price > 120 ? -90 : -50;
+  const ageH = o.postedAt ? (now.getTime() - Date.parse(o.postedAt)) / 3_600_000 : 999;
+  const recency = ageH <= 24 ? 10 : ageH <= 48 ? 5 : 0;
+  return Math.min(o.discountPct, 70)
+    + Math.log10(Math.max(o.sold, 0) + 1) * 8
+    + o.rating * 4
+    + impulsePoints(o) * 4
+    + Math.min(wowHits, 3) * 10
+    + appeal
+    + ticket
+    + recency
+    - (isWeakAppeal(o) ? 90 : 0)
+    - (isGenericUtility(o) ? 90 : 0);
+}
+
+/**
+ * As 3 ofertas mais apelativas entre as postadas recentes (últimas 120h —
+ * o dia sozinho pode só ter item fraco), sem similares, sem utilidade
+ * genérica/item fraco, categorias variadas. Fallback amplia a janela.
  */
 export function topOffersOfDay(offers: Offer[], now = new Date(), limit = 3): Offer[] {
-  const today = spDate(now.toISOString());
   const deduped = dedupeSimilarOffers(offers);
-  const ranked = (list: Offer[]) => [...list].sort((a, b) => dayRank(b) - dayRank(a));
-  const ofDay = ranked(deduped.filter(
-    (o) => o.postedAt && spDate(o.postedAt) === today && !isGenericUtility(o),
-  ));
+  const ranked = (list: Offer[]) => [...list].sort((a, b) => dayRank(b, now) - dayRank(a, now));
+  const recent = ranked(deduped.filter((o) => {
+    if (!o.postedAt || isGenericUtility(o) || isWeakAppeal(o) || o.price > 120) return false;
+    const ageH = (now.getTime() - Date.parse(o.postedAt)) / 3_600_000;
+    return ageH >= -1 && ageH <= 120;
+  }));
   const picked: Offer[] = [];
-  // Primeiro passe: categorias variadas; segundo: completa pelo ranking.
   for (const pass of [true, false]) {
-    for (const o of ofDay) {
+    for (const o of recent) {
       if (picked.length >= limit) break;
       if (picked.some((p) => p.itemId === o.itemId)) continue;
       if (pass && o.category && picked.some((p) => p.category === o.category)) continue;
@@ -103,7 +139,7 @@ export function topOffersOfDay(offers: Offer[], now = new Date(), limit = 3): Of
     }
   }
   if (picked.length < limit) {
-    const rest = ranked(deduped.filter((o) => !isGenericUtility(o)));
+    const rest = ranked(deduped.filter((o) => !isGenericUtility(o) && !isWeakAppeal(o)));
     for (const o of [...rest, ...ranked(deduped)]) {
       if (picked.length >= limit) break;
       if (!picked.some((p) => p.itemId === o.itemId)) picked.push(o);
@@ -142,7 +178,7 @@ export function renderPontePage(offers: Offer[], opts: { generatedAt?: string } 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Zappa — Achadinhos da Shopee conferidos todo dia</title>
-<meta name="description" content="As melhores ofertas da Shopee de hoje, com preço conferido. Entra grátis no grupo e recebe todo dia.">
+<meta name="description" content="Os achadinhos mais apelativos da Shopee, com preço conferido. Entra grátis no grupo e recebe todo dia.">
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
   body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; background: #FDDA02; color: #111; }
@@ -186,9 +222,9 @@ window.__ponteGeneratedAt = ${JSON.stringify(generatedAt)};
     <div class="brand">Zappa — Ofertas Shopee<small>⚡ Achou. Conferiu. Zappa.</small></div>
   </div>
   <h1>Achadinhos da Shopee conferidos todo dia</h1>
-  <p class="sub">Olha as melhores de hoje — no grupo você recebe as próximas assim que saem, antes de acabar.</p>
+  <p class="sub">Olha os achadinhos mais apelativos — no grupo você recebe os próximos assim que saem, antes de acabar.</p>
   <div class="seals">✓ Preço conferido · ✓ Desconto oficial Shopee · ✓ Grátis</div>
-  <div class="grid-title">🛒 Melhores ofertas de hoje</div>
+  <div class="grid-title">🛒 Achadinhos em destaque</div>
 ${cards}
   <a class="cta-main" href="${WHATSAPP_GROUP_URL}">Entrar no grupo grátis</a>
   <p class="micro">grátis · direto no seu WhatsApp · sem spam</p>

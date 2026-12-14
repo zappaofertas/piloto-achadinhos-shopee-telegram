@@ -8,7 +8,7 @@ const NOW = new Date('2026-12-14T20:00:00.000Z'); // 17h SP
 const today = '2026-12-14T15:00:00.000Z';
 const yesterday = '2026-12-13T15:00:00.000Z';
 
-test('topOffersOfDay pega as 3 melhores de hoje, sem similares', () => {
+test('topOffersOfDay pega as 3 mais apelativas recentes, sem similares nem item fraco', () => {
   const offers = [
     makeOffer({ itemId: '1', title: 'Mixer elétrico portátil', discountPct: 79, price: 18.69, postedAt: today }),
     makeOffer({ itemId: '2', title: 'Mixer elétrico recarregável portátil', discountPct: 70, price: 16.99, postedAt: today }),
@@ -18,7 +18,7 @@ test('topOffersOfDay pega as 3 melhores de hoje, sem similares', () => {
   ];
   const top = topOffersOfDay(offers, NOW);
   assert.equal(top.length, 3);
-  assert.ok(top.every((o) => o.postedAt === today));
+  assert.ok(!top.some((o) => /garrafa/i.test(o.title)), 'garrafa térmica fraca fora');
   assert.equal(top.filter((o) => o.title.includes('Mixer')).length, 1);
 });
 
@@ -50,4 +50,19 @@ test('página: botão grande WhatsApp novo, Telegram secundário, selos, sem 20/
   assert.doesNotMatch(html, /20 (ofertas|produtos)/i);
   // prova social fraca não aparece
   assert.doesNotMatch(html, /4,7/);
+});
+
+test('apelo máximo: gadget diferenciado vence faixa/garrafa/commodity (caso real 14/12)', () => {
+  const recent = '2026-12-11T15:00:00.000Z';
+  const offers = [
+    makeOffer({ itemId: '1', title: 'Batedor Misturador Mixer Elétrico 2 em 1', discountPct: 79, price: 18.69, rating: 4.8, sold: 13149, category: 'utensílios', postedAt: today }),
+    makeOffer({ itemId: '2', title: 'Liquidificador portátil mini USB sem fio 6 lâminas', discountPct: 57, price: 29.99, rating: 4.6, sold: 1000, category: 'liquidificador', postedAt: recent }),
+    makeOffer({ itemId: '3', title: 'Relógio Smartwatch S20 Ultra 7 em 1 Tela Completa', discountPct: 73, price: 59.88, rating: 4.8, sold: 169, category: 'smartwatch', postedAt: recent }),
+    makeOffer({ itemId: '4', title: 'Faixas De Cabelo Para Crianças Scrunchie', discountPct: 67, price: 10, rating: 4.9, sold: 5750, category: 'faixa', postedAt: today }),
+    makeOffer({ itemId: '5', title: 'Garrafa térmica aço inoxidável 500ml', discountPct: 60, price: 29.99, rating: 5, sold: 454, category: 'garrafa', postedAt: today }),
+    makeOffer({ itemId: '6', title: 'Kit 2 Óleos Extraordinário Elseve', discountPct: 39, price: 69.9, rating: 5, sold: 43028, category: 'cabelo', postedAt: today }),
+    makeOffer({ itemId: '7', title: 'Capa Magsafe capinha celular fosca', discountPct: 52, price: 12.88, rating: 4.9, sold: 3800, category: 'capinha', postedAt: recent }),
+  ];
+  const top = topOffersOfDay(offers, NOW);
+  assert.deepEqual(top.map((o) => o.itemId), ['1', '2', '3']);
 });
