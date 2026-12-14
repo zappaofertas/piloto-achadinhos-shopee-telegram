@@ -17,6 +17,7 @@ import { DEFAULT_STATE_PATH, loadState } from './state.js';
 import { escapeHtml, formatBRL, formatCompactNumber, offerLink, truncate } from './templates.js';
 import { postedOffersForPacks } from './whatsapp-page.js';
 import { dedupeSimilarOffers, strongSocialProof } from './vitrine-page.js';
+import { impulsePoints } from './scoring.js';
 import type { Offer } from './types.js';
 
 export const PONTE_PAGE_URL =
@@ -30,24 +31,80 @@ export function spDate(iso: string): string {
   return new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo' }).format(new Date(iso));
 }
 
-/** Ranking das melhores do dia: desconto, vendidos, nota, ticket de impulso. */
-function dayRank(o: Offer): number {
-  return o.discountPct * 2 + Math.min(o.sold, 5000) / 100 + o.rating * 5 + (o.price <= 50 ? 10 : 0);
+/**
+ * Utilidade doméstica genérica: vende muito e tem desconto alto, mas não
+ * é achadinho efeito uau — ninguém entra num grupo por saco de lixo.
+ * Fora da vitrine da ponte (só entra se não houver alternativa).
+ */
+const GENERIC_TERMS = [
+  'saco de lixo', 'lixeira', 'papel higienico', 'papel toalha', 'detergente',
+  'sabao em po', 'amaciante', 'esponja', 'pano de chao', 'vassoura', 'rodo',
+  'sacola plastica', 'refil', 'desinfetante', 'agua sanitaria', 'alvejante',
+];
+
+/** Termos extras de diferenciado/uau além dos WOW_TERMS do scoring. */
+const WOW_EXTRA_TERMS = [
+  'eletrico', 'eletrica', 'eletronico', 'bluetooth', 'digital', 'smart',
+  'sensor', 'termica', 'termico', 'acrilico', 'transparente', 'ergonomico',
+  'memory', 'infravermelho', '2 em 1', 'portatil', 'recarregavel',
+  'magnetico', 'automatico', 'massageador', 'organizador', 'dobravel',
+  'giratorio', 'adesivo', 'sem fio', 'multifuncional', 'inteligente',
+  'mini', 'led', 'usb', '3 em 1',
+];
+
+function normalizeTitle(title: string): string {
+  return title.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+}
+
+export function isGenericUtility(o: Offer): boolean {
+  const title = normalizeTitle(o.title);
+  return GENERIC_TERMS.some((t) => title.includes(t));
 }
 
 /**
- * As 3 melhores ofertas reais do dia (postadas hoje em SP, sem similares).
- * Se o dia ainda não tem 3, completa com as postadas mais recentes.
+ * Ranking da ponte (2026-12-14, pedido do Fábio): achadinho uau/impulso/
+ * diferenciado acima de utilidade genérica. Desconto e vendas contam com
+ * teto (não dominam), impulso/uau e termos diferenciados pesam forte,
+ * ticket de impulso premia e ticket alto penaliza.
+ */
+export function dayRank(o: Offer): number {
+  const title = normalizeTitle(o.title);
+  const wowHits = new Set(WOW_EXTRA_TERMS.filter((t) => title.includes(t))).size;
+  const ticket = o.price <= 30 ? 25 : o.price <= 50 ? 15 : o.price <= 80 ? 5
+    : o.price > 200 ? -80 : o.price > 120 ? -40 : 0;
+  return Math.min(o.discountPct, 70) * 1.2
+    + Math.log10(Math.max(o.sold, 0) + 1) * 12
+    + o.rating * 4
+    + impulsePoints(o) * 6
+    + Math.min(wowHits, 3) * 15
+    + ticket;
+}
+
+/**
+ * As 3 melhores ofertas reais do dia (postadas hoje em SP, sem similares,
+ * sem utilidade genérica, categorias variadas). Se o dia ainda não tem 3,
+ * completa com as postadas mais recentes pelo mesmo ranking.
  */
 export function topOffersOfDay(offers: Offer[], now = new Date(), limit = 3): Offer[] {
   const today = spDate(now.toISOString());
   const deduped = dedupeSimilarOffers(offers);
-  const ofDay = deduped
-    .filter((o) => o.postedAt && spDate(o.postedAt) === today)
-    .sort((a, b) => dayRank(b) - dayRank(a));
-  const picked = ofDay.slice(0, limit);
+  const ranked = (list: Offer[]) => [...list].sort((a, b) => dayRank(b) - dayRank(a));
+  const ofDay = ranked(deduped.filter(
+    (o) => o.postedAt && spDate(o.postedAt) === today && !isGenericUtility(o),
+  ));
+  const picked: Offer[] = [];
+  // Primeiro passe: categorias variadas; segundo: completa pelo ranking.
+  for (const pass of [true, false]) {
+    for (const o of ofDay) {
+      if (picked.length >= limit) break;
+      if (picked.some((p) => p.itemId === o.itemId)) continue;
+      if (pass && o.category && picked.some((p) => p.category === o.category)) continue;
+      picked.push(o);
+    }
+  }
   if (picked.length < limit) {
-    for (const o of deduped) {
+    const rest = ranked(deduped.filter((o) => !isGenericUtility(o)));
+    for (const o of [...rest, ...ranked(deduped)]) {
       if (picked.length >= limit) break;
       if (!picked.some((p) => p.itemId === o.itemId)) picked.push(o);
     }
