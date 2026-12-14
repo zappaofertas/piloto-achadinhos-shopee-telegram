@@ -10,15 +10,15 @@
 #
 # O QUE FAZ: roda por cron na VM a cada 15 min (deslocado 2 min do quarto
 # de hora: 2,17,32,47) e dispara `workflow_dispatch` SÓ se nenhum ciclo
-# rodou nos últimos 25 min. Se o agendador do GitHub voltar a funcionar,
+# rodou nos últimos 12 min. Se o agendador do GitHub voltar a funcionar,
 # o watchdog não dispara nada — e dois ciclos nunca concorrem, porque o
-# disparo só acontece quando o piloto está parado há mais de 25 min.
+# disparo só acontece quando o piloto está parado há mais de 12 min.
 #
 # USO: bash scripts/watchdog-dispatch.sh (precisa de `gh` autenticado).
 set -euo pipefail
 REPO="zappaofertas/piloto-achadinhos-shopee-telegram"
 WORKFLOW="pilot-shopee-telegram"
-GUARD_MINUTES=25
+GUARD_MINUTES=12
 
 LAST=$(gh run list --repo "$REPO" --workflow "$WORKFLOW" --limit 1 --json createdAt --jq '.[0].createdAt // empty' 2>/dev/null || true)
 if [ -z "$LAST" ]; then

@@ -66,8 +66,8 @@ jobs:
       # ofertas. Vazio = padrão 25–45 min. O agendamento (schedule) e o
       # watchdog nunca passam este input, então o ritmo normal vale sempre
       # fora do catch-up — nada aqui muda o comportamento automático.
-      MIN_INTERVAL_MINUTES: ${{ inputs.interval_minutes || '25' }}
-      MAX_INTERVAL_MINUTES: ${{ inputs.interval_minutes || '45' }}
+      MIN_INTERVAL_MINUTES: ${{ inputs.interval_minutes || '20' }}
+      MAX_INTERVAL_MINUTES: ${{ inputs.interval_minutes || '35' }}
       # Catch-up inicial (2026-12-10): 3 páginas = 150 ofertas avaliadas
       # por ciclo, mesmos filtros. Vazio = 1 página (comportamento normal).
       SHOPEE_SEARCH_PAGES: ${{ inputs.search_pages || '1' }}

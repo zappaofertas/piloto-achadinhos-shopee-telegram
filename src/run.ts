@@ -35,6 +35,17 @@ export const DEFAULT_KEYWORDS_PATH = resolve('data/keywords.json');
 export const DEFAULT_MANUAL_LINKS_PATH = resolve('data/manual-links.json');
 
 /**
+ * ABASTECIMENTO (2026-12-14): o ciclo tentava UMA keyword por hora; se ela
+ * rendesse 0 enfileiradas e a fila só tivesse categoria bloqueada por
+ * diversidade, o canal ficava horas sem postar (2 posts até 14h). Agora o
+ * ciclo gira keywords até a fila ter TARGET_POSTABLE_QUEUE ofertas
+ * postáveis, no máximo MAX_KEYWORD_ATTEMPTS keywords. Filtros/score/
+ * dedup/diversidade NÃO mudam — muda a largura da busca.
+ */
+export const TARGET_POSTABLE_QUEUE = 6;
+export const MAX_KEYWORD_ATTEMPTS = 8;
+
+/**
  * Escolhe a keyword do ciclo por rodízio (dia + hora + nº de posts do dia).
  *
  * CORREÇÃO 2026-12-10: o rodízio antigo usava só (dia + posts do dia).
@@ -201,157 +212,166 @@ export async function runCycle(opts: RunCycleOptions = {}): Promise<RunCycleResu
   result.keyword = keyword;
 
   const client = opts.client ?? new ShopeeClient(cfg);
-  let offers: Offer[] = [];
 
-  // 1. Coleta via Open API (ou modo manual se não houver credenciais).
-  // Busca N páginas de 50 ofertas (default 1): mais candidatos para os
-  // mesmos filtros/score — o filtro não muda, só o tamanho da amostra.
-  // CORREÇÃO 2026-12-10: com 1 página, keywords como "eletrônicos" e
-  // "carregador" devolviam 50 ofertas e 0 passava nos filtros — a fila
-  // secava e o canal não chegava a 10 posts. Com 3 páginas, o ciclo
-  // avalia 150 ofertas e enfileira as que passam.
-  if (hasShopeeCredentials(cfg)) {
-    const pages = Math.max(1, Math.min(5, cfg.shopeeSearchPages || 1));
-    const seenIds = new Set<string>();
-    for (let page = 1; page <= pages; page++) {
-      try {
-        const pageOffers = await client.searchOffers(keyword, page, 50);
-        if (page === 1 && state.failures > 0) state.failures = 0; // API voltou: zera falhas
-        log(`[piloto] Shopee: ${pageOffers.length} ofertas para "${keyword}" (página ${page}/${pages}).`);
-        for (const o of pageOffers) {
-          if (!seenIds.has(o.itemId)) {
-            seenIds.add(o.itemId);
-            offers.push(o);
-          }
-        }
-      } catch (err) {
-        const msg = err instanceof Error ? err.message : String(err);
-        if (page === 1) {
-          log(`[piloto] ERRO na busca Shopee: ${msg}`);
-          // Falha de busca fora da janela não conta para a pausa automática
-          // (correção 2026-12-12: erro [10000] da Shopee de madrugada
-          // pausou o piloto e o canal amanheceu sem postar).
-          if (isWithinWindow(cfg, now) && recordFailure(state, cfg)) {
-            await alertAutoPause(cfg, dryRun, `busca Shopee falhando (${msg.slice(0, 160)})`, state.failures, log, opts.alertSender);
-          }
-          // CORREÇÃO 2026-12-10: a busca falhar (ex.: [10000] intermitente,
-          // mesmo após os 3 retries) NÃO pode travar a postagem da fila — as
-          // ofertas enfileiradas já passaram pelos filtros e são revalidadas
-          // (getOffer) segundos antes de postar. O ciclo continua com
-          // offers=[] e tenta postar da fila em vez de abortar aqui.
-        } else {
-          log(`[piloto] ERRO na busca Shopee (página ${page}): ${msg} — segue com ${offers.length} oferta(s) das páginas anteriores.`);
-        }
-      }
-    }
-  } else {
-    log('[piloto] Sem credenciais Shopee (SHOPEE_APP_ID/SHOPEE_APP_SECRET) — modo manual.');
-  }
+  // Sequência de keywords do abastecimento: começa na do rodízio e gira
+  // pela lista. Keyword forçada (dispatch manual/teste) = só ela.
+  const startIdx = Math.max(0, keywords.indexOf(keyword));
+  const keywordSequence = opts.keyword
+    ? [keyword]
+    : keywords.length > 0
+      ? [...keywords.slice(startIdx), ...keywords.slice(0, startIdx)]
+      : [keyword];
+  const postableCount = (): number => {
+    const { blockedCategories } = diversitySets(state, now);
+    return state.queue.filter((o) => !blockedCategories.has(categoryOf(o))).length;
+  };
 
-  // 2. Links manuais entram no mesmo pipeline (nunca com preço inventado).
-  const manualOffers = loadManualOffers(manualLinksPath, now);
-  if (manualOffers.length > 0) {
-    log(`[piloto] Manual: ${manualOffers.length} link(s) em data/manual-links.json.`);
-    const seen = new Set(offers.map((o) => o.itemId));
-    for (const m of manualOffers) {
-      if (!seen.has(m.itemId)) offers.push(m);
-    }
-  }
-
-  result.found = offers.length;
-
-  // 3. Filtro + score + dedup + enfileiramento.
-  // Títulos conhecidos: posts antigos (guardados no estado desde a v0.2,
-  // com compatibilidade retroativa) + fila viva. Antes o dedup por título
-  // só valia contra a fila viva — posts antigos com outro itemId passavam.
+  // Dedup/diversidade acumulam entre as keywords do mesmo ciclo.
   const postedTitles = Object.values(state.posted)
     .filter((p) => typeof p.title === 'string' && p.title !== '')
     .map((p) => ({ title: p.title as string, postedAt: p.postedAt }));
   const queuedTitles = state.queue.map((o) => ({ title: o.title, postedAt: o.lastCheckedAt }));
-  const knownTitles = [...postedTitles, ...queuedTitles];
-  // CORREÇÃO 2026-12-10: o dedup por título só valia contra títulos
-  // conhecidos ANTES do ciclo — duas ofertas idênticas no MESMO lote
-  // passavam juntas (foi o que postou a mesma barra de LED duas vezes,
-  // msgs 10 e 11). Os títulos aceitos neste ciclo entram no conjunto.
-  const batchTitles = [...knownTitles];
-  // REGRA DE DIVERSIDADE (Fábio, 2026-12-10): no máximo 2 ofertas da
-  // mesma categoria na fila viva (conta a fila atual + o que já entrou
-  // neste ciclo). O canal nunca pode focar num só tipo de produto.
+  const batchTitles = [...postedTitles, ...queuedTitles];
   const categoryCounts = countByCategory(state.queue);
-  const toQueue: Offer[] = [];
-  for (const raw of offers) {
-    const scored: Offer = { ...raw, score: scoreOffer(raw) };
-    const reason = filterReason(scored, cfg);
-    if (reason) {
-      result.filtered += 1;
-      log(`[piloto] Descartada "${scored.title.slice(0, 60)}": ${reason}.`);
-      continue;
+  const queuedItemIds = new Set(state.queue.map((o) => o.itemId));
+  let transientSearchErrors = 0;
+
+  for (let attempt = 0; attempt < Math.min(MAX_KEYWORD_ATTEMPTS, keywordSequence.length); attempt++) {
+    if (attempt > 0 && postableCount() >= TARGET_POSTABLE_QUEUE) break;
+    const kw = keywordSequence[attempt];
+    if (attempt > 0) {
+      log(`[piloto] Abastecimento: fila postável=${postableCount()} (meta ${TARGET_POSTABLE_QUEUE}) — tentando keyword "${kw}".`);
     }
-    if (scored.score < cfg.minScore) {
-      result.filtered += 1;
-      log(`[piloto] Descartada "${scored.title.slice(0, 60)}": score ${scored.score} < ${cfg.minScore}.`);
-      continue;
+    let offers: Offer[] = [];
+
+    // 1. Coleta via Open API (ou modo manual se não houver credenciais).
+    if (hasShopeeCredentials(cfg)) {
+      const pages = Math.max(1, Math.min(5, cfg.shopeeSearchPages || 1));
+      const seenIds = new Set<string>();
+      for (let page = 1; page <= pages; page++) {
+        try {
+          const pageOffers = await client.searchOffers(kw, page, 50);
+          if (page === 1 && state.failures > 0) state.failures = 0;
+          log(`[piloto] Shopee: ${pageOffers.length} ofertas para "${kw}" (página ${page}/${pages}).`);
+          for (const o of pageOffers) {
+            if (!seenIds.has(o.itemId)) {
+              seenIds.add(o.itemId);
+              offers.push(o);
+            }
+          }
+        } catch (err) {
+          const msg = err instanceof Error ? err.message : String(err);
+          if (page === 1) {
+            log(`[piloto] ERRO na busca Shopee ("${kw}"): ${msg}`);
+            // Erro transitório da Shopee ([10000]) NÃO pausa o robô
+            // (2026-12-14: pausar por instabilidade da API é o canal parar
+            // sozinho — proibido). Só falha não transitória conta para a
+            // pausa automática, e só dentro da janela.
+            if (isTransientShopeeError(err)) {
+              transientSearchErrors += 1;
+            } else {
+              if (isWithinWindow(cfg, now) && recordFailure(state, cfg)) {
+                await alertAutoPause(cfg, dryRun, `busca Shopee falhando (${msg.slice(0, 160)})`, state.failures, log, opts.alertSender);
+              }
+              // Erro não transitório (auth/parâmetro) repete em toda
+              // keyword: não adianta girar o abastecimento neste ciclo.
+              transientSearchErrors = 99;
+            }
+          } else {
+            log(`[piloto] ERRO na busca Shopee (página ${page}): ${msg} — segue com ${offers.length} oferta(s) das páginas anteriores.`);
+          }
+        }
+      }
+    } else if (attempt === 0) {
+      log('[piloto] Sem credenciais Shopee (SHOPEE_APP_ID/SHOPEE_APP_SECRET) — modo manual.');
     }
-    // Repost por queda de preço contorna o dedup por itemId.
-    const repost = isRepostEligible(scored, state, cfg, now);
-    const block = repost ? null : dedupReason(scored, state, batchTitles, cfg.dedupDays, now);
-    if (block) {
-      result.filtered += 1;
-      log(`[piloto] Descartada "${scored.title.slice(0, 60)}": dedup — ${block}.`);
-      continue;
+
+    // 2. Links manuais entram no mesmo pipeline (só na 1ª keyword).
+    if (attempt === 0) {
+      const manualOffers = loadManualOffers(manualLinksPath, now);
+      if (manualOffers.length > 0) {
+        log(`[piloto] Manual: ${manualOffers.length} link(s) em data/manual-links.json.`);
+        const seen = new Set(offers.map((o) => o.itemId));
+        for (const m of manualOffers) {
+          if (!seen.has(m.itemId)) offers.push(m);
+        }
+      }
     }
-    const cat = categoryOf(scored);
-    if (!repost && (categoryCounts.get(cat) ?? 0) >= MAX_PER_CATEGORY) {
-      result.filtered += 1;
-      log(`[piloto] Descartada "${scored.title.slice(0, 60)}": diversidade — categoria "${cat}" já tem ${MAX_PER_CATEGORY} na fila.`);
-      continue;
+
+    result.found += offers.length;
+
+    // 3. Filtro + score + dedup + enfileiramento (regras inalteradas).
+    const toQueue: Offer[] = [];
+    for (const raw of offers) {
+      if (queuedItemIds.has(raw.itemId)) { result.filtered += 1; continue; }
+      const scored: Offer = { ...raw, score: scoreOffer(raw) };
+      if (filterReason(scored, cfg)) { result.filtered += 1; continue; }
+      if (scored.score < cfg.minScore) { result.filtered += 1; continue; }
+      const repost = isRepostEligible(scored, state, cfg, now);
+      const block = repost ? null : dedupReason(scored, state, batchTitles, cfg.dedupDays, now);
+      if (block) { result.filtered += 1; continue; }
+      const cat = categoryOf(scored);
+      if (!repost && (categoryCounts.get(cat) ?? 0) >= MAX_PER_CATEGORY) { result.filtered += 1; continue; }
+      if (repost) log(`[piloto] Repost por queda de preço: "${scored.title.slice(0, 60)}".`);
+      toQueue.push(scored);
+      queuedItemIds.add(scored.itemId);
+      batchTitles.push({ title: scored.title, postedAt: now.toISOString() });
+      categoryCounts.set(cat, (categoryCounts.get(cat) ?? 0) + 1);
     }
-    if (repost) log(`[piloto] Repost por queda de preço: "${scored.title.slice(0, 60)}".`);
-    toQueue.push(scored);
-    batchTitles.push({ title: scored.title, postedAt: now.toISOString() });
-    categoryCounts.set(cat, (categoryCounts.get(cat) ?? 0) + 1);
+
+    state.queue = enqueue(state.queue, toQueue);
+    result.queued += toQueue.length;
+    log(`[piloto] Fila: ${state.queue.length} oferta(s) (${postableCount()} postável(is)); ${toQueue.length} nova(s) de "${kw}".`);
+
+    if (opts.keyword) break;
+    if (transientSearchErrors >= 3) {
+      log('[piloto] Abastecimento interrompido: API Shopee instável (3 erros transitórios).');
+      break;
+    }
   }
 
-  state.queue = enqueue(state.queue, toQueue);
-  result.queued = toQueue.length;
-  log(`[piloto] Fila: ${state.queue.length} oferta(s); ${toQueue.length} nova(s) neste ciclo.`);
-
-  // 4. Postagem: 1 oferta por ciclo (o intervalo 25–45 min é o ritmo do cron).
+  // 4. Postagem: 1 oferta por ciclo. Se a escolhida falhar na revalidação
+  // (API instável) ou for descartada, tenta a PRÓXIMA da fila no mesmo
+  // ciclo (máx. 3 tentativas) — uma oferta travada não para o canal.
   const block = canPostNow(state, cfg, now);
   if (block) {
     log(`[piloto] Sem postagem neste ciclo: ${block}.`);
   } else if (state.queue.length === 0) {
     log('[piloto] Fila vazia — nada para postar.');
   } else {
-    // REGRA DE DIVERSIDADE: categorias com 2 posts hoje estão bloqueadas;
-    // a categoria do post anterior é evitada quando há alternativa.
     const { blockedCategories, avoidCategories } = diversitySets(state, now);
-    const { next, rest } = dequeueDiverse(state.queue, blockedCategories, avoidCategories);
-    if (!next) {
-      log('[piloto] Sem postagem neste ciclo: diversidade — categorias na fila já atingiram o limite do dia.');
-    } else {
+    const held: Offer[] = [];
+    for (let attempt = 0; attempt < 3; attempt++) {
+      const { next, rest } = dequeueDiverse(state.queue, blockedCategories, avoidCategories);
+      if (!next) {
+        log('[piloto] Sem postagem neste ciclo: diversidade — categorias na fila já atingiram o limite do dia.');
+        break;
+      }
       const posted = await tryPostOffer(next, { cfg, client, state, dryRun, sender: opts.sender, log, now, alertSender: opts.alertSender });
       if (posted === 'posted') {
-        state.queue = rest;
+        state.queue = [...held, ...rest];
         result.posted = 1;
-        // Um post bem-sucedido prova que o pipeline está vivo: zera as
-        // falhas consecutivas (senão 3 erros [10000] intermitentes de
-        // busca pausariam o piloto mesmo com a fila postando normalmente).
         state.failures = 0;
-        // Intervalo 25–45 min até o próximo post (sorteado; respeita a janela).
         state.nextPostAfter = nextPostTime(cfg, now).toISOString();
+        break;
       } else if (posted === 'discarded') {
         state.queue = rest;
-        result.discarded = 1;
+        result.discarded += 1;
+        continue;
+      } else if (posted === 'failed') {
+        held.push(next);
+        state.queue = rest;
+        result.failures = state.failures;
+        result.paused = state.paused;
+        if (state.paused) { state.queue = [...held, ...rest]; held.length = 0; break; }
+        continue;
       } else {
-        // 'skipped' (dry-run) ou 'failed': mantém na fila (failed já registou a falha).
-        state.queue = [next, ...rest];
-        if (posted === 'failed') {
-          result.failures = state.failures;
-          result.paused = state.paused;
-        }
+        state.queue = [...held, next, ...rest];
+        held.length = 0;
+        break;
       }
     }
+    if (held.length > 0) state.queue = [...held, ...state.queue];
   }
 
   await refreshChannelMembers(state, cfg, dryRun, now, log);

@@ -8,6 +8,7 @@ import assert from 'node:assert/strict';
 import { writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { diversitySets, resolveSender, runCycle } from '../dist/run.js';
+import { ShopeeApiError } from '../dist/shopee.js';
 import { emptyState, loadState, saveState } from '../dist/state.js';
 import {
   MockShopeeClient,
@@ -152,7 +153,7 @@ test('dedup por itemId: postado há 1 dia não volta para a fila', async () => {
   saveState(state, paths.statePath);
   const client = new MockShopeeClient({ search: [makeOffer({ itemId: '31', price: 50 })] });
   const result = await runCycle({ ...paths, now: NOW, log: silent, cfg: testConfig(), client, sender: makeMockSender() });
-  assert.equal(result.filtered, 1);
+  assert.ok(result.filtered >= 1); // abastecimento gira keywords; mock devolve a mesma oferta
   assert.equal(result.queued, 0);
   assert.equal(result.posted, 0);
 });
@@ -172,7 +173,7 @@ test('dedup por título vale contra POSTS ANTIGOS (não só contra a fila viva)'
     search: [makeOffer({ itemId: '33', title: 'Garrafa termica inox 1 litro preta' })],
   });
   const result = await runCycle({ ...paths, now: NOW, log: silent, cfg: testConfig(), client, sender: makeMockSender() });
-  assert.equal(result.filtered, 1);
+  assert.ok(result.filtered >= 1); // abastecimento gira keywords; mock devolve a mesma oferta
   assert.equal(result.queued, 0);
   assert.equal(result.posted, 0);
 });
@@ -180,7 +181,7 @@ test('dedup por título vale contra POSTS ANTIGOS (não só contra a fila viva)'
 test('3 falhas seguidas na busca pausam o piloto; ciclo pausado não busca mais', async () => {
   const dir = makeTempDir();
   const paths = setupPaths(dir);
-  const client = new MockShopeeClient({ failSearch: new Error('Shopee fora do ar') });
+  const client = new MockShopeeClient({ failSearch: new ShopeeApiError('Shopee Open API erro GraphQL: error [10020]: auth', 400) });
   const alerts = [];
   const alertSender = async (adminId, text) => alerts.push({ adminId, text });
   for (let i = 1; i <= 3; i++) {
@@ -276,7 +277,7 @@ test('dedup no MESMO lote: dois títulos idênticos na mesma busca — só 1 ent
   const result = await runCycle({ ...paths, now: NOW, log: silent, cfg: testConfig(), client, sender });
   // 2 entram na fila (o duplicado é filtrado); 1 é postado no ciclo.
   assert.equal(result.queued, 2);
-  assert.equal(result.filtered, 1);
+  assert.ok(result.filtered >= 1); // abastecimento gira keywords
   assert.equal(result.posted, 1);
   assert.equal(loadState(paths.statePath).queue.length, 1);
 });
@@ -291,7 +292,7 @@ test('diversidade: no máximo 2 ofertas da mesma categoria entram na fila', asyn
   const sender = makeMockSender();
   const result = await runCycle({ ...paths, now: NOW, log: silent, cfg: testConfig(), client, sender });
   assert.equal(result.queued, 2);
-  assert.equal(result.filtered, 1); // o 3º fone cai pela diversidade
+  assert.ok(result.filtered >= 1); // o 3º fone cai pela diversidade
   assert.equal(result.posted, 1);
 });
 
@@ -328,4 +329,30 @@ test('diversitySets: bloqueia categoria com 2 posts hoje; evita a do último pos
   const { blockedCategories, avoidCategories } = diversitySets(state, NOW);
   assert.deepEqual([...blockedCategories], ['fone de ouvido']);
   assert.deepEqual([...avoidCategories], ['fone de ouvido']);
+});
+
+
+test('abastecimento: keyword sem oferta aprovada gira para a próxima no mesmo ciclo', async () => {
+  const dir = makeTempDir();
+  const paths = setupPaths(dir, ['beleza', 'mochila', 'cozinha']);
+  const oferta = makeOffer({ itemId: '901', title: 'Mochila impermeável viagem grande', category: 'mochila', keyword: 'mochila' });
+  const client = new MockShopeeClient({ search: [oferta], revalidate: new Map([['901', oferta]]) });
+  const orig = client.searchOffers.bind(client);
+  let calls = 0;
+  client.searchOffers = async (kw, page, limit) => { calls += 1; if (calls === 1) { client.searchCalls.push({ keyword: kw, page, limit }); return []; } return orig(kw, page, limit); };
+  const sender = makeMockSender();
+  const result = await runCycle({ ...paths, now: NOW, log: silent, cfg: testConfig(), client, sender });
+  assert.ok(client.searchCalls.length > 1, 'tentou mais de uma keyword');
+  assert.equal(result.posted, 1);
+});
+
+test('erro transitório [10000] da Shopee não pausa o robô', async () => {
+  const dir = makeTempDir();
+  const paths = setupPaths(dir);
+  const client = new MockShopeeClient({ failSearch: new Error('Shopee Open API erro GraphQL: error [10000]: System Error') });
+  for (let i = 0; i < 3; i++) {
+    const r = await runCycle({ ...paths, now: NOW, log: silent, cfg: testConfig(), client, sender: makeMockSender() });
+    assert.equal(r.paused, false);
+    assert.equal(r.failures, 0);
+  }
 });
