@@ -47,6 +47,12 @@ on:
 permissions:
   contents: read
 
+# Nunca dois ciclos ao mesmo tempo: runs simultâneas sobrescrevem o
+# data/state.json uma da outra (fila/contadores perdidos, 2026-12-14).
+concurrency:
+  group: pilot-shopee-telegram
+  cancel-in-progress: false
+
 jobs:
   pilot:
     # Roda no cron de 15 min e em execuções manuais; NÃO no cron semanal.
