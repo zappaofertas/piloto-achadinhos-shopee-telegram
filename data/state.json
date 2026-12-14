@@ -664,32 +664,21 @@
       "discountPct": 60,
       "rating": 4.9,
       "sold": 9710
-    }
-  },
-  "queue": [
-    {
-      "id": "shopee:22017733321",
-      "source": "shopee",
-      "itemId": "22017733321",
-      "title": "Pistola De Cola Quente Pequena Bivolt + 10 Bastões De Cola Quente Fino",
-      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820ln-mrbvaxurr1mv50",
+    },
+    "22017733321": {
+      "postedAt": "2026-12-14T21:55:03.146Z",
       "price": 19.99,
+      "title": "Pistola De Cola Quente Pequena Bivolt + 10 Bastões De Cola Quente Fino",
+      "category": "papelaria",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820ln-mrbvaxurr1mv50",
+      "affiliateUrl": "https://s.shopee.com.br/4B2IJN6rbQ",
       "originalPrice": 19.99,
       "discountPct": 56,
       "rating": 4.9,
-      "sold": 11397,
-      "commissionRate": 11,
-      "commission": 2.1989,
-      "affiliateUrl": "https://s.shopee.com.br/4B2IJN6rbQ",
-      "keyword": "papelaria",
-      "category": "papelaria",
-      "score": 94,
-      "firstSeenAt": "2026-12-14T21:40:06.424Z",
-      "lastPrice": 19.99,
-      "lastCheckedAt": "2026-12-14T21:40:06.424Z",
-      "sourceDetail": "api",
-      "shopName": "KEPEL SUPRIMENTOS"
-    },
+      "sold": 11397
+    }
+  },
+  "queue": [
     {
       "id": "shopee:58258562285",
       "source": "shopee",
@@ -994,9 +983,9 @@
   "paused": false,
   "postsToday": {
     "date": "2026-12-14",
-    "count": 12
+    "count": 13
   },
-  "lastRunAt": "2026-12-14T21:39:58.414Z",
+  "lastRunAt": "2026-12-14T21:55:03.146Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -1345,12 +1334,18 @@
         "price": 39.99,
         "at": "2026-12-14T21:25:00.624Z"
       }
+    ],
+    "22017733321": [
+      {
+        "price": 19.99,
+        "at": "2026-12-14T21:55:03.146Z"
+      }
     ]
   },
-  "nextPostAfter": "2026-12-14T21:40:00.624Z",
+  "nextPostAfter": "2026-12-14T22:13:03.146Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-14T21:39:58.414Z"
+    "checkedAt": "2026-12-14T21:55:03.146Z"
   },
   "channelMembersHistory": [
     {
