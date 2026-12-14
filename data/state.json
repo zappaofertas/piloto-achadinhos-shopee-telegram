@@ -616,6 +616,18 @@
       "discountPct": 67,
       "rating": 4.9,
       "sold": 5750
+    },
+    "58258649130": {
+      "postedAt": "2026-12-14T20:09:58.947Z",
+      "price": 169.14,
+      "title": "【Abranuv PRO2.0】Travesseiro Cervical Ergonômico Espuma Memory Sono Profundo Sem Insônia S-5431 TOP",
+      "category": "sono",
+      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-825b0-mq8wa2jym9kx46",
+      "affiliateUrl": "https://s.shopee.com.br/8fUhZSTySK",
+      "originalPrice": 626.84,
+      "discountPct": 46,
+      "rating": 4.9,
+      "sold": 6435
     }
   },
   "queue": [
@@ -781,6 +793,29 @@
       "shopName": "KONBANWA"
     },
     {
+      "id": "shopee:58270222023",
+      "source": "shopee",
+      "itemId": "58270222023",
+      "title": "Kit de Shampoo ou Condicionador Infantil Camomila, Sono Tranquilo OU Suave Baruel Baby 120ml escolha o seu",
+      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-82595-mu55zr4fsxl302",
+      "price": 14.99,
+      "originalPrice": 24.99,
+      "discountPct": 40,
+      "rating": 4.9,
+      "sold": 1701,
+      "commissionRate": 3,
+      "commission": 0.4497,
+      "affiliateUrl": "https://s.shopee.com.br/907Xy4ShmQ",
+      "keyword": "sono",
+      "category": "sono",
+      "score": 69,
+      "firstSeenAt": "2026-12-14T20:10:04.164Z",
+      "lastPrice": 14.99,
+      "lastCheckedAt": "2026-12-14T20:10:04.164Z",
+      "sourceDetail": "api",
+      "shopName": "GOLDEN VISION !"
+    },
+    {
       "id": "shopee:58266712658",
       "source": "shopee",
       "itemId": "58266712658",
@@ -808,9 +843,9 @@
   "paused": false,
   "postsToday": {
     "date": "2026-12-14",
-    "count": 8
+    "count": 9
   },
-  "lastRunAt": "2026-12-14T19:48:24.093Z",
+  "lastRunAt": "2026-12-14T20:09:58.947Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -1135,12 +1170,18 @@
         "price": 10,
         "at": "2026-12-14T19:48:24.093Z"
       }
+    ],
+    "58258649130": [
+      {
+        "price": 169.14,
+        "at": "2026-12-14T20:09:58.947Z"
+      }
     ]
   },
-  "nextPostAfter": "2026-12-14T20:02:24.093Z",
+  "nextPostAfter": "2026-12-14T20:24:58.947Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-14T19:48:24.093Z"
+    "checkedAt": "2026-12-14T20:09:58.947Z"
   },
   "channelMembersHistory": [
     {
