@@ -263,7 +263,6 @@ ${cards}
   search.addEventListener('input', apply);
   function onScroll() {
     // Só depois de rolar: na primeira tela quem manda é o botão do hero.
-    sticky.classList.toggle('visible', window.scrollY > window.innerHeight * 0.6);
   }
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
