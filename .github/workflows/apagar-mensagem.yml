@@ -1,0 +1,27 @@
+name: apagar-mensagem
+on:
+  workflow_dispatch:
+    inputs:
+      message_id:
+        description: 'ID da mensagem duplicada a apagar do canal'
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  apagar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          MESSAGE_ID: ${{ inputs.message_id }}
+        run: node dist/apagar-mensagem.js

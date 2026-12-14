@@ -347,7 +347,7 @@ export async function runCycle(opts: RunCycleOptions = {}): Promise<RunCycleResu
         log('[piloto] Sem postagem neste ciclo: diversidade — categorias na fila já atingiram o limite do dia.');
         break;
       }
-      const posted = await tryPostOffer(next, { cfg, client, state, dryRun, sender: opts.sender, log, now, alertSender: opts.alertSender });
+      const posted = await tryPostOffer(next, { cfg, client, state, dryRun, sender: opts.sender, log, now, alertSender: opts.alertSender, statePath });
       if (posted === 'posted') {
         state.queue = [...held, ...rest];
         result.posted = 1;
@@ -394,6 +394,7 @@ async function tryPostOffer(
     dryRun: boolean;
     sender?: (offer: Offer, opts?: { priceDropFrom?: number }) => Promise<void>;
     alertSender?: (adminId: string, text: string) => Promise<void>;
+    statePath: string;
     log: (msg: string) => void;
     now: Date;
   },
@@ -458,6 +459,27 @@ async function tryPostOffer(
   if (!ctx.sender) {
     log('[piloto] Postagem real bloqueada: nenhum sender (agente de Telegram) injetado neste ciclo.');
     return 'skipped';
+  }
+
+  // TRAVA ANTI-DUPLICATA PRÉ-ENVIO (2026-12-14, mixer postado 2x):
+  // relê o estado do disco imediatamente antes de enviar e funde os
+  // `posted` — se outro ciclo (concorrente) já postou este itemId ou
+  // título similar, descarta em vez de duplicar no canal.
+  try {
+    const freshState = loadState(ctx.statePath);
+    for (const [id, entry] of Object.entries(freshState.posted)) {
+      if (!state.posted[id]) state.posted[id] = entry;
+    }
+  } catch { /* estado ilegível: segue com o estado em memória */ }
+  if (!isRepostEligible(offer, state, cfg, now)) {
+    const postedTitles = Object.values(state.posted)
+      .filter((p) => typeof p.title === 'string' && p.title !== '')
+      .map((p) => ({ title: p.title as string, postedAt: p.postedAt }));
+    const dup = dedupReason(offer, state, postedTitles, cfg.dedupDays, now);
+    if (dup) {
+      log(`[piloto] Duplicata barrada antes do envio: "${offer.title.slice(0, 60)}" (${dup}).`);
+      return 'discarded';
+    }
   }
 
   try {

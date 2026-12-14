@@ -356,3 +356,23 @@ test('erro transitório [10000] da Shopee não pausa o robô', async () => {
     assert.equal(r.failures, 0);
   }
 });
+
+test('trava anti-duplicata: ciclo concorrente postou o mesmo item — pré-envio relê estado e descarta', async () => {
+  const dir = makeTempDir();
+  const paths = setupPaths(dir);
+  const oferta = makeOffer({ itemId: '777', title: 'Mixer elétrico portátil USB recarregável' });
+  const client = new MockShopeeClient({ search: [oferta], revalidate: new Map([['777', oferta]]) });
+  const origGet = client.getOffer.bind(client);
+  client.getOffer = async (id, kw) => {
+    // Simula outro ciclo postando o mesmo item e gravando o estado
+    // enquanto este ciclo revalida.
+    const st = loadState(paths.statePath);
+    st.posted['777'] = { postedAt: NOW.toISOString(), price: 49.9, title: oferta.title, category: 'achadinhos' };
+    saveState(st, paths.statePath);
+    return origGet(id, kw);
+  };
+  const sender = makeMockSender();
+  const result = await runCycle({ ...paths, now: NOW, log: silent, cfg: testConfig(), client, sender });
+  assert.equal(sender.calls.length, 0, 'não duplicou no canal');
+  assert.equal(result.posted, 0);
+});
