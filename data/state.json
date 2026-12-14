@@ -520,39 +520,52 @@
       "discountPct": 53,
       "rating": 4.5,
       "sold": 172
+    },
+    "20699841419": {
+      "postedAt": "2026-12-14T12:57:34.838Z",
+      "price": 49.89,
+      "title": "Organizador Bolsas Acrílico Multiuso 3 Divisorias Qualidade Premium Variedade De Cores Transparente Preto Branco",
+      "category": "organizador",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820lp-mqz1dhlk9ddz40",
+      "affiliateUrl": "https://s.shopee.com.br/20xn8Y0aZ1",
+      "originalPrice": 198.89,
+      "discountPct": 38,
+      "rating": 4.7,
+      "sold": 136
     }
   },
   "queue": [
     {
-      "id": "shopee:20699841419",
+      "id": "shopee:58266712658",
       "source": "shopee",
-      "itemId": "20699841419",
-      "title": "Organizador Bolsas Acrílico Multiuso 3 Divisorias Qualidade Premium Variedade De Cores Transparente Preto Branco",
-      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820lp-mqz1dhlk9ddz40",
-      "price": 49.89,
-      "originalPrice": 198.89,
-      "discountPct": 38,
-      "rating": 4.7,
-      "sold": 136,
-      "commissionRate": 16,
-      "commission": 7.9824,
-      "affiliateUrl": "https://s.shopee.com.br/20xn8Y0aZ1",
+      "itemId": "58266712658",
+      "title": "Kit Necessaire Masculina + Chaveiro Courino Eco Presente Bolsa de Mão Organizadora",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820ln-ms5xizhl3405cf",
+      "price": 24,
+      "originalPrice": 65.2,
+      "discountPct": 60,
+      "rating": 4.9,
+      "sold": 61,
+      "commissionRate": 3,
+      "commission": 0.72,
+      "affiliateUrl": "https://s.shopee.com.br/1W1WXdokbW",
       "keyword": "organizador",
       "category": "organizador",
-      "score": 65,
-      "firstSeenAt": "2026-12-14T12:43:37.910Z",
-      "lastPrice": 49.89,
-      "lastCheckedAt": "2026-12-14T12:43:37.910Z",
-      "sourceDetail": "api"
+      "score": 62,
+      "firstSeenAt": "2026-12-14T12:57:45.190Z",
+      "lastPrice": 24,
+      "lastCheckedAt": "2026-12-14T12:57:45.190Z",
+      "sourceDetail": "api",
+      "shopName": "Viheana Kits"
     }
   ],
   "failures": 0,
   "paused": false,
   "postsToday": {
     "date": "2026-12-14",
-    "count": 1
+    "count": 2
   },
-  "lastRunAt": "2026-12-14T12:43:33.446Z",
+  "lastRunAt": "2026-12-14T12:57:34.838Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -829,11 +842,17 @@
         "price": 35.49,
         "at": "2026-12-14T12:43:33.446Z"
       }
+    ],
+    "20699841419": [
+      {
+        "price": 49.89,
+        "at": "2026-12-14T12:57:34.838Z"
+      }
     ]
   },
-  "nextPostAfter": "2026-12-14T12:44:33.446Z",
+  "nextPostAfter": "2026-12-14T12:58:34.838Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-14T12:43:33.446Z"
+    "checkedAt": "2026-12-14T12:57:34.838Z"
   }
 }
