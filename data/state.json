@@ -676,6 +676,29 @@
       "shopName": "XIXI-STORE3"
     },
     {
+      "id": "shopee:23198950047",
+      "source": "shopee",
+      "itemId": "23198950047",
+      "title": "Mochila Reforçada Impermeável 45cm 25 Litros Notebook Masculina Feminina Escola Trabalho Faculdade",
+      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-824h7-mpl0gkmwesjyea",
+      "price": 37.69,
+      "originalPrice": 37.69,
+      "discountPct": 49,
+      "rating": 4.3,
+      "sold": 3479,
+      "commissionRate": 6,
+      "commission": 2.2614,
+      "affiliateUrl": "https://s.shopee.com.br/3g61UcBh8h",
+      "keyword": "mochila",
+      "category": "mochila",
+      "score": 75,
+      "firstSeenAt": "2026-12-14T18:18:36.511Z",
+      "lastPrice": 37.69,
+      "lastCheckedAt": "2026-12-14T18:18:36.511Z",
+      "sourceDetail": "api",
+      "shopName": "KCR__SHOP"
+    },
+    {
       "id": "shopee:21197690424",
       "source": "shopee",
       "itemId": "21197690424",
@@ -697,6 +720,29 @@
       "lastCheckedAt": "2026-12-14T17:18:30.826Z",
       "sourceDetail": "api",
       "shopName": "AB Midia"
+    },
+    {
+      "id": "shopee:58257687130",
+      "source": "shopee",
+      "itemId": "58257687130",
+      "title": "Zíper de Conserto Universal e Reparo Instantâneo Sem Costura Prático Para Bolsa Mochila Malas",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820m5-mnndy9qsm1aafa",
+      "price": 11.69,
+      "originalPrice": 27.9,
+      "discountPct": 38,
+      "rating": 4.3,
+      "sold": 8990,
+      "commissionRate": 11.5,
+      "commission": 1.34435,
+      "affiliateUrl": "https://s.shopee.com.br/3qPRgvB3ni",
+      "keyword": "mochila",
+      "category": "mochila",
+      "score": 71,
+      "firstSeenAt": "2026-12-14T18:18:36.510Z",
+      "lastPrice": 11.69,
+      "lastCheckedAt": "2026-12-14T18:18:36.510Z",
+      "sourceDetail": "api",
+      "shopName": "Cantraiz Shop"
     },
     {
       "id": "shopee:58201874378",
@@ -751,7 +797,7 @@
     "date": "2026-12-14",
     "count": 6
   },
-  "lastRunAt": "2026-12-14T18:09:58.439Z",
+  "lastRunAt": "2026-12-14T18:18:24.022Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -1063,7 +1109,7 @@
   "nextPostAfter": "2026-12-14T18:41:58.439Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-14T18:09:58.439Z"
+    "checkedAt": "2026-12-14T18:18:24.022Z"
   },
   "channelMembersHistory": [
     {
