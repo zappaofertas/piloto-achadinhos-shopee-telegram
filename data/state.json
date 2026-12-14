@@ -700,6 +700,18 @@
       "discountPct": 69,
       "rating": 4.9,
       "sold": 2148
+    },
+    "58267406014": {
+      "postedAt": "2026-12-14T22:18:08.165Z",
+      "price": 39.98,
+      "title": "Saco para Seladora a Vácuo com Ranhuras para Armazenamento de Alimentos",
+      "category": "seladora a vácuo",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820mf-msmi5fb0kqo6d0",
+      "affiliateUrl": "https://s.shopee.com.br/80F0v21Yey",
+      "originalPrice": 125,
+      "discountPct": 84,
+      "rating": 4.9,
+      "sold": 3106
     }
   },
   "queue": [
@@ -771,6 +783,29 @@
       "lastCheckedAt": "2026-12-14T17:55:07.155Z",
       "sourceDetail": "api",
       "shopName": "XIXI-STORE3"
+    },
+    {
+      "id": "shopee:23416656133",
+      "source": "shopee",
+      "itemId": "23416656133",
+      "title": "Seladora a Vácuo Elétrica Embaladora Portátil Alimentos Domésticos",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134201-23010-eihhm2rigylvfc",
+      "price": 32.99,
+      "originalPrice": 36.99,
+      "discountPct": 63,
+      "rating": 4.7,
+      "sold": 817,
+      "commissionRate": 3,
+      "commission": 0.9897,
+      "affiliateUrl": "https://s.shopee.com.br/7KzK7o460u",
+      "keyword": "seladora a vácuo",
+      "category": "seladora a vácuo",
+      "score": 78,
+      "firstSeenAt": "2026-12-14T22:18:11.984Z",
+      "lastPrice": 32.99,
+      "lastCheckedAt": "2026-12-14T22:18:11.984Z",
+      "sourceDetail": "api",
+      "shopName": "KARINA_Life Store"
     },
     {
       "id": "shopee:21197690424",
@@ -892,9 +927,9 @@
   "paused": false,
   "postsToday": {
     "date": "2026-12-14",
-    "count": 15
+    "count": 16
   },
-  "lastRunAt": "2026-12-14T22:15:57.767Z",
+  "lastRunAt": "2026-12-14T22:18:08.165Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -1261,12 +1296,18 @@
         "price": 30.99,
         "at": "2026-12-14T22:15:57.767Z"
       }
+    ],
+    "58267406014": [
+      {
+        "price": 39.98,
+        "at": "2026-12-14T22:18:08.165Z"
+      }
     ]
   },
-  "nextPostAfter": "2026-12-14T22:16:57.767Z",
+  "nextPostAfter": "2026-12-14T22:19:08.165Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-14T22:15:57.767Z"
+    "checkedAt": "2026-12-14T22:18:08.165Z"
   },
   "channelMembersHistory": [
     {
