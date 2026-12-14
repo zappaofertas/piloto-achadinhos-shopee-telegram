@@ -652,32 +652,21 @@
       "discountPct": 48,
       "rating": 4.9,
       "sold": 60162
-    }
-  },
-  "queue": [
-    {
-      "id": "shopee:23694425028",
-      "source": "shopee",
-      "itemId": "23694425028",
-      "title": "Prateleira Sapateira 9 Andares De Metal E Plastico Organizador Multiuso Prata Para Sapatos Calçados a",
-      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-7rdvo-mcb1mf1khcohec",
+    },
+    "23694425028": {
+      "postedAt": "2026-12-14T21:25:00.624Z",
       "price": 39.99,
+      "title": "Prateleira Sapateira 9 Andares De Metal E Plastico Organizador Multiuso Prata Para Sapatos Calçados a",
+      "category": "livros",
+      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-7rdvo-mcb1mf1khcohec",
+      "affiliateUrl": "https://s.shopee.com.br/7fcARjwi7P",
       "originalPrice": 65.98,
       "discountPct": 60,
       "rating": 4.9,
-      "sold": 9710,
-      "commissionRate": 4,
-      "commission": 1.5996,
-      "affiliateUrl": "https://s.shopee.com.br/7fcARjwi7P",
-      "keyword": "livros",
-      "category": "livros",
-      "score": 92,
-      "firstSeenAt": "2026-12-14T21:10:03.849Z",
-      "lastPrice": 39.99,
-      "lastCheckedAt": "2026-12-14T21:10:03.849Z",
-      "sourceDetail": "api",
-      "shopName": "Bom DMS Brasil"
-    },
+      "sold": 9710
+    }
+  },
+  "queue": [
     {
       "id": "shopee:58258562285",
       "source": "shopee",
@@ -959,9 +948,9 @@
   "paused": false,
   "postsToday": {
     "date": "2026-12-14",
-    "count": 11
+    "count": 12
   },
-  "lastRunAt": "2026-12-14T21:09:59.333Z",
+  "lastRunAt": "2026-12-14T21:25:00.624Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -1304,12 +1293,18 @@
         "price": 16.49,
         "at": "2026-12-14T20:54:59.524Z"
       }
+    ],
+    "23694425028": [
+      {
+        "price": 39.99,
+        "at": "2026-12-14T21:25:00.624Z"
+      }
     ]
   },
-  "nextPostAfter": "2026-12-14T21:13:59.524Z",
+  "nextPostAfter": "2026-12-14T21:40:00.624Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-14T21:09:59.333Z"
+    "checkedAt": "2026-12-14T21:25:00.624Z"
   },
   "channelMembersHistory": [
     {
