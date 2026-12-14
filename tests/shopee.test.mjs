@@ -295,3 +295,19 @@ test('getOffer: se a busca por itemId falha, usa a busca por keyword como fallba
     globalThis.fetch = original;
   }
 });
+
+test('mapNode: shopName real entra; cupom só se a API devolver campo real (hoje não expõe)', () => {
+  const client = new ShopeeClient(CFG_COM_CREDS);
+  const semCupom = client.mapNode(
+    { itemId: '9', productName: 'Produto', priceMin: 10, priceMax: 20, priceDiscountRate: 50, shopName: 'Loja Real' },
+    'k', 'k',
+  );
+  assert.equal(semCupom.shopName, 'Loja Real');
+  assert.equal(semCupom.couponCode, undefined, 'sem campo de cupom na API, nada inventado');
+  const comCupom = client.mapNode(
+    { itemId: '9', productName: 'Produto', priceMin: 10, couponCode: 'ABC10', couponLabel: '10% OFF' },
+    'k', 'k',
+  );
+  assert.equal(comCupom.couponCode, 'ABC10');
+  assert.equal(comCupom.couponLabel, '10% OFF');
+});

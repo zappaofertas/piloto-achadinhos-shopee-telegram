@@ -44,6 +44,17 @@ export function loadState(statePath: string = DEFAULT_STATE_PATH): PilotState {
       typeof parsed.channelMembers.checkedAt === 'string'
         ? { channelMembers: parsed.channelMembers }
         : {}),
+      ...(Array.isArray(parsed.channelMembersHistory)
+        ? {
+            channelMembersHistory: parsed.channelMembersHistory.filter(
+              (h) =>
+                h &&
+                typeof h.count === 'number' &&
+                typeof h.checkedAt === 'string' &&
+                typeof h.delta === 'number',
+            ),
+          }
+        : {}),
     };
   } catch {
     return emptyState();
@@ -115,6 +126,29 @@ export function markPosted(state: PilotState, offer: Offer, at = new Date().toIS
   resetDailyCounterIfNeeded(state, new Date(at));
   state.postsToday.count += 1;
   state.queue = state.queue.filter((q) => q.itemId !== offer.itemId);
+}
+
+/**
+ * Registra a contagem de inscritos do canal (medição por ENTRADA real,
+ * 2026-12-14): guarda antes/depois e o delta. O histórico só ganha uma
+ * entrada quando a contagem MUDA (ou na primeira leitura) — leitura
+ * repetida com o mesmo número não infla o histórico, só atualiza o
+ * checkedAt. Cap de 500 mudanças. Devolve { before, after, delta }.
+ */
+export function recordChannelMembers(
+  state: PilotState,
+  count: number,
+  at = new Date().toISOString(),
+): { before: number | null; after: number; delta: number } {
+  const before = state.channelMembers?.count ?? null;
+  const delta = before === null ? 0 : count - before;
+  state.channelMembers = { count, checkedAt: at };
+  if (before === null || delta !== 0) {
+    const history = state.channelMembersHistory ?? [];
+    history.push({ count, checkedAt: at, delta });
+    state.channelMembersHistory = history.slice(-500);
+  }
+  return { before, after: count, delta };
 }
 
 /** Último preço conhecido de um item (do histórico ou do registro de post). */

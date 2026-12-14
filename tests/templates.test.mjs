@@ -115,3 +115,18 @@ test('hashtags não estouram o limite: legenda gigante continua <= 1024', () => 
   assert.ok(msg.caption.length <= TELEGRAM_CAPTION_LIMIT, `legenda com ${msg.caption.length} caracteres`);
   assert.ok(msg.caption.includes('#utilidadesparacasa'), 'hashtag sobrevive ao encurtamento');
 });
+
+test('prova honesta: desconto rotulado como taxa oficial e loja real quando a API devolve', () => {
+  const msg = formatOfferMessage(makeOffer({ discountPct: 57, shopName: 'Loja <Teste> & Cia' }));
+  assert.ok(msg.caption.includes('💸 Desconto de 57% (taxa oficial da Shopee)'));
+  assert.ok(msg.caption.includes('🏪 Loja: Loja &lt;Teste&gt; &amp; Cia'), 'loja escapada');
+  const semLoja = formatOfferMessage(makeOffer());
+  assert.ok(!semLoja.caption.includes('🏪'), 'sem shopName, sem linha de loja inventada');
+});
+
+test('cupom: só aparece com código real; sem código, nenhuma menção', () => {
+  const sem = formatOfferMessage(makeOffer());
+  assert.ok(!sem.caption.includes('Cupom'), 'API não expõe cupom: post não inventa');
+  const com = formatOfferMessage(makeOffer({ couponCode: 'ZAPPA10', couponLabel: '10% OFF acima de R$ 50' }));
+  assert.ok(com.caption.includes('🎟️ Cupom: <code>ZAPPA10</code> — 10% OFF acima de R$ 50'));
+});

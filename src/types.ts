@@ -40,6 +40,16 @@ export interface Offer {
   postedAt?: string; // ISO
   /** Origem detalhada: 'api' (Open API) ou 'manual' (link colado). */
   sourceDetail?: 'api' | 'manual';
+  /** Nome da loja, quando a API devolve (shopName). Prova real, nunca inventado. */
+  shopName?: string;
+  /**
+   * Código de cupom SOMENTE se a API um dia devolver campo real de
+   * voucher/coupon. Hoje a Shopee Affiliate Open API NÃO expõe cupom
+   * (ver docs/cupons-shopee.md) — campo ausente = post sem menção a cupom.
+   */
+  couponCode?: string;
+  /** Rótulo do cupom vindo da API (ex.: valor/condição), se existir. */
+  couponLabel?: string;
 }
 
 /** Oferta parcial do modo manual: preço/desconto ainda não validados. */
@@ -100,6 +110,13 @@ export interface PilotState {
    * Opcional: estados antigos sem o campo continuam carregando.
    */
   channelMembers?: { count: number; checkedAt: string };
+  /**
+   * Histórico de inscritos para medição por ENTRADA real (2026-12-14,
+   * modelo dos grandes): uma entrada por MUDANÇA de contagem, com o
+   * delta em relação à leitura anterior. Permite julgar campanha por
+   * entrada no canal, não por clique/conversa. Cap de 500 registros.
+   */
+  channelMembersHistory?: { count: number; checkedAt: string; delta: number }[];
 }
 
 /**

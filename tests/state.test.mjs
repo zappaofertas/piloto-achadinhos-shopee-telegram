@@ -91,3 +91,19 @@ test('todayInSaoPaulo usa o fuso de Brasília, não o UTC do servidor', async ()
   assert.equal(todayInSaoPaulo(new Date(Date.UTC(2026, 11, 10, 1, 0))), '2026-12-09');
   assert.equal(todayInSaoPaulo(new Date(Date.UTC(2026, 11, 10, 12, 0))), '2026-12-10');
 });
+
+test('recordChannelMembers: antes/depois/delta e histórico só em mudança', async () => {
+  const { recordChannelMembers } = await import('../dist/state.js');
+  const state = emptyState();
+  assert.deepEqual(recordChannelMembers(state, 2, '2026-12-14T12:00:00.000Z'), { before: null, after: 2, delta: 0 });
+  assert.deepEqual(recordChannelMembers(state, 2, '2026-12-14T12:15:00.000Z'), { before: 2, after: 2, delta: 0 });
+  assert.equal(state.channelMembersHistory.length, 1, 'leitura repetida não infla histórico');
+  assert.deepEqual(recordChannelMembers(state, 5, '2026-12-14T13:00:00.000Z'), { before: 2, after: 5, delta: 3 });
+  assert.equal(state.channelMembersHistory.length, 2);
+  assert.equal(state.channelMembers.count, 5);
+  // Persistência: histórico sobrevive ao save/load.
+  const dir = makeTempDir();
+  const path = join(dir, 'state.json');
+  saveState(state, path);
+  assert.equal(loadState(path).channelMembersHistory.length, 2);
+});

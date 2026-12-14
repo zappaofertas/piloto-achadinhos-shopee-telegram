@@ -145,7 +145,21 @@ export function formatOfferMessage(
   // o post mostra só o preço e o % oficial da Shopee — nada inventado.
     lines.push(`<b>${formatBRL(offer.price)}</b>`);
     if (discount > 0) {
-      lines.push(`💸 Desconto de ${discount}%`);
+      // Prova honesta: o % é a taxa oficial devolvida pela Shopee
+      // (priceDiscountRate), não cálculo nosso sobre faixa de variantes.
+      lines.push(`💸 Desconto de ${discount}% (taxa oficial da Shopee)`);
+    }
+    // Cupom SÓ com código real vindo da API (hoje ela não expõe cupom —
+    // docs/cupons-shopee.md). Sem código, nenhuma menção a cupom.
+    if (offer.couponCode && offer.couponCode.trim() !== '') {
+      const label = offer.couponLabel?.trim()
+        ? ` — ${escapeHtml(truncate(offer.couponLabel, 60))}`
+        : '';
+      lines.push(`🎟️ Cupom: <code>${escapeHtml(offer.couponCode.trim())}</code>${label}`);
+    }
+    // Loja real da API (shopName): prova de origem, nunca inventada.
+    if (offer.shopName && offer.shopName.trim() !== '') {
+      lines.push(`🏪 Loja: ${escapeHtml(truncate(offer.shopName, 60))}`);
     }
     // Prova social só quando é forte (decisão de Fábio, 2026-12-11):
     // nota >= 4,9 E pelo menos mil vendidos. Abaixo disso a linha some —

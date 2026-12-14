@@ -278,6 +278,19 @@ export class ShopeeClient {
         : Math.round(((price * commissionRate) / 100) * 100) / 100;
     const now = new Date().toISOString();
     const affiliateUrl = str(node.offerLink ?? node.productLink ?? node.affiliateUrl ?? node.url);
+    // CUPOM (2026-12-14): a Shopee Affiliate Open API NÃO expõe cupom/
+    // voucher — as queries são productOfferV2, shopOfferV2, shopeeOfferV2
+    // (campanhas oficiais de categoria, sem código de cupom), relatórios
+    // e feeds. Ver docs/cupons-shopee.md. O mapeamento abaixo é só
+    // defensivo: se um dia a API devolver campo real de cupom, ele é
+    // aproveitado; sem campo, NADA de cupom é inventado nem postado.
+    const couponCode = str(
+      node.couponCode ?? node.voucherCode ?? node.coupon_code ?? node.voucher_code,
+    ).trim();
+    const couponLabel = str(
+      node.couponLabel ?? node.voucherLabel ?? node.coupon_label ?? node.voucher_label,
+    ).trim();
+    const shopName = str(node.shopName).trim();
 
     return {
       id: `shopee:${itemId}`,
@@ -300,6 +313,9 @@ export class ShopeeClient {
       lastPrice: price,
       lastCheckedAt: now,
       sourceDetail: 'api',
+      ...(shopName !== '' ? { shopName } : {}),
+      ...(couponCode !== '' ? { couponCode } : {}),
+      ...(couponCode !== '' && couponLabel !== '' ? { couponLabel } : {}),
     };
   }
 

@@ -27,7 +27,7 @@ import { categoryOf, countByCategory, dequeueDiverse, enqueue, MAX_PER_CATEGORY,
 import { canPostNow, isRepostEligible, nextPostTime, recordFailure, isWithinWindow } from './scheduler.js';
 import { scoreOffer } from './scoring.js';
 import { isTransientShopeeError, ShopeeClient } from './shopee.js';
-import { loadState, markPosted, recordPrice, resetDailyCounterIfNeeded, saveState, todayInSaoPaulo, DEFAULT_STATE_PATH } from './state.js';
+import { loadState, markPosted, recordChannelMembers, recordPrice, resetDailyCounterIfNeeded, saveState, todayInSaoPaulo, DEFAULT_STATE_PATH } from './state.js';
 import { createOfferSender, getChatMemberCount, sendText } from './telegram.js';
 import type { Offer, OfferSender, PilotState, RunCycleOptions, RunCycleResult } from './types.js';
 
@@ -114,8 +114,16 @@ async function refreshChannelMembers(
   if (dryRun || cfg.telegramBotToken === '' || cfg.telegramChatId === '') return;
   try {
     const count = await getChatMemberCount(cfg.telegramBotToken, cfg.telegramChatId);
-    state.channelMembers = { count, checkedAt: now.toISOString() };
-    log(`[piloto] Inscritos do canal: ${count}.`);
+    // Medição por entrada real: loga antes → depois e o delta, e grava
+    // a mudança no histórico do estado (channelMembersHistory).
+    const { before, after, delta } = recordChannelMembers(state, count, now.toISOString());
+    if (before === null) {
+      log(`[piloto] Inscritos do canal: ${after} (primeira leitura registrada).`);
+    } else if (delta !== 0) {
+      log(`[piloto] Inscritos do canal: ${before} -> ${after} (${delta > 0 ? '+' : ''}${delta} entrada(s)/saída(s) desde a última leitura).`);
+    } else {
+      log(`[piloto] Inscritos do canal: ${after} (sem mudança).`);
+    }
   } catch (err) {
     log(`[piloto] Não consegui ler inscritos do canal: ${err instanceof Error ? err.message : String(err)}`);
   }
