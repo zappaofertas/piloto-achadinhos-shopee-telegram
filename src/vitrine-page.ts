@@ -108,6 +108,7 @@ ${btn}
   .brand { font-size: 14px; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; text-align: center; }
   h1 { font-size: 36px; line-height: 1.08; font-weight: 900; margin: 18px 0 10px; text-align: center; }
   .sub { font-size: 16.5px; line-height: 1.45; font-weight: 600; text-align: center; margin-bottom: 18px; }
+  .cta-whatsapp { display: block; max-width: 460px; margin: 0 auto 10px; text-align: center; background: #25D366; color: #111; font-weight: 900; font-size: 20px; text-decoration: none; padding: 18px 20px; border-radius: 999px; border: 3px solid #111; box-shadow: 0 4px 0 #111; }
   .cta-telegram { display: block; max-width: 460px; margin: 0 auto 10px; text-align: center; background: #229ED9; color: #fff; font-weight: 900; font-size: 19px; text-decoration: none; padding: 17px 20px; border-radius: 999px; border: 3px solid #111; box-shadow: 0 4px 0 #111; }
   .cta-note { text-align: center; font-size: 13.5px; font-weight: 700; margin-bottom: 12px; }
   .cta-instagram { display: flex; align-items: center; justify-content: center; gap: 9px; max-width: 460px; margin: 0 auto 18px; text-align: center; background: linear-gradient(45deg, #833AB4, #FD1D1D, #FCB045); color: #fff; font-weight: 800; font-size: 16px; text-decoration: none; padding: 13px 20px; border-radius: 999px; border: 2px solid #111; box-shadow: 0 3px 0 #111; }
@@ -152,6 +153,7 @@ window.__vitrineGeneratedAt = ${JSON.stringify(generatedAt)};
   <div class="brand">Zappa — Ofertas Shopee</div>
   <h1>Ofertas da Shopee conferidas todo dia</h1>
   <p class="sub">Preço conferido antes de postar. Desconto de verdade, sem desconto inventado — o preço pode mudar na loja.</p>
+  <a class="cta-whatsapp" href="https://chat.whatsapp.com/I5bFUbSpmHbHf4riXdj11W">💬 Entrar no grupo de ofertas</a>
   <a class="cta-telegram" href="https://t.me/zappaoficial">⚡ Entrar no Telegram grátis</a>
   <p class="cta-note">Ofertas novas direto no seu celular, sem spam.</p>
   <a class="cta-instagram" href="https://www.instagram.com/zappa.ofertas/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor"/></svg> Seguir no Instagram</a>
