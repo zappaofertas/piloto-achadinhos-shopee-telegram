@@ -668,6 +668,29 @@
   },
   "queue": [
     {
+      "id": "shopee:22017733321",
+      "source": "shopee",
+      "itemId": "22017733321",
+      "title": "Pistola De Cola Quente Pequena Bivolt + 10 Bastões De Cola Quente Fino",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820ln-mrbvaxurr1mv50",
+      "price": 19.99,
+      "originalPrice": 19.99,
+      "discountPct": 56,
+      "rating": 4.9,
+      "sold": 11397,
+      "commissionRate": 11,
+      "commission": 2.1989,
+      "affiliateUrl": "https://s.shopee.com.br/4B2IJN6rbQ",
+      "keyword": "papelaria",
+      "category": "papelaria",
+      "score": 94,
+      "firstSeenAt": "2026-12-14T21:40:06.424Z",
+      "lastPrice": 19.99,
+      "lastCheckedAt": "2026-12-14T21:40:06.424Z",
+      "sourceDetail": "api",
+      "shopName": "KEPEL SUPRIMENTOS"
+    },
+    {
       "id": "shopee:58258562285",
       "source": "shopee",
       "itemId": "58258562285",
@@ -689,6 +712,29 @@
       "lastCheckedAt": "2026-12-14T17:40:11.821Z",
       "sourceDetail": "api",
       "shopName": "BORASHOP1"
+    },
+    {
+      "id": "shopee:23093960843",
+      "source": "shopee",
+      "itemId": "23093960843",
+      "title": "Pasta Sanfonada Para Documento Com 12 Divisórias E Pasta Prancheta Tamanho A4 Escritório Escolar",
+      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-7rfg0-m9elqqn7nixzee",
+      "price": 11.45,
+      "originalPrice": 15.79,
+      "discountPct": 58,
+      "rating": 4.9,
+      "sold": 19207,
+      "commissionRate": 3,
+      "commission": 0.3435,
+      "affiliateUrl": "https://s.shopee.com.br/5AupVD33Za",
+      "keyword": "papelaria",
+      "category": "papelaria",
+      "score": 85,
+      "firstSeenAt": "2026-12-14T21:40:06.424Z",
+      "lastPrice": 11.45,
+      "lastCheckedAt": "2026-12-14T21:40:06.424Z",
+      "sourceDetail": "api",
+      "shopName": "TOP&CASA"
     },
     {
       "id": "shopee:21797631048",
@@ -950,7 +996,7 @@
     "date": "2026-12-14",
     "count": 12
   },
-  "lastRunAt": "2026-12-14T21:25:00.624Z",
+  "lastRunAt": "2026-12-14T21:39:58.414Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -1304,7 +1350,7 @@
   "nextPostAfter": "2026-12-14T21:40:00.624Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-14T21:25:00.624Z"
+    "checkedAt": "2026-12-14T21:39:58.414Z"
   },
   "channelMembersHistory": [
     {
