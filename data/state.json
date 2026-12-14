@@ -712,32 +712,21 @@
       "discountPct": 84,
       "rating": 4.9,
       "sold": 3106
-    }
-  },
-  "queue": [
-    {
-      "id": "shopee:22695171666",
-      "source": "shopee",
-      "itemId": "22695171666",
-      "title": "Lixeira Inteligente Automática 16L Recarregável USB com Sensor, Abertura Automática para Cozinha, Banheiro e Escritório",
-      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820ly-mv9zjydp9yip21",
+    },
+    "22695171666": {
+      "postedAt": "2026-12-14T22:39:59.418Z",
       "price": 68.4,
+      "title": "Lixeira Inteligente Automática 16L Recarregável USB com Sensor, Abertura Automática para Cozinha, Banheiro e Escritório",
+      "category": "automático usb",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820ly-mv9zjydp9yip21",
+      "affiliateUrl": "https://s.shopee.com.br/6L6mvQQ6Yo",
       "originalPrice": 78.4,
       "discountPct": 59,
       "rating": 4.9,
-      "sold": 3309,
-      "commissionRate": 3,
-      "commission": 2.052,
-      "affiliateUrl": "https://s.shopee.com.br/6L6mvQQ6Yo",
-      "keyword": "automático usb",
-      "category": "automático usb",
-      "score": 91,
-      "firstSeenAt": "2026-12-14T22:10:16.259Z",
-      "lastPrice": 68.4,
-      "lastCheckedAt": "2026-12-14T22:10:16.259Z",
-      "sourceDetail": "api",
-      "shopName": "Loja Oficial N&M 1"
-    },
+      "sold": 3309
+    }
+  },
+  "queue": [
     {
       "id": "shopee:14689060688",
       "source": "shopee",
@@ -806,6 +795,29 @@
       "lastCheckedAt": "2026-12-14T22:18:11.984Z",
       "sourceDetail": "api",
       "shopName": "KARINA_Life Store"
+    },
+    {
+      "id": "shopee:58220921041",
+      "source": "shopee",
+      "itemId": "58220921041",
+      "title": "Pistola Massageadora Muscular Elétrica Portátil 6 Velocidades 4 Ponteiras Recarregável USB",
+      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-82588-mujbq3ujsc9113",
+      "price": 31.99,
+      "originalPrice": 37.98,
+      "discountPct": 36,
+      "rating": 4.8,
+      "sold": 1899,
+      "commissionRate": 8,
+      "commission": 2.5592,
+      "affiliateUrl": "https://s.shopee.com.br/1CjOBvZtv",
+      "keyword": "massageador elétrico",
+      "category": "massageador elétrico",
+      "score": 77,
+      "firstSeenAt": "2026-12-14T22:40:04.666Z",
+      "lastPrice": 31.99,
+      "lastCheckedAt": "2026-12-14T22:40:04.666Z",
+      "sourceDetail": "api",
+      "shopName": "ELUXISCN  SHOP"
     },
     {
       "id": "shopee:21197690424",
@@ -927,9 +939,9 @@
   "paused": false,
   "postsToday": {
     "date": "2026-12-14",
-    "count": 16
+    "count": 17
   },
-  "lastRunAt": "2026-12-14T22:18:08.165Z",
+  "lastRunAt": "2026-12-14T22:39:59.418Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -1302,12 +1314,18 @@
         "price": 39.98,
         "at": "2026-12-14T22:18:08.165Z"
       }
+    ],
+    "22695171666": [
+      {
+        "price": 68.4,
+        "at": "2026-12-14T22:39:59.418Z"
+      }
     ]
   },
-  "nextPostAfter": "2026-12-14T22:19:08.165Z",
+  "nextPostAfter": "2026-12-14T22:56:59.418Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-14T22:18:08.165Z"
+    "checkedAt": "2026-12-14T22:39:59.418Z"
   },
   "channelMembersHistory": [
     {
