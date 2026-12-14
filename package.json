@@ -19,7 +19,8 @@
     "test": "npm run build && node --test tests/*.test.mjs",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "whatsapp-page": "node dist/whatsapp-page.js",
-    "vitrine-page": "node dist/vitrine-page.js"
+    "vitrine-page": "node dist/vitrine-page.js",
+    "ponte-page": "node dist/ponte-page.js"
   },
   "type": "module",
   "version": "0.1.0"
