@@ -532,6 +532,18 @@
       "discountPct": 38,
       "rating": 4.7,
       "sold": 136
+    },
+    "58201698463": {
+      "postedAt": "2026-12-14T17:13:41.936Z",
+      "price": 29.99,
+      "title": "WATERSY Garrafa térmica em aço inoxidável 304 500ml Academia Garrafa térmica Copo de água Aço Inox Garrafa Portátil",
+      "category": "garrafa térmica",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820md-mvfqe22ocnwjbe",
+      "affiliateUrl": "https://s.shopee.com.br/80F0a8npqZ",
+      "originalPrice": 59.99,
+      "discountPct": 60,
+      "rating": 5,
+      "sold": 454
     }
   },
   "queue": [
@@ -563,9 +575,9 @@
   "paused": false,
   "postsToday": {
     "date": "2026-12-14",
-    "count": 2
+    "count": 3
   },
-  "lastRunAt": "2026-12-14T17:10:05.856Z",
+  "lastRunAt": "2026-12-14T17:13:41.936Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -848,12 +860,18 @@
         "price": 49.89,
         "at": "2026-12-14T12:57:34.838Z"
       }
+    ],
+    "58201698463": [
+      {
+        "price": 29.99,
+        "at": "2026-12-14T17:13:41.936Z"
+      }
     ]
   },
-  "nextPostAfter": "2026-12-14T12:58:34.838Z",
+  "nextPostAfter": "2026-12-14T17:14:41.936Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-14T17:10:05.856Z"
+    "checkedAt": "2026-12-14T17:13:41.936Z"
   },
   "channelMembersHistory": [
     {
