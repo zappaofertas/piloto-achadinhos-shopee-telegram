@@ -517,7 +517,7 @@
     "date": "2026-12-14",
     "count": 0
   },
-  "lastRunAt": "2026-12-14T05:39:57.445Z",
+  "lastRunAt": "2026-12-14T06:09:59.999Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -793,6 +793,6 @@
   "nextPostAfter": "2026-12-13T15:23:58.773Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-14T05:39:57.445Z"
+    "checkedAt": "2026-12-14T06:09:59.999Z"
   }
 }
