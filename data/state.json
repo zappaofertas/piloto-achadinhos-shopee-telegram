@@ -580,32 +580,21 @@
       "discountPct": 53,
       "rating": 4.9,
       "sold": 19012
-    }
-  },
-  "queue": [
-    {
-      "id": "shopee:58219972030",
-      "source": "shopee",
-      "itemId": "58219972030",
-      "title": "Kit 2 Óleos Extraordinário Elseve 100ml Nutrição Profunda e Anti-Frizz",
-      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820ly-mw64h30g6cchb9",
+    },
+    "58219972030": {
+      "postedAt": "2026-12-14T18:55:00.700Z",
       "price": 69.9,
+      "title": "Kit 2 Óleos Extraordinário Elseve 100ml Nutrição Profunda e Anti-Frizz",
+      "category": "cabelo",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820ly-mw64h30g6cchb9",
+      "affiliateUrl": "https://s.shopee.com.br/qlq37TDcZ",
       "originalPrice": 69.9,
       "discountPct": 39,
       "rating": 5,
-      "sold": 43028,
-      "commissionRate": 17,
-      "commission": 11.883,
-      "affiliateUrl": "https://s.shopee.com.br/qlq37TDcZ",
-      "keyword": "cabelo",
-      "category": "cabelo",
-      "score": 93,
-      "firstSeenAt": "2026-12-14T17:18:27.081Z",
-      "lastPrice": 69.9,
-      "lastCheckedAt": "2026-12-14T17:18:27.081Z",
-      "sourceDetail": "api",
-      "shopName": "L'Oréal Paris - Loja Oficial"
-    },
+      "sold": 43028
+    }
+  },
+  "queue": [
     {
       "id": "shopee:23794353497",
       "source": "shopee",
@@ -795,9 +784,9 @@
   "paused": false,
   "postsToday": {
     "date": "2026-12-14",
-    "count": 6
+    "count": 7
   },
-  "lastRunAt": "2026-12-14T18:40:00.171Z",
+  "lastRunAt": "2026-12-14T18:55:00.700Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -1104,12 +1093,18 @@
         "price": 11.29,
         "at": "2026-12-14T18:09:58.439Z"
       }
+    ],
+    "58219972030": [
+      {
+        "price": 69.9,
+        "at": "2026-12-14T18:55:00.700Z"
+      }
     ]
   },
-  "nextPostAfter": "2026-12-14T18:41:58.439Z",
+  "nextPostAfter": "2026-12-14T19:24:00.700Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-14T18:40:00.171Z"
+    "checkedAt": "2026-12-14T18:55:00.700Z"
   },
   "channelMembersHistory": [
     {
