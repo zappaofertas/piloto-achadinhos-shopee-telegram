@@ -25,7 +25,7 @@ import { dedupReason, pruneDuplicateQueue } from './dedup.js';
 import { loadManualOffers } from './manual.js';
 import { categoryOf, countByCategory, dequeueDiverse, enqueue, MAX_PER_CATEGORY, MAX_PER_CATEGORY_PER_DAY } from './queue.js';
 import { canPostNow, isRepostEligible, nextPostTime, recordFailure, isWithinWindow } from './scheduler.js';
-import { scoreOffer } from './scoring.js';
+import { isCommodityTitle, scoreOffer, wowTermHits } from './scoring.js';
 import { isTransientShopeeError, ShopeeClient } from './shopee.js';
 import { loadState, markPosted, recordChannelMembers, recordPrice, resetDailyCounterIfNeeded, saveState, todayInSaoPaulo, DEFAULT_STATE_PATH } from './state.js';
 import { createOfferSender, getChatMemberCount, sendText } from './telegram.js';
@@ -112,6 +112,15 @@ export function filterReason(offer: Offer, cfg: PilotConfig): string | null {
   if (offer.rating < cfg.minRating) return `avaliação ${offer.rating} abaixo de ${cfg.minRating}`;
   if (offer.sold < cfg.minSold) return `vendas ${offer.sold} abaixo de ${cfg.minSold}`;
   if (!offer.affiliateUrl) return 'sem URL de afiliado';
+  // Anti-lojinha (2026-12-14, Fábio): commodity de reposição genérica
+  // (saco de lixo, tira-manchas, faixa de cabelo, pasta, tampa...) não
+  // é achadinho diferenciado, por mais que venda — fora sempre.
+  if (offer.sourceDetail !== 'manual' && isCommodityTitle(offer.title)) return 'commodity de lojinha (não é achadinho diferenciado)';
+  // Ticket baixo só entra se for gadget diferenciado (termo uau no
+  // título: mixer elétrico, magnético, LED...). Barato genérico, fora.
+  if (offer.sourceDetail !== 'manual' && offer.price < 25 && wowTermHits(offer.title) === 0) {
+    return `ticket R$ ${offer.price.toFixed(2)} sem diferencial (abaixo de R$ 25 exige gadget/uau)`;
+  }
   return null;
 }
 
@@ -195,6 +204,19 @@ export async function runCycle(opts: RunCycleOptions = {}): Promise<RunCycleResu
       log(`[piloto] Dedup enrijecido removeu ${pruned.removed.length} duplicata(s) da fila: ${pruned.removed.map((o) => `"${o.title.slice(0, 50)}"`).join(', ')}.`);
       state.queue = pruned.queue;
     }
+  }
+  // Fila herdada passa pelo critério ATUAL: item enfileirado sob regra
+  // antiga (commodity/ticket baixo genérico) não posta só porque já
+  // estava na fila quando a regra apertou (2026-12-14).
+  {
+    const before = state.queue.length;
+    state.queue = state.queue.filter((o) => {
+      if (o.sourceDetail === 'manual' || o.price <= 0) return true; // manual sem preço validado fica (nunca posta assim)
+      const reason = filterReason(o, cfg);
+      if (reason) log(`[piloto] Fila limpa pelo critério atual: "${o.title.slice(0, 50)}" (${reason}).`);
+      return !reason;
+    });
+    if (state.queue.length < before) log(`[piloto] ${before - state.queue.length} item(ns) removido(s) da fila pelo critério atual.`);
   }
   const result: RunCycleResult = {
     keyword: '',

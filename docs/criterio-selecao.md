@@ -30,3 +30,21 @@ vídeos da Shopee, nº de divulgadores/afiliados por produto, cupom
 divulgadores" e "em alta em vídeos" não são mensuráveis pela API —
 proxy honesto usado: muitas vendas + comissão alta + ticket de
 impulso + título diferenciado. Se um dia houver fonte oficial, entra.
+
+## Correção anti-lojinha (2026-12-14, noite — Fábio)
+Diagnóstico do dia: 14 postadas, maioria R$10–40 de commodity
+(saco de lixo R$11,29, faixas/laços de cabelo R$10–11,67,
+percarbonato R$16,49, pistola de cola R$19,99). Causas: bônus de
+impulso premiava o ticket mais barato (≤R$30 = máximo), vendas em
+massa + desconto % alto de commodity estouravam o score, keywords
+genéricas (faixa elástica, papelaria, decoração, cozinha...) e piso
+baixo (R$10, nota 4,0, 50 vendas).
+Correção sem baixar piso — pelo contrário:
+- Ticket de achadinho R$25–90 vale o máximo; R$90–200 desejo;
+  abaixo de R$25 só gadget diferenciado (termo uau) e com bônus baixo.
+- Commodity de lojinha bloqueada no filtro + penalidade 25 no score.
+- Pisos: preço mínimo R$15, nota ≥4,6, vendas ≥100.
+- Keywords genéricas fora; entram gadgets diferenciados
+  (mini aspirador, massageador elétrico, luminária LED, seladora
+  a vácuo, escova elétrica de limpeza etc.).
+- Fila herdada é limpa pelo critério atual a cada ciclo.

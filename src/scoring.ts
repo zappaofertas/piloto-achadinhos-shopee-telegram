@@ -45,9 +45,42 @@ export function ratingPoints(rating: number): number {
 export const WOW_TERMS = [
   'mini', 'portátil', 'portatil', 'dobrável', 'dobravel', 'magnético', 'magnetico',
   'led', 'usb', 'recarregável', 'recarregavel', 'automático', 'automatico',
-  'inteligente', 'multifuncional', 'organizador', 'massageador', '3 em 1',
-  'sem fio', 'adesivo', 'giratório', 'giratorio', 'retrátil', 'retratil',
+  'inteligente', 'multifuncional', 'massageador', '3 em 1', 'elétrico', 'eletrico',
+  'sem fio', 'giratório', 'giratorio', 'retrátil', 'retratil', 'bluetooth',
 ] as const;
+
+/**
+ * Termos de commodity de lojinha (2026-12-14, Fábio: "produtos baratos,
+ * porcarias que eu compro aqui na lojinha da esquina, mais barato").
+ * Item de reposição/consumo genérico — saco de lixo, tira-manchas,
+ * faixa/laço de cabelo, pasta, tampa, zíper — vende em massa e tem
+ * desconto % alto, então o score antigo o premiava. Não é achadinho
+ * diferenciado: bloqueado no filtro e penalizado no score.
+ */
+export const COMMODITY_TERMS = [
+  'saco de lixo', 'percarbonato', 'tira manchas', 'tira-manchas',
+  'faixas de cabelo', 'faixa de cabelo', 'laços de cabelo', 'lacos de cabelo',
+  'elástico de cabelo', 'elastico de cabelo', 'xuxinha', 'scrunchie',
+  'pasta sanfonada', 'tampa com canudo', 'zíper de conserto', 'ziper de conserto',
+  'detergente', 'esponja de limpeza', 'papel higiênico', 'papel higienico',
+  'sabonete', 'shampoo', 'condicionador', 'creme dental', 'fio dental',
+  'lenço umedecido', 'lenco umedecido', 'fralda', 'absorvente',
+  'pilha alcalina', 'vassoura', 'rodo ', 'pano de prato', 'flanela',
+  'saco organizador a vácuo', 'saco a vácuo', 'saco a vacuo',
+  'suporte organizador de ovos', 'dispenser para geladeira', 'sapateira',
+  'pistola de cola quente', 'almofada em forma',
+] as const;
+
+export function isCommodityTitle(title: string | undefined): boolean {
+  const t = (title ?? '').toLowerCase();
+  return COMMODITY_TERMS.some((term) => t.includes(term));
+}
+
+/** Quantos termos uau/diferenciado o título tem. */
+export function wowTermHits(title: string | undefined): number {
+  const t = (title ?? '').toLowerCase();
+  return new Set(WOW_TERMS.filter((term) => t.includes(term))).size;
+}
 
 export type ImpulseInput = Pick<Offer, 'discountPct' | 'sold'> &
   Partial<Pick<Offer, 'price' | 'commissionRate' | 'title'>>;
@@ -62,11 +95,16 @@ export type ImpulseInput = Pick<Offer, 'discountPct' | 'sold'> &
  */
 export function impulsePoints(offer: ImpulseInput): number {
   let pts = 0;
+  // Faixa de ticket (2026-12-14): o bônus antigo premiava o MAIS barato
+  // (≤R$30 = máximo) e encheu o canal de item de lojinha. Ticket de
+  // achadinho diferenciado é R$25–90 (impulso com valor percebido);
+  // 90–200 ainda é desejo; abaixo de R$25 só gadget diferenciado passa
+  // no filtro e ganha pouco aqui.
   const price = offer.price ?? 0;
-  if (price > 0 && price <= 30) pts += 4;
-  else if (price <= 60 && price > 0) pts += 3;
-  else if (price <= 100 && price > 0) pts += 2;
-  else if (price <= 150 && price > 0) pts += 1;
+  if (price >= 25 && price <= 90) pts += 4;
+  else if (price > 90 && price <= 200) pts += 3;
+  else if (price > 200 && price <= 400) pts += 1;
+  else if (price >= 15 && price < 25) pts += 1;
   if (offer.discountPct >= 50) pts += 3;
   else if (offer.discountPct >= 40) pts += 2;
   if (offer.sold >= 5000) pts += 3;
@@ -87,6 +125,7 @@ export interface ScoreBreakdown {
   sold: number;
   rating: number;
   impulse: number;
+  commodityPenalty: number;
   total: number;
 }
 
@@ -99,8 +138,11 @@ export function scoreBreakdown(offer: ScoreInput): ScoreBreakdown {
   const sold = soldPoints(offer.sold);
   const rating = ratingPoints(offer.rating);
   const impulse = impulsePoints(offer);
-  const total = Math.round(Math.min(100, discount + commission + sold + rating + impulse));
-  return { discount, commission, sold, rating, impulse, total };
+  // Commodity de lojinha: vendas em massa + desconto % alto não fazem
+  // achadinho. Penalidade forte além do bloqueio no filtro.
+  const commodityPenalty = isCommodityTitle(offer.title) ? 25 : 0;
+  const total = Math.round(Math.max(0, Math.min(100, discount + commission + sold + rating + impulse - commodityPenalty)));
+  return { discount, commission, sold, rating, impulse, commodityPenalty, total };
 }
 
 /** Score 0–100 de uma oferta. Função pura. */
