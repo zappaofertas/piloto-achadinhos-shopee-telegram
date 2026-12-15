@@ -833,6 +833,29 @@
       "shopName": "ZSZ_brasil"
     },
     {
+      "id": "shopee:45963749827",
+      "source": "shopee",
+      "itemId": "45963749827",
+      "title": "ROMANTIC CROWN Copo Térmico Inox Portátil 1200ml/600ml com Tampa e Canudo Garrafa Térmica Inoxidável",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820lh-mtgcw2meqoeac6",
+      "price": 34.99,
+      "originalPrice": 49.99,
+      "discountPct": 50,
+      "rating": 5,
+      "sold": 8722,
+      "commissionRate": 8,
+      "commission": 2.7992,
+      "affiliateUrl": "https://s.shopee.com.br/3VmbGhDbjv",
+      "keyword": "garrafa térmica",
+      "category": "garrafa térmica",
+      "score": 93,
+      "firstSeenAt": "2026-12-15T04:10:10.507Z",
+      "lastPrice": 34.99,
+      "lastCheckedAt": "2026-12-15T04:10:10.507Z",
+      "sourceDetail": "api",
+      "shopName": "Romantic.Crown.07"
+    },
+    {
       "id": "shopee:23698981056",
       "source": "shopee",
       "itemId": "23698981056",
@@ -1276,7 +1299,7 @@
     "date": "2026-12-15",
     "count": 0
   },
-  "lastRunAt": "2026-12-15T03:54:59.928Z",
+  "lastRunAt": "2026-12-15T04:10:06.171Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -1678,7 +1701,7 @@
   "nextPostAfter": "2026-12-15T00:11:59.737Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-15T03:54:59.928Z"
+    "checkedAt": "2026-12-15T04:10:06.171Z"
   },
   "channelMembersHistory": [
     {
