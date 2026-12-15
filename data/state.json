@@ -977,6 +977,18 @@
       "discountPct": 47,
       "rating": 4.9,
       "sold": 3469
+    },
+    "52905774499": {
+      "postedAt": "2026-12-15T18:39:59.359Z",
+      "price": 48.99,
+      "title": "Espremedor Elétrico de Frutas Automático | Laranja, Limão e Outras Frutas | Suco Natural Rápido | Design Premium",
+      "category": "liquidificador",
+      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-8260c-mlw5gdmlji8493",
+      "affiliateUrl": "https://s.shopee.com.br/3g635wsMqo",
+      "originalPrice": 48.99,
+      "discountPct": 84,
+      "rating": 4.7,
+      "sold": 5217
     }
   },
   "queue": [
@@ -1025,29 +1037,6 @@
       "lastCheckedAt": "2026-12-15T18:10:13.752Z",
       "sourceDetail": "api",
       "shopName": "TW1 TECH LTDA"
-    },
-    {
-      "id": "shopee:52905774499",
-      "source": "shopee",
-      "itemId": "52905774499",
-      "title": "Espremedor Elétrico de Frutas Automático | Laranja, Limão e Outras Frutas | Suco Natural Rápido | Design Premium",
-      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-8260c-mlw5gdmlji8493",
-      "price": 48.99,
-      "originalPrice": 48.99,
-      "discountPct": 84,
-      "rating": 4.7,
-      "sold": 5217,
-      "commissionRate": 3,
-      "commission": 1.4697,
-      "affiliateUrl": "https://s.shopee.com.br/3g635wsMqo",
-      "keyword": "liquidificador",
-      "category": "liquidificador",
-      "score": 93,
-      "firstSeenAt": "2026-12-15T18:25:03.835Z",
-      "lastPrice": 48.99,
-      "lastCheckedAt": "2026-12-15T18:25:03.835Z",
-      "sourceDetail": "api",
-      "shopName": "Link&LinkShop_Brasil"
     },
     {
       "id": "shopee:58255159172",
@@ -2089,9 +2078,9 @@
   "paused": false,
   "postsToday": {
     "date": "2026-12-15",
-    "count": 19
+    "count": 20
   },
-  "lastRunAt": "2026-12-15T18:24:59.642Z",
+  "lastRunAt": "2026-12-15T18:39:59.359Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -2600,12 +2589,18 @@
         "price": 74.9,
         "at": "2026-12-15T18:10:06.212Z"
       }
+    ],
+    "52905774499": [
+      {
+        "price": 48.99,
+        "at": "2026-12-15T18:39:59.359Z"
+      }
     ]
   },
-  "nextPostAfter": "2026-12-15T18:30:06.212Z",
+  "nextPostAfter": "2026-12-15T18:55:59.359Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-15T18:24:59.642Z"
+    "checkedAt": "2026-12-15T18:39:59.359Z"
   },
   "channelMembersHistory": [
     {
