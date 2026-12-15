@@ -917,6 +917,18 @@
       "discountPct": 80,
       "rating": 4.9,
       "sold": 1223
+    },
+    "22394060550": {
+      "postedAt": "2026-12-15T16:09:59.156Z",
+      "price": 53.99,
+      "title": "Electro Nest Multifuncional Cortador Elétrico De Legumes Sem Fio 4 Em 1 Bateria Grande Aço Inoxidável FE07",
+      "category": "cortador elétrico legumes",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-7r98o-madwzc91fmk992",
+      "affiliateUrl": "https://s.shopee.com.br/70MUriTzWV",
+      "originalPrice": 53.99,
+      "discountPct": 55,
+      "rating": 4.7,
+      "sold": 558
     }
   },
   "queue": [
@@ -942,29 +954,6 @@
       "lastCheckedAt": "2026-12-15T14:25:14.938Z",
       "sourceDetail": "api",
       "shopName": "ZSZ_SHOP"
-    },
-    {
-      "id": "shopee:22394060550",
-      "source": "shopee",
-      "itemId": "22394060550",
-      "title": "Electro Nest Multifuncional Cortador Elétrico De Legumes Sem Fio 4 Em 1 Bateria Grande Aço Inoxidável FE07",
-      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-7r98o-madwzc91fmk992",
-      "price": 53.99,
-      "originalPrice": 53.99,
-      "discountPct": 55,
-      "rating": 4.7,
-      "sold": 558,
-      "commissionRate": 13,
-      "commission": 7.0187,
-      "affiliateUrl": "https://s.shopee.com.br/70MUriTzWV",
-      "keyword": "cortador elétrico legumes",
-      "category": "cortador elétrico legumes",
-      "score": 89,
-      "firstSeenAt": "2026-12-15T15:25:06.873Z",
-      "lastPrice": 53.99,
-      "lastCheckedAt": "2026-12-15T15:25:06.873Z",
-      "sourceDetail": "api",
-      "shopName": "Electro Nest"
     },
     {
       "id": "shopee:23698981056",
@@ -1011,6 +1000,29 @@
       "lastCheckedAt": "2026-12-15T14:10:29.950Z",
       "sourceDetail": "api",
       "shopName": "Achados&Pedidos"
+    },
+    {
+      "id": "shopee:58218865643",
+      "source": "shopee",
+      "itemId": "58218865643",
+      "title": "Bomba Pressurizadora 120W 1/6HP 3/4\" 220V para Aumento de Pressão da Água Chuveiro Torneira Compacta e Eficiente",
+      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-825a4-mthbt4yan4eb2f",
+      "price": 188,
+      "originalPrice": 188,
+      "discountPct": 53,
+      "rating": 4.9,
+      "sold": 256,
+      "commissionRate": 5,
+      "commission": 9.4,
+      "affiliateUrl": "https://s.shopee.com.br/1CkZwnXsv",
+      "keyword": "chuveiro pressurizador",
+      "category": "chuveiro pressurizador",
+      "score": 85,
+      "firstSeenAt": "2026-12-15T16:10:10.189Z",
+      "lastPrice": 188,
+      "lastCheckedAt": "2026-12-15T16:10:10.189Z",
+      "sourceDetail": "api",
+      "shopName": "MotoMax BR"
     },
     {
       "id": "shopee:23592590684",
@@ -1126,6 +1138,29 @@
       "lastCheckedAt": "2026-12-15T10:25:10.827Z",
       "sourceDetail": "api",
       "shopName": "Rafa store20241"
+    },
+    {
+      "id": "shopee:58266639077",
+      "source": "shopee",
+      "itemId": "58266639077",
+      "title": "Bomba de Água Pressurizadora GLIMALL 350W 110V ou 220V Automática Chuveiro Torneira Residencial Silenciosa",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820lw-mwco3oeqkagx7d",
+      "price": 268,
+      "originalPrice": 268,
+      "discountPct": 59,
+      "rating": 4.8,
+      "sold": 231,
+      "commissionRate": 3,
+      "commission": 8.04,
+      "affiliateUrl": "https://s.shopee.com.br/2LafMEef9L",
+      "keyword": "chuveiro pressurizador",
+      "category": "chuveiro pressurizador",
+      "score": 82,
+      "firstSeenAt": "2026-12-15T16:10:10.189Z",
+      "lastPrice": 268,
+      "lastCheckedAt": "2026-12-15T16:10:10.189Z",
+      "sourceDetail": "api",
+      "shopName": "MestraForge"
     },
     {
       "id": "shopee:22092880647",
@@ -1776,9 +1811,9 @@
   "paused": false,
   "postsToday": {
     "date": "2026-12-15",
-    "count": 14
+    "count": 15
   },
-  "lastRunAt": "2026-12-15T15:55:00.463Z",
+  "lastRunAt": "2026-12-15T16:09:59.156Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -2257,12 +2292,18 @@
         "price": 38.99,
         "at": "2026-12-15T15:10:01.019Z"
       }
+    ],
+    "22394060550": [
+      {
+        "price": 53.99,
+        "at": "2026-12-15T16:09:59.156Z"
+      }
     ]
   },
-  "nextPostAfter": "2026-12-15T15:57:01.079Z",
+  "nextPostAfter": "2026-12-15T16:26:59.156Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-15T15:55:00.463Z"
+    "checkedAt": "2026-12-15T16:09:59.156Z"
   },
   "channelMembersHistory": [
     {
