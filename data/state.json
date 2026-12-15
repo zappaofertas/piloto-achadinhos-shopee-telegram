@@ -764,6 +764,52 @@
   },
   "queue": [
     {
+      "id": "shopee:23698981056",
+      "source": "shopee",
+      "itemId": "23698981056",
+      "title": "Massageador Portátil Beleza Pele Firmeza Pescoço Led de 7 Modos para Rosto e Pescoço",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134201-820lv-mqybxz2hdhqce6",
+      "price": 21.99,
+      "originalPrice": 22.99,
+      "discountPct": 73,
+      "rating": 4.8,
+      "sold": 2511,
+      "commissionRate": 3,
+      "commission": 0.6597,
+      "affiliateUrl": "https://s.shopee.com.br/7VIkVv2cYS",
+      "keyword": "massageador",
+      "category": "massageador",
+      "score": 86,
+      "firstSeenAt": "2026-12-15T01:10:06.393Z",
+      "lastPrice": 21.99,
+      "lastCheckedAt": "2026-12-15T01:10:06.393Z",
+      "sourceDetail": "api",
+      "shopName": "BELEZA BELEZINHA E-COMMERCE"
+    },
+    {
+      "id": "shopee:22194674267",
+      "source": "shopee",
+      "itemId": "22194674267",
+      "title": "Chinelo Ortopédico Moda Feminina Massageador Esporão Macio Amortecedor Fascite Plantar Sandália Idoso Dor Pé Calcanhar",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-81z1k-mgzua66fkvlx48",
+      "price": 19.9,
+      "originalPrice": 27.9,
+      "discountPct": 60,
+      "rating": 4.9,
+      "sold": 4052,
+      "commissionRate": 3,
+      "commission": 0.597,
+      "affiliateUrl": "https://s.shopee.com.br/7pvauX1LsY",
+      "keyword": "massageador",
+      "category": "massageador",
+      "score": 83,
+      "firstSeenAt": "2026-12-15T01:10:06.393Z",
+      "lastPrice": 19.9,
+      "lastCheckedAt": "2026-12-15T01:10:06.393Z",
+      "sourceDetail": "api",
+      "shopName": "Vienne Calçados"
+    },
+    {
       "id": "shopee:22092880647",
       "source": "shopee",
       "itemId": "22092880647",
@@ -1138,7 +1184,7 @@
     "date": "2026-12-14",
     "count": 20
   },
-  "lastRunAt": "2026-12-15T00:54:59.527Z",
+  "lastRunAt": "2026-12-15T01:10:01.440Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -1540,7 +1586,7 @@
   "nextPostAfter": "2026-12-15T00:11:59.737Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-15T00:54:59.527Z"
+    "checkedAt": "2026-12-15T01:10:01.440Z"
   },
   "channelMembersHistory": [
     {
