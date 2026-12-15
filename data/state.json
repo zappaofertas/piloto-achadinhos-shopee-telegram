@@ -820,32 +820,21 @@
       "discountPct": 71,
       "rating": 4.8,
       "sold": 7064
-    }
-  },
-  "queue": [
-    {
-      "id": "shopee:23394143205",
-      "source": "shopee",
-      "itemId": "23394143205",
-      "title": "Cabo Carregador Carregamento Rápido Redondo 4 em 1 USB Tipo C Para Tipo C iP Silicone 2.0M Com Adaptador GaN",
-      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820m3-mw88mrva6kn781",
+    },
+    "23394143205": {
+      "postedAt": "2026-12-15T12:25:02.012Z",
       "price": 39.79,
+      "title": "Cabo Carregador Carregamento Rápido Redondo 4 em 1 USB Tipo C Para Tipo C iP Silicone 2.0M Com Adaptador GaN",
+      "category": "carregador",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820m3-mw88mrva6kn781",
+      "affiliateUrl": "https://s.shopee.com.br/3Vmc13nJiC",
       "originalPrice": 49.79,
       "discountPct": 51,
       "rating": 4.8,
-      "sold": 11193,
-      "commissionRate": 13,
-      "commission": 5.1727,
-      "affiliateUrl": "https://s.shopee.com.br/3Vmc13nJiC",
-      "keyword": "carregador",
-      "category": "carregador",
-      "score": 95,
-      "firstSeenAt": "2026-12-15T05:10:15.288Z",
-      "lastPrice": 39.79,
-      "lastCheckedAt": "2026-12-15T05:10:15.288Z",
-      "sourceDetail": "api",
-      "shopName": "ANEBRO"
-    },
+      "sold": 11193
+    }
+  },
+  "queue": [
     {
       "id": "shopee:18199657078",
       "source": "shopee",
@@ -1472,9 +1461,9 @@
   "paused": false,
   "postsToday": {
     "date": "2026-12-15",
-    "count": 5
+    "count": 6
   },
-  "lastRunAt": "2026-12-15T12:10:08.070Z",
+  "lastRunAt": "2026-12-15T12:25:02.012Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -1901,12 +1890,18 @@
         "price": 18.32,
         "at": "2026-12-15T11:55:05.675Z"
       }
+    ],
+    "23394143205": [
+      {
+        "price": 39.79,
+        "at": "2026-12-15T12:25:02.012Z"
+      }
     ]
   },
-  "nextPostAfter": "2026-12-15T12:12:05.675Z",
+  "nextPostAfter": "2026-12-15T12:39:02.012Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-15T12:10:08.070Z"
+    "checkedAt": "2026-12-15T12:25:02.012Z"
   },
   "channelMembersHistory": [
     {
