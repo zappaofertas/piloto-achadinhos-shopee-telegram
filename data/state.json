@@ -941,32 +941,21 @@
       "discountPct": 73,
       "rating": 4.8,
       "sold": 2511
-    }
-  },
-  "queue": [
-    {
-      "id": "shopee:58202615709",
-      "source": "shopee",
-      "itemId": "58202615709",
-      "title": "MINI Refrigerador De Ar Ventilador Umidificador Dupla Giratório+rgb Camada Ventilador Climatizador Ar C/ Reservatório",
-      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-81zue-mizz3df604cj39",
+    },
+    "58202615709": {
+      "postedAt": "2026-12-15T17:10:00.291Z",
       "price": 68.98,
+      "title": "MINI Refrigerador De Ar Ventilador Umidificador Dupla Giratório+rgb Camada Ventilador Climatizador Ar C/ Reservatório",
+      "category": "mini ar condicionado portátil",
+      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-81zue-mizz3df604cj39",
+      "affiliateUrl": "https://s.shopee.com.br/LpaKNc2O0",
       "originalPrice": 68.98,
       "discountPct": 64,
       "rating": 4.7,
-      "sold": 4863,
-      "commissionRate": 14.000000000000002,
-      "commission": 9.6572,
-      "affiliateUrl": "https://s.shopee.com.br/LpaKNc2O0",
-      "keyword": "mini ar condicionado portátil",
-      "category": "mini ar condicionado portátil",
-      "score": 100,
-      "firstSeenAt": "2026-12-15T16:55:08.398Z",
-      "lastPrice": 68.98,
-      "lastCheckedAt": "2026-12-15T16:55:08.398Z",
-      "sourceDetail": "api",
-      "shopName": "JX VERDE"
-    },
+      "sold": 4863
+    }
+  },
+  "queue": [
     {
       "id": "shopee:23098440348",
       "source": "shopee",
@@ -1242,6 +1231,29 @@
       "lastCheckedAt": "2026-12-14T17:55:07.155Z",
       "sourceDetail": "api",
       "shopName": "XIXI-STORE3"
+    },
+    {
+      "id": "shopee:20199322470",
+      "source": "shopee",
+      "itemId": "20199322470",
+      "title": "Air Fryer Britânia 5,5L Antiaderente Gold 1500W BFR51",
+      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-8259g-mudi911kdath07",
+      "price": 249.9,
+      "originalPrice": 249.9,
+      "discountPct": 39,
+      "rating": 5,
+      "sold": 1619,
+      "commissionRate": 3,
+      "commission": 7.497,
+      "affiliateUrl": "https://s.shopee.com.br/50bQbFkISi",
+      "keyword": "air fryer",
+      "category": "air fryer",
+      "score": 80,
+      "firstSeenAt": "2026-12-15T17:10:07.090Z",
+      "lastPrice": 249.9,
+      "lastCheckedAt": "2026-12-15T17:10:07.090Z",
+      "sourceDetail": "api",
+      "shopName": "Britânia Oficial"
     },
     {
       "id": "shopee:22997144174",
@@ -1681,6 +1693,29 @@
       "shopName": "MUNDO DA LELE"
     },
     {
+      "id": "shopee:58255909354",
+      "source": "shopee",
+      "itemId": "58255909354",
+      "title": "Fritadeira Air Fryer 3.6L Mondial AF36BI Preta 127V",
+      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-825ao-mv12qwr1zx8gc9",
+      "price": 219.9,
+      "originalPrice": 219.9,
+      "discountPct": 27,
+      "rating": 4.9,
+      "sold": 1354,
+      "commissionRate": 3,
+      "commission": 6.597,
+      "affiliateUrl": "https://s.shopee.com.br/4B2JbinT9X",
+      "keyword": "air fryer",
+      "category": "air fryer",
+      "score": 71,
+      "firstSeenAt": "2026-12-15T17:10:07.090Z",
+      "lastPrice": 219.9,
+      "lastCheckedAt": "2026-12-15T17:10:07.090Z",
+      "sourceDetail": "api",
+      "shopName": "Casa & Vídeo"
+    },
+    {
       "id": "shopee:58255620498",
       "source": "shopee",
       "itemId": "58255620498",
@@ -1892,9 +1927,9 @@
   "paused": false,
   "postsToday": {
     "date": "2026-12-15",
-    "count": 16
+    "count": 17
   },
-  "lastRunAt": "2026-12-15T16:55:02.247Z",
+  "lastRunAt": "2026-12-15T17:10:00.291Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -2385,12 +2420,18 @@
         "price": 21.99,
         "at": "2026-12-15T16:40:02.748Z"
       }
+    ],
+    "58202615709": [
+      {
+        "price": 68.98,
+        "at": "2026-12-15T17:10:00.291Z"
+      }
     ]
   },
-  "nextPostAfter": "2026-12-15T16:57:02.748Z",
+  "nextPostAfter": "2026-12-15T17:26:00.291Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-15T16:55:02.247Z"
+    "checkedAt": "2026-12-15T17:10:00.291Z"
   },
   "channelMembersHistory": [
     {
