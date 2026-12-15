@@ -892,32 +892,21 @@
       "discountPct": 58,
       "rating": 4.9,
       "sold": 888
-    }
-  },
-  "queue": [
-    {
-      "id": "shopee:20997608223",
-      "source": "shopee",
-      "itemId": "20997608223",
-      "title": "Caixa de som Bluetooth Portátil Com Led RGB Portátil FM USB TWS 30W Para Praia, Festa ou Viagem",
-      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-7r98o-lqo1mmf95gcjc2",
+    },
+    "20997608223": {
+      "postedAt": "2026-12-15T14:40:19.501Z",
       "price": 119.96,
+      "title": "Caixa de som Bluetooth Portátil Com Led RGB Portátil FM USB TWS 30W Para Praia, Festa ou Viagem",
+      "category": "caixa de som portátil",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-7r98o-lqo1mmf95gcjc2",
+      "affiliateUrl": "https://s.shopee.com.br/60TxbldwV8",
       "originalPrice": 119.96,
       "discountPct": 60,
       "rating": 4.8,
-      "sold": 3761,
-      "commissionRate": 7.000000000000001,
-      "commission": 8.3972,
-      "affiliateUrl": "https://s.shopee.com.br/60TxbldwV8",
-      "keyword": "caixa de som portátil",
-      "category": "caixa de som portátil",
-      "score": 100,
-      "firstSeenAt": "2026-12-15T14:25:14.938Z",
-      "lastPrice": 119.96,
-      "lastCheckedAt": "2026-12-15T14:25:14.938Z",
-      "sourceDetail": "api",
-      "shopName": "Ankco Shop"
-    },
+      "sold": 3761
+    }
+  },
+  "queue": [
     {
       "id": "shopee:19199870733",
       "source": "shopee",
@@ -1705,9 +1694,9 @@
   "paused": false,
   "postsToday": {
     "date": "2026-12-15",
-    "count": 11
+    "count": 12
   },
-  "lastRunAt": "2026-12-15T14:25:10.072Z",
+  "lastRunAt": "2026-12-15T14:40:19.501Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -2170,12 +2159,18 @@
         "price": 339.6,
         "at": "2026-12-15T14:10:17.525Z"
       }
+    ],
+    "20997608223": [
+      {
+        "price": 119.96,
+        "at": "2026-12-15T14:40:19.501Z"
+      }
     ]
   },
-  "nextPostAfter": "2026-12-15T14:30:17.525Z",
+  "nextPostAfter": "2026-12-15T14:57:19.501Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-15T14:25:10.072Z"
+    "checkedAt": "2026-12-15T14:40:19.501Z"
   },
   "channelMembersHistory": [
     {
