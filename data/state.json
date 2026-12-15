@@ -832,32 +832,21 @@
       "discountPct": 51,
       "rating": 4.8,
       "sold": 11193
-    }
-  },
-  "queue": [
-    {
-      "id": "shopee:18199657078",
-      "source": "shopee",
-      "itemId": "18199657078",
-      "title": "Mini Compressor de Ar Portatil Recarregavél Digital USB Calibrador Pneu Envio Imediato",
-      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-81zvz-mig6w6yij1fmb5",
+    },
+    "18199657078": {
+      "postedAt": "2026-12-15T12:39:58.374Z",
       "price": 60.99,
+      "title": "Mini Compressor de Ar Portatil Recarregavél Digital USB Calibrador Pneu Envio Imediato",
+      "category": "mini portátil",
+      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-81zvz-mig6w6yij1fmb5",
+      "affiliateUrl": "https://s.shopee.com.br/3Vmc6CPyxT",
       "originalPrice": 60.99,
       "discountPct": 56,
       "rating": 4.9,
-      "sold": 10562,
-      "commissionRate": 3,
-      "commission": 1.8297,
-      "affiliateUrl": "https://s.shopee.com.br/3Vmc6CPyxT",
-      "keyword": "mini portátil",
-      "category": "mini portátil",
-      "score": 93,
-      "firstSeenAt": "2026-12-15T06:25:05.133Z",
-      "lastPrice": 60.99,
-      "lastCheckedAt": "2026-12-15T06:25:05.133Z",
-      "sourceDetail": "api",
-      "shopName": "Link&LinkShop_Brasil"
-    },
+      "sold": 10562
+    }
+  },
+  "queue": [
     {
       "id": "shopee:45963749827",
       "source": "shopee",
@@ -1461,9 +1450,9 @@
   "paused": false,
   "postsToday": {
     "date": "2026-12-15",
-    "count": 6
+    "count": 7
   },
-  "lastRunAt": "2026-12-15T12:25:02.012Z",
+  "lastRunAt": "2026-12-15T12:39:58.374Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -1896,12 +1885,18 @@
         "price": 39.79,
         "at": "2026-12-15T12:25:02.012Z"
       }
+    ],
+    "18199657078": [
+      {
+        "price": 60.99,
+        "at": "2026-12-15T12:39:58.374Z"
+      }
     ]
   },
-  "nextPostAfter": "2026-12-15T12:39:02.012Z",
+  "nextPostAfter": "2026-12-15T12:56:58.374Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-15T12:25:02.012Z"
+    "checkedAt": "2026-12-15T12:39:58.374Z"
   },
   "channelMembersHistory": [
     {
