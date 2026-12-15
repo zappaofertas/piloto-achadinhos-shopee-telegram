@@ -896,6 +896,75 @@
   },
   "queue": [
     {
+      "id": "shopee:20997608223",
+      "source": "shopee",
+      "itemId": "20997608223",
+      "title": "Caixa de som Bluetooth Portátil Com Led RGB Portátil FM USB TWS 30W Para Praia, Festa ou Viagem",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-7r98o-lqo1mmf95gcjc2",
+      "price": 119.96,
+      "originalPrice": 119.96,
+      "discountPct": 60,
+      "rating": 4.8,
+      "sold": 3761,
+      "commissionRate": 7.000000000000001,
+      "commission": 8.3972,
+      "affiliateUrl": "https://s.shopee.com.br/60TxbldwV8",
+      "keyword": "caixa de som portátil",
+      "category": "caixa de som portátil",
+      "score": 100,
+      "firstSeenAt": "2026-12-15T14:25:14.938Z",
+      "lastPrice": 119.96,
+      "lastCheckedAt": "2026-12-15T14:25:14.938Z",
+      "sourceDetail": "api",
+      "shopName": "Ankco Shop"
+    },
+    {
+      "id": "shopee:19199870733",
+      "source": "shopee",
+      "itemId": "19199870733",
+      "title": "INOVA Caixa De Som Bluetooth Tws Estéreo Alta Hifi Longa Duração IPX6 Speaker Portátil Som Potente Casa Caixa Som P2 FM",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820ma-mntlub0nek1tc4",
+      "price": 73.32,
+      "originalPrice": 73.32,
+      "discountPct": 67,
+      "rating": 4.9,
+      "sold": 1755,
+      "commissionRate": 7.000000000000001,
+      "commission": 5.1324,
+      "affiliateUrl": "https://s.shopee.com.br/AAJWZQO535",
+      "keyword": "caixa de som portátil",
+      "category": "caixa de som portátil",
+      "score": 99,
+      "firstSeenAt": "2026-12-15T14:25:14.938Z",
+      "lastPrice": 73.32,
+      "lastCheckedAt": "2026-12-15T14:25:14.938Z",
+      "sourceDetail": "api",
+      "shopName": "INOVA MALL.BR"
+    },
+    {
+      "id": "shopee:23098440348",
+      "source": "shopee",
+      "itemId": "23098440348",
+      "title": "K12 Mini Caixa de Som Bluetooth Portátil para Karaokê com 1 ou 2 Microfones Sem Fio",
+      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-7rff1-m96a3707agyh54",
+      "price": 33.99,
+      "originalPrice": 42.99,
+      "discountPct": 66,
+      "rating": 4.8,
+      "sold": 8401,
+      "commissionRate": 9,
+      "commission": 3.0591,
+      "affiliateUrl": "https://s.shopee.com.br/1Li7WDYEM6",
+      "keyword": "caixa de som portátil",
+      "category": "caixa de som portátil",
+      "score": 99,
+      "firstSeenAt": "2026-12-15T14:25:14.938Z",
+      "lastPrice": 33.99,
+      "lastCheckedAt": "2026-12-15T14:25:14.938Z",
+      "sourceDetail": "api",
+      "shopName": "ZSZ_SHOP"
+    },
+    {
       "id": "shopee:23698981056",
       "source": "shopee",
       "itemId": "23698981056",
@@ -1638,7 +1707,7 @@
     "date": "2026-12-15",
     "count": 11
   },
-  "lastRunAt": "2026-12-15T14:10:17.525Z",
+  "lastRunAt": "2026-12-15T14:25:10.072Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -2106,7 +2175,7 @@
   "nextPostAfter": "2026-12-15T14:30:17.525Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-15T14:10:17.525Z"
+    "checkedAt": "2026-12-15T14:25:10.072Z"
   },
   "channelMembersHistory": [
     {
