@@ -154,15 +154,16 @@
       "sold": 752
     },
     "19199870733": {
-      "postedAt": "2026-12-10T17:39:59.618Z",
-      "price": 99.99,
+      "postedAt": "2026-12-15T15:40:01.079Z",
+      "price": 73.32,
       "title": "INOVA Caixa De Som Bluetooth Tws Estéreo Alta Hifi Longa Duração IPX6 Speaker Portátil Som Potente Casa Caixa Som P2 FM",
-      "category": "caixa de som bluetooth",
-      "imageUrl": "https://cdn4.telesco.pe/file/ud0C8xWx7VzeHvvjLtSi2MvhwWMrrM_qOyQudcoLso1hQo6fyJczl9OMRKGKJf_IvIGy-6n_qWtaDl66Q4IDVoEr2dBalnxSEzI_Sid7ttUxR6rFrowgxxHG-inMO1Yz9ppPbMRbmgZKyd3_6sUvrt1--7BgcaY9YxrAbmfwXdvT_t0yf8wa-ykENTY-7H3LwF2MaWOSae_keBFLZ1XsypfV2Jr8ZQggltPigukWw0bla9imzROStM9qeLziwsE81eKbAY2Yq09NcJnmPYkfeT-xJbCHdAZrlBno9TDCOJnc8bqbZ3BrSXH_HX1VqimTOG1ILwepkNJ3QEQRUFrlMg.jpg",
-      "affiliateUrl": "https://s.shopee.com.br/W8tGXHAPG",
-      "discountPct": 54,
+      "category": "caixa de som portátil",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820ma-mntlub0nek1tc4",
+      "affiliateUrl": "https://s.shopee.com.br/AAJWZQO535",
+      "originalPrice": 73.32,
+      "discountPct": 67,
       "rating": 4.9,
-      "sold": 1700
+      "sold": 1755
     },
     "58262951319": {
       "postedAt": "2026-12-10T18:40:01.839Z",
@@ -919,29 +920,6 @@
     }
   },
   "queue": [
-    {
-      "id": "shopee:19199870733",
-      "source": "shopee",
-      "itemId": "19199870733",
-      "title": "INOVA Caixa De Som Bluetooth Tws Estéreo Alta Hifi Longa Duração IPX6 Speaker Portátil Som Potente Casa Caixa Som P2 FM",
-      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820ma-mntlub0nek1tc4",
-      "price": 73.32,
-      "originalPrice": 73.32,
-      "discountPct": 67,
-      "rating": 4.9,
-      "sold": 1755,
-      "commissionRate": 7.000000000000001,
-      "commission": 5.1324,
-      "affiliateUrl": "https://s.shopee.com.br/AAJWZQO535",
-      "keyword": "caixa de som portátil",
-      "category": "caixa de som portátil",
-      "score": 99,
-      "firstSeenAt": "2026-12-15T14:25:14.938Z",
-      "lastPrice": 73.32,
-      "lastCheckedAt": "2026-12-15T14:25:14.938Z",
-      "sourceDetail": "api",
-      "shopName": "INOVA MALL.BR"
-    },
     {
       "id": "shopee:23098440348",
       "source": "shopee",
@@ -1752,9 +1730,9 @@
   "paused": false,
   "postsToday": {
     "date": "2026-12-15",
-    "count": 13
+    "count": 14
   },
-  "lastRunAt": "2026-12-15T15:25:00.566Z",
+  "lastRunAt": "2026-12-15T15:40:01.079Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -1850,6 +1828,10 @@
       {
         "price": 99.99,
         "at": "2026-12-10T17:39:59.618Z"
+      },
+      {
+        "price": 73.32,
+        "at": "2026-12-15T15:40:01.079Z"
       }
     ],
     "58262951319": [
@@ -2231,10 +2213,10 @@
       }
     ]
   },
-  "nextPostAfter": "2026-12-15T15:26:01.019Z",
+  "nextPostAfter": "2026-12-15T15:57:01.079Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-15T15:25:00.566Z"
+    "checkedAt": "2026-12-15T15:40:01.079Z"
   },
   "channelMembersHistory": [
     {
