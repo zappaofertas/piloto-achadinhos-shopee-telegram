@@ -856,32 +856,21 @@
       "discountPct": 61,
       "rating": 4.8,
       "sold": 6210
-    }
-  },
-  "queue": [
-    {
-      "id": "shopee:45963749827",
-      "source": "shopee",
-      "itemId": "45963749827",
-      "title": "ROMANTIC CROWN Copo Térmico Inox Portátil 1200ml/600ml com Tampa e Canudo Garrafa Térmica Inoxidável",
-      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820lh-mtgcw2meqoeac6",
+    },
+    "45963749827": {
+      "postedAt": "2026-12-15T13:24:59.170Z",
       "price": 34.99,
+      "title": "ROMANTIC CROWN Copo Térmico Inox Portátil 1200ml/600ml com Tampa e Canudo Garrafa Térmica Inoxidável",
+      "category": "garrafa térmica",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820lh-mtgcw2meqoeac6",
+      "affiliateUrl": "https://s.shopee.com.br/3VmbGhDbjv",
       "originalPrice": 49.99,
       "discountPct": 50,
       "rating": 5,
-      "sold": 8722,
-      "commissionRate": 8,
-      "commission": 2.7992,
-      "affiliateUrl": "https://s.shopee.com.br/3VmbGhDbjv",
-      "keyword": "garrafa térmica",
-      "category": "garrafa térmica",
-      "score": 93,
-      "firstSeenAt": "2026-12-15T04:10:10.507Z",
-      "lastPrice": 34.99,
-      "lastCheckedAt": "2026-12-15T04:10:10.507Z",
-      "sourceDetail": "api",
-      "shopName": "Romantic.Crown.07"
-    },
+      "sold": 8722
+    }
+  },
+  "queue": [
     {
       "id": "shopee:58212387087",
       "source": "shopee",
@@ -904,6 +893,29 @@
       "lastCheckedAt": "2026-12-15T10:25:10.827Z",
       "sourceDetail": "api",
       "shopName": "Roweder Filial 2"
+    },
+    {
+      "id": "shopee:20799892548",
+      "source": "shopee",
+      "itemId": "20799892548",
+      "title": "Fritadeira Elétrica Sem Óleo Air Fryer Mondial 5L Grand Family AFN-50 Timer 1900W",
+      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-8258f-meuhtq1ymm879d",
+      "price": 339.6,
+      "originalPrice": 339.6,
+      "discountPct": 58,
+      "rating": 4.9,
+      "sold": 888,
+      "commissionRate": 3,
+      "commission": 10.188,
+      "affiliateUrl": "https://s.shopee.com.br/9KkPVlKKKD",
+      "keyword": "fritadeira elétrica",
+      "category": "fritadeira elétrica",
+      "score": 89,
+      "firstSeenAt": "2026-12-15T13:25:05.562Z",
+      "lastPrice": 339.6,
+      "lastCheckedAt": "2026-12-15T13:25:05.562Z",
+      "sourceDetail": "api",
+      "shopName": "TECNOLAR OFICIAL"
     },
     {
       "id": "shopee:23698981056",
@@ -1504,6 +1516,29 @@
       "shopName": "Multi Living"
     },
     {
+      "id": "shopee:58251794105",
+      "source": "shopee",
+      "itemId": "58251794105",
+      "title": "Fritadeira Air Fryer 12 Litros Family Oven Fry Elgin 1900W",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820m4-mwh3z13rshs23c",
+      "price": 484.99,
+      "originalPrice": 484.99,
+      "discountPct": 25,
+      "rating": 4.9,
+      "sold": 650,
+      "commissionRate": 7.000000000000001,
+      "commission": 33.9493,
+      "affiliateUrl": "https://s.shopee.com.br/9AQzJSKxfG",
+      "keyword": "fritadeira elétrica",
+      "category": "fritadeira elétrica",
+      "score": 69,
+      "firstSeenAt": "2026-12-15T13:25:05.562Z",
+      "lastPrice": 484.99,
+      "lastCheckedAt": "2026-12-15T13:25:05.562Z",
+      "sourceDetail": "api",
+      "shopName": "POLEX FULL"
+    },
+    {
       "id": "shopee:58216194800",
       "source": "shopee",
       "itemId": "58216194800",
@@ -1531,9 +1566,9 @@
   "paused": false,
   "postsToday": {
     "date": "2026-12-15",
-    "count": 8
+    "count": 9
   },
-  "lastRunAt": "2026-12-15T13:10:03.212Z",
+  "lastRunAt": "2026-12-15T13:24:59.170Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -1978,12 +2013,18 @@
         "price": 69.9,
         "at": "2026-12-15T13:10:03.212Z"
       }
+    ],
+    "45963749827": [
+      {
+        "price": 34.99,
+        "at": "2026-12-15T13:24:59.170Z"
+      }
     ]
   },
-  "nextPostAfter": "2026-12-15T13:24:03.212Z",
+  "nextPostAfter": "2026-12-15T13:39:59.170Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-15T13:10:03.212Z"
+    "checkedAt": "2026-12-15T13:24:59.170Z"
   },
   "channelMembersHistory": [
     {
