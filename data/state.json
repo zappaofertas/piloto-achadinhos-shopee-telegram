@@ -787,6 +787,29 @@
       "shopName": "ANXIN TECH LTDA"
     },
     {
+      "id": "shopee:58256926114",
+      "source": "shopee",
+      "itemId": "58256926114",
+      "title": "Carregador Portátil 5000Mah/10000Mah Indução Sem fio Bateria Carga",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820ln-mlske0kwri132f",
+      "price": 31.97,
+      "originalPrice": 31.97,
+      "discountPct": 81,
+      "rating": 4.7,
+      "sold": 12317,
+      "commissionRate": 13,
+      "commission": 4.1561,
+      "affiliateUrl": "https://s.shopee.com.br/4B2IoHkmMG",
+      "keyword": "carregador",
+      "category": "carregador",
+      "score": 100,
+      "firstSeenAt": "2026-12-15T05:10:15.288Z",
+      "lastPrice": 31.97,
+      "lastCheckedAt": "2026-12-15T05:10:15.288Z",
+      "sourceDetail": "api",
+      "shopName": "Banana.Store_"
+    },
+    {
       "id": "shopee:23194055670",
       "source": "shopee",
       "itemId": "23194055670",
@@ -831,6 +854,29 @@
       "lastCheckedAt": "2026-12-15T02:10:03.283Z",
       "sourceDetail": "api",
       "shopName": "ZSZ_brasil"
+    },
+    {
+      "id": "shopee:23394143205",
+      "source": "shopee",
+      "itemId": "23394143205",
+      "title": "Cabo Carregador Carregamento Rápido Redondo 4 em 1 USB Tipo C Para Tipo C iP Silicone 2.0M Com Adaptador GaN",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820m3-mw88mrva6kn781",
+      "price": 39.79,
+      "originalPrice": 49.79,
+      "discountPct": 51,
+      "rating": 4.8,
+      "sold": 11193,
+      "commissionRate": 13,
+      "commission": 5.1727,
+      "affiliateUrl": "https://s.shopee.com.br/3Vmc13nJiC",
+      "keyword": "carregador",
+      "category": "carregador",
+      "score": 95,
+      "firstSeenAt": "2026-12-15T05:10:15.288Z",
+      "lastPrice": 39.79,
+      "lastCheckedAt": "2026-12-15T05:10:15.288Z",
+      "sourceDetail": "api",
+      "shopName": "ANEBRO"
     },
     {
       "id": "shopee:45963749827",
@@ -1299,7 +1345,7 @@
     "date": "2026-12-15",
     "count": 0
   },
-  "lastRunAt": "2026-12-15T04:55:05.668Z",
+  "lastRunAt": "2026-12-15T05:10:10.972Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -1701,7 +1747,7 @@
   "nextPostAfter": "2026-12-15T00:11:59.737Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-15T04:55:05.668Z"
+    "checkedAt": "2026-12-15T05:10:10.972Z"
   },
   "channelMembersHistory": [
     {
