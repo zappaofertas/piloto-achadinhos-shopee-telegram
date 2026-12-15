@@ -1255,6 +1255,29 @@
       "shopName": "KARINA_Life Store"
     },
     {
+      "id": "shopee:12215133954",
+      "source": "shopee",
+      "itemId": "12215133954",
+      "title": "Massageador Corporal Pistola Elétrico Recarregável Portátil Alívio Dores Cervicais Lombar Pernas 4 Ponteiras\n",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820m7-mus2ryskapkz17",
+      "price": 35.8,
+      "originalPrice": 89.99,
+      "discountPct": 61,
+      "rating": 4.8,
+      "sold": 406,
+      "commissionRate": 3,
+      "commission": 1.074,
+      "affiliateUrl": "https://s.shopee.com.br/5AupXgbuQT",
+      "keyword": "massageador cervical",
+      "category": "massageador cervical",
+      "score": 78,
+      "firstSeenAt": "2026-12-15T16:25:07.045Z",
+      "lastPrice": 35.8,
+      "lastCheckedAt": "2026-12-15T16:25:07.045Z",
+      "sourceDetail": "api",
+      "shopName": "Alan Store4"
+    },
+    {
       "id": "shopee:58216433905",
       "source": "shopee",
       "itemId": "58216433905",
@@ -1784,6 +1807,29 @@
       "shopName": "CleanHome.br"
     },
     {
+      "id": "shopee:22592823806",
+      "source": "shopee",
+      "itemId": "22592823806",
+      "title": "KIT 3 Mini Massageador Elétrico Portátil Cervical EMS Alivia Dores Corpo",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-7r98o-lvkrmeu4qk4v08",
+      "price": 21.99,
+      "originalPrice": 21.99,
+      "discountPct": 56,
+      "rating": 4.6,
+      "sold": 318,
+      "commissionRate": 3,
+      "commission": 0.6597,
+      "affiliateUrl": "https://s.shopee.com.br/LpazaQkra",
+      "keyword": "massageador cervical",
+      "category": "massageador cervical",
+      "score": 67,
+      "firstSeenAt": "2026-12-15T16:25:07.045Z",
+      "lastPrice": 21.99,
+      "lastCheckedAt": "2026-12-15T16:25:07.045Z",
+      "sourceDetail": "api",
+      "shopName": "monica acessorios"
+    },
+    {
       "id": "shopee:22198360160",
       "source": "shopee",
       "itemId": "22198360160",
@@ -1813,7 +1859,7 @@
     "date": "2026-12-15",
     "count": 15
   },
-  "lastRunAt": "2026-12-15T16:09:59.156Z",
+  "lastRunAt": "2026-12-15T16:25:01.065Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -2303,7 +2349,7 @@
   "nextPostAfter": "2026-12-15T16:26:59.156Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-15T16:09:59.156Z"
+    "checkedAt": "2026-12-15T16:25:01.065Z"
   },
   "channelMembersHistory": [
     {
