@@ -904,6 +904,18 @@
       "discountPct": 60,
       "rating": 4.8,
       "sold": 3761
+    },
+    "58269260099": {
+      "postedAt": "2026-12-15T15:10:01.019Z",
+      "price": 38.99,
+      "title": "Seladora a Vácuo Portátil Oásis OIH-5500 90W Bivolt 100-240V com 10 Sacos para Uso Doméstico",
+      "category": "seladora a vácuo",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820lw-mtpa9lljfi0y24",
+      "affiliateUrl": "https://s.shopee.com.br/7fcAWQ2pL0",
+      "originalPrice": 38.99,
+      "discountPct": 80,
+      "rating": 4.9,
+      "sold": 1223
     }
   },
   "queue": [
@@ -1694,9 +1706,9 @@
   "paused": false,
   "postsToday": {
     "date": "2026-12-15",
-    "count": 12
+    "count": 13
   },
-  "lastRunAt": "2026-12-15T14:55:00.532Z",
+  "lastRunAt": "2026-12-15T15:10:01.019Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -2165,12 +2177,18 @@
         "price": 119.96,
         "at": "2026-12-15T14:40:19.501Z"
       }
+    ],
+    "58269260099": [
+      {
+        "price": 38.99,
+        "at": "2026-12-15T15:10:01.019Z"
+      }
     ]
   },
-  "nextPostAfter": "2026-12-15T14:57:19.501Z",
+  "nextPostAfter": "2026-12-15T15:26:01.019Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-15T14:55:00.532Z"
+    "checkedAt": "2026-12-15T15:10:01.019Z"
   },
   "channelMembersHistory": [
     {
