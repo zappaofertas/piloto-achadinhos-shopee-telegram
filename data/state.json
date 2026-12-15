@@ -764,6 +764,52 @@
   },
   "queue": [
     {
+      "id": "shopee:58213307137",
+      "source": "shopee",
+      "itemId": "58213307137",
+      "title": "Lâmpada de Emergência LED Bivolt – Dura 6h sem Energia, Portátil, Recarregável",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820le-mvzs65f2bpj4ef",
+      "price": 37.72,
+      "originalPrice": 119.98,
+      "discountPct": 81,
+      "rating": 4.9,
+      "sold": 8802,
+      "commissionRate": 9,
+      "commission": 3.3948,
+      "affiliateUrl": "https://s.shopee.com.br/1BOh2OgW7e",
+      "keyword": "led recarregável",
+      "category": "led recarregável",
+      "score": 100,
+      "firstSeenAt": "2026-12-15T02:10:03.283Z",
+      "lastPrice": 37.72,
+      "lastCheckedAt": "2026-12-15T02:10:03.283Z",
+      "sourceDetail": "api",
+      "shopName": "ANXIN TECH LTDA"
+    },
+    {
+      "id": "shopee:20899252383",
+      "source": "shopee",
+      "itemId": "20899252383",
+      "title": "Lanterna LED Forte Super Potente 1500m Recarregável USB Portátil Ultra Brilhante 4 Modos Externa",
+      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-7rd69-lup3osl1sbz91b",
+      "price": 18.32,
+      "originalPrice": 57.98,
+      "discountPct": 71,
+      "rating": 4.8,
+      "sold": 7064,
+      "commissionRate": 9,
+      "commission": 1.6488,
+      "affiliateUrl": "https://s.shopee.com.br/115Gq5h9Sd",
+      "keyword": "led recarregável",
+      "category": "led recarregável",
+      "score": 96,
+      "firstSeenAt": "2026-12-15T02:10:03.283Z",
+      "lastPrice": 18.32,
+      "lastCheckedAt": "2026-12-15T02:10:03.283Z",
+      "sourceDetail": "api",
+      "shopName": "ZSZ_brasil"
+    },
+    {
       "id": "shopee:23698981056",
       "source": "shopee",
       "itemId": "23698981056",
@@ -1184,7 +1230,7 @@
     "date": "2026-12-14",
     "count": 20
   },
-  "lastRunAt": "2026-12-15T01:55:04.550Z",
+  "lastRunAt": "2026-12-15T02:09:58.785Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -1586,7 +1632,7 @@
   "nextPostAfter": "2026-12-15T00:11:59.737Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-15T01:55:04.550Z"
+    "checkedAt": "2026-12-15T02:09:58.785Z"
   },
   "channelMembersHistory": [
     {
