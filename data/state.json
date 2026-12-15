@@ -796,32 +796,21 @@
       "discountPct": 53,
       "rating": 4.9,
       "sold": 8534
-    }
-  },
-  "queue": [
-    {
-      "id": "shopee:23194055670",
-      "source": "shopee",
-      "itemId": "23194055670",
-      "title": "Kit 12 Marmitas Potes 800ml com Travas Laterais BPA FREE - Alimentos organizadores de congelador PLASTICOS",
-      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820l4-mrzweol0dfk5ee",
+    },
+    "23194055670": {
+      "postedAt": "2026-12-15T11:40:00.645Z",
       "price": 40,
+      "title": "Kit 12 Marmitas Potes 800ml com Travas Laterais BPA FREE - Alimentos organizadores de congelador PLASTICOS",
+      "category": "organizador",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820l4-mrzweol0dfk5ee",
+      "affiliateUrl": "https://s.shopee.com.br/7fcAqT2M8B",
       "originalPrice": 40,
       "discountPct": 60,
       "rating": 4.8,
-      "sold": 4499,
-      "commissionRate": 13,
-      "commission": 5.2,
-      "affiliateUrl": "https://s.shopee.com.br/7fcAqT2M8B",
-      "keyword": "organizador",
-      "category": "organizador",
-      "score": 97,
-      "firstSeenAt": "2026-12-15T03:10:07.119Z",
-      "lastPrice": 40,
-      "lastCheckedAt": "2026-12-15T03:10:07.119Z",
-      "sourceDetail": "api",
-      "shopName": "PoliPlast"
-    },
+      "sold": 4499
+    }
+  },
+  "queue": [
     {
       "id": "shopee:20899252383",
       "source": "shopee",
@@ -1471,9 +1460,9 @@
   "paused": false,
   "postsToday": {
     "date": "2026-12-15",
-    "count": 3
+    "count": 4
   },
-  "lastRunAt": "2026-12-15T11:25:10.453Z",
+  "lastRunAt": "2026-12-15T11:40:00.645Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -1888,12 +1877,18 @@
         "price": 79.9,
         "at": "2026-12-15T11:10:04.365Z"
       }
+    ],
+    "23194055670": [
+      {
+        "price": 40,
+        "at": "2026-12-15T11:40:00.645Z"
+      }
     ]
   },
-  "nextPostAfter": "2026-12-15T11:26:04.365Z",
+  "nextPostAfter": "2026-12-15T11:55:00.645Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-15T11:25:10.453Z"
+    "checkedAt": "2026-12-15T11:40:00.645Z"
   },
   "channelMembersHistory": [
     {
