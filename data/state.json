@@ -1340,6 +1340,29 @@
       "shopName": "Link&LinkShop_Brasil"
     },
     {
+      "id": "shopee:19499664683",
+      "source": "shopee",
+      "itemId": "19499664683",
+      "title": "Óleo Nutritivo 3 Em 1 Ox Nutre 120ml",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820lm-mvhtvo39eaypf8",
+      "price": 29.98,
+      "originalPrice": 29.98,
+      "discountPct": 28,
+      "rating": 4.9,
+      "sold": 11957,
+      "commissionRate": 3,
+      "commission": 0.8994,
+      "affiliateUrl": "https://s.shopee.com.br/2gDUYgzzdo",
+      "keyword": "3 em 1",
+      "category": "3 em 1",
+      "score": 71,
+      "firstSeenAt": "2026-12-15T10:55:08.325Z",
+      "lastPrice": 29.98,
+      "lastCheckedAt": "2026-12-15T10:55:08.325Z",
+      "sourceDetail": "api",
+      "shopName": "MUNDO DA LELE"
+    },
+    {
       "id": "shopee:58255620498",
       "source": "shopee",
       "itemId": "58255620498",
@@ -1461,7 +1484,7 @@
     "date": "2026-12-15",
     "count": 2
   },
-  "lastRunAt": "2026-12-15T10:40:14.876Z",
+  "lastRunAt": "2026-12-15T10:55:03.715Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -1875,7 +1898,7 @@
   "nextPostAfter": "2026-12-15T10:55:14.876Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-15T10:40:14.876Z"
+    "checkedAt": "2026-12-15T10:55:03.715Z"
   },
   "channelMembersHistory": [
     {
