@@ -1312,6 +1312,29 @@
       "shopName": "ELUXISCN  SHOP"
     },
     {
+      "id": "shopee:21698102990",
+      "source": "shopee",
+      "itemId": "21698102990",
+      "title": "Torneira Bomba Elétrica Garrafão Galão Água Automático Recarregável USB Premium bosco",
+      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-7reou-m8mfwie48zrpd4",
+      "price": 16.99,
+      "originalPrice": 25.99,
+      "discountPct": 62,
+      "rating": 4.8,
+      "sold": 878,
+      "commissionRate": 3,
+      "commission": 0.5097,
+      "affiliateUrl": "https://s.shopee.com.br/7fcAVsL1rC",
+      "keyword": "torneira elétrica",
+      "category": "torneira elétrica",
+      "score": 76,
+      "firstSeenAt": "2026-12-15T15:55:12.138Z",
+      "lastPrice": 16.99,
+      "lastCheckedAt": "2026-12-15T15:55:12.138Z",
+      "sourceDetail": "api",
+      "shopName": "maxbel.loja"
+    },
+    {
       "id": "shopee:23599005465",
       "source": "shopee",
       "itemId": "23599005465",
@@ -1333,6 +1356,29 @@
       "lastCheckedAt": "2026-12-15T00:10:05.903Z",
       "sourceDetail": "api",
       "shopName": "B.W.W"
+    },
+    {
+      "id": "shopee:58258359143",
+      "source": "shopee",
+      "itemId": "58258359143",
+      "title": "Torneira Elétrica Para Cozinha Banheiro Com Visor de Temperatura Regulagem e Giratória 360°",
+      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-81zu2-mmrshs6jr0u8a1",
+      "price": 114.99,
+      "originalPrice": 117.99,
+      "discountPct": 42,
+      "rating": 4.7,
+      "sold": 190,
+      "commissionRate": 7.000000000000001,
+      "commission": 8.0493,
+      "affiliateUrl": "https://s.shopee.com.br/5LEGuijoWc",
+      "keyword": "torneira elétrica",
+      "category": "torneira elétrica",
+      "score": 75,
+      "firstSeenAt": "2026-12-15T15:55:12.138Z",
+      "lastPrice": 114.99,
+      "lastCheckedAt": "2026-12-15T15:55:12.138Z",
+      "sourceDetail": "api",
+      "shopName": "Mercado Estelar"
     },
     {
       "id": "shopee:23794994613",
@@ -1732,7 +1778,7 @@
     "date": "2026-12-15",
     "count": 14
   },
-  "lastRunAt": "2026-12-15T15:40:01.079Z",
+  "lastRunAt": "2026-12-15T15:55:00.463Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -2216,7 +2262,7 @@
   "nextPostAfter": "2026-12-15T15:57:01.079Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-15T15:40:01.079Z"
+    "checkedAt": "2026-12-15T15:55:00.463Z"
   },
   "channelMembersHistory": [
     {
