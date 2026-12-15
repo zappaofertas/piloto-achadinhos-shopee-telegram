@@ -784,32 +784,21 @@
       "discountPct": 81,
       "rating": 4.7,
       "sold": 12317
-    }
-  },
-  "queue": [
-    {
-      "id": "shopee:21071530577",
-      "source": "shopee",
-      "itemId": "21071530577",
-      "title": "Varal De Chão Roupa Calcinha Grade 3 Andares Dobrável Portátil",
-      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-7r98o-m7augbm6ixf693",
+    },
+    "21071530577": {
+      "postedAt": "2026-12-15T11:10:04.365Z",
       "price": 79.9,
+      "title": "Varal De Chão Roupa Calcinha Grade 3 Andares Dobrável Portátil",
+      "category": "dobrável",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-7r98o-m7augbm6ixf693",
+      "affiliateUrl": "https://s.shopee.com.br/3B9l2T0daR",
       "originalPrice": 79.9,
       "discountPct": 53,
       "rating": 4.9,
-      "sold": 8534,
-      "commissionRate": 18,
-      "commission": 14.382,
-      "affiliateUrl": "https://s.shopee.com.br/3B9l2T0daR",
-      "keyword": "dobrável",
-      "category": "dobrável",
-      "score": 100,
-      "firstSeenAt": "2026-12-15T10:10:09.732Z",
-      "lastPrice": 79.9,
-      "lastCheckedAt": "2026-12-15T10:10:09.732Z",
-      "sourceDetail": "api",
-      "shopName": "Na Web Group De Marcas"
-    },
+      "sold": 8534
+    }
+  },
+  "queue": [
     {
       "id": "shopee:23194055670",
       "source": "shopee",
@@ -1482,9 +1471,9 @@
   "paused": false,
   "postsToday": {
     "date": "2026-12-15",
-    "count": 2
+    "count": 3
   },
-  "lastRunAt": "2026-12-15T10:55:03.715Z",
+  "lastRunAt": "2026-12-15T11:10:04.365Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -1893,12 +1882,18 @@
         "price": 31.97,
         "at": "2026-12-15T10:40:14.876Z"
       }
+    ],
+    "21071530577": [
+      {
+        "price": 79.9,
+        "at": "2026-12-15T11:10:04.365Z"
+      }
     ]
   },
-  "nextPostAfter": "2026-12-15T10:55:14.876Z",
+  "nextPostAfter": "2026-12-15T11:26:04.365Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-15T10:55:03.715Z"
+    "checkedAt": "2026-12-15T11:10:04.365Z"
   },
   "channelMembersHistory": [
     {
