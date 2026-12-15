@@ -1522,6 +1522,29 @@
       "shopName": "ELUXISCN  SHOP"
     },
     {
+      "id": "shopee:58254432544",
+      "source": "shopee",
+      "itemId": "58254432544",
+      "title": "Jogo de Panelas Antiaderente, Kit com 8, 10 ou 11 Peças - Com Tampas de Vidro e Utensílios",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820le-mwncagkasoar34",
+      "price": 177.99,
+      "originalPrice": 319.99,
+      "discountPct": 23,
+      "rating": 4.8,
+      "sold": 2989,
+      "commissionRate": 7.000000000000001,
+      "commission": 12.4593,
+      "affiliateUrl": "https://s.shopee.com.br/2BHDdb0r6h",
+      "keyword": "jogo de panelas",
+      "category": "jogo de panelas",
+      "score": 77,
+      "firstSeenAt": "2026-12-15T19:10:20.678Z",
+      "lastPrice": 177.99,
+      "lastCheckedAt": "2026-12-15T19:10:20.678Z",
+      "sourceDetail": "api",
+      "shopName": "AB Midia"
+    },
+    {
       "id": "shopee:21698102990",
       "source": "shopee",
       "itemId": "21698102990",
@@ -1612,6 +1635,29 @@
       "lastCheckedAt": "2026-12-15T03:10:07.119Z",
       "sourceDetail": "api",
       "shopName": "RM COMERCIO"
+    },
+    {
+      "id": "shopee:10747178878",
+      "source": "shopee",
+      "itemId": "10747178878",
+      "title": "Jogo De Frigideiras Francesas 3 Peças 14 18 24Cm Nacional",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-81ztc-mjy9mdfrflz7cf",
+      "price": 55.3,
+      "originalPrice": 55.3,
+      "discountPct": 30,
+      "rating": 4.8,
+      "sold": 1646,
+      "commissionRate": 9,
+      "commission": 4.977,
+      "affiliateUrl": "https://s.shopee.com.br/4fyaKtcFeE",
+      "keyword": "jogo de panelas",
+      "category": "jogo de panelas",
+      "score": 75,
+      "firstSeenAt": "2026-12-15T19:10:20.678Z",
+      "lastPrice": 55.3,
+      "lastCheckedAt": "2026-12-15T19:10:20.678Z",
+      "sourceDetail": "api",
+      "shopName": "Alumínio Nacional"
     },
     {
       "id": "shopee:21197690424",
@@ -2080,7 +2126,7 @@
     "date": "2026-12-15",
     "count": 20
   },
-  "lastRunAt": "2026-12-15T18:55:03.243Z",
+  "lastRunAt": "2026-12-15T19:10:13.405Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -2600,7 +2646,7 @@
   "nextPostAfter": "2026-12-15T18:55:59.359Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-15T18:55:03.243Z"
+    "checkedAt": "2026-12-15T19:10:13.405Z"
   },
   "channelMembersHistory": [
     {
