@@ -1085,6 +1085,29 @@
       "shopName": "LOI BRASIL"
     },
     {
+      "id": "shopee:58216648204",
+      "source": "shopee",
+      "itemId": "58216648204",
+      "title": "Estante Com Rodinhas Prateleira Organizadora Carrinho Multiuso Quarto Cozinha",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820mc-ms50cvatu32d4f",
+      "price": 72.99,
+      "originalPrice": 72.99,
+      "discountPct": 63,
+      "rating": 4.6,
+      "sold": 4566,
+      "commissionRate": 3,
+      "commission": 2.1897,
+      "affiliateUrl": "https://s.shopee.com.br/6q33qw5Wp2",
+      "keyword": "organizador",
+      "category": "organizador",
+      "score": 87,
+      "firstSeenAt": "2026-12-15T20:25:12.887Z",
+      "lastPrice": 72.99,
+      "lastCheckedAt": "2026-12-15T20:25:12.887Z",
+      "sourceDetail": "api",
+      "shopName": "Famefran Comercio LTDA"
+    },
+    {
       "id": "shopee:58255641529",
       "source": "shopee",
       "itemId": "58255641529",
@@ -2126,7 +2149,7 @@
     "date": "2026-12-15",
     "count": 20
   },
-  "lastRunAt": "2026-12-15T20:10:12.546Z",
+  "lastRunAt": "2026-12-15T20:25:05.820Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -2646,7 +2669,7 @@
   "nextPostAfter": "2026-12-15T18:55:59.359Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-15T20:10:12.546Z"
+    "checkedAt": "2026-12-15T20:25:05.820Z"
   },
   "channelMembersHistory": [
     {
