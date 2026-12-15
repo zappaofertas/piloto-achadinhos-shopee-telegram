@@ -965,6 +965,18 @@
       "discountPct": 73,
       "rating": 4.7,
       "sold": 2247
+    },
+    "49610876725": {
+      "postedAt": "2026-12-15T18:10:06.212Z",
+      "price": 74.9,
+      "title": "Rádio Caixa de Som Bluetooth Recarregável  Lanterna Retro Portátil FM AM USB SD Pilha",
+      "category": "caixa de som bluetooth",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820me-mogu34styw3n6e",
+      "affiliateUrl": "https://s.shopee.com.br/qlrhitPAa",
+      "originalPrice": 79.9,
+      "discountPct": 47,
+      "rating": 4.9,
+      "sold": 3469
     }
   },
   "queue": [
@@ -990,6 +1002,29 @@
       "lastCheckedAt": "2026-12-15T14:25:14.938Z",
       "sourceDetail": "api",
       "shopName": "ZSZ_SHOP"
+    },
+    {
+      "id": "shopee:18598350302",
+      "source": "shopee",
+      "itemId": "18598350302",
+      "title": "Alaxe5 Generation Original Speaker Immediate Shipping Best Price",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-81z1k-mh4dohuahhc099",
+      "price": 46.99,
+      "originalPrice": 56.98,
+      "discountPct": 57,
+      "rating": 4.7,
+      "sold": 8561,
+      "commissionRate": 8,
+      "commission": 3.7592,
+      "affiliateUrl": "https://s.shopee.com.br/1CkiBwZrN",
+      "keyword": "caixa de som bluetooth",
+      "category": "caixa de som bluetooth",
+      "score": 94,
+      "firstSeenAt": "2026-12-15T18:10:13.752Z",
+      "lastPrice": 46.99,
+      "lastCheckedAt": "2026-12-15T18:10:13.752Z",
+      "sourceDetail": "api",
+      "shopName": "TW1 TECH LTDA"
     },
     {
       "id": "shopee:58255159172",
@@ -2008,9 +2043,9 @@
   "paused": false,
   "postsToday": {
     "date": "2026-12-15",
-    "count": 18
+    "count": 19
   },
-  "lastRunAt": "2026-12-15T17:55:05.912Z",
+  "lastRunAt": "2026-12-15T18:10:06.212Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -2513,12 +2548,18 @@
         "price": 39.9,
         "at": "2026-12-15T17:40:07.384Z"
       }
+    ],
+    "49610876725": [
+      {
+        "price": 74.9,
+        "at": "2026-12-15T18:10:06.212Z"
+      }
     ]
   },
-  "nextPostAfter": "2026-12-15T17:56:07.384Z",
+  "nextPostAfter": "2026-12-15T18:30:06.212Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-15T17:55:05.912Z"
+    "checkedAt": "2026-12-15T18:10:06.212Z"
   },
   "channelMembersHistory": [
     {
