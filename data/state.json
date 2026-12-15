@@ -787,6 +787,29 @@
       "shopName": "ANXIN TECH LTDA"
     },
     {
+      "id": "shopee:23194055670",
+      "source": "shopee",
+      "itemId": "23194055670",
+      "title": "Kit 12 Marmitas Potes 800ml com Travas Laterais BPA FREE - Alimentos organizadores de congelador PLASTICOS",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820l4-mrzweol0dfk5ee",
+      "price": 40,
+      "originalPrice": 40,
+      "discountPct": 60,
+      "rating": 4.8,
+      "sold": 4499,
+      "commissionRate": 13,
+      "commission": 5.2,
+      "affiliateUrl": "https://s.shopee.com.br/7fcAqT2M8B",
+      "keyword": "organizador",
+      "category": "organizador",
+      "score": 97,
+      "firstSeenAt": "2026-12-15T03:10:07.119Z",
+      "lastPrice": 40,
+      "lastCheckedAt": "2026-12-15T03:10:07.119Z",
+      "sourceDetail": "api",
+      "shopName": "PoliPlast"
+    },
+    {
       "id": "shopee:20899252383",
       "source": "shopee",
       "itemId": "20899252383",
@@ -1017,6 +1040,29 @@
       "shopName": "B.W.W"
     },
     {
+      "id": "shopee:23794994613",
+      "source": "shopee",
+      "itemId": "23794994613",
+      "title": "Escorredor Kitchen Rack Aço Inoxidável Organizador Louça Preto Pia Kitchen Rack Aço Ino",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820mg-mpc0kpszssu82c",
+      "price": 99.9,
+      "originalPrice": 99.9,
+      "discountPct": 33,
+      "rating": 4.8,
+      "sold": 5623,
+      "commissionRate": 3,
+      "commission": 2.997,
+      "affiliateUrl": "https://s.shopee.com.br/7VIkeA2zT6",
+      "keyword": "organizador",
+      "category": "organizador",
+      "score": 75,
+      "firstSeenAt": "2026-12-15T03:10:07.119Z",
+      "lastPrice": 99.9,
+      "lastCheckedAt": "2026-12-15T03:10:07.119Z",
+      "sourceDetail": "api",
+      "shopName": "RM COMERCIO"
+    },
+    {
       "id": "shopee:21197690424",
       "source": "shopee",
       "itemId": "21197690424",
@@ -1227,10 +1273,10 @@
   "failures": 0,
   "paused": false,
   "postsToday": {
-    "date": "2026-12-14",
-    "count": 20
+    "date": "2026-12-15",
+    "count": 0
   },
-  "lastRunAt": "2026-12-15T02:55:03.563Z",
+  "lastRunAt": "2026-12-15T03:10:02.561Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -1632,7 +1678,7 @@
   "nextPostAfter": "2026-12-15T00:11:59.737Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-15T02:55:03.563Z"
+    "checkedAt": "2026-12-15T03:10:02.561Z"
   },
   "channelMembersHistory": [
     {
