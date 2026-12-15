@@ -760,32 +760,21 @@
       "discountPct": 47,
       "rating": 4.8,
       "sold": 9642
-    }
-  },
-  "queue": [
-    {
-      "id": "shopee:58213307137",
-      "source": "shopee",
-      "itemId": "58213307137",
-      "title": "Lâmpada de Emergência LED Bivolt – Dura 6h sem Energia, Portátil, Recarregável",
-      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820le-mvzs65f2bpj4ef",
+    },
+    "58213307137": {
+      "postedAt": "2026-12-15T10:10:04.926Z",
       "price": 37.72,
+      "title": "Lâmpada de Emergência LED Bivolt – Dura 6h sem Energia, Portátil, Recarregável",
+      "category": "led recarregável",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820le-mvzs65f2bpj4ef",
+      "affiliateUrl": "https://s.shopee.com.br/1BOh2OgW7e",
       "originalPrice": 119.98,
       "discountPct": 81,
       "rating": 4.9,
-      "sold": 8802,
-      "commissionRate": 9,
-      "commission": 3.3948,
-      "affiliateUrl": "https://s.shopee.com.br/1BOh2OgW7e",
-      "keyword": "led recarregável",
-      "category": "led recarregável",
-      "score": 100,
-      "firstSeenAt": "2026-12-15T02:10:03.283Z",
-      "lastPrice": 37.72,
-      "lastCheckedAt": "2026-12-15T02:10:03.283Z",
-      "sourceDetail": "api",
-      "shopName": "ANXIN TECH LTDA"
-    },
+      "sold": 8802
+    }
+  },
+  "queue": [
     {
       "id": "shopee:58256926114",
       "source": "shopee",
@@ -808,6 +797,29 @@
       "lastCheckedAt": "2026-12-15T05:10:15.288Z",
       "sourceDetail": "api",
       "shopName": "Banana.Store_"
+    },
+    {
+      "id": "shopee:21071530577",
+      "source": "shopee",
+      "itemId": "21071530577",
+      "title": "Varal De Chão Roupa Calcinha Grade 3 Andares Dobrável Portátil",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-7r98o-m7augbm6ixf693",
+      "price": 79.9,
+      "originalPrice": 79.9,
+      "discountPct": 53,
+      "rating": 4.9,
+      "sold": 8534,
+      "commissionRate": 18,
+      "commission": 14.382,
+      "affiliateUrl": "https://s.shopee.com.br/3B9l2T0daR",
+      "keyword": "dobrável",
+      "category": "dobrável",
+      "score": 100,
+      "firstSeenAt": "2026-12-15T10:10:09.732Z",
+      "lastPrice": 79.9,
+      "lastCheckedAt": "2026-12-15T10:10:09.732Z",
+      "sourceDetail": "api",
+      "shopName": "Na Web Group De Marcas"
     },
     {
       "id": "shopee:23194055670",
@@ -992,6 +1004,29 @@
       "lastCheckedAt": "2026-12-15T01:10:06.393Z",
       "sourceDetail": "api",
       "shopName": "Vienne Calçados"
+    },
+    {
+      "id": "shopee:23593551492",
+      "source": "shopee",
+      "itemId": "23593551492",
+      "title": "Guarda Chuva Automático Abre E Fecha Reforçado Contra Vento Proteção Solar Blackout Quilha Dupla",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820l4-mucyzlb8b281e8",
+      "price": 36.99,
+      "originalPrice": 71.79,
+      "discountPct": 35,
+      "rating": 4.9,
+      "sold": 4152,
+      "commissionRate": 12,
+      "commission": 4.4388,
+      "affiliateUrl": "https://s.shopee.com.br/7AfuiOTsuR",
+      "keyword": "dobrável",
+      "category": "dobrável",
+      "score": 83,
+      "firstSeenAt": "2026-12-15T10:10:09.733Z",
+      "lastPrice": 36.99,
+      "lastCheckedAt": "2026-12-15T10:10:09.733Z",
+      "sourceDetail": "api",
+      "shopName": "SUMARS"
     },
     {
       "id": "shopee:22092880647",
@@ -1389,9 +1424,9 @@
   "paused": false,
   "postsToday": {
     "date": "2026-12-15",
-    "count": 0
+    "count": 1
   },
-  "lastRunAt": "2026-12-15T09:54:58.691Z",
+  "lastRunAt": "2026-12-15T10:10:04.926Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -1788,12 +1823,18 @@
         "price": 47.88,
         "at": "2026-12-14T23:54:59.737Z"
       }
+    ],
+    "58213307137": [
+      {
+        "price": 37.72,
+        "at": "2026-12-15T10:10:04.926Z"
+      }
     ]
   },
-  "nextPostAfter": "2026-12-15T00:11:59.737Z",
+  "nextPostAfter": "2026-12-15T10:29:04.926Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-15T09:54:58.691Z"
+    "checkedAt": "2026-12-15T10:10:04.926Z"
   },
   "channelMembersHistory": [
     {
