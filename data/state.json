@@ -966,6 +966,29 @@
       "shopName": "ZSZ_SHOP"
     },
     {
+      "id": "shopee:22394060550",
+      "source": "shopee",
+      "itemId": "22394060550",
+      "title": "Electro Nest Multifuncional Cortador Elétrico De Legumes Sem Fio 4 Em 1 Bateria Grande Aço Inoxidável FE07",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-7r98o-madwzc91fmk992",
+      "price": 53.99,
+      "originalPrice": 53.99,
+      "discountPct": 55,
+      "rating": 4.7,
+      "sold": 558,
+      "commissionRate": 13,
+      "commission": 7.0187,
+      "affiliateUrl": "https://s.shopee.com.br/70MUriTzWV",
+      "keyword": "cortador elétrico legumes",
+      "category": "cortador elétrico legumes",
+      "score": 89,
+      "firstSeenAt": "2026-12-15T15:25:06.873Z",
+      "lastPrice": 53.99,
+      "lastCheckedAt": "2026-12-15T15:25:06.873Z",
+      "sourceDetail": "api",
+      "shopName": "Electro Nest"
+    },
+    {
       "id": "shopee:23698981056",
       "source": "shopee",
       "itemId": "23698981056",
@@ -1426,6 +1449,29 @@
       "shopName": "bmmegastore"
     },
     {
+      "id": "shopee:57607207232",
+      "source": "shopee",
+      "itemId": "57607207232",
+      "title": "Descascador Elétrico Automático De Frutas E Legumes MultiUso",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820m9-mpjt3e31t9tsdf",
+      "price": 74.9,
+      "originalPrice": 74.9,
+      "discountPct": 42,
+      "rating": 4.8,
+      "sold": 648,
+      "commissionRate": 3,
+      "commission": 2.247,
+      "affiliateUrl": "https://s.shopee.com.br/7fcBewRSAh",
+      "keyword": "cortador elétrico legumes",
+      "category": "cortador elétrico legumes",
+      "score": 72,
+      "firstSeenAt": "2026-12-15T15:25:06.873Z",
+      "lastPrice": 74.9,
+      "lastCheckedAt": "2026-12-15T15:25:06.873Z",
+      "sourceDetail": "api",
+      "shopName": "MADO STORE"
+    },
+    {
       "id": "shopee:23093489477",
       "source": "shopee",
       "itemId": "23093489477",
@@ -1708,7 +1754,7 @@
     "date": "2026-12-15",
     "count": 13
   },
-  "lastRunAt": "2026-12-15T15:10:01.019Z",
+  "lastRunAt": "2026-12-15T15:25:00.566Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -2188,7 +2234,7 @@
   "nextPostAfter": "2026-12-15T15:26:01.019Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-15T15:10:01.019Z"
+    "checkedAt": "2026-12-15T15:25:00.566Z"
   },
   "channelMembersHistory": [
     {
