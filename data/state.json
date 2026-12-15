@@ -879,6 +879,29 @@
       "shopName": "ANEBRO"
     },
     {
+      "id": "shopee:18199657078",
+      "source": "shopee",
+      "itemId": "18199657078",
+      "title": "Mini Compressor de Ar Portatil Recarregavél Digital USB Calibrador Pneu Envio Imediato",
+      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-81zvz-mig6w6yij1fmb5",
+      "price": 60.99,
+      "originalPrice": 60.99,
+      "discountPct": 56,
+      "rating": 4.9,
+      "sold": 10562,
+      "commissionRate": 3,
+      "commission": 1.8297,
+      "affiliateUrl": "https://s.shopee.com.br/3Vmc6CPyxT",
+      "keyword": "mini portátil",
+      "category": "mini portátil",
+      "score": 93,
+      "firstSeenAt": "2026-12-15T06:25:05.133Z",
+      "lastPrice": 60.99,
+      "lastCheckedAt": "2026-12-15T06:25:05.133Z",
+      "sourceDetail": "api",
+      "shopName": "Link&LinkShop_Brasil"
+    },
+    {
       "id": "shopee:45963749827",
       "source": "shopee",
       "itemId": "45963749827",
@@ -923,6 +946,29 @@
       "lastCheckedAt": "2026-12-15T01:10:06.393Z",
       "sourceDetail": "api",
       "shopName": "BELEZA BELEZINHA E-COMMERCE"
+    },
+    {
+      "id": "shopee:23592590684",
+      "source": "shopee",
+      "itemId": "23592590684",
+      "title": "Mini Umidificador Difusor Aromatizador Egg Portátil Usb Led Aromatizador De Ambiente Purificador De Ar Casa Escritório",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-7r98o-md3arzpv27sx24",
+      "price": 15.49,
+      "originalPrice": 16.99,
+      "discountPct": 61,
+      "rating": 4.7,
+      "sold": 25257,
+      "commissionRate": 3,
+      "commission": 0.4647,
+      "affiliateUrl": "https://s.shopee.com.br/8fUhaZfhPs",
+      "keyword": "mini portátil",
+      "category": "mini portátil",
+      "score": 84,
+      "firstSeenAt": "2026-12-15T06:25:05.132Z",
+      "lastPrice": 15.49,
+      "lastCheckedAt": "2026-12-15T06:25:05.132Z",
+      "sourceDetail": "api",
+      "shopName": "Kaym Black"
     },
     {
       "id": "shopee:22194674267",
@@ -1345,7 +1391,7 @@
     "date": "2026-12-15",
     "count": 0
   },
-  "lastRunAt": "2026-12-15T06:10:03.715Z",
+  "lastRunAt": "2026-12-15T06:25:03.094Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -1747,7 +1793,7 @@
   "nextPostAfter": "2026-12-15T00:11:59.737Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-15T06:10:03.715Z"
+    "checkedAt": "2026-12-15T06:25:03.094Z"
   },
   "channelMembersHistory": [
     {
