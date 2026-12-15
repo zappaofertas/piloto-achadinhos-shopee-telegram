@@ -1016,6 +1016,29 @@
       "shopName": "ZSZ_SHOP"
     },
     {
+      "id": "shopee:55666184367",
+      "source": "shopee",
+      "itemId": "55666184367",
+      "title": "ROMANTIC CROWN Garrafa Térmica 800ml Aço Inox 304 Grande Capacidade com 2 Formas de Beber para Viagem e Esporte",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820m6-muvpgy6h648z59",
+      "price": 44.99,
+      "originalPrice": 44.99,
+      "discountPct": 55,
+      "rating": 5,
+      "sold": 5692,
+      "commissionRate": 8,
+      "commission": 3.5992,
+      "affiliateUrl": "https://s.shopee.com.br/30qKfmFVkq",
+      "keyword": "garrafa térmica",
+      "category": "garrafa térmica",
+      "score": 96,
+      "firstSeenAt": "2026-12-15T21:10:17.838Z",
+      "lastPrice": 44.99,
+      "lastCheckedAt": "2026-12-15T21:10:17.838Z",
+      "sourceDetail": "api",
+      "shopName": "Romantic.Crown.07"
+    },
+    {
       "id": "shopee:18598350302",
       "source": "shopee",
       "itemId": "18598350302",
@@ -2149,7 +2172,7 @@
     "date": "2026-12-15",
     "count": 20
   },
-  "lastRunAt": "2026-12-15T20:55:01.312Z",
+  "lastRunAt": "2026-12-15T21:10:05.919Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -2669,7 +2692,7 @@
   "nextPostAfter": "2026-12-15T18:55:59.359Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-15T20:55:01.312Z"
+    "checkedAt": "2026-12-15T21:10:05.919Z"
   },
   "channelMembersHistory": [
     {
