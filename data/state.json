@@ -992,6 +992,29 @@
       "shopName": "ZSZ_SHOP"
     },
     {
+      "id": "shopee:58255159172",
+      "source": "shopee",
+      "itemId": "58255159172",
+      "title": "Fones de ouvido sem fio Bluetooth compactos Xiaomi Redmi Airdots com Estojo Recarregável",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820la-mltkawis4qo439",
+      "price": 21.47,
+      "originalPrice": 48.99,
+      "discountPct": 61,
+      "rating": 4.8,
+      "sold": 5185,
+      "commissionRate": 12,
+      "commission": 2.5764,
+      "affiliateUrl": "https://s.shopee.com.br/BWAtSr4AB",
+      "keyword": "fone de ouvido",
+      "category": "fone de ouvido",
+      "score": 93,
+      "firstSeenAt": "2026-12-15T17:55:10.862Z",
+      "lastPrice": 21.47,
+      "lastCheckedAt": "2026-12-15T17:55:10.862Z",
+      "sourceDetail": "api",
+      "shopName": "YYYNN"
+    },
+    {
       "id": "shopee:58255641529",
       "source": "shopee",
       "itemId": "58255641529",
@@ -1912,6 +1935,29 @@
       "shopName": "CleanHome.br"
     },
     {
+      "id": "shopee:45867898629",
+      "source": "shopee",
+      "itemId": "45867898629",
+      "title": "Fone de Ouvido de Capacete Moto Bluetrooth Controle De Voz 2-in-1 microphone\t",
+      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-825an-mt5o7evq7954c9",
+      "price": 37.49,
+      "originalPrice": 37.49,
+      "discountPct": 25,
+      "rating": 4.8,
+      "sold": 12306,
+      "commissionRate": 3,
+      "commission": 1.1247,
+      "affiliateUrl": "https://s.shopee.com.br/3LTCfHf0jS",
+      "keyword": "fone de ouvido",
+      "category": "fone de ouvido",
+      "score": 68,
+      "firstSeenAt": "2026-12-15T17:55:10.862Z",
+      "lastPrice": 37.49,
+      "lastCheckedAt": "2026-12-15T17:55:10.862Z",
+      "sourceDetail": "api",
+      "shopName": "TOP LOJA ELETRONICO"
+    },
+    {
       "id": "shopee:22592823806",
       "source": "shopee",
       "itemId": "22592823806",
@@ -1964,7 +2010,7 @@
     "date": "2026-12-15",
     "count": 18
   },
-  "lastRunAt": "2026-12-15T17:40:07.384Z",
+  "lastRunAt": "2026-12-15T17:55:05.912Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -2472,7 +2518,7 @@
   "nextPostAfter": "2026-12-15T17:56:07.384Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-15T17:40:07.384Z"
+    "checkedAt": "2026-12-15T17:55:05.912Z"
   },
   "channelMembersHistory": [
     {
