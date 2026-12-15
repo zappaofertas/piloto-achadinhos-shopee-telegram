@@ -808,32 +808,21 @@
       "discountPct": 60,
       "rating": 4.8,
       "sold": 4499
+    },
+    "20899252383": {
+      "postedAt": "2026-12-15T11:55:05.675Z",
+      "price": 18.32,
+      "title": "Lanterna LED Forte Super Potente 1500m Recarregável USB Portátil Ultra Brilhante 4 Modos Externa",
+      "category": "led recarregável",
+      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-7rd69-lup3osl1sbz91b",
+      "affiliateUrl": "https://s.shopee.com.br/115Gq5h9Sd",
+      "originalPrice": 57.99,
+      "discountPct": 71,
+      "rating": 4.8,
+      "sold": 7064
     }
   },
   "queue": [
-    {
-      "id": "shopee:20899252383",
-      "source": "shopee",
-      "itemId": "20899252383",
-      "title": "Lanterna LED Forte Super Potente 1500m Recarregável USB Portátil Ultra Brilhante 4 Modos Externa",
-      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-7rd69-lup3osl1sbz91b",
-      "price": 18.32,
-      "originalPrice": 57.98,
-      "discountPct": 71,
-      "rating": 4.8,
-      "sold": 7064,
-      "commissionRate": 9,
-      "commission": 1.6488,
-      "affiliateUrl": "https://s.shopee.com.br/115Gq5h9Sd",
-      "keyword": "led recarregável",
-      "category": "led recarregável",
-      "score": 96,
-      "firstSeenAt": "2026-12-15T02:10:03.283Z",
-      "lastPrice": 18.32,
-      "lastCheckedAt": "2026-12-15T02:10:03.283Z",
-      "sourceDetail": "api",
-      "shopName": "ZSZ_brasil"
-    },
     {
       "id": "shopee:23394143205",
       "source": "shopee",
@@ -971,6 +960,29 @@
       "lastCheckedAt": "2026-12-15T06:25:05.132Z",
       "sourceDetail": "api",
       "shopName": "Kaym Black"
+    },
+    {
+      "id": "shopee:21999578406",
+      "source": "shopee",
+      "itemId": "21999578406",
+      "title": "4 lED À Prova D'água Para Jardim Muro e Varanda Luminária Solar De Parede Promoção",
+      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-825ao-mwjnmfxv6yof6c",
+      "price": 22.59,
+      "originalPrice": 39.9,
+      "discountPct": 50,
+      "rating": 4.6,
+      "sold": 6066,
+      "commissionRate": 11,
+      "commission": 2.4849,
+      "affiliateUrl": "https://s.shopee.com.br/9KkOY0uFGJ",
+      "keyword": "luminária led",
+      "category": "luminária led",
+      "score": 84,
+      "firstSeenAt": "2026-12-15T11:55:10.954Z",
+      "lastPrice": 22.59,
+      "lastCheckedAt": "2026-12-15T11:55:10.954Z",
+      "sourceDetail": "api",
+      "shopName": "IDEAL LIFE.br"
     },
     {
       "id": "shopee:22194674267",
@@ -1460,9 +1472,9 @@
   "paused": false,
   "postsToday": {
     "date": "2026-12-15",
-    "count": 4
+    "count": 5
   },
-  "lastRunAt": "2026-12-15T11:40:00.645Z",
+  "lastRunAt": "2026-12-15T11:55:05.675Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -1883,12 +1895,18 @@
         "price": 40,
         "at": "2026-12-15T11:40:00.645Z"
       }
+    ],
+    "20899252383": [
+      {
+        "price": 18.32,
+        "at": "2026-12-15T11:55:05.675Z"
+      }
     ]
   },
-  "nextPostAfter": "2026-12-15T11:55:00.645Z",
+  "nextPostAfter": "2026-12-15T12:12:05.675Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-15T11:40:00.645Z"
+    "checkedAt": "2026-12-15T11:55:05.675Z"
   },
   "channelMembersHistory": [
     {
