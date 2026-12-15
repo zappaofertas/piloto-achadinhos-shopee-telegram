@@ -3,7 +3,7 @@
  *
  * Diagnóstico 2026-12-14: campanha direta ao Telegram teve 59 cliques e
  * 0 entradas; quem clicava caía na prévia fria do canal ("2 inscritos",
- * nenhuma oferta visível). A ponte mostra as 3 melhores ofertas reais do
+ * nenhuma oferta visível). A ponte mostra as 5 melhores ofertas reais do
  * dia (postadas, com preço e desconto oficial) e UM botão grande de
  * entrar no grupo do WhatsApp, com Telegram secundário.
  *
@@ -27,12 +27,18 @@ export const WHATSAPP_GROUP_URL = 'https://chat.whatsapp.com/DzDu0OBWP9JFYavammd
 export const TELEGRAM_URL = 'https://t.me/zappaoficial';
 
 /**
- * Trio fixado aprovado por Fábio (2026-12-14): caixa de som do churrasco
- * (INOVA, criativo que mais gerou conversa), air fryer oven 11L (maior
- * desejo/melhor orgânico) e mixer elétrico (impulso uau). Entram sempre
- * que o snapshot postado existir, nesta ordem, fora do ranking/janela.
+ * Trio fixado de 2026-12-14 APOSENTADO em 2026-12-15: a foto da caixa de
+ * som vinha de CDN temporário do Telegram (telesco.pe) e expirou — alt
+ * text gigante na tela do Fábio — e os produtos envelheceram. A ponte
+ * agora é dinâmica: top 5 postadas recentes por desejo imediato, sempre
+ * com foto estável da Shopee. Sem fixado, sem produto velho.
  */
-export const PINNED_ITEM_IDS = ['19199870733', '58204705757', '22392992790'];
+export const PINNED_ITEM_IDS: string[] = [];
+
+/** Foto estável p/ ponte: só CDN da Shopee. CDN temporário expira. */
+export function hasStableImage(o: Offer): boolean {
+  return /^https:\/\/cf\.shopee\.com\.br\//i.test(o.imageUrl || '');
+}
 
 /** Data (YYYY-MM-DD) em America/Sao_Paulo de um instante ISO. */
 export function spDate(iso: string): string {
@@ -68,8 +74,12 @@ const WOW_EXTRA_TERMS = [
 const APPEAL_TERMS: Array<[string, number]> = [
   ['smartwatch', 45], ['relogio inteligente', 45], ['liquidificador portatil', 40],
   ['mixer eletrico', 40], ['batedor', 25], ['capa magsafe', 35], ['magsafe', 30],
-  ['fone', 30], ['caixa de som', 35], ['massageador', 35], ['led', 20],
+  ['fone', 30], ['caixa de som', 35], ['massageador', 65], ['led', 20],
   ['air fryer', 30], ['marca-texto', 15], ['estojo', 10],
+  ['compressor', 85], ['carregador portatil', 35], ['inducao', 30],
+  ['lixeira inteligente', 75], ['caneca misturadora', 55],
+  ['ventilador luminaria', 60], ['lanterna', 25], ['lampada de emergencia', 25],
+  ['aparador', 30], ['barbear', 25],
 ];
 
 /**
@@ -81,7 +91,7 @@ const WEAK_TERMS = [
   'elasticos macios', 'scrunchie', 'garrafa termica', 'oleo', 'oleos',
   'hidratacao', 'antifrizz', 'melatonina', 'creatina', 'whey', 'suplemento',
   'travesseiro', 'magnesio', 'bcaa', 'termogenico', 'mascara de dormir',
-  'tapa olho', 'saco de lixo',
+  'tapa olho', 'saco de lixo', 'lampada de emergencia', 'lanterna led',
 ];
 
 function normalizeTitle(title: string): string {
@@ -90,6 +100,7 @@ function normalizeTitle(title: string): string {
 
 export function isGenericUtility(o: Offer): boolean {
   const title = normalizeTitle(o.title);
+  if (title.includes('lixeira inteligente') || title.includes('sensor')) return false;
   return GENERIC_TERMS.some((t) => title.includes(t));
 }
 
@@ -111,7 +122,7 @@ export function dayRank(o: Offer, now = new Date()): number {
   const ticket = o.price <= 30 ? 20 : o.price <= 60 ? 15 : o.price <= 80 ? 0
     : o.price > 120 ? -90 : -50;
   const ageH = o.postedAt ? (now.getTime() - Date.parse(o.postedAt)) / 3_600_000 : 999;
-  const recency = ageH <= 24 ? 10 : ageH <= 48 ? 5 : 0;
+  const recency = ageH <= 12 ? 28 : ageH <= 24 ? 20 : ageH <= 48 ? 8 : 0;
   return Math.min(o.discountPct, 70)
     + Math.log10(Math.max(o.sold, 0) + 1) * 8
     + o.rating * 4
@@ -125,15 +136,15 @@ export function dayRank(o: Offer, now = new Date()): number {
 }
 
 /**
- * As 3 ofertas mais apelativas entre as postadas recentes (últimas 120h —
+ * As 5 ofertas mais apelativas entre as postadas recentes (últimas 120h —
  * o dia sozinho pode só ter item fraco), sem similares, sem utilidade
  * genérica/item fraco, categorias variadas. Fallback amplia a janela.
  */
-export function topOffersOfDay(offers: Offer[], now = new Date(), limit = 3): Offer[] {
+export function topOffersOfDay(offers: Offer[], now = new Date(), limit = 5): Offer[] {
   const byId = new Map(offers.map((o) => [String(o.itemId), o]));
   const pinned = PINNED_ITEM_IDS.map((id) => byId.get(id)).filter((o): o is Offer => !!o);
   if (pinned.length >= limit) return pinned.slice(0, limit);
-  const deduped = dedupeSimilarOffers(offers.filter((o) => !PINNED_ITEM_IDS.includes(String(o.itemId))));
+  const deduped = dedupeSimilarOffers(offers.filter((o) => hasStableImage(o) && !PINNED_ITEM_IDS.includes(String(o.itemId))));
   const ranked = (list: Offer[]) => [...list].sort((a, b) => dayRank(b, now) - dayRank(a, now));
   const recent = ranked(deduped.filter((o) => {
     if (!o.postedAt || isGenericUtility(o) || isWeakAppeal(o) || o.price > 120) return false;
@@ -141,19 +152,27 @@ export function topOffersOfDay(offers: Offer[], now = new Date(), limit = 3): Of
     return ageH >= -1 && ageH <= 120;
   }));
   const picked: Offer[] = [...pinned];
-  for (const pass of [true, false]) {
-    for (const o of recent) {
-      if (picked.length >= limit) break;
-      if (picked.some((p) => p.itemId === o.itemId)) continue;
-      if (pass && o.category && picked.some((p) => p.category === o.category)) continue;
-      picked.push(o);
-    }
+  // Família de uso: caneca misturadora + mixer são o mesmo desejo; um só.
+  const family = (o: Offer): string => {
+    const t = normalizeTitle(o.title);
+    if (/mixer|misturador|batedor/.test(t)) return 'mixer';
+    if (/carregador|cabo.*usb|powerbank/.test(t)) return 'carga';
+    if (/lampada|lanterna|luminaria/.test(t)) return 'luz';
+    if (/massageador/.test(t)) return 'massagem';
+    return String(o.itemId);
+  };
+  for (const o of recent) {
+    if (picked.length >= limit) break;
+    if (picked.some((p) => p.itemId === o.itemId || family(p) === family(o))) continue;
+    picked.push(o);
   }
   if (picked.length < limit) {
-    const rest = ranked(deduped.filter((o) => !isGenericUtility(o) && !isWeakAppeal(o)));
-    for (const o of [...rest, ...ranked(deduped)]) {
+    // Até 5, nunca forçado: sem alternativa boa, mostra menos em vez de
+    // preencher com commodity/item fraco/ticket alto (2026-12-15).
+    const rest = ranked(deduped.filter((o) => !isGenericUtility(o) && !isWeakAppeal(o) && o.price <= 120));
+    for (const o of rest) {
       if (picked.length >= limit) break;
-      if (!picked.some((p) => p.itemId === o.itemId)) picked.push(o);
+      if (!picked.some((p) => p.itemId === o.itemId || family(p) === family(o))) picked.push(o);
     }
   }
   return picked;
@@ -175,9 +194,9 @@ export function renderPontePage(offers: Offer[], opts: { generatedAt?: string } 
           ? `<span class="off">−${offer.discountPct}% (desconto oficial Shopee)</span>` : '';
         const social = strongSocialProof(offer)
           ? `<p class="social">⭐ ${offer.rating.toFixed(1).replace('.', ',')} · ${formatCompactNumber(offer.sold)} vendidos</p>` : '';
-        const img = /^https?:\/\//i.test(offer.imageUrl)
-          ? `<img src="${escapeHtml(offer.imageUrl)}" alt="${title}" loading="eager" fetchpriority="high">`
-          : '<div class="noimg">Sem foto</div>';
+        const img = hasStableImage(offer)
+          ? `<img src="${escapeHtml(offer.imageUrl)}" alt="Foto do produto" loading="eager" fetchpriority="high" onerror="this.outerHTML='&lt;div class=noimg&gt;⚡&lt;/div&gt;'">`
+          : '<div class="noimg">⚡</div>';
         const inner = `${img}<div class="info"><h2>${title}</h2><p class="price">${formatBRL(offer.price)} ${discount}</p>${social}</div>`;
         // Cartão é PROVA, não saída: link para a Shopee vazava o clique
         // antes do botão do grupo (87 views, 0 entradas, 2026-12-15).
@@ -206,10 +225,10 @@ export function renderPontePage(offers: Offer[], opts: { generatedAt?: string } 
   .sub { font-size: 15px; line-height: 1.4; font-weight: 600; margin-bottom: 12px; }
   .seals { text-align: center; background: #111; color: #FDDA02; font-size: 12.5px; font-weight: 800; padding: 8px; border-radius: 999px; margin-bottom: 16px; }
   .grid-title { font-size: 16px; font-weight: 900; margin-bottom: 10px; }
-  .card { display: flex; gap: 12px; background: #fff; border-radius: 16px; overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,.18); margin-bottom: 12px; text-decoration: none; color: #111; }
-  .card img, .noimg { width: 110px; height: 110px; object-fit: cover; flex: none; background: #f3f4f6; }
+  .card { display: flex; gap: 12px; min-height: 92px; background: #fff; border-radius: 16px; overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,.18); margin-bottom: 12px; text-decoration: none; color: #111; }
+  .card img, .noimg { width: 92px; height: 92px; object-fit: cover; flex: none; background: #f3f4f6; }
   .noimg { display: flex; align-items: center; justify-content: center; color: #666; font-weight: 700; }
-  .info { padding: 12px 12px 12px 0; display: flex; flex-direction: column; gap: 6px; justify-content: center; }
+  .info { padding: 10px 12px 10px 0; display: flex; flex-direction: column; gap: 6px; justify-content: center; }
   .info h2 { font-size: 14.5px; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
   .price { font-size: 20px; font-weight: 900; }
   .off { display: block; font-size: 12px; font-weight: 800; color: #0a7a42; margin-top: 2px; }
