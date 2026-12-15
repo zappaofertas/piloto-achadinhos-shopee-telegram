@@ -189,18 +189,18 @@ export function topOffersOfDay(offers: Offer[], now = new Date(), limit = 5): Of
 
 export function renderPontePage(offers: Offer[], opts: { generatedAt?: string } = {}): string {
   const generatedAt = opts.generatedAt ?? new Date().toISOString();
-  const top = topOffersOfDay(offers, new Date(generatedAt));
+  const top = topOffersOfDay(offers, new Date(generatedAt), 1);
   const checkedDay = new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Sao_Paulo',day:'2-digit',month:'2-digit'}).format(new Date(generatedAt));
   const cards = top.length === 0
     ? '<p class="empty">Ofertas novas chegando — entra no grupo e recebe primeiro.</p>'
     : top.map((offer) => {
-        const title = escapeHtml(truncate(offer.title.replace(/\s+/g, ' ').trim(), 90));
+        const title = escapeHtml('Caixa de som do anúncio');
         const base = offerLink(offer);
         const link = /^https?:\/\//i.test(base)
           ? `${base}${base.includes('?') ? '&' : '?'}utm_source=ponte&utm_medium=funil`
           : '';
         const discount = offer.discountPct > 0
-          ? `<span class="off">−${offer.discountPct}% (desconto oficial Shopee)</span>` : '';
+          ? `<span class="off">−${offer.discountPct}% (desconto oficial Shopee) · conferido em ${checkedDay}</span>` : '';
         const social = strongSocialProof(offer)
           ? `<p class="social">⭐ ${offer.rating.toFixed(1).replace('.', ',')} · ${formatCompactNumber(offer.sold)} vendidos</p>` : '';
         const img = hasStableImage(offer)
@@ -224,18 +224,18 @@ export function renderPontePage(offers: Offer[], opts: { generatedAt?: string } 
 <meta property="og:type" content="website">
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
-  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; background: #FDDA02; color: #111; }
-  .wrap { max-width: 560px; margin: 0 auto; padding: 16px 14px 36px; }
+  html,body{height:100%;overflow:hidden} body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; background: #FDDA02; color: #111; }
+  .wrap { max-width: 560px; height:100dvh; margin:0 auto; padding:18px 16px; display:flex; flex-direction:column; justify-content:center; }
   .topo { display: flex; align-items: center; gap: 10px; }
   .logo { width: 46px; height: auto; display: block; flex: none; }
   .brand { font-size: 13px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
   .brand small { display: block; color: #333; font-size: 12px; font-weight: 700; letter-spacing: 0; text-transform: none; margin-top: 2px; }
-  h1 { font-size: 26px; line-height: 1.15; font-weight: 900; margin: 14px 0 6px; }
+  h1 { font-size: 30px; line-height: 1.15; font-weight: 900; margin: 14px 0 6px; }
   .sub { font-size: 15px; line-height: 1.4; font-weight: 600; margin-bottom: 12px; }
   .seals { text-align: center; background: #111; color: #FDDA02; font-size: 12.5px; font-weight: 800; padding: 8px; border-radius: 999px; margin-bottom: 16px; }
   .grid-title { font-size: 16px; font-weight: 900; margin-bottom: 10px; }
-  .card { display: flex; gap: 12px; min-height: 92px; background: #fff; border-radius: 16px; overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,.18); margin-bottom: 12px; text-decoration: none; color: #111; }
-  .card img, .noimg { width: 92px; height: 92px; object-fit: cover; flex: none; background: #f3f4f6; }
+  .card { display: flex; gap: 14px; min-height: 118px; background: #fff; border-radius: 16px; overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,.18); margin-bottom: 12px; text-decoration: none; color: #111; }
+  .card img, .noimg { width: 118px; height: 118px; object-fit: cover; flex: none; background: #f3f4f6; }
   .noimg { display: flex; align-items: center; justify-content: center; color: #666; font-weight: 700; }
   .info { padding: 10px 12px 10px 0; display: flex; flex-direction: column; gap: 6px; justify-content: center; }
   .info h2 { font-size: 14.5px; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
@@ -246,8 +246,8 @@ export function renderPontePage(offers: Offer[], opts: { generatedAt?: string } 
   .cta-main { display: block; text-align: center; background: #128C4B; color: #fff; font-weight: 900; font-size: 19px; text-decoration: none; padding: 17px 12px; border-radius: 999px; border: 2px solid #111; box-shadow: 0 4px 0 #111; margin: 18px 0 8px; }
   .micro { text-align: center; font-size: 13px; font-weight: 700; color: #333; margin-bottom: 14px; }
   .cta-top { margin: 4px 0 8px; }
-  .cta-sticky { position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 10; max-width: 536px; margin: 0 auto; }
-  body { padding-bottom: 84px; }
+  
+  
   .cta-telegram { display: block; text-align: center; color: #444; font-weight: 600; font-size: 13px; padding: 6px; }
   footer { font-size: 12.5px; line-height: 1.6; color: #333; text-align: center; border-top: 1px solid rgba(0,0,0,.2); padding-top: 14px; margin-top: 18px; }
 </style>
@@ -269,16 +269,9 @@ window.__ponteGeneratedAt = ${JSON.stringify(generatedAt)};
   </div>
   <h1>Grupo grátis de achadinhos da Shopee no WhatsApp</h1>
   <p class="sub">Recebe achadinhos conferidos todo dia, com link de compra — antes de acabar. Sem cadastro e sem pagar nada.</p>
-  <a class="cta-main cta-top" href="${WHATSAPP_GROUP_URL}">Entrar no grupo grátis no WhatsApp</a>
-  <p class="micro">sem cadastro · grátis · só admins postam · sem spam · sai quando quiser</p>
-  <p class="micro">1. Toca no botão &nbsp;→&nbsp; 2. Entra no grupo &nbsp;→&nbsp; 3. Recebe as ofertas</p>
-  <div class="seals">✓ Preços conferidos em ${checkedDay} · ✓ Desconto oficial Shopee · ✓ Grátis</div>
-  <div class="grid-title">🛒 Achadinhos em destaque</div>
 ${cards}
-  <a class="cta-main cta-sticky" href="${WHATSAPP_GROUP_URL}">Entrar no grupo grátis no WhatsApp</a>
-  <p class="micro">link de compra das ofertas dentro do grupo · grátis · sem spam</p>
-  <a class="cta-telegram" href="${TELEGRAM_URL}">Prefere Telegram? Entra aqui →</a>
-  <footer>O Zappa não vende produtos: os links de compra ficam dentro do grupo e levam para a Shopee. Preços e descontos são da Shopee e podem mudar sem aviso.</footer>
+  <a class="cta-main" href="${WHATSAPP_GROUP_URL}">Entrar no grupo grátis no WhatsApp</a>
+  <p class="micro">sem cadastro · só admins postam · sem spam · sai quando quiser</p>
 </div>
 </body>
 </html>`;

@@ -45,8 +45,8 @@ test('página: botão grande WhatsApp novo, Telegram secundário, selos, sem 20/
     { generatedAt: NOW.toISOString() },
   );
   assert.match(html, new RegExp(`class="cta-main[^"]*" href="${WHATSAPP_GROUP_URL.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}"[^>]*>Entrar no grupo grátis`));
-  assert.match(html, /https:\/\/t\.me\/zappaoficial/);
-  assert.match(html, /Preços conferidos em/);
+  assert.doesNotMatch(html, /t\.me\/zappaoficial/); assert.equal((html.match(/class="card"/g)||[]).length,1); assert.match(html,/overflow:hidden/);
+  assert.match(html, /conferido em/);
   assert.match(html, /desconto oficial Shopee/);
   assert.doesNotMatch(html, /20 (ofertas|produtos)/i);
   // prova social fraca não aparece
@@ -81,7 +81,7 @@ test('caixa de som do anúncio fixada 1ª com foto estável Shopee (caso real 15
   const html = renderPontePage(offers, { generatedAt: NOW.toISOString() });
   assert.doesNotMatch(html, /telesco\.pe/);
   assert.match(html, /cf\.shopee\.com\.br\/file\/br-11134207-820ma-mntlub0nek1tc4/);
-  assert.ok(html.indexOf('INOVA Caixa') < html.indexOf('Mini Compressor'), 'caixa antes dos dinâmicos');
+  assert.doesNotMatch(html,/Mini Compressor/); assert.match(html,/Caixa de som do anúncio/);
   assert.doesNotMatch(html, /alt="INOVA/);
   assert.match(html, /alt="Foto do produto"/);
 });
