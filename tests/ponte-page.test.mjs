@@ -69,16 +69,19 @@ test('apelo máximo: gadget diferenciado vence faixa/garrafa/commodity (caso rea
   assert.ok(top.length <= 5);
 });
 
-test('sem trio fixado e sem foto instável: CDN temporário fora (caso real 15/12)', () => {
+test('caixa de som do anúncio fixada 1ª com foto estável Shopee (caso real 15/12)', () => {
   const offers = [
-    makeOffer({ itemId: '19199870733', title: 'INOVA Caixa De Som Bluetooth Portátil', price: 99.99, discountPct: 54, postedAt: today, imageUrl: 'https://cdn4.telesco.pe/file/expirada.jpg' }),
     makeOffer({ itemId: '9', title: 'Mini Compressor de Ar Portátil Digital USB', price: 60.99, discountPct: 56, rating: 4.9, sold: 10562, postedAt: today }),
+    makeOffer({ itemId: '19199870733', title: 'INOVA Caixa De Som Bluetooth Portátil', price: 99.99, discountPct: 54, postedAt: yesterday, imageUrl: 'https://cdn4.telesco.pe/file/expirada.jpg' }),
     makeOffer({ itemId: '10', title: 'Carregador Portátil Indução Sem fio', price: 31.97, discountPct: 81, rating: 4.7, sold: 12317, postedAt: today }),
   ];
   const top = topOffersOfDay(offers, NOW);
-  assert.ok(!top.some((o) => o.itemId === '19199870733'), 'foto telesco.pe expirada fora');
+  assert.equal(top[0].itemId, '19199870733', 'caixa do anúncio é o 1º cartão');
+  assert.match(top[0].imageUrl, /^https:\/\/cf\.shopee\.com\.br\//, 'foto estável Shopee, não telesco.pe');
   const html = renderPontePage(offers, { generatedAt: NOW.toISOString() });
   assert.doesNotMatch(html, /telesco\.pe/);
+  assert.match(html, /cf\.shopee\.com\.br\/file\/br-11134207-820ma-mntlub0nek1tc4/);
+  assert.ok(html.indexOf('INOVA Caixa') < html.indexOf('Mini Compressor'), 'caixa antes dos dinâmicos');
   assert.doesNotMatch(html, /alt="INOVA/);
   assert.match(html, /alt="Foto do produto"/);
 });

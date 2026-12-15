@@ -27,13 +27,17 @@ export const WHATSAPP_GROUP_URL = 'https://chat.whatsapp.com/DzDu0OBWP9JFYavammd
 export const TELEGRAM_URL = 'https://t.me/zappaoficial';
 
 /**
- * Trio fixado de 2026-12-14 APOSENTADO em 2026-12-15: a foto da caixa de
- * som vinha de CDN temporário do Telegram (telesco.pe) e expirou — alt
- * text gigante na tela do Fábio — e os produtos envelheceram. A ponte
- * agora é dinâmica: top 5 postadas recentes por desejo imediato, sempre
- * com foto estável da Shopee. Sem fixado, sem produto velho.
+ * Caixa de som do anúncio FIXADA como 1º cartão (Fábio, 2026-12-15):
+ * o anúncio promete a caixa de som R$ 99,99; quem clica tem que achá-la
+ * na ponte, senão desiste. Os outros 4 são dinâmicos (melhores recentes).
+ * A foto no snapshot posted é CDN temporário do Telegram (telesco.pe,
+ * expirada); o override abaixo é a foto estável original da Shopee
+ * (cf.shopee.com.br), recuperada do histórico do estado de 2026-12-10.
  */
-export const PINNED_ITEM_IDS: string[] = [];
+export const PINNED_ITEM_IDS: string[] = ['19199870733'];
+export const PINNED_IMAGE_OVERRIDES: Record<string, string> = {
+  '19199870733': 'https://cf.shopee.com.br/file/br-11134207-820ma-mntlub0nek1tc4',
+};
 
 /** Foto estável p/ ponte: só CDN da Shopee. CDN temporário expira. */
 export function hasStableImage(o: Offer): boolean {
@@ -142,7 +146,12 @@ export function dayRank(o: Offer, now = new Date()): number {
  */
 export function topOffersOfDay(offers: Offer[], now = new Date(), limit = 5): Offer[] {
   const byId = new Map(offers.map((o) => [String(o.itemId), o]));
-  const pinned = PINNED_ITEM_IDS.map((id) => byId.get(id)).filter((o): o is Offer => !!o);
+  const pinned = PINNED_ITEM_IDS.map((id) => byId.get(id))
+    .filter((o): o is Offer => !!o)
+    .map((o) => PINNED_IMAGE_OVERRIDES[String(o.itemId)]
+      ? { ...o, imageUrl: PINNED_IMAGE_OVERRIDES[String(o.itemId)] }
+      : o)
+    .filter((o) => hasStableImage(o));
   if (pinned.length >= limit) return pinned.slice(0, limit);
   const deduped = dedupeSimilarOffers(offers.filter((o) => hasStableImage(o) && !PINNED_ITEM_IDS.includes(String(o.itemId))));
   const ranked = (list: Offer[]) => [...list].sort((a, b) => dayRank(b, now) - dayRank(a, now));
