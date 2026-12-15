@@ -953,6 +953,18 @@
       "discountPct": 64,
       "rating": 4.7,
       "sold": 4863
+    },
+    "23399193375": {
+      "postedAt": "2026-12-15T17:40:07.384Z",
+      "price": 39.9,
+      "title": "2026 T800 Ultra 3 MAX Mais Recente Smartwatch Relógio Inteligente NFC Série 10 2.19Polegadas Sem Fio",
+      "category": "smartwatch",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-81z1k-mhq4f2lhz40397",
+      "affiliateUrl": "https://s.shopee.com.br/3VmcpX80xI",
+      "originalPrice": 68.8,
+      "discountPct": 73,
+      "rating": 4.7,
+      "sold": 2247
     }
   },
   "queue": [
@@ -978,29 +990,6 @@
       "lastCheckedAt": "2026-12-15T14:25:14.938Z",
       "sourceDetail": "api",
       "shopName": "ZSZ_SHOP"
-    },
-    {
-      "id": "shopee:23399193375",
-      "source": "shopee",
-      "itemId": "23399193375",
-      "title": "2026 T800 Ultra 3 MAX Mais Recente Smartwatch Relógio Inteligente NFC Série 10 2.19Polegadas Sem Fio",
-      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-81z1k-mhq4f2lhz40397",
-      "price": 39.9,
-      "originalPrice": 68.8,
-      "discountPct": 73,
-      "rating": 4.7,
-      "sold": 2247,
-      "commissionRate": 11,
-      "commission": 4.389,
-      "affiliateUrl": "https://s.shopee.com.br/3VmcpX80xI",
-      "keyword": "smartwatch",
-      "category": "smartwatch",
-      "score": 97,
-      "firstSeenAt": "2026-12-15T17:25:13.656Z",
-      "lastPrice": 39.9,
-      "lastCheckedAt": "2026-12-15T17:25:13.656Z",
-      "sourceDetail": "api",
-      "shopName": "LUNANA Shop"
     },
     {
       "id": "shopee:58255641529",
@@ -1973,9 +1962,9 @@
   "paused": false,
   "postsToday": {
     "date": "2026-12-15",
-    "count": 17
+    "count": 18
   },
-  "lastRunAt": "2026-12-15T17:25:06.914Z",
+  "lastRunAt": "2026-12-15T17:40:07.384Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -2472,12 +2461,18 @@
         "price": 68.98,
         "at": "2026-12-15T17:10:00.291Z"
       }
+    ],
+    "23399193375": [
+      {
+        "price": 39.9,
+        "at": "2026-12-15T17:40:07.384Z"
+      }
     ]
   },
-  "nextPostAfter": "2026-12-15T17:26:00.291Z",
+  "nextPostAfter": "2026-12-15T17:56:07.384Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-15T17:25:06.914Z"
+    "checkedAt": "2026-12-15T17:40:07.384Z"
   },
   "channelMembersHistory": [
     {
