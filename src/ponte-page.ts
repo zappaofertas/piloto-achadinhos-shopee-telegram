@@ -162,6 +162,7 @@ export function topOffersOfDay(offers: Offer[], now = new Date(), limit = 3): Of
 export function renderPontePage(offers: Offer[], opts: { generatedAt?: string } = {}): string {
   const generatedAt = opts.generatedAt ?? new Date().toISOString();
   const top = topOffersOfDay(offers, new Date(generatedAt));
+  const checkedDay = new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Sao_Paulo',day:'2-digit',month:'2-digit'}).format(new Date(generatedAt));
   const cards = top.length === 0
     ? '<p class="empty">Ofertas novas chegando — entra no grupo e recebe primeiro.</p>'
     : top.map((offer) => {
@@ -175,7 +176,7 @@ export function renderPontePage(offers: Offer[], opts: { generatedAt?: string } 
         const social = strongSocialProof(offer)
           ? `<p class="social">⭐ ${offer.rating.toFixed(1).replace('.', ',')} · ${formatCompactNumber(offer.sold)} vendidos</p>` : '';
         const img = /^https?:\/\//i.test(offer.imageUrl)
-          ? `<img src="${escapeHtml(offer.imageUrl)}" alt="${title}" loading="lazy">`
+          ? `<img src="${escapeHtml(offer.imageUrl)}" alt="${title}" loading="eager" fetchpriority="high">`
           : '<div class="noimg">Sem foto</div>';
         const inner = `${img}<div class="info"><h2>${title}</h2><p class="price">${formatBRL(offer.price)} ${discount}</p>${social}</div>`;
         // Cartão é PROVA, não saída: link para a Shopee vazava o clique
@@ -189,7 +190,10 @@ export function renderPontePage(offers: Offer[], opts: { generatedAt?: string } 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Zappa — Achadinhos da Shopee conferidos todo dia</title>
-<meta name="description" content="Os achadinhos mais apelativos da Shopee, com preço conferido. Entra grátis no grupo e recebe todo dia.">
+<meta name="description" content="Grupo grátis no WhatsApp com achadinhos da Shopee conferidos todo dia. Sem cadastro, sem pagar.">
+<meta property="og:title" content="Zappa — grupo grátis de achadinhos da Shopee">
+<meta property="og:description" content="Ofertas conferidas todo dia no WhatsApp. Grátis, só admins postam, sem spam.">
+<meta property="og:type" content="website">
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
   body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; background: #FDDA02; color: #111; }
@@ -211,12 +215,12 @@ export function renderPontePage(offers: Offer[], opts: { generatedAt?: string } 
   .off { display: block; font-size: 12px; font-weight: 800; color: #0a7a42; margin-top: 2px; }
   .social { font-size: 13px; font-weight: 600; color: #444; }
   .empty { background: #fff; border-radius: 16px; padding: 24px 18px; font-size: 16px; text-align: center; margin-bottom: 12px; }
-  .cta-main { display: block; text-align: center; background: #25D366; color: #fff; font-weight: 900; font-size: 19px; text-decoration: none; padding: 17px 12px; border-radius: 999px; border: 2px solid #111; box-shadow: 0 4px 0 #111; margin: 18px 0 8px; }
+  .cta-main { display: block; text-align: center; background: #128C4B; color: #fff; font-weight: 900; font-size: 19px; text-decoration: none; padding: 17px 12px; border-radius: 999px; border: 2px solid #111; box-shadow: 0 4px 0 #111; margin: 18px 0 8px; }
   .micro { text-align: center; font-size: 13px; font-weight: 700; color: #333; margin-bottom: 14px; }
   .cta-top { margin: 4px 0 8px; }
   .cta-sticky { position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 10; max-width: 536px; margin: 0 auto; }
   body { padding-bottom: 84px; }
-  .cta-telegram { display: block; text-align: center; color: #111; font-weight: 800; font-size: 15px; padding: 10px; }
+  .cta-telegram { display: block; text-align: center; color: #444; font-weight: 600; font-size: 13px; padding: 6px; }
   footer { font-size: 12.5px; line-height: 1.6; color: #333; text-align: center; border-top: 1px solid rgba(0,0,0,.2); padding-top: 14px; margin-top: 18px; }
 </style>
 </head>
@@ -235,11 +239,12 @@ window.__ponteGeneratedAt = ${JSON.stringify(generatedAt)};
     <img class="logo" src="../logo-zappa.webp?v=3" alt="Zappa — etiqueta preta com raio amarelo">
     <div class="brand">Zappa — Ofertas Shopee<small>⚡ Achou. Conferiu. Zappa.</small></div>
   </div>
-  <h1>Achadinhos da Shopee conferidos todo dia</h1>
-  <p class="sub">Entra grátis no grupo do WhatsApp e recebe achadinhos conferidos todo dia, com link de compra — antes de acabar.</p>
+  <h1>Grupo grátis de achadinhos da Shopee no WhatsApp</h1>
+  <p class="sub">Recebe achadinhos conferidos todo dia, com link de compra — antes de acabar. Sem cadastro e sem pagar nada.</p>
   <a class="cta-main cta-top" href="${WHATSAPP_GROUP_URL}">Entrar no grupo grátis no WhatsApp</a>
-  <p class="micro">grátis · só admins postam · sem spam · sai quando quiser</p>
-  <div class="seals">✓ Preço conferido · ✓ Desconto oficial Shopee · ✓ Grátis</div>
+  <p class="micro">sem cadastro · grátis · só admins postam · sem spam · sai quando quiser</p>
+  <p class="micro">1. Toca no botão &nbsp;→&nbsp; 2. Entra no grupo &nbsp;→&nbsp; 3. Recebe as ofertas</p>
+  <div class="seals">✓ Preços conferidos em ${checkedDay} · ✓ Desconto oficial Shopee · ✓ Grátis</div>
   <div class="grid-title">🛒 Achadinhos em destaque</div>
 ${cards}
   <a class="cta-main cta-sticky" href="${WHATSAPP_GROUP_URL}">Entrar no grupo grátis no WhatsApp</a>

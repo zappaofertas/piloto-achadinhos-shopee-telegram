@@ -45,7 +45,7 @@ test('página: botão grande WhatsApp novo, Telegram secundário, selos, sem 20/
   );
   assert.match(html, new RegExp(`class="cta-main[^"]*" href="${WHATSAPP_GROUP_URL.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}"[^>]*>Entrar no grupo grátis`));
   assert.match(html, /https:\/\/t\.me\/zappaoficial/);
-  assert.match(html, /Preço conferido/);
+  assert.match(html, /Preços conferidos em/);
   assert.match(html, /desconto oficial Shopee/);
   assert.doesNotMatch(html, /20 (ofertas|produtos)/i);
   // prova social fraca não aparece
