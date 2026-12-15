@@ -1177,6 +1177,29 @@
       "shopName": "MotoMax BR"
     },
     {
+      "id": "shopee:22794306940",
+      "source": "shopee",
+      "itemId": "22794306940",
+      "title": "Power Bank Solar 10000mAh Carregador Portátil Bateria Externa Para Xiaomi  Android IOS Tipo-C Carreg",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-81z1k-mfo0hjxy73lsd5",
+      "price": 79.9,
+      "originalPrice": 168.9,
+      "discountPct": 50,
+      "rating": 4.8,
+      "sold": 3882,
+      "commissionRate": 3,
+      "commission": 2.397,
+      "affiliateUrl": "https://s.shopee.com.br/3qPSPfm32I",
+      "keyword": "carregador",
+      "category": "carregador",
+      "score": 85,
+      "firstSeenAt": "2026-12-15T22:10:21.252Z",
+      "lastPrice": 79.9,
+      "lastCheckedAt": "2026-12-15T22:10:21.252Z",
+      "sourceDetail": "api",
+      "shopName": "TopToki"
+    },
+    {
       "id": "shopee:23592590684",
       "source": "shopee",
       "itemId": "23592590684",
@@ -1658,6 +1681,29 @@
       "lastCheckedAt": "2026-12-15T15:55:12.138Z",
       "sourceDetail": "api",
       "shopName": "Mercado Estelar"
+    },
+    {
+      "id": "shopee:22094298275",
+      "source": "shopee",
+      "itemId": "22094298275",
+      "title": "Carregador 168w  Para Celular Com Type C Tipo C",
+      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-7rdx6-mcrf8b13w0qfda",
+      "price": 25.88,
+      "originalPrice": 30.99,
+      "discountPct": 38,
+      "rating": 4.7,
+      "sold": 4857,
+      "commissionRate": 8,
+      "commission": 2.0704,
+      "affiliateUrl": "https://s.shopee.com.br/20xoEIt1l3",
+      "keyword": "carregador",
+      "category": "carregador",
+      "score": 75,
+      "firstSeenAt": "2026-12-15T22:10:21.253Z",
+      "lastPrice": 25.88,
+      "lastCheckedAt": "2026-12-15T22:10:21.253Z",
+      "sourceDetail": "api",
+      "shopName": "TecnoExpressBR"
     },
     {
       "id": "shopee:23794994613",
@@ -2172,7 +2218,7 @@
     "date": "2026-12-15",
     "count": 20
   },
-  "lastRunAt": "2026-12-15T21:55:06.210Z",
+  "lastRunAt": "2026-12-15T22:10:13.823Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -2692,7 +2738,7 @@
   "nextPostAfter": "2026-12-15T18:55:59.359Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-15T21:55:06.210Z"
+    "checkedAt": "2026-12-15T22:10:13.823Z"
   },
   "channelMembersHistory": [
     {
