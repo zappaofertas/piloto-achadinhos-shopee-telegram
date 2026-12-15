@@ -937,6 +937,29 @@
       "shopName": "Romantic.Crown.07"
     },
     {
+      "id": "shopee:58212387087",
+      "source": "shopee",
+      "itemId": "58212387087",
+      "title": "Bebedouro Automático Para Gatos com Filtro Fonte de Água Circulante USB Silencioso 1500ML",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820m9-mpddr4df5z413b",
+      "price": 45.99,
+      "originalPrice": 45.99,
+      "discountPct": 77,
+      "rating": 4.9,
+      "sold": 1136,
+      "commissionRate": 3,
+      "commission": 1.3797,
+      "affiliateUrl": "https://s.shopee.com.br/7AftuxMvs3",
+      "keyword": "automático usb",
+      "category": "automático usb",
+      "score": 90,
+      "firstSeenAt": "2026-12-15T10:25:10.827Z",
+      "lastPrice": 45.99,
+      "lastCheckedAt": "2026-12-15T10:25:10.827Z",
+      "sourceDetail": "api",
+      "shopName": "Roweder Filial 2"
+    },
+    {
       "id": "shopee:23698981056",
       "source": "shopee",
       "itemId": "23698981056",
@@ -1027,6 +1050,29 @@
       "lastCheckedAt": "2026-12-15T10:10:09.733Z",
       "sourceDetail": "api",
       "shopName": "SUMARS"
+    },
+    {
+      "id": "shopee:23398840189",
+      "source": "shopee",
+      "itemId": "23398840189",
+      "title": "Carregar Bateria De Automotivo Carregador De Bateria Automotivo 12v 2a Carro Moto Automático 127V Só funciona na Tomada",
+      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-7req6-mdubkhjvhaid4a",
+      "price": 24.1,
+      "originalPrice": 24.1,
+      "discountPct": 65,
+      "rating": 4.8,
+      "sold": 2558,
+      "commissionRate": 3,
+      "commission": 0.723,
+      "affiliateUrl": "https://s.shopee.com.br/6fjdK2Opsu",
+      "keyword": "automático usb",
+      "category": "automático usb",
+      "score": 82,
+      "firstSeenAt": "2026-12-15T10:25:10.827Z",
+      "lastPrice": 24.1,
+      "lastCheckedAt": "2026-12-15T10:25:10.827Z",
+      "sourceDetail": "api",
+      "shopName": "Rafa store20241"
     },
     {
       "id": "shopee:22092880647",
@@ -1426,7 +1472,7 @@
     "date": "2026-12-15",
     "count": 1
   },
-  "lastRunAt": "2026-12-15T10:10:04.926Z",
+  "lastRunAt": "2026-12-15T10:25:06.490Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -1834,7 +1880,7 @@
   "nextPostAfter": "2026-12-15T10:29:04.926Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-15T10:10:04.926Z"
+    "checkedAt": "2026-12-15T10:25:06.490Z"
   },
   "channelMembersHistory": [
     {
