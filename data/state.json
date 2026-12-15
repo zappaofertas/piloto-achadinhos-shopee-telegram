@@ -980,6 +980,29 @@
       "shopName": "ZSZ_SHOP"
     },
     {
+      "id": "shopee:23399193375",
+      "source": "shopee",
+      "itemId": "23399193375",
+      "title": "2026 T800 Ultra 3 MAX Mais Recente Smartwatch Relógio Inteligente NFC Série 10 2.19Polegadas Sem Fio",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-81z1k-mhq4f2lhz40397",
+      "price": 39.9,
+      "originalPrice": 68.8,
+      "discountPct": 73,
+      "rating": 4.7,
+      "sold": 2247,
+      "commissionRate": 11,
+      "commission": 4.389,
+      "affiliateUrl": "https://s.shopee.com.br/3VmcpX80xI",
+      "keyword": "smartwatch",
+      "category": "smartwatch",
+      "score": 97,
+      "firstSeenAt": "2026-12-15T17:25:13.656Z",
+      "lastPrice": 39.9,
+      "lastCheckedAt": "2026-12-15T17:25:13.656Z",
+      "sourceDetail": "api",
+      "shopName": "LUNANA Shop"
+    },
+    {
       "id": "shopee:58255641529",
       "source": "shopee",
       "itemId": "58255641529",
@@ -1785,6 +1808,29 @@
       "shopName": "LUOLAN"
     },
     {
+      "id": "shopee:22593614484",
+      "source": "shopee",
+      "itemId": "22593614484",
+      "title": "Smartwatch D20 - Relógio Inteligente y68 Esportivo Bluetooth Android/iOS - Com foto Na Tela",
+      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-7rffv-m43cb4hjqxjrce",
+      "price": 19.3,
+      "originalPrice": 23.99,
+      "discountPct": 40,
+      "rating": 4.6,
+      "sold": 5408,
+      "commissionRate": 3,
+      "commission": 0.579,
+      "affiliateUrl": "https://s.shopee.com.br/3B9mQv9HdC",
+      "keyword": "smartwatch",
+      "category": "smartwatch",
+      "score": 69,
+      "firstSeenAt": "2026-12-15T17:25:13.656Z",
+      "lastPrice": 19.3,
+      "lastCheckedAt": "2026-12-15T17:25:13.656Z",
+      "sourceDetail": "api",
+      "shopName": "TOP LOJA ELETRONICO"
+    },
+    {
       "id": "shopee:58269277355",
       "source": "shopee",
       "itemId": "58269277355",
@@ -1929,7 +1975,7 @@
     "date": "2026-12-15",
     "count": 17
   },
-  "lastRunAt": "2026-12-15T17:10:00.291Z",
+  "lastRunAt": "2026-12-15T17:25:06.914Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -2431,7 +2477,7 @@
   "nextPostAfter": "2026-12-15T17:26:00.291Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-15T17:10:00.291Z"
+    "checkedAt": "2026-12-15T17:25:06.914Z"
   },
   "channelMembersHistory": [
     {
