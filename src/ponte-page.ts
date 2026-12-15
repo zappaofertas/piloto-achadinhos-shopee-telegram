@@ -178,9 +178,9 @@ export function renderPontePage(offers: Offer[], opts: { generatedAt?: string } 
           ? `<img src="${escapeHtml(offer.imageUrl)}" alt="${title}" loading="lazy">`
           : '<div class="noimg">Sem foto</div>';
         const inner = `${img}<div class="info"><h2>${title}</h2><p class="price">${formatBRL(offer.price)} ${discount}</p>${social}</div>`;
-        return link
-          ? `<a class="card" href="${escapeHtml(link)}" rel="noopener sponsored">${inner}</a>`
-          : `<article class="card">${inner}</article>`;
+        // Cartão é PROVA, não saída: link para a Shopee vazava o clique
+        // antes do botão do grupo (87 views, 0 entradas, 2026-12-15).
+        return `<article class="card">${inner}</article>`;
       }).join('\n');
 
   return `<!DOCTYPE html>
@@ -213,6 +213,9 @@ export function renderPontePage(offers: Offer[], opts: { generatedAt?: string } 
   .empty { background: #fff; border-radius: 16px; padding: 24px 18px; font-size: 16px; text-align: center; margin-bottom: 12px; }
   .cta-main { display: block; text-align: center; background: #25D366; color: #fff; font-weight: 900; font-size: 19px; text-decoration: none; padding: 17px 12px; border-radius: 999px; border: 2px solid #111; box-shadow: 0 4px 0 #111; margin: 18px 0 8px; }
   .micro { text-align: center; font-size: 13px; font-weight: 700; color: #333; margin-bottom: 14px; }
+  .cta-top { margin: 4px 0 8px; }
+  .cta-sticky { position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 10; max-width: 536px; margin: 0 auto; }
+  body { padding-bottom: 84px; }
   .cta-telegram { display: block; text-align: center; color: #111; font-weight: 800; font-size: 15px; padding: 10px; }
   footer { font-size: 12.5px; line-height: 1.6; color: #333; text-align: center; border-top: 1px solid rgba(0,0,0,.2); padding-top: 14px; margin-top: 18px; }
 </style>
@@ -233,14 +236,16 @@ window.__ponteGeneratedAt = ${JSON.stringify(generatedAt)};
     <div class="brand">Zappa — Ofertas Shopee<small>⚡ Achou. Conferiu. Zappa.</small></div>
   </div>
   <h1>Achadinhos da Shopee conferidos todo dia</h1>
-  <p class="sub">Olha os achadinhos mais apelativos — no grupo você recebe os próximos assim que saem, antes de acabar.</p>
+  <p class="sub">Entra grátis no grupo do WhatsApp e recebe achadinhos conferidos todo dia, com link de compra — antes de acabar.</p>
+  <a class="cta-main cta-top" href="${WHATSAPP_GROUP_URL}">Entrar no grupo grátis no WhatsApp</a>
+  <p class="micro">grátis · só admins postam · sem spam · sai quando quiser</p>
   <div class="seals">✓ Preço conferido · ✓ Desconto oficial Shopee · ✓ Grátis</div>
   <div class="grid-title">🛒 Achadinhos em destaque</div>
 ${cards}
-  <a class="cta-main" href="${WHATSAPP_GROUP_URL}">Entrar no grupo grátis</a>
-  <p class="micro">grátis · direto no seu WhatsApp · sem spam</p>
+  <a class="cta-main cta-sticky" href="${WHATSAPP_GROUP_URL}">Entrar no grupo grátis no WhatsApp</a>
+  <p class="micro">link de compra das ofertas dentro do grupo · grátis · sem spam</p>
   <a class="cta-telegram" href="${TELEGRAM_URL}">Prefere Telegram? Entra aqui →</a>
-  <footer>O Zappa não vende produtos: os cartões levam para a Shopee, onde a compra é feita. Preços e descontos são da Shopee e podem mudar sem aviso.</footer>
+  <footer>O Zappa não vende produtos: os links de compra ficam dentro do grupo e levam para a Shopee. Preços e descontos são da Shopee e podem mudar sem aviso.</footer>
 </div>
 </body>
 </html>`;

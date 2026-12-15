@@ -43,7 +43,7 @@ test('página: botão grande WhatsApp novo, Telegram secundário, selos, sem 20/
     [makeOffer({ itemId: '1', title: 'Mixer elétrico', price: 18.69, discountPct: 79, rating: 4.7, sold: 136, postedAt: today })],
     { generatedAt: NOW.toISOString() },
   );
-  assert.match(html, new RegExp(`class="cta-main" href="${WHATSAPP_GROUP_URL.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}"[^>]*>Entrar no grupo grátis`));
+  assert.match(html, new RegExp(`class="cta-main[^"]*" href="${WHATSAPP_GROUP_URL.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}"[^>]*>Entrar no grupo grátis`));
   assert.match(html, /https:\/\/t\.me\/zappaoficial/);
   assert.match(html, /Preço conferido/);
   assert.match(html, /desconto oficial Shopee/);
