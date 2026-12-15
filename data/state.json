@@ -945,6 +945,29 @@
   },
   "queue": [
     {
+      "id": "shopee:58202615709",
+      "source": "shopee",
+      "itemId": "58202615709",
+      "title": "MINI Refrigerador De Ar Ventilador Umidificador Dupla Giratório+rgb Camada Ventilador Climatizador Ar C/ Reservatório",
+      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-81zue-mizz3df604cj39",
+      "price": 68.98,
+      "originalPrice": 68.98,
+      "discountPct": 64,
+      "rating": 4.7,
+      "sold": 4863,
+      "commissionRate": 14.000000000000002,
+      "commission": 9.6572,
+      "affiliateUrl": "https://s.shopee.com.br/LpaKNc2O0",
+      "keyword": "mini ar condicionado portátil",
+      "category": "mini ar condicionado portátil",
+      "score": 100,
+      "firstSeenAt": "2026-12-15T16:55:08.398Z",
+      "lastPrice": 68.98,
+      "lastCheckedAt": "2026-12-15T16:55:08.398Z",
+      "sourceDetail": "api",
+      "shopName": "JX VERDE"
+    },
+    {
       "id": "shopee:23098440348",
       "source": "shopee",
       "itemId": "23098440348",
@@ -1150,6 +1173,29 @@
       "lastCheckedAt": "2026-12-15T16:10:10.189Z",
       "sourceDetail": "api",
       "shopName": "MestraForge"
+    },
+    {
+      "id": "shopee:58253067568",
+      "source": "shopee",
+      "itemId": "58253067568",
+      "title": "Mini Ventilador Climatizador Ar CondicionadoUmidificador Portátil USB Led Quarto Sala Escritório",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-81ztc-mjbnlae6ae4maf",
+      "price": 41.89,
+      "originalPrice": 78.89,
+      "discountPct": 51,
+      "rating": 4.7,
+      "sold": 4173,
+      "commissionRate": 3,
+      "commission": 1.2567,
+      "affiliateUrl": "https://s.shopee.com.br/9fNFRX2VRw",
+      "keyword": "mini ar condicionado portátil",
+      "category": "mini ar condicionado portátil",
+      "score": 82,
+      "firstSeenAt": "2026-12-15T16:55:08.398Z",
+      "lastPrice": 41.89,
+      "lastCheckedAt": "2026-12-15T16:55:08.398Z",
+      "sourceDetail": "api",
+      "shopName": "CLICELETRO.STORE_BR"
     },
     {
       "id": "shopee:22092880647",
@@ -1848,7 +1894,7 @@
     "date": "2026-12-15",
     "count": 16
   },
-  "lastRunAt": "2026-12-15T16:40:02.748Z",
+  "lastRunAt": "2026-12-15T16:55:02.247Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -2344,7 +2390,7 @@
   "nextPostAfter": "2026-12-15T16:57:02.748Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-15T16:40:02.748Z"
+    "checkedAt": "2026-12-15T16:55:02.247Z"
   },
   "channelMembersHistory": [
     {
