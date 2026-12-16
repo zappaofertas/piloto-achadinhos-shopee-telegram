@@ -1061,32 +1061,21 @@
       "discountPct": 38,
       "rating": 4.9,
       "sold": 6932
-    }
-  },
-  "queue": [
-    {
-      "id": "shopee:58217626503",
-      "source": "shopee",
-      "itemId": "58217626503",
-      "title": "mini processador de alimentos elétrico picador de alho triturador de pimenta 350ml",
-      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-825b6-msrflnne6qys46",
+    },
+    "58217626503": {
+      "postedAt": "2026-12-16T12:55:03.800Z",
       "price": 23.99,
+      "title": "mini processador de alimentos elétrico picador de alho triturador de pimenta 350ml",
+      "category": "mini processador",
+      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-825b6-msrflnne6qys46",
+      "affiliateUrl": "https://s.shopee.com.br/5LEIC28ghN",
       "originalPrice": 23.99,
       "discountPct": 92,
       "rating": 4.7,
-      "sold": 8637,
-      "commissionRate": 3,
-      "commission": 0.7197,
-      "affiliateUrl": "https://s.shopee.com.br/5LEIC28ghN",
-      "keyword": "mini processador",
-      "category": "mini processador",
-      "score": 89,
-      "firstSeenAt": "2026-12-16T11:10:07.399Z",
-      "lastPrice": 23.99,
-      "lastCheckedAt": "2026-12-16T11:10:07.399Z",
-      "sourceDetail": "api",
-      "shopName": "Multi Living"
-    },
+      "sold": 8637
+    }
+  },
+  "queue": [
     {
       "id": "shopee:58216648204",
       "source": "shopee",
@@ -2334,9 +2323,9 @@
   "paused": false,
   "postsToday": {
     "date": "2026-12-16",
-    "count": 6
+    "count": 7
   },
-  "lastRunAt": "2026-12-16T12:40:02.974Z",
+  "lastRunAt": "2026-12-16T12:55:03.800Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -2887,12 +2876,18 @@
         "price": 107.34,
         "at": "2026-12-16T12:25:11.484Z"
       }
+    ],
+    "58217626503": [
+      {
+        "price": 23.99,
+        "at": "2026-12-16T12:55:03.800Z"
+      }
     ]
   },
-  "nextPostAfter": "2026-12-16T12:45:11.484Z",
+  "nextPostAfter": "2026-12-16T13:14:03.800Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-16T12:40:02.974Z"
+    "checkedAt": "2026-12-16T12:55:03.800Z"
   },
   "channelMembersHistory": [
     {
