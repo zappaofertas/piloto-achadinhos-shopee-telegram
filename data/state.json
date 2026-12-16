@@ -1217,32 +1217,21 @@
       "discountPct": 51,
       "rating": 4.8,
       "sold": 3286
-    }
-  },
-  "queue": [
-    {
-      "id": "shopee:23398840189",
-      "source": "shopee",
-      "itemId": "23398840189",
-      "title": "Carregar Bateria De Automotivo Carregador De Bateria Automotivo 12v 2a Carro Moto Automático 127V Só funciona na Tomada",
-      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-7req6-mdubkhjvhaid4a",
+    },
+    "23398840189": {
+      "postedAt": "2026-12-16T18:40:13.085Z",
       "price": 24.1,
+      "title": "Carregar Bateria De Automotivo Carregador De Bateria Automotivo 12v 2a Carro Moto Automático 127V Só funciona na Tomada",
+      "category": "automático usb",
+      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-7req6-mdubkhjvhaid4a",
+      "affiliateUrl": "https://s.shopee.com.br/6fjdK2Opsu",
       "originalPrice": 24.1,
       "discountPct": 65,
       "rating": 4.8,
-      "sold": 2558,
-      "commissionRate": 3,
-      "commission": 0.723,
-      "affiliateUrl": "https://s.shopee.com.br/6fjdK2Opsu",
-      "keyword": "automático usb",
-      "category": "automático usb",
-      "score": 82,
-      "firstSeenAt": "2026-12-15T10:25:10.827Z",
-      "lastPrice": 24.1,
-      "lastCheckedAt": "2026-12-15T10:25:10.827Z",
-      "sourceDetail": "api",
-      "shopName": "Rafa store20241"
-    },
+      "sold": 2546
+    }
+  },
+  "queue": [
     {
       "id": "shopee:58266639077",
       "source": "shopee",
@@ -2306,9 +2295,9 @@
   "paused": false,
   "postsToday": {
     "date": "2026-12-16",
-    "count": 19
+    "count": 20
   },
-  "lastRunAt": "2026-12-16T18:24:59.231Z",
+  "lastRunAt": "2026-12-16T18:40:13.085Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -2937,12 +2926,18 @@
         "price": 63.85,
         "at": "2026-12-16T18:24:59.231Z"
       }
+    ],
+    "23398840189": [
+      {
+        "price": 24.1,
+        "at": "2026-12-16T18:40:13.085Z"
+      }
     ]
   },
-  "nextPostAfter": "2026-12-16T18:39:59.231Z",
+  "nextPostAfter": "2026-12-16T18:57:13.085Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-16T18:24:59.231Z"
+    "checkedAt": "2026-12-16T18:40:13.085Z"
   },
   "channelMembersHistory": [
     {
