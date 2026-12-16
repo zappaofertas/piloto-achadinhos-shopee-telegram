@@ -119,23 +119,32 @@ export async function downloadPackImages(
     const offer = offers[i];
     if (!/^https?:\/\//i.test(offer.imageUrl)) continue;
     const base = sanitizeImageBase(offer.itemId, i);
+    const cached = [...PACK_IMAGE_EXTENSIONS]
+      .map((ext) => `${base}${ext}`)
+      .find((name) => {
+        const path = join(imgDir, name);
+        return existsSync(path);
+      });
     try {
       const res = await fetchFn(offer.imageUrl, { signal: AbortSignal.timeout(20000) });
       if (!res.ok) {
-        log(`[packs] imagem ${offer.itemId}: HTTP ${res.status} — cartão sai sem imagem local.`);
+        if (cached) files.set(offer.itemId, cached);
+        log(`[packs] imagem ${offer.itemId}: HTTP ${res.status} — ${cached ? 'usando cache local.' : 'cartão sai sem imagem local.'}`);
         continue;
       }
       const fileName = `${base}${extensionForContentType(res.headers.get('content-type'))}`;
       const bytes = new Uint8Array(await res.arrayBuffer());
       if (bytes.byteLength === 0) {
-        log(`[packs] imagem ${offer.itemId}: resposta vazia — cartão sai sem imagem local.`);
+        if (cached) files.set(offer.itemId, cached);
+        log(`[packs] imagem ${offer.itemId}: resposta vazia — ${cached ? 'usando cache local.' : 'cartão sai sem imagem local.'}`);
         continue;
       }
       writeFileSync(join(imgDir, fileName), bytes);
       files.set(offer.itemId, fileName);
     } catch (err) {
+      if (cached) files.set(offer.itemId, cached);
       log(
-        `[packs] imagem ${offer.itemId}: falhou (${err instanceof Error ? err.message : String(err)}) — cartão sai sem imagem local.`,
+        `[packs] imagem ${offer.itemId}: falhou (${err instanceof Error ? err.message : String(err)}) — ${cached ? 'usando cache local.' : 'cartão sai sem imagem local.'}`,
       );
     }
   }
@@ -250,7 +259,7 @@ export function renderPacksPage(
               offer.discountPct > 0 ? `<span class="off">−${offer.discountPct}%</span>` : '';
             const imgHtml =
               card.img !== ''
-                ? `<img class="photo" src="${escapeHtml(card.img)}" alt="${title}" loading="lazy">`
+                ? `<img class="photo" src="${escapeHtml(card.img)}" alt="${title}" loading="lazy" onerror="this.onerror=null;this.src='../logo-zappa.webp?v=3'">`
                 : '<div class="photo missing">Sem imagem</div>';
             return `<article class="card">
 ${imgHtml}

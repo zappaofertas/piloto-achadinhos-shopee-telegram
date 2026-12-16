@@ -19,12 +19,12 @@
  * Variáveis: STATE_PATH (padrão data/state.json), VITRINE_OUT_DIR
  * (padrão zappa/vitrine). Nunca escreve em data/state.json.
  */
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { DEFAULT_STATE_PATH, loadState } from './state.js';
 import { escapeHtml, formatBRL, formatCompactNumber, offerLink, truncate } from './templates.js';
-import { postedOffersForPacks } from './whatsapp-page.js';
+import { postedOffersForPacks, sanitizeImageBase } from './whatsapp-page.js';
 import { normalizeTitle } from './dedup.js';
 import type { Offer } from './types.js';
 
@@ -115,7 +115,7 @@ function normalize(text: string): string {
 /** Renderiza a vitrine (HTML puro, função pura). */
 export function renderVitrinePage(
   offers: Offer[],
-  opts: { generatedAt?: string } = {},
+  opts: { generatedAt?: string; localImages?: Set<string> } = {},
 ): string {
   const generatedAt = opts.generatedAt ?? new Date().toISOString();
   offers = dedupeSimilarOffers(offers);
@@ -141,8 +141,16 @@ export function renderVitrinePage(
             const social = strongSocialProof(offer)
               ? `<p class="social">⭐ ${offer.rating.toFixed(1).replace('.', ',')} · ${formatCompactNumber(offer.sold)} vendidos</p>`
               : '';
-            const img = /^https?:\/\//i.test(offer.imageUrl)
-              ? `<img src="${escapeHtml(offer.imageUrl)}" alt="${title}" loading="lazy">`
+            const localName = [...(opts.localImages ?? [])].find((name) =>
+              name.startsWith(`${sanitizeImageBase(offer.itemId, 0)}.`),
+            );
+            const imgSrc = localName
+              ? `../pacotes/img/${localName}`
+              : /^https?:\/\//i.test(offer.imageUrl)
+                ? offer.imageUrl
+                : '';
+            const img = imgSrc
+              ? `<img src="${escapeHtml(imgSrc)}" alt="${title}" loading="lazy" onerror="this.onerror=null;this.src='../logo-zappa.webp?v=3'">`
               : '<div class="noimg">Sem foto</div>';
             const btn = link
               ? `<a class="buy" href="${escapeHtml(link)}" rel="noopener sponsored">Ver na Shopee</a>`
@@ -299,8 +307,13 @@ export async function generateVitrinePage(
   const outDir = resolve(opts.outDir ?? DEFAULT_VITRINE_OUT_DIR);
   const state = loadState(statePath);
   const offers = dedupeSimilarOffers(postedOffersForPacks(state, VITRINE_LIMIT));
+  const packsImgDir = join(outDir, '..', 'pacotes', 'img');
+  const localImages = new Set(
+    existsSync(packsImgDir) ? readdirSync(packsImgDir) : [],
+  );
   const html = renderVitrinePage(offers, {
     generatedAt: (opts.now ?? new Date()).toISOString(),
+    localImages,
   });
   mkdirSync(outDir, { recursive: true });
   const pagePath = join(outDir, 'index.html');
