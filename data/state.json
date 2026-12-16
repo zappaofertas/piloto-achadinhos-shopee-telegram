@@ -1001,32 +1001,21 @@
       "discountPct": 66,
       "rating": 4.8,
       "sold": 8370
-    }
-  },
-  "queue": [
-    {
-      "id": "shopee:55666184367",
-      "source": "shopee",
-      "itemId": "55666184367",
-      "title": "ROMANTIC CROWN Garrafa Térmica 800ml Aço Inox 304 Grande Capacidade com 2 Formas de Beber para Viagem e Esporte",
-      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820m6-muvpgy6h648z59",
+    },
+    "55666184367": {
+      "postedAt": "2026-12-16T10:36:04.974Z",
       "price": 44.99,
+      "title": "ROMANTIC CROWN Garrafa Térmica 800ml Aço Inox 304 Grande Capacidade com 2 Formas de Beber para Viagem e Esporte",
+      "category": "garrafa térmica",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820m6-muvpgy6h648z59",
+      "affiliateUrl": "https://s.shopee.com.br/30qKfmFVkq",
       "originalPrice": 44.99,
       "discountPct": 55,
       "rating": 5,
-      "sold": 5692,
-      "commissionRate": 8,
-      "commission": 3.5992,
-      "affiliateUrl": "https://s.shopee.com.br/30qKfmFVkq",
-      "keyword": "garrafa térmica",
-      "category": "garrafa térmica",
-      "score": 96,
-      "firstSeenAt": "2026-12-15T21:10:17.838Z",
-      "lastPrice": 44.99,
-      "lastCheckedAt": "2026-12-15T21:10:17.838Z",
-      "sourceDetail": "api",
-      "shopName": "Romantic.Crown.07"
-    },
+      "sold": 5692
+    }
+  },
+  "queue": [
     {
       "id": "shopee:18598350302",
       "source": "shopee",
@@ -2297,9 +2286,9 @@
   "paused": false,
   "postsToday": {
     "date": "2026-12-16",
-    "count": 1
+    "count": 2
   },
-  "lastRunAt": "2026-12-16T10:25:01.370Z",
+  "lastRunAt": "2026-12-16T10:36:04.974Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -2820,12 +2809,18 @@
         "price": 33.99,
         "at": "2026-12-16T10:09:58.449Z"
       }
+    ],
+    "55666184367": [
+      {
+        "price": 44.99,
+        "at": "2026-12-16T10:36:04.974Z"
+      }
     ]
   },
-  "nextPostAfter": "2026-12-16T10:29:58.449Z",
+  "nextPostAfter": "2026-12-16T10:53:04.974Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-16T10:25:01.370Z"
+    "checkedAt": "2026-12-16T10:36:04.974Z"
   },
   "channelMembersHistory": [
     {
