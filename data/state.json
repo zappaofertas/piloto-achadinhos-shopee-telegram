@@ -1098,6 +1098,29 @@
       "shopName": "LOI BRASIL"
     },
     {
+      "id": "shopee:58217626503",
+      "source": "shopee",
+      "itemId": "58217626503",
+      "title": "mini processador de alimentos elétrico picador de alho triturador de pimenta 350ml",
+      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-825b6-msrflnne6qys46",
+      "price": 23.99,
+      "originalPrice": 23.99,
+      "discountPct": 92,
+      "rating": 4.7,
+      "sold": 8637,
+      "commissionRate": 3,
+      "commission": 0.7197,
+      "affiliateUrl": "https://s.shopee.com.br/5LEIC28ghN",
+      "keyword": "mini processador",
+      "category": "mini processador",
+      "score": 89,
+      "firstSeenAt": "2026-12-16T11:10:07.399Z",
+      "lastPrice": 23.99,
+      "lastCheckedAt": "2026-12-16T11:10:07.399Z",
+      "sourceDetail": "api",
+      "shopName": "Multi Living"
+    },
+    {
       "id": "shopee:58216648204",
       "source": "shopee",
       "itemId": "58216648204",
@@ -1510,6 +1533,29 @@
       "lastCheckedAt": "2026-12-15T16:25:07.045Z",
       "sourceDetail": "api",
       "shopName": "Alan Store4"
+    },
+    {
+      "id": "shopee:20199773414",
+      "source": "shopee",
+      "itemId": "20199773414",
+      "title": "Mini Processador Multifunções 120W - Kian",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-81zu0-mkjkq4x8mltv8f",
+      "price": 75.9,
+      "originalPrice": 75.9,
+      "discountPct": 34,
+      "rating": 4.9,
+      "sold": 2188,
+      "commissionRate": 6,
+      "commission": 4.554,
+      "affiliateUrl": "https://s.shopee.com.br/6AnPBZ5W0a",
+      "keyword": "mini processador",
+      "category": "mini processador",
+      "score": 78,
+      "firstSeenAt": "2026-12-16T11:10:07.400Z",
+      "lastPrice": 75.9,
+      "lastCheckedAt": "2026-12-16T11:10:07.400Z",
+      "sourceDetail": "api",
+      "shopName": "Tubarão Max"
     },
     {
       "id": "shopee:58216433905",
@@ -2300,7 +2346,7 @@
     "date": "2026-12-16",
     "count": 3
   },
-  "lastRunAt": "2026-12-16T10:55:05.234Z",
+  "lastRunAt": "2026-12-16T11:10:02.710Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -2838,7 +2884,7 @@
   "nextPostAfter": "2026-12-16T11:10:05.234Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-16T10:55:05.234Z"
+    "checkedAt": "2026-12-16T11:10:02.710Z"
   },
   "channelMembersHistory": [
     {
