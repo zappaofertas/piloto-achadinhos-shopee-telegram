@@ -1169,32 +1169,21 @@
       "discountPct": 62,
       "rating": 4.9,
       "sold": 2209
-    }
-  },
-  "queue": [
-    {
-      "id": "shopee:21999578406",
-      "source": "shopee",
-      "itemId": "21999578406",
-      "title": "4 lED À Prova D'água Para Jardim Muro e Varanda Luminária Solar De Parede Promoção",
-      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-825ao-mwjnmfxv6yof6c",
+    },
+    "21999578406": {
+      "postedAt": "2026-12-16T16:54:58.159Z",
       "price": 22.59,
+      "title": "4 lED À Prova D'água Para Jardim Muro e Varanda Luminária Solar De Parede Promoção",
+      "category": "luminária led",
+      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-825ao-mwjnmfxv6yof6c",
+      "affiliateUrl": "https://s.shopee.com.br/9KkOY0uFGJ",
       "originalPrice": 39.9,
       "discountPct": 50,
       "rating": 4.6,
-      "sold": 6066,
-      "commissionRate": 11,
-      "commission": 2.4849,
-      "affiliateUrl": "https://s.shopee.com.br/9KkOY0uFGJ",
-      "keyword": "luminária led",
-      "category": "luminária led",
-      "score": 84,
-      "firstSeenAt": "2026-12-15T11:55:10.954Z",
-      "lastPrice": 22.59,
-      "lastCheckedAt": "2026-12-15T11:55:10.954Z",
-      "sourceDetail": "api",
-      "shopName": "IDEAL LIFE.br"
-    },
+      "sold": 6078
+    }
+  },
+  "queue": [
     {
       "id": "shopee:22194674267",
       "source": "shopee",
@@ -2327,9 +2316,9 @@
   "paused": false,
   "postsToday": {
     "date": "2026-12-16",
-    "count": 15
+    "count": 16
   },
-  "lastRunAt": "2026-12-16T16:40:05.875Z",
+  "lastRunAt": "2026-12-16T16:54:58.159Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -2934,12 +2923,18 @@
         "price": 37.98,
         "at": "2026-12-16T16:25:18.909Z"
       }
+    ],
+    "21999578406": [
+      {
+        "price": 22.59,
+        "at": "2026-12-16T16:54:58.159Z"
+      }
     ]
   },
-  "nextPostAfter": "2026-12-16T16:40:18.909Z",
+  "nextPostAfter": "2026-12-16T17:14:58.159Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-16T16:25:18.909Z"
+    "checkedAt": "2026-12-16T16:54:58.159Z"
   },
   "channelMembersHistory": [
     {
