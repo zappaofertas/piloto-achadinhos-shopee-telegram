@@ -1877,6 +1877,29 @@
       "shopName": "ANJ.GG store"
     },
     {
+      "id": "shopee:58262100211",
+      "source": "shopee",
+      "itemId": "58262100211",
+      "title": "Válvula Duchão Blukit Aumenta Pressão Pressurizador Para Caixa D'água Dupla Retenção Pressão Chuveiro Torneira",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820m9-mr7nr6x1wh6u2b",
+      "price": 79.99,
+      "originalPrice": 79.99,
+      "discountPct": 47,
+      "rating": 4.9,
+      "sold": 550,
+      "commissionRate": 3,
+      "commission": 2.3997,
+      "affiliateUrl": "https://s.shopee.com.br/W91Arlds2",
+      "keyword": "chuveiro pressurizador",
+      "category": "chuveiro pressurizador",
+      "score": 74,
+      "firstSeenAt": "2026-12-16T23:10:20.522Z",
+      "lastPrice": 79.99,
+      "lastCheckedAt": "2026-12-16T23:10:20.522Z",
+      "sourceDetail": "api",
+      "shopName": "Cardoso_Ferramentas"
+    },
+    {
       "id": "shopee:58259642577",
       "source": "shopee",
       "itemId": "58259642577",
@@ -2389,7 +2412,7 @@
     "date": "2026-12-16",
     "count": 20
   },
-  "lastRunAt": "2026-12-16T22:54:59.213Z",
+  "lastRunAt": "2026-12-16T23:10:16.796Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -3029,7 +3052,7 @@
   "nextPostAfter": "2026-12-16T18:57:13.085Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-16T22:54:59.213Z"
+    "checkedAt": "2026-12-16T23:10:16.796Z"
   },
   "channelMembersHistory": [
     {
