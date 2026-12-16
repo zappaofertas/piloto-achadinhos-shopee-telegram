@@ -1049,32 +1049,21 @@
       "discountPct": 61,
       "rating": 4.8,
       "sold": 5395
+    },
+    "8020679826": {
+      "postedAt": "2026-12-16T12:25:11.484Z",
+      "price": 107.34,
+      "title": "Liquidificador Mondial L‑99 Turbo 550 W 3 Velocidades",
+      "category": "liquidificador",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-7r98o-mc83lzgst4gw71",
+      "affiliateUrl": "https://s.shopee.com.br/8po7ZqBUS2",
+      "originalPrice": 107.34,
+      "discountPct": 38,
+      "rating": 4.9,
+      "sold": 6932
     }
   },
   "queue": [
-    {
-      "id": "shopee:8020679826",
-      "source": "shopee",
-      "itemId": "8020679826",
-      "title": "Liquidificador Mondial L‑99 Turbo 550 W 3 Velocidades",
-      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-7r98o-mc83lzgst4gw71",
-      "price": 107.34,
-      "originalPrice": 112.99,
-      "discountPct": 38,
-      "rating": 4.9,
-      "sold": 6946,
-      "commissionRate": 13,
-      "commission": 13.9542,
-      "affiliateUrl": "https://s.shopee.com.br/8po7ZqBUS2",
-      "keyword": "liquidificador",
-      "category": "liquidificador",
-      "score": 90,
-      "firstSeenAt": "2026-12-15T18:25:03.835Z",
-      "lastPrice": 107.34,
-      "lastCheckedAt": "2026-12-15T18:25:03.835Z",
-      "sourceDetail": "api",
-      "shopName": "LOI BRASIL"
-    },
     {
       "id": "shopee:58217626503",
       "source": "shopee",
@@ -2345,9 +2334,9 @@
   "paused": false,
   "postsToday": {
     "date": "2026-12-16",
-    "count": 5
+    "count": 6
   },
-  "lastRunAt": "2026-12-16T12:10:06.900Z",
+  "lastRunAt": "2026-12-16T12:25:11.484Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -2892,12 +2881,18 @@
         "price": 21.47,
         "at": "2026-12-16T11:55:04.567Z"
       }
+    ],
+    "8020679826": [
+      {
+        "price": 107.34,
+        "at": "2026-12-16T12:25:11.484Z"
+      }
     ]
   },
-  "nextPostAfter": "2026-12-16T12:11:04.567Z",
+  "nextPostAfter": "2026-12-16T12:45:11.484Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-16T12:10:06.900Z"
+    "checkedAt": "2026-12-16T12:25:11.484Z"
   },
   "channelMembersHistory": [
     {
