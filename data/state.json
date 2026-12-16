@@ -989,32 +989,21 @@
       "discountPct": 84,
       "rating": 4.7,
       "sold": 5217
+    },
+    "23098440348": {
+      "postedAt": "2026-12-16T10:09:58.449Z",
+      "price": 33.99,
+      "title": "K12 Mini Caixa de Som Bluetooth Portátil para Karaokê com 1 ou 2 Microfones Sem Fio",
+      "category": "caixa de som portátil",
+      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-7rff1-m96a3707agyh54",
+      "affiliateUrl": "https://s.shopee.com.br/1Li7WDYEM6",
+      "originalPrice": 39.49,
+      "discountPct": 66,
+      "rating": 4.8,
+      "sold": 8370
     }
   },
   "queue": [
-    {
-      "id": "shopee:23098440348",
-      "source": "shopee",
-      "itemId": "23098440348",
-      "title": "K12 Mini Caixa de Som Bluetooth Portátil para Karaokê com 1 ou 2 Microfones Sem Fio",
-      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-7rff1-m96a3707agyh54",
-      "price": 33.99,
-      "originalPrice": 42.99,
-      "discountPct": 66,
-      "rating": 4.8,
-      "sold": 8401,
-      "commissionRate": 9,
-      "commission": 3.0591,
-      "affiliateUrl": "https://s.shopee.com.br/1Li7WDYEM6",
-      "keyword": "caixa de som portátil",
-      "category": "caixa de som portátil",
-      "score": 99,
-      "firstSeenAt": "2026-12-15T14:25:14.938Z",
-      "lastPrice": 33.99,
-      "lastCheckedAt": "2026-12-15T14:25:14.938Z",
-      "sourceDetail": "api",
-      "shopName": "ZSZ_SHOP"
-    },
     {
       "id": "shopee:55666184367",
       "source": "shopee",
@@ -1060,6 +1049,29 @@
       "lastCheckedAt": "2026-12-15T18:10:13.752Z",
       "sourceDetail": "api",
       "shopName": "TW1 TECH LTDA"
+    },
+    {
+      "id": "shopee:58262895607",
+      "source": "shopee",
+      "itemId": "58262895607",
+      "title": "Smartwatch WL23 PRO(46mm)2026 3 Pulseiras inteligente GPS unisex Esportes Faz Recebe Chamada",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820m0-mpp5kpuip537a4",
+      "price": 52.99,
+      "originalPrice": 189.99,
+      "discountPct": 72,
+      "rating": 4.9,
+      "sold": 3060,
+      "commissionRate": 3,
+      "commission": 1.5897,
+      "affiliateUrl": "https://s.shopee.com.br/3LTCdE8eIH",
+      "keyword": "smartwatch",
+      "category": "smartwatch",
+      "score": 93,
+      "firstSeenAt": "2026-12-16T10:10:01.992Z",
+      "lastPrice": 52.99,
+      "lastCheckedAt": "2026-12-16T10:10:01.992Z",
+      "sourceDetail": "api",
+      "shopName": "benedo"
     },
     {
       "id": "shopee:58255159172",
@@ -2285,9 +2297,9 @@
   "paused": false,
   "postsToday": {
     "date": "2026-12-16",
-    "count": 0
+    "count": 1
   },
-  "lastRunAt": "2026-12-16T09:55:00.820Z",
+  "lastRunAt": "2026-12-16T10:09:58.449Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -2802,12 +2814,18 @@
         "price": 48.99,
         "at": "2026-12-15T18:39:59.359Z"
       }
+    ],
+    "23098440348": [
+      {
+        "price": 33.99,
+        "at": "2026-12-16T10:09:58.449Z"
+      }
     ]
   },
-  "nextPostAfter": "2026-12-15T18:55:59.359Z",
+  "nextPostAfter": "2026-12-16T10:29:58.449Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-16T09:55:00.820Z"
+    "checkedAt": "2026-12-16T10:09:58.449Z"
   },
   "channelMembersHistory": [
     {
