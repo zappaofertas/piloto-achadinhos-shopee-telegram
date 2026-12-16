@@ -1157,32 +1157,21 @@
       "discountPct": 61,
       "rating": 4.7,
       "sold": 24831
-    }
-  },
-  "queue": [
-    {
-      "id": "shopee:22593398069",
-      "source": "shopee",
-      "itemId": "22593398069",
-      "title": "Porta Joia Acrílico Luxo Com 3 Camadas Brinco Anel Compartimento caixa de armazenamento de jóias",
-      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-7rdy7-m0os7gkj6b1hc4",
+    },
+    "22593398069": {
+      "postedAt": "2026-12-16T16:25:18.909Z",
       "price": 37.98,
+      "title": "Porta Joia Acrílico Luxo Com 3 Camadas Brinco Anel Compartimento caixa de armazenamento de jóias",
+      "category": "organizador acrílico",
+      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-7rdy7-m0os7gkj6b1hc4",
+      "affiliateUrl": "https://s.shopee.com.br/5LEFoisxuP",
       "originalPrice": 43.97,
       "discountPct": 62,
       "rating": 4.9,
-      "sold": 2209,
-      "commissionRate": 7.000000000000001,
-      "commission": 2.6586,
-      "affiliateUrl": "https://s.shopee.com.br/5LEFoisxuP",
-      "keyword": "organizador acrílico",
-      "category": "organizador acrílico",
-      "score": 92,
-      "firstSeenAt": "2026-12-16T16:10:12.003Z",
-      "lastPrice": 37.98,
-      "lastCheckedAt": "2026-12-16T16:10:12.003Z",
-      "sourceDetail": "api",
-      "shopName": "ADS-store"
-    },
+      "sold": 2209
+    }
+  },
+  "queue": [
     {
       "id": "shopee:21999578406",
       "source": "shopee",
@@ -2338,9 +2327,9 @@
   "paused": false,
   "postsToday": {
     "date": "2026-12-16",
-    "count": 14
+    "count": 15
   },
-  "lastRunAt": "2026-12-16T16:09:59.863Z",
+  "lastRunAt": "2026-12-16T16:25:18.909Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -2939,12 +2928,18 @@
         "price": 15.49,
         "at": "2026-12-16T15:55:02.462Z"
       }
+    ],
+    "22593398069": [
+      {
+        "price": 37.98,
+        "at": "2026-12-16T16:25:18.909Z"
+      }
     ]
   },
-  "nextPostAfter": "2026-12-16T16:14:02.462Z",
+  "nextPostAfter": "2026-12-16T16:40:18.909Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-16T16:09:59.863Z"
+    "checkedAt": "2026-12-16T16:25:18.909Z"
   },
   "channelMembersHistory": [
     {
