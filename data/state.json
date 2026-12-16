@@ -1910,6 +1910,29 @@
       "shopName": "MADO STORE"
     },
     {
+      "id": "shopee:23497583106",
+      "source": "shopee",
+      "itemId": "23497583106",
+      "title": "Air Fryer Fritadeira Elétrica Digital Extream 4,3L",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-81z1k-mid7bqa04jk1a0",
+      "price": 332.99,
+      "originalPrice": 599,
+      "discountPct": 33,
+      "rating": 4.9,
+      "sold": 349,
+      "commissionRate": 9.5,
+      "commission": 31.63405,
+      "affiliateUrl": "https://s.shopee.com.br/8AYS7cOlh6",
+      "keyword": "fritadeira elétrica",
+      "category": "fritadeira elétrica",
+      "score": 72,
+      "firstSeenAt": "2026-12-16T17:40:14.031Z",
+      "lastPrice": 332.99,
+      "lastCheckedAt": "2026-12-16T17:40:14.031Z",
+      "sourceDetail": "api",
+      "shopName": "Extream Brasil"
+    },
+    {
       "id": "shopee:23093489477",
       "source": "shopee",
       "itemId": "23093489477",
@@ -2307,7 +2330,7 @@
     "date": "2026-12-16",
     "count": 17
   },
-  "lastRunAt": "2026-12-16T17:25:21.877Z",
+  "lastRunAt": "2026-12-16T17:40:06.763Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -2929,7 +2952,7 @@
   "nextPostAfter": "2026-12-16T17:45:21.877Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-16T17:25:21.877Z"
+    "checkedAt": "2026-12-16T17:40:06.763Z"
   },
   "channelMembersHistory": [
     {
