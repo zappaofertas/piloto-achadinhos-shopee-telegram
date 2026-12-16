@@ -1025,32 +1025,21 @@
       "discountPct": 57,
       "rating": 4.7,
       "sold": 8714
-    }
-  },
-  "queue": [
-    {
-      "id": "shopee:58262895607",
-      "source": "shopee",
-      "itemId": "58262895607",
-      "title": "Smartwatch WL23 PRO(46mm)2026 3 Pulseiras inteligente GPS unisex Esportes Faz Recebe Chamada",
-      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820m0-mpp5kpuip537a4",
+    },
+    "58262895607": {
+      "postedAt": "2026-12-16T11:25:01.786Z",
       "price": 52.99,
+      "title": "Smartwatch WL23 PRO(46mm)2026 3 Pulseiras inteligente GPS unisex Esportes Faz Recebe Chamada",
+      "category": "smartwatch",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820m0-mpp5kpuip537a4",
+      "affiliateUrl": "https://s.shopee.com.br/3LTCdE8eIH",
       "originalPrice": 189.99,
       "discountPct": 72,
       "rating": 4.9,
-      "sold": 3060,
-      "commissionRate": 3,
-      "commission": 1.5897,
-      "affiliateUrl": "https://s.shopee.com.br/3LTCdE8eIH",
-      "keyword": "smartwatch",
-      "category": "smartwatch",
-      "score": 93,
-      "firstSeenAt": "2026-12-16T10:10:01.992Z",
-      "lastPrice": 52.99,
-      "lastCheckedAt": "2026-12-16T10:10:01.992Z",
-      "sourceDetail": "api",
-      "shopName": "benedo"
-    },
+      "sold": 3060
+    }
+  },
+  "queue": [
     {
       "id": "shopee:58255159172",
       "source": "shopee",
@@ -2344,9 +2333,9 @@
   "paused": false,
   "postsToday": {
     "date": "2026-12-16",
-    "count": 3
+    "count": 4
   },
-  "lastRunAt": "2026-12-16T11:10:02.710Z",
+  "lastRunAt": "2026-12-16T11:25:01.786Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -2879,12 +2868,18 @@
         "price": 46.99,
         "at": "2026-12-16T10:55:05.234Z"
       }
+    ],
+    "58262895607": [
+      {
+        "price": 52.99,
+        "at": "2026-12-16T11:25:01.786Z"
+      }
     ]
   },
-  "nextPostAfter": "2026-12-16T11:10:05.234Z",
+  "nextPostAfter": "2026-12-16T11:43:01.786Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-16T11:10:02.710Z"
+    "checkedAt": "2026-12-16T11:25:01.786Z"
   },
   "channelMembersHistory": [
     {
