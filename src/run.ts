@@ -102,15 +102,30 @@ export function diversitySets(
 }
 
 /** Filtros de qualidade do piloto (config). Devolve o motivo do descarte ou null. */
+function normalizeTitle(s: string): string {
+  return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+}
+
+/** Título fiel ao produto validado? Sem termos, aceita a keyword forçada. */
+export function isValidatedTitle(title: string, terms: string[]): boolean {
+  if (terms.length === 0) return true;
+  const t = normalizeTitle(title);
+  return terms.some((term) => t.includes(normalizeTitle(term)));
+}
+
 export function filterReason(offer: Offer, cfg: PilotConfig): string | null {
   if (offer.price < cfg.minPrice || offer.price > cfg.maxPrice) {
     return `preço R$ ${offer.price.toFixed(2)} fora da faixa R$ ${cfg.minPrice}–R$ ${cfg.maxPrice}`;
   }
-  if (offer.discountPct < cfg.minDiscountPct) {
+  // Produto validado por perfil grande (Fábio, 2026-12-16): a validação
+  // deles substitui nota/pontuação e vendas exibidas; desconto entra
+  // quando houver, sem inventar. Preço/ticket, link, anti-repetição e
+  // segurança continuam valendo.
+  if (!offer.validated && offer.discountPct < cfg.minDiscountPct) {
     return `desconto ${offer.discountPct}% abaixo do mínimo ${cfg.minDiscountPct}%`;
   }
-  if (offer.rating < cfg.minRating) return `avaliação ${offer.rating} abaixo de ${cfg.minRating}`;
-  if (offer.sold < cfg.minSold) return `vendas ${offer.sold} abaixo de ${cfg.minSold}`;
+  if (!offer.validated && offer.rating < cfg.minRating) return `avaliação ${offer.rating} abaixo de ${cfg.minRating}`;
+  if (!offer.validated && offer.sold < cfg.minSold) return `vendas ${offer.sold} abaixo de ${cfg.minSold}`;
   if (!offer.affiliateUrl) return 'sem URL de afiliado';
   // Anti-lojinha (2026-12-14, Fábio): commodity de reposição genérica
   // (saco de lixo, tira-manchas, faixa de cabelo, pasta, tampa...) não
@@ -337,11 +352,22 @@ export async function runCycle(opts: RunCycleOptions = {}): Promise<RunCycleResu
 
     // 3. Filtro + score + dedup + enfileiramento (regras inalteradas).
     const toQueue: Offer[] = [];
-    for (const raw of offers) {
+    // Carona validada: só anúncios fiéis ao produto, melhor primeiro
+    // (desconto, comissão, preço razoável) e no máximo 1 por ciclo.
+    const orderedOffers = cfg.validatedProduct
+      ? [...offers]
+          .filter((o) => isValidatedTitle(o.title, cfg.validatedTerms))
+          .sort((a, b) => b.discountPct - a.discountPct || b.commission - a.commission || a.price - b.price)
+      : offers;
+    let validatedQueued = 0;
+    for (const raw of orderedOffers) {
       if (queuedItemIds.has(raw.itemId)) { result.filtered += 1; continue; }
-      const scored: Offer = { ...raw, score: scoreOffer(raw) };
+      if (cfg.validatedProduct && validatedQueued >= 1) { result.filtered += 1; continue; }
+      const scored: Offer = cfg.validatedProduct
+        ? { ...raw, validated: true, score: Math.max(scoreOffer(raw), 95) }
+        : { ...raw, score: scoreOffer(raw) };
       if (filterReason(scored, cfg)) { result.filtered += 1; continue; }
-      if (scored.score < cfg.minScore) { result.filtered += 1; continue; }
+      if (!scored.validated && scored.score < cfg.minScore) { result.filtered += 1; continue; }
       const repost = isRepostEligible(scored, state, cfg, now);
       const block = repost ? null : dedupReason(scored, state, batchTitles, cfg.dedupDays, now);
       if (block) { result.filtered += 1; continue; }
@@ -349,6 +375,10 @@ export async function runCycle(opts: RunCycleOptions = {}): Promise<RunCycleResu
       if (!repost && (categoryCounts.get(cat) ?? 0) >= MAX_PER_CATEGORY) { result.filtered += 1; continue; }
       if (repost) log(`[piloto] Repost por queda de preço: "${scored.title.slice(0, 60)}".`);
       toQueue.push(scored);
+      if (scored.validated) {
+        validatedQueued += 1;
+        log(`[piloto] Produto validado enfileirado prioritário: "${scored.title.slice(0, 80)}" | R$ ${scored.price.toFixed(2)} | desconto ${scored.discountPct}% | comissão R$ ${scored.commission.toFixed(2)} | item ${scored.itemId}.`);
+      }
       queuedItemIds.add(scored.itemId);
       batchTitles.push({ title: scored.title, postedAt: now.toISOString() });
       categoryCounts.set(cat, (categoryCounts.get(cat) ?? 0) + 1);
@@ -456,7 +486,7 @@ async function tryPostOffer(
       log(`[piloto] Descartada "${offer.title.slice(0, 60)}": item sumiu da API na revalidação.`);
       return 'discarded';
     }
-    if (fresh.price > offer.price || fresh.discountPct < cfg.minDiscountPct) {
+    if (fresh.price > offer.price || (!offer.validated && fresh.discountPct < cfg.minDiscountPct)) {
       log(
         `[piloto] Descartada "${offer.title.slice(0, 60)}": preço subiu R$ ${offer.price.toFixed(2)} -> R$ ${fresh.price.toFixed(2)} ou desconto sumiu (${fresh.discountPct}%).`,
       );
@@ -464,7 +494,7 @@ async function tryPostOffer(
       return 'discarded';
     }
     // Preço caiu desde a coleta: usa o preço fresco.
-    offer = { ...fresh, score: offer.score, firstSeenAt: offer.firstSeenAt };
+    offer = { ...fresh, score: offer.score, firstSeenAt: offer.firstSeenAt, validated: offer.validated };
   } else if (offer.sourceDetail === 'manual' && offer.price <= 0) {
     // Oferta manual sem preço validado: nunca posta.
     log(`[piloto] Oferta manual ${offer.itemId} sem preço validado — mantida na fila até haver credenciais Shopee.`);

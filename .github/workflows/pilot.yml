@@ -43,6 +43,14 @@ on:
         description: 'Hora de abertura da janela de postagem NESTE ciclo manual (vazio = 7 padrão)'
         required: false
         type: string
+      validated_product:
+        description: 'Carona em produto validado por perfil grande (true = nota/vendas não travam)'
+        required: false
+        type: string
+      validated_terms:
+        description: 'Termos de fidelidade do título, separados por vírgula'
+        required: false
+        type: string
 
 permissions:
   contents: read
@@ -81,6 +89,8 @@ jobs:
       # envios não podem parar"). O input window_start_hour permite
       # override só num ciclo manual; schedule e watchdog usam o 7.
       WINDOW_START_HOUR: ${{ inputs.window_start_hour || '7' }}
+      VALIDATED_PRODUCT: ${{ inputs.validated_product || 'false' }}
+      VALIDATED_TERMS: ${{ inputs.validated_terms }}
       TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
       TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
       TELEGRAM_ADMIN_IDS: ${{ secrets.TELEGRAM_ADMIN_IDS }}

@@ -40,6 +40,8 @@ export interface Offer {
   postedAt?: string; // ISO
   /** Origem detalhada: 'api' (Open API) ou 'manual' (link colado). */
   sourceDetail?: 'api' | 'manual';
+  /** Produto validado por perfil grande: nota/vendas não travam a carona. */
+  validated?: boolean;
   /** Nome da loja, quando a API devolve (shopName). Prova real, nunca inventado. */
   shopName?: string;
   /**

@@ -53,6 +53,10 @@ export interface PilotConfig {
   shopeeGraphqlUrl: string;
   /** IDs numéricos dos admins do bot (TELEGRAM_ADMIN_IDS, vírgula). */
   telegramAdminIds: string[];
+  /** Carona em produto validado por perfil grande neste ciclo manual. */
+  validatedProduct: boolean;
+  /** Termos de fidelidade do título (vírgula) para a carona validada. */
+  validatedTerms: string[];
 }
 
 /** "123, 456" -> ["123", "456"]. Lista vazia quando não configurada. */
@@ -128,6 +132,8 @@ export function loadConfig(envObj: Record<string, string | undefined> = process.
       'https://open-api.affiliate.shopee.com.br/graphql',
     ),
     telegramAdminIds: parseAdminIds(get('TELEGRAM_ADMIN_IDS')),
+    validatedProduct: getBool('VALIDATED_PRODUCT', false),
+    validatedTerms: parseAdminIds(get('VALIDATED_TERMS')),
   };
 }
 
