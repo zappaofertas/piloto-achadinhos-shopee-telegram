@@ -1121,32 +1121,21 @@
       "discountPct": 56,
       "rating": 4.8,
       "sold": 2015
-    }
-  },
-  "queue": [
-    {
-      "id": "shopee:58218865643",
-      "source": "shopee",
-      "itemId": "58218865643",
-      "title": "Bomba Pressurizadora 120W 1/6HP 3/4\" 220V para Aumento de Pressão da Água Chuveiro Torneira Compacta e Eficiente",
-      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-825a4-mthbt4yan4eb2f",
+    },
+    "58218865643": {
+      "postedAt": "2026-12-16T14:55:21.448Z",
       "price": 188,
+      "title": "Bomba Pressurizadora 120W 1/6HP 3/4\" 220V para Aumento de Pressão da Água Chuveiro Torneira Compacta e Eficiente",
+      "category": "chuveiro pressurizador",
+      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-825a4-mthbt4yan4eb2f",
+      "affiliateUrl": "https://s.shopee.com.br/1CkZwnXsv",
       "originalPrice": 188,
       "discountPct": 53,
       "rating": 4.9,
-      "sold": 256,
-      "commissionRate": 5,
-      "commission": 9.4,
-      "affiliateUrl": "https://s.shopee.com.br/1CkZwnXsv",
-      "keyword": "chuveiro pressurizador",
-      "category": "chuveiro pressurizador",
-      "score": 85,
-      "firstSeenAt": "2026-12-15T16:10:10.189Z",
-      "lastPrice": 188,
-      "lastCheckedAt": "2026-12-15T16:10:10.189Z",
-      "sourceDetail": "api",
-      "shopName": "MotoMax BR"
-    },
+      "sold": 253
+    }
+  },
+  "queue": [
     {
       "id": "shopee:22794306940",
       "source": "shopee",
@@ -2348,9 +2337,9 @@
   "paused": false,
   "postsToday": {
     "date": "2026-12-16",
-    "count": 11
+    "count": 12
   },
-  "lastRunAt": "2026-12-16T14:39:59.774Z",
+  "lastRunAt": "2026-12-16T14:55:21.448Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -2931,12 +2920,18 @@
         "price": 79.9,
         "at": "2026-12-16T14:39:59.774Z"
       }
+    ],
+    "58218865643": [
+      {
+        "price": 188,
+        "at": "2026-12-16T14:55:21.448Z"
+      }
     ]
   },
-  "nextPostAfter": "2026-12-16T14:54:59.774Z",
+  "nextPostAfter": "2026-12-16T15:11:21.448Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-16T14:39:59.774Z"
+    "checkedAt": "2026-12-16T14:55:21.448Z"
   },
   "channelMembersHistory": [
     {
