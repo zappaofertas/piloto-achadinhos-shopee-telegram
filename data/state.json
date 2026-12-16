@@ -1193,6 +1193,18 @@
       "discountPct": 60,
       "rating": 4.9,
       "sold": 4034
+    },
+    "23593551492": {
+      "postedAt": "2026-12-16T17:55:05.561Z",
+      "price": 36.99,
+      "title": "Guarda Chuva Automático Abre E Fecha Reforçado Contra Vento Proteção Solar Blackout Quilha Dupla",
+      "category": "dobrável",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820l4-mucyzlb8b281e8",
+      "affiliateUrl": "https://s.shopee.com.br/7AfuiOTsuR",
+      "originalPrice": 71.79,
+      "discountPct": 35,
+      "rating": 4.9,
+      "sold": 3837
     }
   },
   "queue": [
@@ -1218,29 +1230,6 @@
       "lastCheckedAt": "2026-12-16T13:40:25.527Z",
       "sourceDetail": "api",
       "shopName": "lucky chegou"
-    },
-    {
-      "id": "shopee:23593551492",
-      "source": "shopee",
-      "itemId": "23593551492",
-      "title": "Guarda Chuva Automático Abre E Fecha Reforçado Contra Vento Proteção Solar Blackout Quilha Dupla",
-      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820l4-mucyzlb8b281e8",
-      "price": 36.99,
-      "originalPrice": 71.79,
-      "discountPct": 35,
-      "rating": 4.9,
-      "sold": 4152,
-      "commissionRate": 12,
-      "commission": 4.4388,
-      "affiliateUrl": "https://s.shopee.com.br/7AfuiOTsuR",
-      "keyword": "dobrável",
-      "category": "dobrável",
-      "score": 83,
-      "firstSeenAt": "2026-12-15T10:10:09.733Z",
-      "lastPrice": 36.99,
-      "lastCheckedAt": "2026-12-15T10:10:09.733Z",
-      "sourceDetail": "api",
-      "shopName": "SUMARS"
     },
     {
       "id": "shopee:23398840189",
@@ -2328,9 +2317,9 @@
   "paused": false,
   "postsToday": {
     "date": "2026-12-16",
-    "count": 17
+    "count": 18
   },
-  "lastRunAt": "2026-12-16T17:40:06.763Z",
+  "lastRunAt": "2026-12-16T17:55:05.561Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -2947,12 +2936,18 @@
         "price": 19.9,
         "at": "2026-12-16T17:25:21.877Z"
       }
+    ],
+    "23593551492": [
+      {
+        "price": 36.99,
+        "at": "2026-12-16T17:55:05.561Z"
+      }
     ]
   },
-  "nextPostAfter": "2026-12-16T17:45:21.877Z",
+  "nextPostAfter": "2026-12-16T18:11:05.561Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-16T17:40:06.763Z"
+    "checkedAt": "2026-12-16T17:55:05.561Z"
   },
   "channelMembersHistory": [
     {
