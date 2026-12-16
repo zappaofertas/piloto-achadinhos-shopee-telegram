@@ -1227,6 +1227,29 @@
       "shopName": "Vienne Calçados"
     },
     {
+      "id": "shopee:22597492386",
+      "source": "shopee",
+      "itemId": "22597492386",
+      "title": "Massageador 8 Bolas Shiatsu Lombar Pescoço Veicular e Casa Almofada Lombar Pescoço Pés",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-7r98o-luurr32t3luo15",
+      "price": 63.85,
+      "originalPrice": 63.85,
+      "discountPct": 51,
+      "rating": 4.8,
+      "sold": 3286,
+      "commissionRate": 3,
+      "commission": 1.9155,
+      "affiliateUrl": "https://s.shopee.com.br/6q33ih59uO",
+      "keyword": "massageador",
+      "category": "massageador",
+      "score": 83,
+      "firstSeenAt": "2026-12-16T13:40:25.527Z",
+      "lastPrice": 63.85,
+      "lastCheckedAt": "2026-12-16T13:40:25.527Z",
+      "sourceDetail": "api",
+      "shopName": "lucky chegou"
+    },
+    {
       "id": "shopee:23593551492",
       "source": "shopee",
       "itemId": "23593551492",
@@ -2314,7 +2337,7 @@
     "date": "2026-12-16",
     "count": 8
   },
-  "lastRunAt": "2026-12-16T13:25:00.764Z",
+  "lastRunAt": "2026-12-16T13:40:12.970Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -2882,7 +2905,7 @@
   "nextPostAfter": "2026-12-16T13:42:00.764Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-16T13:25:00.764Z"
+    "checkedAt": "2026-12-16T13:40:12.970Z"
   },
   "channelMembersHistory": [
     {
