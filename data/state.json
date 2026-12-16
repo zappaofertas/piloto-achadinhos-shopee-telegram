@@ -1145,32 +1145,21 @@
       "discountPct": 50,
       "rating": 4.8,
       "sold": 3882
-    }
-  },
-  "queue": [
-    {
-      "id": "shopee:23592590684",
-      "source": "shopee",
-      "itemId": "23592590684",
-      "title": "Mini Umidificador Difusor Aromatizador Egg Portátil Usb Led Aromatizador De Ambiente Purificador De Ar Casa Escritório",
-      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-7r98o-md3arzpv27sx24",
+    },
+    "23592590684": {
+      "postedAt": "2026-12-16T15:55:02.462Z",
       "price": 15.49,
+      "title": "Mini Umidificador Difusor Aromatizador Egg Portátil Usb Led Aromatizador De Ambiente Purificador De Ar Casa Escritório",
+      "category": "mini portátil",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-7r98o-md3arzpv27sx24",
+      "affiliateUrl": "https://s.shopee.com.br/8fUhaZfhPs",
       "originalPrice": 16.99,
       "discountPct": 61,
       "rating": 4.7,
-      "sold": 25257,
-      "commissionRate": 3,
-      "commission": 0.4647,
-      "affiliateUrl": "https://s.shopee.com.br/8fUhaZfhPs",
-      "keyword": "mini portátil",
-      "category": "mini portátil",
-      "score": 84,
-      "firstSeenAt": "2026-12-15T06:25:05.132Z",
-      "lastPrice": 15.49,
-      "lastCheckedAt": "2026-12-15T06:25:05.132Z",
-      "sourceDetail": "api",
-      "shopName": "Kaym Black"
-    },
+      "sold": 24831
+    }
+  },
+  "queue": [
     {
       "id": "shopee:21999578406",
       "source": "shopee",
@@ -2326,9 +2315,9 @@
   "paused": false,
   "postsToday": {
     "date": "2026-12-16",
-    "count": 13
+    "count": 14
   },
-  "lastRunAt": "2026-12-16T15:40:00.868Z",
+  "lastRunAt": "2026-12-16T15:55:02.462Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -2921,12 +2910,18 @@
         "price": 79.9,
         "at": "2026-12-16T15:25:12.472Z"
       }
+    ],
+    "23592590684": [
+      {
+        "price": 15.49,
+        "at": "2026-12-16T15:55:02.462Z"
+      }
     ]
   },
-  "nextPostAfter": "2026-12-16T15:45:12.472Z",
+  "nextPostAfter": "2026-12-16T16:14:02.462Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-16T15:40:00.868Z"
+    "checkedAt": "2026-12-16T15:55:02.462Z"
   },
   "channelMembersHistory": [
     {
