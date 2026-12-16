@@ -1013,32 +1013,21 @@
       "discountPct": 55,
       "rating": 5,
       "sold": 5692
-    }
-  },
-  "queue": [
-    {
-      "id": "shopee:18598350302",
-      "source": "shopee",
-      "itemId": "18598350302",
-      "title": "Alaxe5 Generation Original Speaker Immediate Shipping Best Price",
-      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-81z1k-mh4dohuahhc099",
+    },
+    "18598350302": {
+      "postedAt": "2026-12-16T10:55:05.234Z",
       "price": 46.99,
+      "title": "Alaxe5 Generation Original Speaker Immediate Shipping Best Price",
+      "category": "caixa de som bluetooth",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-81z1k-mh4dohuahhc099",
+      "affiliateUrl": "https://s.shopee.com.br/1CkiBwZrN",
       "originalPrice": 56.98,
       "discountPct": 57,
       "rating": 4.7,
-      "sold": 8561,
-      "commissionRate": 8,
-      "commission": 3.7592,
-      "affiliateUrl": "https://s.shopee.com.br/1CkiBwZrN",
-      "keyword": "caixa de som bluetooth",
-      "category": "caixa de som bluetooth",
-      "score": 94,
-      "firstSeenAt": "2026-12-15T18:10:13.752Z",
-      "lastPrice": 46.99,
-      "lastCheckedAt": "2026-12-15T18:10:13.752Z",
-      "sourceDetail": "api",
-      "shopName": "TW1 TECH LTDA"
-    },
+      "sold": 8714
+    }
+  },
+  "queue": [
     {
       "id": "shopee:58262895607",
       "source": "shopee",
@@ -1567,6 +1556,29 @@
       "lastCheckedAt": "2026-12-14T23:55:06.168Z",
       "sourceDetail": "api",
       "shopName": "Super store!"
+    },
+    {
+      "id": "shopee:58254952015",
+      "source": "shopee",
+      "itemId": "58254952015",
+      "title": "Caixa De Som C/ 2 Microfones Bluetooth 5.0 Karaokê Luzes led, Entretenimento em Casa",
+      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-8261m-mkj091yi7w1yb2",
+      "price": 32.99,
+      "originalPrice": 106.99,
+      "discountPct": 42,
+      "rating": 4.8,
+      "sold": 988,
+      "commissionRate": 9,
+      "commission": 2.9691,
+      "affiliateUrl": "https://s.shopee.com.br/9KkPpLN2vJ",
+      "keyword": "caixa de som bluetooth",
+      "category": "caixa de som bluetooth",
+      "score": 77,
+      "firstSeenAt": "2026-12-16T10:55:10.356Z",
+      "lastPrice": 32.99,
+      "lastCheckedAt": "2026-12-16T10:55:10.356Z",
+      "sourceDetail": "api",
+      "shopName": "tola2brasil"
     },
     {
       "id": "shopee:58202696910",
@@ -2286,9 +2298,9 @@
   "paused": false,
   "postsToday": {
     "date": "2026-12-16",
-    "count": 2
+    "count": 3
   },
-  "lastRunAt": "2026-12-16T10:36:04.974Z",
+  "lastRunAt": "2026-12-16T10:55:05.234Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -2815,12 +2827,18 @@
         "price": 44.99,
         "at": "2026-12-16T10:36:04.974Z"
       }
+    ],
+    "18598350302": [
+      {
+        "price": 46.99,
+        "at": "2026-12-16T10:55:05.234Z"
+      }
     ]
   },
-  "nextPostAfter": "2026-12-16T10:53:04.974Z",
+  "nextPostAfter": "2026-12-16T11:10:05.234Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-16T10:36:04.974Z"
+    "checkedAt": "2026-12-16T10:55:05.234Z"
   },
   "channelMembersHistory": [
     {
