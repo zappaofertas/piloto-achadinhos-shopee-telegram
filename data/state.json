@@ -1867,6 +1867,29 @@
       "shopName": "bmmegastore"
     },
     {
+      "id": "shopee:58206075373",
+      "source": "shopee",
+      "itemId": "58206075373",
+      "title": "Kit Refil Sacos Para Seladora À Vácuo 20×30cm 50pcs",
+      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-8260c-mlblhd25zvnl61",
+      "price": 37.58,
+      "originalPrice": 37.58,
+      "discountPct": 45,
+      "rating": 4.9,
+      "sold": 114,
+      "commissionRate": 8,
+      "commission": 3.0064,
+      "affiliateUrl": "https://s.shopee.com.br/4B2ILzG9Ra",
+      "keyword": "seladora a vácuo",
+      "category": "seladora a vácuo",
+      "score": 72,
+      "firstSeenAt": "2026-12-16T03:10:22.177Z",
+      "lastPrice": 37.58,
+      "lastCheckedAt": "2026-12-16T03:10:22.177Z",
+      "sourceDetail": "api",
+      "shopName": "MIZGSZ"
+    },
+    {
       "id": "shopee:57607207232",
       "source": "shopee",
       "itemId": "57607207232",
@@ -2261,10 +2284,10 @@
   "failures": 0,
   "paused": false,
   "postsToday": {
-    "date": "2026-12-15",
-    "count": 20
+    "date": "2026-12-16",
+    "count": 0
   },
-  "lastRunAt": "2026-12-16T02:55:16.351Z",
+  "lastRunAt": "2026-12-16T03:10:10.134Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -2784,7 +2807,7 @@
   "nextPostAfter": "2026-12-15T18:55:59.359Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-16T02:55:16.351Z"
+    "checkedAt": "2026-12-16T03:10:10.134Z"
   },
   "channelMembersHistory": [
     {
