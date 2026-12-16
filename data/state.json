@@ -1085,32 +1085,21 @@
       "discountPct": 63,
       "rating": 4.6,
       "sold": 4566
-    }
-  },
-  "queue": [
-    {
-      "id": "shopee:58255641529",
-      "source": "shopee",
-      "itemId": "58255641529",
-      "title": "Fone Pro Sem Fio Som HiFi 8D Pop-Up Automático Toque Inteligente Bateria 5–7h Bluetooth Universal",
-      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-8261z-ml25b72c1ds21d",
+    },
+    "58255641529": {
+      "postedAt": "2026-12-16T13:55:00.718Z",
       "price": 20.99,
+      "title": "Fone Pro Sem Fio Som HiFi 8D Pop-Up Automático Toque Inteligente Bateria 5–7h Bluetooth Universal",
+      "category": "fone bluetooth sem fio",
+      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-8261z-ml25b72c1ds21d",
+      "affiliateUrl": "https://s.shopee.com.br/1Li8HbmcnG",
       "originalPrice": 23.99,
       "discountPct": 70,
       "rating": 4.8,
-      "sold": 2528,
-      "commissionRate": 3,
-      "commission": 0.6297,
-      "affiliateUrl": "https://s.shopee.com.br/3g62oSz4gl",
-      "keyword": "fone bluetooth sem fio",
-      "category": "fone bluetooth sem fio",
-      "score": 86,
-      "firstSeenAt": "2026-12-15T14:10:29.950Z",
-      "lastPrice": 20.99,
-      "lastCheckedAt": "2026-12-15T14:10:29.950Z",
-      "sourceDetail": "api",
-      "shopName": "Achados&Pedidos"
-    },
+      "sold": 2407
+    }
+  },
+  "queue": [
     {
       "id": "shopee:58218865643",
       "source": "shopee",
@@ -2335,9 +2324,9 @@
   "paused": false,
   "postsToday": {
     "date": "2026-12-16",
-    "count": 8
+    "count": 9
   },
-  "lastRunAt": "2026-12-16T13:40:12.970Z",
+  "lastRunAt": "2026-12-16T13:55:00.718Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -2900,12 +2889,18 @@
         "price": 72.99,
         "at": "2026-12-16T13:25:00.764Z"
       }
+    ],
+    "58255641529": [
+      {
+        "price": 20.99,
+        "at": "2026-12-16T13:55:00.718Z"
+      }
     ]
   },
-  "nextPostAfter": "2026-12-16T13:42:00.764Z",
+  "nextPostAfter": "2026-12-16T14:13:00.718Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-16T13:40:12.970Z"
+    "checkedAt": "2026-12-16T13:55:00.718Z"
   },
   "channelMembersHistory": [
     {
