@@ -1229,32 +1229,21 @@
       "discountPct": 65,
       "rating": 4.8,
       "sold": 2546
-    }
-  },
-  "queue": [
-    {
-      "id": "shopee:58254763741",
-      "source": "shopee",
-      "itemId": "58254763741",
-      "title": "Mini Processador Elétrico 700ml 300W 4 Lâminas para Carne Legumes Alho 110V/220V",
-      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-82590-mvzd0cakd0jk62",
+    },
+    "58254763741": {
+      "postedAt": "2026-12-17T10:10:01.673Z",
       "price": 59.59,
+      "title": "Mini Processador Elétrico 700ml 300W 4 Lâminas para Carne Legumes Alho 110V/220V",
+      "category": "mini processador elétrico",
+      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-82590-mvzd0cakd0jk62",
+      "affiliateUrl": "https://s.shopee.com.br/1gL1M4GAYu",
       "originalPrice": 59.79,
       "discountPct": 70,
       "rating": 4.9,
-      "sold": 1098,
-      "commissionRate": 13,
-      "commission": 7.7467,
-      "affiliateUrl": "https://s.shopee.com.br/8AYTZExtxA",
-      "keyword": "mini processador elétrico",
-      "category": "mini processador elétrico",
-      "score": 100,
-      "firstSeenAt": "2026-12-16T19:40:24.805Z",
-      "lastPrice": 59.59,
-      "lastCheckedAt": "2026-12-16T19:40:24.805Z",
-      "sourceDetail": "api",
-      "shopName": "LAR LEVE SHOP"
-    },
+      "sold": 1098
+    }
+  },
+  "queue": [
     {
       "id": "shopee:58207133504",
       "source": "shopee",
@@ -2479,9 +2468,9 @@
   "paused": false,
   "postsToday": {
     "date": "2026-12-17",
-    "count": 0
+    "count": 1
   },
-  "lastRunAt": "2026-12-17T09:55:02.482Z",
+  "lastRunAt": "2026-12-17T10:10:01.673Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -3116,12 +3105,18 @@
         "price": 24.1,
         "at": "2026-12-16T18:40:13.085Z"
       }
+    ],
+    "58254763741": [
+      {
+        "price": 59.59,
+        "at": "2026-12-17T10:10:01.673Z"
+      }
     ]
   },
-  "nextPostAfter": "2026-12-16T18:57:13.085Z",
+  "nextPostAfter": "2026-12-17T10:30:01.673Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-17T09:55:02.482Z"
+    "checkedAt": "2026-12-17T10:10:01.673Z"
   },
   "channelMembersHistory": [
     {
