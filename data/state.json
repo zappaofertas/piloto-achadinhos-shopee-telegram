@@ -1397,32 +1397,21 @@
       "discountPct": 83,
       "rating": 4.8,
       "sold": 4665
-    }
-  },
-  "queue": [
-    {
-      "id": "shopee:22198813710",
-      "source": "shopee",
-      "itemId": "22198813710",
-      "title": "Kit Parafusadeira Elétrica/Furadeira 48 Peças À Bateria Sem Fio Carregador Usb Portátil Leve",
-      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-7r98o-md1js8nzgjr517",
+    },
+    "22198813710": {
+      "postedAt": "2026-12-17T16:40:25.857Z",
       "price": 38.99,
+      "title": "Kit Parafusadeira Elétrica/Furadeira 48 Peças À Bateria Sem Fio Carregador Usb Portátil Leve",
+      "category": "carregador",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-7r98o-md1js8nzgjr517",
+      "affiliateUrl": "https://s.shopee.com.br/6fjhj0uJwA",
       "originalPrice": 38.99,
       "discountPct": 52,
       "rating": 4.7,
-      "sold": 2145,
-      "commissionRate": 10,
-      "commission": 3.899,
-      "affiliateUrl": "https://s.shopee.com.br/6fjhj0uJwA",
-      "keyword": "carregador",
-      "category": "carregador",
-      "score": 87,
-      "firstSeenAt": "2026-12-17T16:25:13.726Z",
-      "lastPrice": 38.99,
-      "lastCheckedAt": "2026-12-17T16:25:13.726Z",
-      "sourceDetail": "api",
-      "shopName": "Arco--íris"
-    },
+      "sold": 2145
+    }
+  },
+  "queue": [
     {
       "id": "shopee:22599032193",
       "source": "shopee",
@@ -2578,9 +2567,9 @@
   "paused": false,
   "postsToday": {
     "date": "2026-12-17",
-    "count": 15
+    "count": 16
   },
-  "lastRunAt": "2026-12-17T16:25:09.096Z",
+  "lastRunAt": "2026-12-17T16:40:25.857Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -3303,12 +3292,18 @@
         "price": 42.97,
         "at": "2026-12-17T16:10:00.877Z"
       }
+    ],
+    "22198813710": [
+      {
+        "price": 38.99,
+        "at": "2026-12-17T16:40:25.857Z"
+      }
     ]
   },
-  "nextPostAfter": "2026-12-17T16:26:00.877Z",
+  "nextPostAfter": "2026-12-17T16:58:25.857Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-17T16:25:09.096Z"
+    "checkedAt": "2026-12-17T16:40:25.857Z"
   },
   "channelMembersHistory": [
     {
