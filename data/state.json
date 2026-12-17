@@ -1279,6 +1279,29 @@
       "shopName": "ANDI STORE"
     },
     {
+      "id": "shopee:22697063003",
+      "source": "shopee",
+      "itemId": "22697063003",
+      "title": "1/2/3 Unidades Luminárias Solares Impermeáveis Prova De Chuva 100 Led Sensor Courtyard Light Promoção",
+      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-825ab-mvo62enquarrf9",
+      "price": 22.99,
+      "originalPrice": 54.99,
+      "discountPct": 49,
+      "rating": 4.8,
+      "sold": 3690,
+      "commissionRate": 23,
+      "commission": 5.2877,
+      "affiliateUrl": "https://s.shopee.com.br/1W1al321SE",
+      "keyword": "luminária led",
+      "category": "luminária led",
+      "score": 88,
+      "firstSeenAt": "2026-12-17T04:10:17.339Z",
+      "lastPrice": 22.99,
+      "lastCheckedAt": "2026-12-17T04:10:17.339Z",
+      "sourceDetail": "api",
+      "shopName": "INFINITY COMERCIO DE VARIEDADES"
+    },
+    {
       "id": "shopee:58266639077",
       "source": "shopee",
       "itemId": "58266639077",
@@ -2435,7 +2458,7 @@
     "date": "2026-12-17",
     "count": 0
   },
-  "lastRunAt": "2026-12-17T03:55:01.134Z",
+  "lastRunAt": "2026-12-17T04:10:13.635Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -3075,7 +3098,7 @@
   "nextPostAfter": "2026-12-16T18:57:13.085Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-17T03:55:01.134Z"
+    "checkedAt": "2026-12-17T04:10:13.635Z"
   },
   "channelMembersHistory": [
     {
