@@ -1277,32 +1277,21 @@
       "discountPct": 49,
       "rating": 4.8,
       "sold": 3690
-    }
-  },
-  "queue": [
-    {
-      "id": "shopee:18499604408",
-      "source": "shopee",
-      "itemId": "18499604408",
-      "title": "2026 Novo Watch S20 PRO Max Relógio 10 Smart Watch Homens BT Chamada Sempre Em Exibição Temperatura",
-      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-81ztn-ml5rhfmfr405fa",
+    },
+    "18499604408": {
+      "postedAt": "2026-12-17T12:10:00.849Z",
       "price": 39.99,
+      "title": "2026 Novo Watch S20 PRO Max Relógio 10 Smart Watch Homens BT Chamada Sempre Em Exibição Temperatura",
+      "category": "relógio smartwatch",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-81ztn-ml5rhfmfr405fa",
+      "affiliateUrl": "https://s.shopee.com.br/qluPcphNR",
       "originalPrice": 69.99,
       "discountPct": 70,
       "rating": 4.6,
-      "sold": 2523,
-      "commissionRate": 7.000000000000001,
-      "commission": 2.7993,
-      "affiliateUrl": "https://s.shopee.com.br/qluPcphNR",
-      "keyword": "relógio smartwatch",
-      "category": "relógio smartwatch",
-      "score": 92,
-      "firstSeenAt": "2026-12-17T10:55:08.583Z",
-      "lastPrice": 39.99,
-      "lastCheckedAt": "2026-12-17T10:55:08.583Z",
-      "sourceDetail": "api",
-      "shopName": "-BML-"
-    },
+      "sold": 2523
+    }
+  },
+  "queue": [
     {
       "id": "shopee:21529366431",
       "source": "shopee",
@@ -2550,9 +2539,9 @@
   "paused": false,
   "postsToday": {
     "date": "2026-12-17",
-    "count": 4
+    "count": 5
   },
-  "lastRunAt": "2026-12-17T11:55:09.969Z",
+  "lastRunAt": "2026-12-17T12:10:00.849Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -3211,12 +3200,18 @@
         "price": 22.99,
         "at": "2026-12-17T11:40:06.015Z"
       }
+    ],
+    "18499604408": [
+      {
+        "price": 39.99,
+        "at": "2026-12-17T12:10:00.849Z"
+      }
     ]
   },
-  "nextPostAfter": "2026-12-17T11:58:06.015Z",
+  "nextPostAfter": "2026-12-17T12:25:00.849Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-17T11:55:09.969Z"
+    "checkedAt": "2026-12-17T12:10:00.849Z"
   },
   "channelMembersHistory": [
     {
