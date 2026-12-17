@@ -1437,6 +1437,29 @@
   },
   "queue": [
     {
+      "id": "shopee:23098686875",
+      "source": "shopee",
+      "itemId": "23098686875",
+      "title": "Abajur Recarregável Touch Luminária Retrátil em Aço com Luz de Led Branco Quente Ajustável-USB",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-7r98o-mbpku4t6ql3t16",
+      "price": 32.98,
+      "originalPrice": 32.98,
+      "discountPct": 67,
+      "rating": 4.8,
+      "sold": 3672,
+      "commissionRate": 16,
+      "commission": 5.2768,
+      "affiliateUrl": "https://s.shopee.com.br/907cbTFutm",
+      "keyword": "led recarregável",
+      "category": "led recarregável",
+      "score": 100,
+      "firstSeenAt": "2026-12-17T17:55:03.726Z",
+      "lastPrice": 32.98,
+      "lastCheckedAt": "2026-12-17T17:55:03.726Z",
+      "sourceDetail": "api",
+      "shopName": "Nova Link"
+    },
+    {
       "id": "shopee:20098187347",
       "source": "shopee",
       "itemId": "20098187347",
@@ -1504,6 +1527,29 @@
       "lastCheckedAt": "2026-12-15T17:10:07.090Z",
       "sourceDetail": "api",
       "shopName": "Britânia Oficial"
+    },
+    {
+      "id": "shopee:40878630024",
+      "source": "shopee",
+      "itemId": "40878630024",
+      "title": "Lanterna mais poderosa forte luz táctica tocha  grande  luz recarregável tocha de longo alcance",
+      "imageUrl": "https://cf.shopee.com.br/file/cn-11134207-820l4-mmvl941zp43qe6",
+      "price": 59,
+      "originalPrice": 59,
+      "discountPct": 40,
+      "rating": 4.9,
+      "sold": 4866,
+      "commissionRate": 3,
+      "commission": 1.77,
+      "affiliateUrl": "https://s.shopee.com.br/9pgjb0CkCt",
+      "keyword": "led recarregável",
+      "category": "led recarregável",
+      "score": 79,
+      "firstSeenAt": "2026-12-17T17:55:03.726Z",
+      "lastPrice": 59,
+      "lastCheckedAt": "2026-12-17T17:55:03.726Z",
+      "sourceDetail": "api",
+      "shopName": "Dreemstar188.br"
     },
     {
       "id": "shopee:22997144174",
@@ -2616,7 +2662,7 @@
     "date": "2026-12-17",
     "count": 18
   },
-  "lastRunAt": "2026-12-17T17:40:06.217Z",
+  "lastRunAt": "2026-12-17T17:54:58.900Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -3362,7 +3408,7 @@
   "nextPostAfter": "2026-12-17T17:56:06.217Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-17T17:40:06.217Z"
+    "checkedAt": "2026-12-17T17:54:58.900Z"
   },
   "channelMembersHistory": [
     {
