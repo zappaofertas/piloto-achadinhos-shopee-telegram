@@ -1425,6 +1425,52 @@
   },
   "queue": [
     {
+      "id": "shopee:23698124308",
+      "source": "shopee",
+      "itemId": "23698124308",
+      "title": "Pistola Massageadora Muscular Profissional Relaxamento Alívio Dores Fascial Gun Com 4 Ponteiras Portátil Recarregável",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820m7-mus2ryskapkz17",
+      "price": 31.99,
+      "originalPrice": 35.99,
+      "discountPct": 64,
+      "rating": 4.9,
+      "sold": 2453,
+      "commissionRate": 3,
+      "commission": 0.9597,
+      "affiliateUrl": "https://s.shopee.com.br/40iwcEt2ia",
+      "keyword": "massageador",
+      "category": "massageador",
+      "score": 89,
+      "firstSeenAt": "2026-12-17T17:25:18.703Z",
+      "lastPrice": 31.99,
+      "lastCheckedAt": "2026-12-17T17:25:18.703Z",
+      "sourceDetail": "api",
+      "shopName": "XHL.STORE"
+    },
+    {
+      "id": "shopee:20098187347",
+      "source": "shopee",
+      "itemId": "20098187347",
+      "title": "KIT de Travesseiro Magnético Anti Ronco Alivia Dor Ortopédico Massageador Anatomico ENVIO IMEDIATO",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-7r98o-md0uct14cq2p15",
+      "price": 49.99,
+      "originalPrice": 99.99,
+      "discountPct": 55,
+      "rating": 4.6,
+      "sold": 2923,
+      "commissionRate": 3,
+      "commission": 1.4997,
+      "affiliateUrl": "https://s.shopee.com.br/4B2MoXsPNd",
+      "keyword": "massageador",
+      "category": "massageador",
+      "score": 81,
+      "firstSeenAt": "2026-12-17T17:25:18.703Z",
+      "lastPrice": 49.99,
+      "lastCheckedAt": "2026-12-17T17:25:18.703Z",
+      "sourceDetail": "api",
+      "shopName": "Kalaari"
+    },
+    {
       "id": "shopee:22192647025",
       "source": "shopee",
       "itemId": "22192647025",
@@ -2581,7 +2627,7 @@
     "date": "2026-12-17",
     "count": 17
   },
-  "lastRunAt": "2026-12-17T17:09:59.517Z",
+  "lastRunAt": "2026-12-17T17:25:01.444Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -3321,7 +3367,7 @@
   "nextPostAfter": "2026-12-17T17:26:59.517Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-17T17:09:59.517Z"
+    "checkedAt": "2026-12-17T17:25:01.444Z"
   },
   "channelMembersHistory": [
     {
