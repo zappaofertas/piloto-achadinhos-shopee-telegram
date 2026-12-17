@@ -2312,6 +2312,29 @@
       "shopName": "Link&LinkShop_Brasil"
     },
     {
+      "id": "shopee:21799492435",
+      "source": "shopee",
+      "itemId": "21799492435",
+      "title": "Luminária Painel Plafon Led 12W 18W 24W Sobrepor Quadrado Redondo Branco Frio Quente Neutro",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-7r98o-m0t0j7cpbtsw0a",
+      "price": 18.79,
+      "originalPrice": 35.59,
+      "discountPct": 33,
+      "rating": 4.9,
+      "sold": 4710,
+      "commissionRate": 7.000000000000001,
+      "commission": 1.3153,
+      "affiliateUrl": "https://s.shopee.com.br/1LiAYk2enD",
+      "keyword": "luminária led",
+      "category": "luminária led",
+      "score": 71,
+      "firstSeenAt": "2026-12-17T21:25:26.075Z",
+      "lastPrice": 18.79,
+      "lastCheckedAt": "2026-12-17T21:25:26.075Z",
+      "sourceDetail": "api",
+      "shopName": "TEX COMERCIO VIRTUAL"
+    },
+    {
       "id": "shopee:19499664683",
       "source": "shopee",
       "itemId": "19499664683",
@@ -2732,7 +2755,7 @@
     "date": "2026-12-17",
     "count": 20
   },
-  "lastRunAt": "2026-12-17T21:10:16.689Z",
+  "lastRunAt": "2026-12-17T21:25:18.701Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -3490,7 +3513,7 @@
   "nextPostAfter": "2026-12-17T18:56:03.528Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-17T21:10:16.689Z"
+    "checkedAt": "2026-12-17T21:25:18.701Z"
   },
   "channelMembersHistory": [
     {
