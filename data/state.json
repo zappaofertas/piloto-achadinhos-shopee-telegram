@@ -2057,6 +2057,29 @@
       "shopName": "Extream Brasil"
     },
     {
+      "id": "shopee:22498860007",
+      "source": "shopee",
+      "itemId": "22498860007",
+      "title": "Mini Guarda-Chuva Portátil Dobravel UPF50+ Cápsula Ultra Leve com Estojo – Proteção UV",
+      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-824g4-mdyoqtw0scub39",
+      "price": 23.88,
+      "originalPrice": 78.88,
+      "discountPct": 31,
+      "rating": 4.8,
+      "sold": 4652,
+      "commissionRate": 8,
+      "commission": 1.9104,
+      "affiliateUrl": "https://s.shopee.com.br/AKd07o8FqA",
+      "keyword": "mini portátil",
+      "category": "mini portátil",
+      "score": 72,
+      "firstSeenAt": "2026-12-17T16:55:09.581Z",
+      "lastPrice": 23.88,
+      "lastCheckedAt": "2026-12-17T16:55:09.581Z",
+      "sourceDetail": "api",
+      "shopName": "SUPERTOFU SHOP"
+    },
+    {
       "id": "shopee:23093489477",
       "source": "shopee",
       "itemId": "23093489477",
@@ -2569,7 +2592,7 @@
     "date": "2026-12-17",
     "count": 16
   },
-  "lastRunAt": "2026-12-17T16:40:25.857Z",
+  "lastRunAt": "2026-12-17T16:55:03.042Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -3303,7 +3326,7 @@
   "nextPostAfter": "2026-12-17T16:58:25.857Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-17T16:40:25.857Z"
+    "checkedAt": "2026-12-17T16:55:03.042Z"
   },
   "channelMembersHistory": [
     {
