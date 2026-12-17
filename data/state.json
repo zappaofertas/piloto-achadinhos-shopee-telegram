@@ -1253,32 +1253,21 @@
       "discountPct": 77,
       "rating": 4.8,
       "sold": 1807
-    }
-  },
-  "queue": [
-    {
-      "id": "shopee:22093160276",
-      "source": "shopee",
-      "itemId": "22093160276",
-      "title": "2026 Nova Série 8 Relógio T800 Ultra Smart Watch Esportivo Sem Fio À Prova D'água T800 Ultra2 MAX",
-      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-7rdym-lxrzfhio6fhl9d",
+    },
+    "22093160276": {
+      "postedAt": "2026-12-17T11:10:09.936Z",
       "price": 43.99,
+      "title": "2026 Nova Série 8 Relógio T800 Ultra Smart Watch Esportivo Sem Fio À Prova D'água T800 Ultra2 MAX",
+      "category": "relógio smartwatch",
+      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-7rdym-lxrzfhio6fhl9d",
+      "affiliateUrl": "https://s.shopee.com.br/9pgj8AHR76",
       "originalPrice": 69.99,
       "discountPct": 72,
       "rating": 4.7,
-      "sold": 2086,
-      "commissionRate": 16,
-      "commission": 7.0384,
-      "affiliateUrl": "https://s.shopee.com.br/9pgj8AHR76",
-      "keyword": "relógio smartwatch",
-      "category": "relógio smartwatch",
-      "score": 100,
-      "firstSeenAt": "2026-12-17T10:55:08.583Z",
-      "lastPrice": 43.99,
-      "lastCheckedAt": "2026-12-17T10:55:08.583Z",
-      "sourceDetail": "api",
-      "shopName": "-BML-"
-    },
+      "sold": 2086
+    }
+  },
+  "queue": [
     {
       "id": "shopee:18499604408",
       "source": "shopee",
@@ -1993,6 +1982,29 @@
       "shopName": "MIZGSZ"
     },
     {
+      "id": "shopee:58271236444",
+      "source": "shopee",
+      "itemId": "58271236444",
+      "title": "Fone de Ouvido Bluetooth 5.1 Sem Fio Case Com Display Digital Android e IOS",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820mh-munilt6lurk1ed",
+      "price": 22.88,
+      "originalPrice": 24.99,
+      "discountPct": 44,
+      "rating": 4.7,
+      "sold": 4895,
+      "commissionRate": 3,
+      "commission": 0.6864,
+      "affiliateUrl": "https://s.shopee.com.br/70MXm0JyfW",
+      "keyword": "fone bluetooth sem fio",
+      "category": "fone bluetooth sem fio",
+      "score": 72,
+      "firstSeenAt": "2026-12-17T11:10:22.635Z",
+      "lastPrice": 22.88,
+      "lastCheckedAt": "2026-12-17T11:10:22.635Z",
+      "sourceDetail": "api",
+      "shopName": "LL Mercado do Dia"
+    },
+    {
       "id": "shopee:57607207232",
       "source": "shopee",
       "itemId": "57607207232",
@@ -2503,9 +2515,9 @@
   "paused": false,
   "postsToday": {
     "date": "2026-12-17",
-    "count": 2
+    "count": 3
   },
-  "lastRunAt": "2026-12-17T10:55:04.177Z",
+  "lastRunAt": "2026-12-17T11:10:09.936Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -3152,12 +3164,18 @@
         "price": 55.99,
         "at": "2026-12-17T10:40:06.986Z"
       }
+    ],
+    "22093160276": [
+      {
+        "price": 43.99,
+        "at": "2026-12-17T11:10:09.936Z"
+      }
     ]
   },
-  "nextPostAfter": "2026-12-17T10:58:06.986Z",
+  "nextPostAfter": "2026-12-17T11:30:09.936Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-17T10:55:04.177Z"
+    "checkedAt": "2026-12-17T11:10:09.936Z"
   },
   "channelMembersHistory": [
     {
