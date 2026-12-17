@@ -475,16 +475,16 @@
       "sold": 50
     },
     "58204705757": {
-      "postedAt": "2026-12-13T13:01:28.627Z",
-      "price": 349.9,
+      "postedAt": "2026-12-17T13:55:08.131Z",
+      "price": 329.9,
       "title": "Air Fryer Oven Philco 11L 8 Funções Visor 1800W PAF11B",
       "category": "air fryer",
       "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-825bb-muw81q77356v3f",
-      "affiliateUrl": "https://s.shopee.com.br/3qPPkHRzct",
-      "originalPrice": 349.9,
-      "discountPct": 27,
+      "affiliateUrl": "https://s.shopee.com.br/6q37jyvfNJ",
+      "originalPrice": 329.9,
+      "discountPct": 31,
       "rating": 5,
-      "sold": 15389
+      "sold": 15745
     },
     "20199206047": {
       "postedAt": "2026-12-13T13:40:06.028Z",
@@ -1340,29 +1340,6 @@
     }
   },
   "queue": [
-    {
-      "id": "shopee:58204705757",
-      "source": "shopee",
-      "itemId": "58204705757",
-      "title": "Air Fryer Oven Philco 11L 8 Funções Visor 1800W PAF11B",
-      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-825bb-muw81q77356v3f",
-      "price": 329.9,
-      "originalPrice": 329.9,
-      "discountPct": 31,
-      "rating": 5,
-      "sold": 15745,
-      "commissionRate": 3,
-      "commission": 9.897,
-      "affiliateUrl": "https://s.shopee.com.br/6q37jyvfNJ",
-      "keyword": "air fryer",
-      "category": "air fryer",
-      "score": 85,
-      "firstSeenAt": "2026-12-17T13:40:07.780Z",
-      "lastPrice": 329.9,
-      "lastCheckedAt": "2026-12-17T13:40:07.780Z",
-      "sourceDetail": "api",
-      "shopName": "Philco Oficial"
-    },
     {
       "id": "shopee:56907337811",
       "source": "shopee",
@@ -2541,9 +2518,9 @@
   "paused": false,
   "postsToday": {
     "date": "2026-12-17",
-    "count": 9
+    "count": 10
   },
-  "lastRunAt": "2026-12-17T13:40:00.877Z",
+  "lastRunAt": "2026-12-17T13:55:08.131Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -2805,6 +2782,10 @@
       {
         "price": 349.9,
         "at": "2026-12-13T13:01:28.627Z"
+      },
+      {
+        "price": 329.9,
+        "at": "2026-12-17T13:55:08.131Z"
       }
     ],
     "20199206047": [
@@ -3234,10 +3215,10 @@
       }
     ]
   },
-  "nextPostAfter": "2026-12-17T13:41:59.726Z",
+  "nextPostAfter": "2026-12-17T14:14:08.131Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-17T13:40:00.877Z"
+    "checkedAt": "2026-12-17T13:55:08.131Z"
   },
   "channelMembersHistory": [
     {
