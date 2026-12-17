@@ -1409,32 +1409,21 @@
       "discountPct": 52,
       "rating": 4.7,
       "sold": 2145
-    }
-  },
-  "queue": [
-    {
-      "id": "shopee:22599032193",
-      "source": "shopee",
-      "itemId": "22599032193",
-      "title": "Mini Ar Condicionado Climatizador Umidificador Ventilador Água Com LED Portátil 19.7x14.5x6.3",
-      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-81z1k-mfuehv395ypsa4",
+    },
+    "22599032193": {
+      "postedAt": "2026-12-17T17:09:59.517Z",
       "price": 38.95,
+      "title": "Mini Ar Condicionado Climatizador Umidificador Ventilador Água Com LED Portátil 19.7x14.5x6.3",
+      "category": "mini ar condicionado portátil",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-81z1k-mfuehv395ypsa4",
+      "affiliateUrl": "https://s.shopee.com.br/8VBLi0pBj6",
       "originalPrice": 42.99,
       "discountPct": 51,
       "rating": 4.7,
-      "sold": 782,
-      "commissionRate": 7.000000000000001,
-      "commission": 2.7265,
-      "affiliateUrl": "https://s.shopee.com.br/115HosCB5l",
-      "keyword": "mini ar condicionado portátil",
-      "category": "mini ar condicionado portátil",
-      "score": 81,
-      "firstSeenAt": "2026-12-16T01:10:18.462Z",
-      "lastPrice": 38.95,
-      "lastCheckedAt": "2026-12-16T01:10:18.462Z",
-      "sourceDetail": "api",
-      "shopName": "yaya.br"
-    },
+      "sold": 691
+    }
+  },
+  "queue": [
     {
       "id": "shopee:22192647025",
       "source": "shopee",
@@ -2590,9 +2579,9 @@
   "paused": false,
   "postsToday": {
     "date": "2026-12-17",
-    "count": 16
+    "count": 17
   },
-  "lastRunAt": "2026-12-17T16:55:03.042Z",
+  "lastRunAt": "2026-12-17T17:09:59.517Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -3321,12 +3310,18 @@
         "price": 38.99,
         "at": "2026-12-17T16:40:25.857Z"
       }
+    ],
+    "22599032193": [
+      {
+        "price": 38.95,
+        "at": "2026-12-17T17:09:59.517Z"
+      }
     ]
   },
-  "nextPostAfter": "2026-12-17T16:58:25.857Z",
+  "nextPostAfter": "2026-12-17T17:26:59.517Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-17T16:55:03.042Z"
+    "checkedAt": "2026-12-17T17:09:59.517Z"
   },
   "channelMembersHistory": [
     {
