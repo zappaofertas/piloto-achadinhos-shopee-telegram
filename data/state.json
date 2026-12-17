@@ -1445,32 +1445,21 @@
       "discountPct": 67,
       "rating": 4.8,
       "sold": 3672
-    }
-  },
-  "queue": [
-    {
-      "id": "shopee:58251353658",
-      "source": "shopee",
-      "itemId": "58251353658",
-      "title": "Varal De Chão Com Abas Dobrável Aço Secalux 12kg Varal de Apartamento Retratil",
-      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-81z1k-mhqf3kve4phd06",
+    },
+    "58251353658": {
+      "postedAt": "2026-12-17T18:40:03.528Z",
       "price": 59.9,
+      "title": "Varal De Chão Com Abas Dobrável Aço Secalux 12kg Varal de Apartamento Retratil",
+      "category": "dobrável",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-81z1k-mhqf3kve4phd06",
+      "affiliateUrl": "https://s.shopee.com.br/AAJa0eu1Bd",
       "originalPrice": 79.9,
       "discountPct": 59,
       "rating": 4.6,
-      "sold": 4263,
-      "commissionRate": 13,
-      "commission": 7.787,
-      "affiliateUrl": "https://s.shopee.com.br/AAJa0eu1Bd",
-      "keyword": "dobrável",
-      "category": "dobrável",
-      "score": 97,
-      "firstSeenAt": "2026-12-17T18:10:15.183Z",
-      "lastPrice": 59.9,
-      "lastCheckedAt": "2026-12-17T18:10:15.183Z",
-      "sourceDetail": "api",
-      "shopName": "Big_ecommerce"
-    },
+      "sold": 4263
+    }
+  },
+  "queue": [
     {
       "id": "shopee:23999166108",
       "source": "shopee",
@@ -2741,9 +2730,9 @@
   "paused": false,
   "postsToday": {
     "date": "2026-12-17",
-    "count": 19
+    "count": 20
   },
-  "lastRunAt": "2026-12-17T18:25:10.264Z",
+  "lastRunAt": "2026-12-17T18:40:03.528Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -3490,12 +3479,18 @@
         "price": 32.98,
         "at": "2026-12-17T18:10:02.890Z"
       }
+    ],
+    "58251353658": [
+      {
+        "price": 59.9,
+        "at": "2026-12-17T18:40:03.528Z"
+      }
     ]
   },
-  "nextPostAfter": "2026-12-17T18:27:02.890Z",
+  "nextPostAfter": "2026-12-17T18:56:03.528Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-17T18:25:10.264Z"
+    "checkedAt": "2026-12-17T18:40:03.528Z"
   },
   "channelMembersHistory": [
     {
