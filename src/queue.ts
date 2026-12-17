@@ -12,6 +12,11 @@
  *   quando há alternativa na fila.
  * Categoria = offer.category (na prática, a keyword que originou a
  * oferta) ou offer.keyword; vazio vira 'outros'.
+ *
+ * REGRA (Fábio, 2026-12-17): produto validado em concorrente
+ * (validated=true) FURA A FILA — é a próxima postagem, na frente de
+ * qualquer score e das regras de diversidade (bloqueio/avoid de
+ * categoria). Entre validados, o mais recente primeiro.
  */
 import { isSimilarTitle } from './dedup.js';
 import type { Offer } from './types.js';
@@ -52,7 +57,7 @@ export function enqueue(queue: Offer[], offers: Offer[]): Offer[] {
     seen.add(offer.itemId);
     merged.push(offer);
   }
-  merged.sort((a, b) => b.score - a.score || b.discountPct - a.discountPct);
+  merged.sort(compareQueue);
   const kept: Offer[] = [];
   for (const offer of merged) {
     if (kept.some((k) => isSimilarTitle(offer.title, k.title))) continue;
@@ -61,10 +66,19 @@ export function enqueue(queue: Offer[], offers: Offer[]): Offer[] {
   return kept;
 }
 
-/** Remove da fila e devolve o próximo (maior score). */
+/** Ordem da fila: validado primeiro (mais recente), depois score. */
+export function compareQueue(a: Offer, b: Offer): number {
+  if (!!a.validated !== !!b.validated) return a.validated ? -1 : 1;
+  if (a.validated && b.validated) {
+    return (b.firstSeenAt ?? '').localeCompare(a.firstSeenAt ?? '');
+  }
+  return b.score - a.score || b.discountPct - a.discountPct;
+}
+
+/** Remove da fila e devolve o próximo (validado fura a fila). */
 export function dequeue(queue: Offer[]): { next: Offer | null; rest: Offer[] } {
   if (queue.length === 0) return { next: null, rest: [] };
-  const sorted = [...queue].sort((a, b) => b.score - a.score);
+  const sorted = [...queue].sort(compareQueue);
   return { next: sorted[0], rest: sorted.slice(1) };
 }
 
@@ -83,7 +97,12 @@ export function dequeueDiverse(
   avoidCategories: Set<string> = new Set(),
 ): { next: Offer | null; rest: Offer[] } {
   if (queue.length === 0) return { next: null, rest: [] };
-  const sorted = [...queue].sort((a, b) => b.score - a.score);
+  const sorted = [...queue].sort(compareQueue);
+  // Validado de concorrente fura a fila: sai mesmo se a categoria
+  // estiver bloqueada/evitada pela diversidade (Fábio, 2026-12-17).
+  if (sorted[0]?.validated) {
+    return { next: sorted[0], rest: sorted.slice(1) };
+  }
   const allowed = sorted.filter((o) => !blockedCategories.has(categoryOf(o)));
   if (allowed.length === 0) return { next: null, rest: queue };
   const preferred = allowed.find((o) => !avoidCategories.has(categoryOf(o))) ?? allowed[0];

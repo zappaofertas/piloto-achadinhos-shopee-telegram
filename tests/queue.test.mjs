@@ -63,3 +63,13 @@ test('countByCategory conta por categoria (keyword de origem)', () => {
   assert.equal(counts.get('fone de ouvido'), 2);
   assert.equal(counts.get('mochila'), 1);
 });
+
+test('validado de concorrente fura a fila: score e diversidade não seguram', () => {
+  const top = makeOffer({ itemId: '1', score: 99, category: 'fone', keyword: 'fone' });
+  const validado = makeOffer({ itemId: '2', score: 60, validated: true, category: 'led', keyword: 'led' });
+  const q = enqueue([], [top, validado]);
+  assert.equal(q[0].itemId, '2');
+  assert.equal(dequeue(q).next.itemId, '2');
+  // Mesmo com a categoria do validado bloqueada e evitada, ele sai.
+  assert.equal(dequeueDiverse(q, new Set(['led']), new Set(['led'])).next.itemId, '2');
+});

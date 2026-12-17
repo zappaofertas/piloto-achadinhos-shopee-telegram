@@ -61,7 +61,11 @@ export function canPostNow(
   // Intervalo 25–45 min entre posts: após cada post, nextPostAfter é
   // sorteado (ver nextPostTime). O cron roda a cada 15 min, então sem
   // este bloqueio os posts sairiam com 15 min de intervalo.
-  if (state.nextPostAfter) {
+  // Validado de concorrente fura a fila e posta já no próximo ciclo,
+  // sem esperar o intervalo entre posts (Fábio, 2026-12-17). Janela,
+  // teto diário e pausa continuam valendo.
+  const hasValidated = (state.queue ?? []).some((o) => o.validated);
+  if (state.nextPostAfter && !hasValidated) {
     const next = new Date(state.nextPostAfter).getTime();
     if (!Number.isNaN(next) && now.getTime() < next) {
       const waitMin = Math.ceil((next - now.getTime()) / 60000);
