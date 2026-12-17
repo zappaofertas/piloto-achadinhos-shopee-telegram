@@ -1293,6 +1293,30 @@
   },
   "queue": [
     {
+      "id": "shopee:57717420471",
+      "source": "shopee",
+      "itemId": "57717420471",
+      "title": "Tampa de Válvula LED para Pneu Luz Colorida Sensor de Movimento Carro Moto Bicicleta Acessório Roda",
+      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-825ak-msr2mkrwp34252",
+      "price": 31.43,
+      "originalPrice": 49.49,
+      "discountPct": 41,
+      "rating": 4.9,
+      "sold": 84,
+      "commissionRate": 10,
+      "commission": 3.143,
+      "affiliateUrl": "https://s.shopee.com.br/BWDhzBCjV",
+      "keyword": "luz led bicicleta valvula",
+      "category": "luz led bicicleta valvula",
+      "score": 95,
+      "firstSeenAt": "2026-12-17T12:16:28.503Z",
+      "lastPrice": 31.43,
+      "lastCheckedAt": "2026-12-17T12:16:28.503Z",
+      "sourceDetail": "api",
+      "shopName": "ZELA AUTO | Peças & Acessórios",
+      "validated": true
+    },
+    {
       "id": "shopee:21529366431",
       "source": "shopee",
       "itemId": "21529366431",
@@ -2541,7 +2565,7 @@
     "date": "2026-12-17",
     "count": 5
   },
-  "lastRunAt": "2026-12-17T12:10:00.849Z",
+  "lastRunAt": "2026-12-17T12:16:24.369Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -3211,7 +3235,7 @@
   "nextPostAfter": "2026-12-17T12:25:00.849Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-17T12:10:00.849Z"
+    "checkedAt": "2026-12-17T12:16:24.369Z"
   },
   "channelMembersHistory": [
     {
