@@ -1265,6 +1265,18 @@
       "discountPct": 72,
       "rating": 4.7,
       "sold": 2086
+    },
+    "22697063003": {
+      "postedAt": "2026-12-17T11:40:06.015Z",
+      "price": 22.99,
+      "title": "1/2/3 Unidades Luminárias Solares Impermeáveis Prova De Chuva 100 Led Sensor Courtyard Light Promoção",
+      "category": "luminária led",
+      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-825ab-mvo62enquarrf9",
+      "affiliateUrl": "https://s.shopee.com.br/1W1al321SE",
+      "originalPrice": 54.99,
+      "discountPct": 49,
+      "rating": 4.8,
+      "sold": 3690
     }
   },
   "queue": [
@@ -1290,29 +1302,6 @@
       "lastCheckedAt": "2026-12-17T10:55:08.583Z",
       "sourceDetail": "api",
       "shopName": "-BML-"
-    },
-    {
-      "id": "shopee:22697063003",
-      "source": "shopee",
-      "itemId": "22697063003",
-      "title": "1/2/3 Unidades Luminárias Solares Impermeáveis Prova De Chuva 100 Led Sensor Courtyard Light Promoção",
-      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-825ab-mvo62enquarrf9",
-      "price": 22.99,
-      "originalPrice": 54.99,
-      "discountPct": 49,
-      "rating": 4.8,
-      "sold": 3690,
-      "commissionRate": 23,
-      "commission": 5.2877,
-      "affiliateUrl": "https://s.shopee.com.br/1W1al321SE",
-      "keyword": "luminária led",
-      "category": "luminária led",
-      "score": 88,
-      "firstSeenAt": "2026-12-17T04:10:17.339Z",
-      "lastPrice": 22.99,
-      "lastCheckedAt": "2026-12-17T04:10:17.339Z",
-      "sourceDetail": "api",
-      "shopName": "INFINITY COMERCIO DE VARIEDADES"
     },
     {
       "id": "shopee:58266639077",
@@ -2538,9 +2527,9 @@
   "paused": false,
   "postsToday": {
     "date": "2026-12-17",
-    "count": 3
+    "count": 4
   },
-  "lastRunAt": "2026-12-17T11:25:01.658Z",
+  "lastRunAt": "2026-12-17T11:40:06.015Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -3193,12 +3182,18 @@
         "price": 43.99,
         "at": "2026-12-17T11:10:09.936Z"
       }
+    ],
+    "22697063003": [
+      {
+        "price": 22.99,
+        "at": "2026-12-17T11:40:06.015Z"
+      }
     ]
   },
-  "nextPostAfter": "2026-12-17T11:30:09.936Z",
+  "nextPostAfter": "2026-12-17T11:58:06.015Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-17T11:25:01.658Z"
+    "checkedAt": "2026-12-17T11:40:06.015Z"
   },
   "channelMembersHistory": [
     {
