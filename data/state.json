@@ -1241,32 +1241,21 @@
       "discountPct": 70,
       "rating": 4.9,
       "sold": 1098
-    }
-  },
-  "queue": [
-    {
-      "id": "shopee:58207133504",
-      "source": "shopee",
-      "itemId": "58207133504",
-      "title": "Caixa de som Bluetooth portátil com iluminação RGB potência de compatível com TWS entrada para  essencial para festas",
-      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-8262p-mlyzkp7kya6a80",
+    },
+    "58207133504": {
+      "postedAt": "2026-12-17T10:40:06.986Z",
       "price": 55.99,
+      "title": "Caixa de som Bluetooth portátil com iluminação RGB potência de compatível com TWS entrada para  essencial para festas",
+      "category": "caixa de som portátil",
+      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-8262p-mlyzkp7kya6a80",
+      "affiliateUrl": "https://s.shopee.com.br/9fNIupiKrL",
       "originalPrice": 58.99,
       "discountPct": 77,
       "rating": 4.8,
-      "sold": 1832,
-      "commissionRate": 3,
-      "commission": 1.6797,
-      "affiliateUrl": "https://s.shopee.com.br/AAJWosJsEW",
-      "keyword": "caixa de som portátil",
-      "category": "caixa de som portátil",
-      "score": 91,
-      "firstSeenAt": "2026-12-16T18:55:16.236Z",
-      "lastPrice": 55.99,
-      "lastCheckedAt": "2026-12-16T18:55:16.236Z",
-      "sourceDetail": "api",
-      "shopName": "ANDI STORE"
-    },
+      "sold": 1807
+    }
+  },
+  "queue": [
     {
       "id": "shopee:22697063003",
       "source": "shopee",
@@ -2468,9 +2457,9 @@
   "paused": false,
   "postsToday": {
     "date": "2026-12-17",
-    "count": 1
+    "count": 2
   },
-  "lastRunAt": "2026-12-17T10:25:07.413Z",
+  "lastRunAt": "2026-12-17T10:40:06.986Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -3111,12 +3100,18 @@
         "price": 59.59,
         "at": "2026-12-17T10:10:01.673Z"
       }
+    ],
+    "58207133504": [
+      {
+        "price": 55.99,
+        "at": "2026-12-17T10:40:06.986Z"
+      }
     ]
   },
-  "nextPostAfter": "2026-12-17T10:30:01.673Z",
+  "nextPostAfter": "2026-12-17T10:58:06.986Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-17T10:25:07.413Z"
+    "checkedAt": "2026-12-17T10:40:06.986Z"
   },
   "channelMembersHistory": [
     {
