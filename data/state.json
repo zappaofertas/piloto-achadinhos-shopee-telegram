@@ -1257,6 +1257,52 @@
   },
   "queue": [
     {
+      "id": "shopee:22093160276",
+      "source": "shopee",
+      "itemId": "22093160276",
+      "title": "2026 Nova Série 8 Relógio T800 Ultra Smart Watch Esportivo Sem Fio À Prova D'água T800 Ultra2 MAX",
+      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-7rdym-lxrzfhio6fhl9d",
+      "price": 43.99,
+      "originalPrice": 69.99,
+      "discountPct": 72,
+      "rating": 4.7,
+      "sold": 2086,
+      "commissionRate": 16,
+      "commission": 7.0384,
+      "affiliateUrl": "https://s.shopee.com.br/9pgj8AHR76",
+      "keyword": "relógio smartwatch",
+      "category": "relógio smartwatch",
+      "score": 100,
+      "firstSeenAt": "2026-12-17T10:55:08.583Z",
+      "lastPrice": 43.99,
+      "lastCheckedAt": "2026-12-17T10:55:08.583Z",
+      "sourceDetail": "api",
+      "shopName": "-BML-"
+    },
+    {
+      "id": "shopee:18499604408",
+      "source": "shopee",
+      "itemId": "18499604408",
+      "title": "2026 Novo Watch S20 PRO Max Relógio 10 Smart Watch Homens BT Chamada Sempre Em Exibição Temperatura",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-81ztn-ml5rhfmfr405fa",
+      "price": 39.99,
+      "originalPrice": 69.99,
+      "discountPct": 70,
+      "rating": 4.6,
+      "sold": 2523,
+      "commissionRate": 7.000000000000001,
+      "commission": 2.7993,
+      "affiliateUrl": "https://s.shopee.com.br/qluPcphNR",
+      "keyword": "relógio smartwatch",
+      "category": "relógio smartwatch",
+      "score": 92,
+      "firstSeenAt": "2026-12-17T10:55:08.583Z",
+      "lastPrice": 39.99,
+      "lastCheckedAt": "2026-12-17T10:55:08.583Z",
+      "sourceDetail": "api",
+      "shopName": "-BML-"
+    },
+    {
       "id": "shopee:22697063003",
       "source": "shopee",
       "itemId": "22697063003",
@@ -2459,7 +2505,7 @@
     "date": "2026-12-17",
     "count": 2
   },
-  "lastRunAt": "2026-12-17T10:40:06.986Z",
+  "lastRunAt": "2026-12-17T10:55:04.177Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -3111,7 +3157,7 @@
   "nextPostAfter": "2026-12-17T10:58:06.986Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-17T10:40:06.986Z"
+    "checkedAt": "2026-12-17T10:55:04.177Z"
   },
   "channelMembersHistory": [
     {
