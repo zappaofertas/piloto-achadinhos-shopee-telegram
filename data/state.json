@@ -2429,6 +2429,29 @@
       "shopName": "Philco Oficial"
     },
     {
+      "id": "shopee:22894045367",
+      "source": "shopee",
+      "itemId": "22894045367",
+      "title": "Kit 7 Organizadores Multiuso para Gavetas, Armários, Geladeiras Potes em Acrílico",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-7r98o-mdn5xvzwk2c10f",
+      "price": 36.85,
+      "originalPrice": 36.85,
+      "discountPct": 26,
+      "rating": 5,
+      "sold": 3592,
+      "commissionRate": 3,
+      "commission": 1.1055,
+      "affiliateUrl": "https://s.shopee.com.br/3qPVfYpRcL",
+      "keyword": "organizador acrílico",
+      "category": "organizador acrílico",
+      "score": 67,
+      "firstSeenAt": "2026-12-17T06:10:03.979Z",
+      "lastPrice": 36.85,
+      "lastCheckedAt": "2026-12-17T06:10:03.979Z",
+      "sourceDetail": "api",
+      "shopName": "Hugo Utilidades"
+    },
+    {
       "id": "shopee:58270212448",
       "source": "shopee",
       "itemId": "58270212448",
@@ -2458,7 +2481,7 @@
     "date": "2026-12-17",
     "count": 0
   },
-  "lastRunAt": "2026-12-17T05:54:57.973Z",
+  "lastRunAt": "2026-12-17T06:09:59.852Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -3098,7 +3121,7 @@
   "nextPostAfter": "2026-12-16T18:57:13.085Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-17T05:54:57.973Z"
+    "checkedAt": "2026-12-17T06:09:59.852Z"
   },
   "channelMembersHistory": [
     {
