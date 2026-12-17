@@ -2488,6 +2488,29 @@
       "shopName": "Hugo Utilidades"
     },
     {
+      "id": "shopee:23094633667",
+      "source": "shopee",
+      "itemId": "23094633667",
+      "title": "Caixa Som Bluetooth KTS Potente Recarregavel Radio FM Portatil LED Alto Falante Compacto",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820ll-mvoy7r8y5pttc8",
+      "price": 35.99,
+      "originalPrice": 39.99,
+      "discountPct": 28,
+      "rating": 4.8,
+      "sold": 1148,
+      "commissionRate": 3,
+      "commission": 1.0797,
+      "affiliateUrl": "https://s.shopee.com.br/BWDeSOwUD",
+      "keyword": "caixa de som portátil",
+      "category": "caixa de som portátil",
+      "score": 64,
+      "firstSeenAt": "2026-12-17T11:25:05.959Z",
+      "lastPrice": 35.99,
+      "lastCheckedAt": "2026-12-17T11:25:05.959Z",
+      "sourceDetail": "api",
+      "shopName": "VELORA OFC"
+    },
+    {
       "id": "shopee:58270212448",
       "source": "shopee",
       "itemId": "58270212448",
@@ -2517,7 +2540,7 @@
     "date": "2026-12-17",
     "count": 3
   },
-  "lastRunAt": "2026-12-17T11:10:09.936Z",
+  "lastRunAt": "2026-12-17T11:25:01.658Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -3175,7 +3198,7 @@
   "nextPostAfter": "2026-12-17T11:30:09.936Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-17T11:10:09.936Z"
+    "checkedAt": "2026-12-17T11:25:01.658Z"
   },
   "channelMembersHistory": [
     {
