@@ -1341,6 +1341,29 @@
   },
   "queue": [
     {
+      "id": "shopee:23399043568",
+      "source": "shopee",
+      "itemId": "23399043568",
+      "title": "Fone Bluetooth Pro5 Premium | Imersão Total c Cancelamento Ruído Qualidade Superior p iPhoneAndroid",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-81z1k-mg4gj8nwxkw7e0",
+      "price": 66.88,
+      "originalPrice": 66.88,
+      "discountPct": 77,
+      "rating": 4.7,
+      "sold": 8510,
+      "commissionRate": 3,
+      "commission": 2.0064,
+      "affiliateUrl": "https://s.shopee.com.br/7fcEla2rhP",
+      "keyword": "fone de ouvido",
+      "category": "fone de ouvido",
+      "score": 96,
+      "firstSeenAt": "2026-12-17T14:10:13.123Z",
+      "lastPrice": 66.88,
+      "lastCheckedAt": "2026-12-17T14:10:13.123Z",
+      "sourceDetail": "api",
+      "shopName": "TOP SELECAO"
+    },
+    {
       "id": "shopee:56907337811",
       "source": "shopee",
       "itemId": "56907337811",
@@ -2520,7 +2543,7 @@
     "date": "2026-12-17",
     "count": 10
   },
-  "lastRunAt": "2026-12-17T13:55:08.131Z",
+  "lastRunAt": "2026-12-17T14:10:06.206Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -3218,7 +3241,7 @@
   "nextPostAfter": "2026-12-17T14:14:08.131Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-17T13:55:08.131Z"
+    "checkedAt": "2026-12-17T14:10:06.206Z"
   },
   "channelMembersHistory": [
     {
