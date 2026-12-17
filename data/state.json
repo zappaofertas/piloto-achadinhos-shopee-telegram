@@ -1304,6 +1304,29 @@
       "shopName": "-BML-"
     },
     {
+      "id": "shopee:21529366431",
+      "source": "shopee",
+      "itemId": "21529366431",
+      "title": "Mini Processador De Alimentos 250ml Moedor Alho E Alimentos Elétrico Sem Fio Recarregável USB Branco",
+      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-8258h-mwjr6a6sagwc6a",
+      "price": 22.99,
+      "originalPrice": 22.99,
+      "discountPct": 52,
+      "rating": 4.7,
+      "sold": 1061,
+      "commissionRate": 15,
+      "commission": 3.4485,
+      "affiliateUrl": "https://s.shopee.com.br/2gDYf87Nje",
+      "keyword": "mini processador elétrico",
+      "category": "mini processador elétrico",
+      "score": 84,
+      "firstSeenAt": "2026-12-17T11:55:21.663Z",
+      "lastPrice": 22.99,
+      "lastCheckedAt": "2026-12-17T11:55:21.663Z",
+      "sourceDetail": "api",
+      "shopName": "MAX MO (Atacado & Varejo)"
+    },
+    {
       "id": "shopee:58266639077",
       "source": "shopee",
       "itemId": "58266639077",
@@ -2529,7 +2552,7 @@
     "date": "2026-12-17",
     "count": 4
   },
-  "lastRunAt": "2026-12-17T11:40:06.015Z",
+  "lastRunAt": "2026-12-17T11:55:09.969Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -3193,7 +3216,7 @@
   "nextPostAfter": "2026-12-17T11:58:06.015Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-17T11:40:06.015Z"
+    "checkedAt": "2026-12-17T11:55:09.969Z"
   },
   "channelMembersHistory": [
     {
