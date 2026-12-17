@@ -2404,6 +2404,29 @@
       "lastCheckedAt": "2026-12-15T13:40:17.536Z",
       "sourceDetail": "api",
       "shopName": "Philco Oficial"
+    },
+    {
+      "id": "shopee:58270212448",
+      "source": "shopee",
+      "itemId": "58270212448",
+      "title": "Escova Elétrica Sônica Recarregável + 4 Refis 42000 VPM Limpeza Profunda IPX7 Timer Inteligente USB",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820lx-mu4y92fmebk1d0",
+      "price": 18.5,
+      "originalPrice": 18.5,
+      "discountPct": 26,
+      "rating": 4.9,
+      "sold": 2053,
+      "commissionRate": 3,
+      "commission": 0.555,
+      "affiliateUrl": "https://s.shopee.com.br/6VQE6VLA3n",
+      "keyword": "escova elétrica de limpeza",
+      "category": "escova elétrica de limpeza",
+      "score": 61,
+      "firstSeenAt": "2026-12-17T01:24:43.361Z",
+      "lastPrice": 18.5,
+      "lastCheckedAt": "2026-12-17T01:24:43.361Z",
+      "sourceDetail": "api",
+      "shopName": "LL Mercado do Dia"
     }
   ],
   "failures": 0,
@@ -2412,7 +2435,7 @@
     "date": "2026-12-16",
     "count": 20
   },
-  "lastRunAt": "2026-12-17T01:10:01.006Z",
+  "lastRunAt": "2026-12-17T01:24:31.683Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -3052,7 +3075,7 @@
   "nextPostAfter": "2026-12-16T18:57:13.085Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-17T01:10:01.006Z"
+    "checkedAt": "2026-12-17T01:24:31.683Z"
   },
   "channelMembersHistory": [
     {
