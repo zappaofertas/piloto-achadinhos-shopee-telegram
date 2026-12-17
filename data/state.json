@@ -1361,32 +1361,21 @@
       "discountPct": 76,
       "rating": 4.7,
       "sold": 1101
-    }
-  },
-  "queue": [
-    {
-      "id": "shopee:56907337811",
-      "source": "shopee",
-      "itemId": "56907337811",
-      "title": "Caixa de Som Portátil 20W Impermeável com Bluetooth USB Tipo C MicroSD Som Limpo e Potente",
-      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820la-mlxlvmcg0744b0",
+    },
+    "56907337811": {
+      "postedAt": "2026-12-17T15:10:08.611Z",
       "price": 39.9,
+      "title": "Caixa de Som Portátil 20W Impermeável com Bluetooth USB Tipo C MicroSD Som Limpo e Potente",
+      "category": "caixa de som portátil",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820la-mlxlvmcg0744b0",
+      "affiliateUrl": "https://s.shopee.com.br/30qPG5VP0c",
       "originalPrice": 44.9,
       "discountPct": 33,
       "rating": 4.9,
-      "sold": 2071,
-      "commissionRate": 11,
-      "commission": 4.389,
-      "affiliateUrl": "https://s.shopee.com.br/9AQzd2NgGU",
-      "keyword": "caixa de som portátil",
-      "category": "caixa de som portátil",
-      "score": 82,
-      "firstSeenAt": "2026-12-16T18:55:16.236Z",
-      "lastPrice": 39.9,
-      "lastCheckedAt": "2026-12-16T18:55:16.236Z",
-      "sourceDetail": "api",
-      "shopName": "KWN IMPORTS"
-    },
+      "sold": 2124
+    }
+  },
+  "queue": [
     {
       "id": "shopee:22092880647",
       "source": "shopee",
@@ -2515,6 +2504,29 @@
       "shopName": "VELORA OFC"
     },
     {
+      "id": "shopee:23793087872",
+      "source": "shopee",
+      "itemId": "23793087872",
+      "title": "Mini Processador E Triturador De Alimentos Manual 3 Laminas 500ml",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820m1-mw0gp2rueps3ef",
+      "price": 19.48,
+      "originalPrice": 19.99,
+      "discountPct": 33,
+      "rating": 4.9,
+      "sold": 1165,
+      "commissionRate": 3,
+      "commission": 0.5844,
+      "affiliateUrl": "https://s.shopee.com.br/4fydGCBaXz",
+      "keyword": "mini processador",
+      "category": "mini processador",
+      "score": 61,
+      "firstSeenAt": "2026-12-17T15:10:20.728Z",
+      "lastPrice": 19.48,
+      "lastCheckedAt": "2026-12-17T15:10:20.728Z",
+      "sourceDetail": "api",
+      "shopName": "CASA FULL"
+    },
+    {
       "id": "shopee:58270212448",
       "source": "shopee",
       "itemId": "58270212448",
@@ -2542,9 +2554,9 @@
   "paused": false,
   "postsToday": {
     "date": "2026-12-17",
-    "count": 12
+    "count": 13
   },
-  "lastRunAt": "2026-12-17T14:55:00.864Z",
+  "lastRunAt": "2026-12-17T15:10:08.611Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -3249,12 +3261,18 @@
         "price": 46.99,
         "at": "2026-12-17T14:55:00.864Z"
       }
+    ],
+    "56907337811": [
+      {
+        "price": 39.9,
+        "at": "2026-12-17T15:10:08.611Z"
+      }
     ]
   },
-  "nextPostAfter": "2026-12-17T15:09:00.864Z",
+  "nextPostAfter": "2026-12-17T15:30:08.611Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-17T14:55:00.864Z"
+    "checkedAt": "2026-12-17T15:10:08.611Z"
   },
   "channelMembersHistory": [
     {
