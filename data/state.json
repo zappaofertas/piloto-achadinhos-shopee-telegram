@@ -1325,32 +1325,21 @@
       "discountPct": 59,
       "rating": 4.8,
       "sold": 201
-    }
-  },
-  "queue": [
-    {
-      "id": "shopee:58253067568",
-      "source": "shopee",
-      "itemId": "58253067568",
-      "title": "Mini Ventilador Climatizador Ar CondicionadoUmidificador Portátil USB Led Quarto Sala Escritório",
-      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-81ztc-mjbnlae6ae4maf",
+    },
+    "58253067568": {
+      "postedAt": "2026-12-17T13:24:59.726Z",
       "price": 41.89,
+      "title": "Mini Ventilador Climatizador Ar CondicionadoUmidificador Portátil USB Led Quarto Sala Escritório",
+      "category": "mini ar condicionado portátil",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-81ztc-mjbnlae6ae4maf",
+      "affiliateUrl": "https://s.shopee.com.br/2BHIANDIZr",
       "originalPrice": 78.89,
       "discountPct": 51,
       "rating": 4.7,
-      "sold": 4173,
-      "commissionRate": 3,
-      "commission": 1.2567,
-      "affiliateUrl": "https://s.shopee.com.br/9fNFRX2VRw",
-      "keyword": "mini ar condicionado portátil",
-      "category": "mini ar condicionado portátil",
-      "score": 82,
-      "firstSeenAt": "2026-12-15T16:55:08.398Z",
-      "lastPrice": 41.89,
-      "lastCheckedAt": "2026-12-15T16:55:08.398Z",
-      "sourceDetail": "api",
-      "shopName": "CLICELETRO.STORE_BR"
-    },
+      "sold": 3843
+    }
+  },
+  "queue": [
     {
       "id": "shopee:56907337811",
       "source": "shopee",
@@ -2529,9 +2518,9 @@
   "paused": false,
   "postsToday": {
     "date": "2026-12-17",
-    "count": 8
+    "count": 9
   },
-  "lastRunAt": "2026-12-17T13:10:03.312Z",
+  "lastRunAt": "2026-12-17T13:24:59.726Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -3214,12 +3203,18 @@
         "price": 268,
         "at": "2026-12-17T13:10:03.312Z"
       }
+    ],
+    "58253067568": [
+      {
+        "price": 41.89,
+        "at": "2026-12-17T13:24:59.726Z"
+      }
     ]
   },
-  "nextPostAfter": "2026-12-17T13:24:03.312Z",
+  "nextPostAfter": "2026-12-17T13:41:59.726Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-17T13:10:03.312Z"
+    "checkedAt": "2026-12-17T13:24:59.726Z"
   },
   "channelMembersHistory": [
     {
