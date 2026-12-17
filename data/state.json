@@ -1421,32 +1421,21 @@
       "discountPct": 51,
       "rating": 4.7,
       "sold": 691
-    }
-  },
-  "queue": [
-    {
-      "id": "shopee:23698124308",
-      "source": "shopee",
-      "itemId": "23698124308",
-      "title": "Pistola Massageadora Muscular Profissional Relaxamento Alívio Dores Fascial Gun Com 4 Ponteiras Portátil Recarregável",
-      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820m7-mus2ryskapkz17",
+    },
+    "23698124308": {
+      "postedAt": "2026-12-17T17:40:06.217Z",
       "price": 31.99,
+      "title": "Pistola Massageadora Muscular Profissional Relaxamento Alívio Dores Fascial Gun Com 4 Ponteiras Portátil Recarregável",
+      "category": "massageador",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820m7-mus2ryskapkz17",
+      "affiliateUrl": "https://s.shopee.com.br/40iwcEt2ia",
       "originalPrice": 35.99,
       "discountPct": 64,
       "rating": 4.9,
-      "sold": 2453,
-      "commissionRate": 3,
-      "commission": 0.9597,
-      "affiliateUrl": "https://s.shopee.com.br/40iwcEt2ia",
-      "keyword": "massageador",
-      "category": "massageador",
-      "score": 89,
-      "firstSeenAt": "2026-12-17T17:25:18.703Z",
-      "lastPrice": 31.99,
-      "lastCheckedAt": "2026-12-17T17:25:18.703Z",
-      "sourceDetail": "api",
-      "shopName": "XHL.STORE"
-    },
+      "sold": 2453
+    }
+  },
+  "queue": [
     {
       "id": "shopee:20098187347",
       "source": "shopee",
@@ -2625,9 +2614,9 @@
   "paused": false,
   "postsToday": {
     "date": "2026-12-17",
-    "count": 17
+    "count": 18
   },
-  "lastRunAt": "2026-12-17T17:25:01.444Z",
+  "lastRunAt": "2026-12-17T17:40:06.217Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -3362,12 +3351,18 @@
         "price": 38.95,
         "at": "2026-12-17T17:09:59.517Z"
       }
+    ],
+    "23698124308": [
+      {
+        "price": 31.99,
+        "at": "2026-12-17T17:40:06.217Z"
+      }
     ]
   },
-  "nextPostAfter": "2026-12-17T17:26:59.517Z",
+  "nextPostAfter": "2026-12-17T17:56:06.217Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-17T17:25:01.444Z"
+    "checkedAt": "2026-12-17T17:40:06.217Z"
   },
   "channelMembersHistory": [
     {
