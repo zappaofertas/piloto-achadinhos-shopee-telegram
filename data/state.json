@@ -1349,6 +1349,18 @@
       "discountPct": 77,
       "rating": 4.7,
       "sold": 8510
+    },
+    "22194652188": {
+      "postedAt": "2026-12-17T14:55:00.864Z",
+      "price": 46.99,
+      "title": "ORIGINAL - Caixa de som com Bluetooth, Led modelo Alexa DE UM APARELHO SUPER BASS",
+      "category": "caixa de som bluetooth",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-81z1k-mga94n5gip6s74",
+      "affiliateUrl": "https://s.shopee.com.br/6L6rEDIiF4",
+      "originalPrice": 52.99,
+      "discountPct": 76,
+      "rating": 4.7,
+      "sold": 1101
     }
   },
   "queue": [
@@ -2530,9 +2542,9 @@
   "paused": false,
   "postsToday": {
     "date": "2026-12-17",
-    "count": 11
+    "count": 12
   },
-  "lastRunAt": "2026-12-17T14:32:52.694Z",
+  "lastRunAt": "2026-12-17T14:55:00.864Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -3231,12 +3243,18 @@
         "price": 66.88,
         "at": "2026-12-17T14:25:01.937Z"
       }
+    ],
+    "22194652188": [
+      {
+        "price": 46.99,
+        "at": "2026-12-17T14:55:00.864Z"
+      }
     ]
   },
-  "nextPostAfter": "2026-12-17T14:44:01.937Z",
+  "nextPostAfter": "2026-12-17T15:09:00.864Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-17T14:32:52.694Z"
+    "checkedAt": "2026-12-17T14:55:00.864Z"
   },
   "channelMembersHistory": [
     {
