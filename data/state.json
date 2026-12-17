@@ -1472,6 +1472,29 @@
       "shopName": "Big_ecommerce"
     },
     {
+      "id": "shopee:23999166108",
+      "source": "shopee",
+      "itemId": "23999166108",
+      "title": "Carregador de bateria automotivo inteligente 12 V Display Digital Automático Energia Reparação Puls-envio imediato",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-81z1k-mh092vsbhvd3c0",
+      "price": 45.99,
+      "originalPrice": 48.99,
+      "discountPct": 64,
+      "rating": 4.9,
+      "sold": 472,
+      "commissionRate": 7.000000000000001,
+      "commission": 3.2193,
+      "affiliateUrl": "https://s.shopee.com.br/3g66HkItdO",
+      "keyword": "automático usb",
+      "category": "automático usb",
+      "score": 89,
+      "firstSeenAt": "2026-12-17T18:25:17.116Z",
+      "lastPrice": 45.99,
+      "lastCheckedAt": "2026-12-17T18:25:17.116Z",
+      "sourceDetail": "api",
+      "shopName": "TW1 TECH LTDA"
+    },
+    {
       "id": "shopee:19599212641",
       "source": "shopee",
       "itemId": "19599212641",
@@ -1562,6 +1585,29 @@
       "lastCheckedAt": "2026-12-15T17:10:07.090Z",
       "sourceDetail": "api",
       "shopName": "Britânia Oficial"
+    },
+    {
+      "id": "shopee:55112615298",
+      "source": "shopee",
+      "itemId": "55112615298",
+      "title": "Lixeira Inteligente Automática com Sensor de Movimento e Toque USB Recarregável Anti Odor",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-81z1k-mhtlhdkrzcaq66",
+      "price": 68.99,
+      "originalPrice": 72.99,
+      "discountPct": 59,
+      "rating": 4.7,
+      "sold": 379,
+      "commissionRate": 3,
+      "commission": 2.0697,
+      "affiliateUrl": "https://s.shopee.com.br/5qAarjAeF1",
+      "keyword": "automático usb",
+      "category": "automático usb",
+      "score": 79,
+      "firstSeenAt": "2026-12-17T18:25:17.116Z",
+      "lastPrice": 68.99,
+      "lastCheckedAt": "2026-12-17T18:25:17.116Z",
+      "sourceDetail": "api",
+      "shopName": "Big Achados Shop"
     },
     {
       "id": "shopee:40878630024",
@@ -2697,7 +2743,7 @@
     "date": "2026-12-17",
     "count": 19
   },
-  "lastRunAt": "2026-12-17T18:10:02.890Z",
+  "lastRunAt": "2026-12-17T18:25:10.264Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -3449,7 +3495,7 @@
   "nextPostAfter": "2026-12-17T18:27:02.890Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-17T18:10:02.890Z"
+    "checkedAt": "2026-12-17T18:25:10.264Z"
   },
   "channelMembersHistory": [
     {
