@@ -1373,32 +1373,21 @@
       "discountPct": 33,
       "rating": 4.9,
       "sold": 2124
-    }
-  },
-  "queue": [
-    {
-      "id": "shopee:22092880647",
-      "source": "shopee",
-      "itemId": "22092880647",
-      "title": "Organizador De Cosmético Maquiagem Acrílico Giratório 360º",
-      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-8258l-mut5rgicqz2839",
+    },
+    "22092880647": {
+      "postedAt": "2026-12-17T15:40:31.061Z",
       "price": 36.9,
+      "title": "Organizador De Cosmético Maquiagem Acrílico Giratório 360º",
+      "category": "organizador acrílico",
+      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-8258l-mut5rgicqz2839",
+      "affiliateUrl": "https://s.shopee.com.br/4B2M4AoAwF",
       "originalPrice": 36.9,
       "discountPct": 54,
       "rating": 4.8,
-      "sold": 2771,
-      "commissionRate": 3,
-      "commission": 1.107,
-      "affiliateUrl": "https://s.shopee.com.br/4B2IQZxPH2",
-      "keyword": "organizador acrílico",
-      "category": "organizador acrílico",
-      "score": 81,
-      "firstSeenAt": "2026-12-14T23:25:03.377Z",
-      "lastPrice": 36.9,
-      "lastCheckedAt": "2026-12-14T23:25:03.377Z",
-      "sourceDetail": "api",
-      "shopName": "Fullshop.br"
-    },
+      "sold": 2695
+    }
+  },
+  "queue": [
     {
       "id": "shopee:22599032193",
       "source": "shopee",
@@ -2554,9 +2543,9 @@
   "paused": false,
   "postsToday": {
     "date": "2026-12-17",
-    "count": 13
+    "count": 14
   },
-  "lastRunAt": "2026-12-17T15:25:06.141Z",
+  "lastRunAt": "2026-12-17T15:40:31.061Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -3267,12 +3256,18 @@
         "price": 39.9,
         "at": "2026-12-17T15:10:08.611Z"
       }
+    ],
+    "22092880647": [
+      {
+        "price": 36.9,
+        "at": "2026-12-17T15:40:31.061Z"
+      }
     ]
   },
-  "nextPostAfter": "2026-12-17T15:30:08.611Z",
+  "nextPostAfter": "2026-12-17T15:55:31.061Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-17T15:25:06.141Z"
+    "checkedAt": "2026-12-17T15:40:31.061Z"
   },
   "channelMembersHistory": [
     {
