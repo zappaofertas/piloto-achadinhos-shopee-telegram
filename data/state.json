@@ -1385,32 +1385,21 @@
       "discountPct": 54,
       "rating": 4.8,
       "sold": 2695
-    }
-  },
-  "queue": [
-    {
-      "id": "shopee:23897335313",
-      "source": "shopee",
-      "itemId": "23897335313",
-      "title": "Organizador Móvel Com 4 Prateleiras Para Diversos Itens Com Rodinha",
-      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820lx-mrpvpm4qg3k65b",
+    },
+    "23897335313": {
+      "postedAt": "2026-12-17T16:10:00.877Z",
       "price": 42.97,
+      "title": "Organizador Móvel Com 4 Prateleiras Para Diversos Itens Com Rodinha",
+      "category": "organizador",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820lx-mrpvpm4qg3k65b",
+      "affiliateUrl": "https://s.shopee.com.br/4VfD6xsg2h",
       "originalPrice": 51.99,
       "discountPct": 83,
       "rating": 4.8,
-      "sold": 4665,
-      "commissionRate": 8,
-      "commission": 3.4376,
-      "affiliateUrl": "https://s.shopee.com.br/4VfD6xsg2h",
-      "keyword": "organizador",
-      "category": "organizador",
-      "score": 98,
-      "firstSeenAt": "2026-12-17T15:55:07.322Z",
-      "lastPrice": 42.97,
-      "lastCheckedAt": "2026-12-17T15:55:07.322Z",
-      "sourceDetail": "api",
-      "shopName": "NOVASHOP_BRASIL"
-    },
+      "sold": 4665
+    }
+  },
+  "queue": [
     {
       "id": "shopee:22599032193",
       "source": "shopee",
@@ -2566,9 +2555,9 @@
   "paused": false,
   "postsToday": {
     "date": "2026-12-17",
-    "count": 14
+    "count": 15
   },
-  "lastRunAt": "2026-12-17T15:55:02.957Z",
+  "lastRunAt": "2026-12-17T16:10:00.877Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -3285,12 +3274,18 @@
         "price": 36.9,
         "at": "2026-12-17T15:40:31.061Z"
       }
+    ],
+    "23897335313": [
+      {
+        "price": 42.97,
+        "at": "2026-12-17T16:10:00.877Z"
+      }
     ]
   },
-  "nextPostAfter": "2026-12-17T15:55:31.061Z",
+  "nextPostAfter": "2026-12-17T16:26:00.877Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-17T15:55:02.957Z"
+    "checkedAt": "2026-12-17T16:10:00.877Z"
   },
   "channelMembersHistory": [
     {
