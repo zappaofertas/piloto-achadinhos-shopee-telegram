@@ -1577,32 +1577,21 @@
       "discountPct": 40,
       "rating": 4.9,
       "sold": 4536
-    }
-  },
-  "queue": [
-    {
-      "id": "shopee:22997144174",
-      "source": "shopee",
-      "itemId": "22997144174",
-      "title": "Umidificador de Ar Portátil 200ml Ultrassônico Atomizador para Casa e Escritório",
-      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-7rbln-lo8vowccul5x54",
+    },
+    "22997144174": {
+      "postedAt": "2026-12-18T13:25:21.517Z",
       "price": 15.99,
+      "title": "Umidificador de Ar Portátil 200ml Ultrassônico Atomizador para Casa e Escritório",
+      "category": "umidificador ultrassônico",
+      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-7rbln-lo8vowccul5x54",
+      "affiliateUrl": "https://s.shopee.com.br/qluIPcfvr",
       "originalPrice": 17.99,
       "discountPct": 80,
       "rating": 4.8,
-      "sold": 990,
-      "commissionRate": 3,
-      "commission": 0.4797,
-      "affiliateUrl": "https://s.shopee.com.br/6VQE7WvNSI",
-      "keyword": "umidificador ultrassônico",
-      "category": "umidificador ultrassônico",
-      "score": 78,
-      "firstSeenAt": "2026-12-15T13:10:09.347Z",
-      "lastPrice": 15.99,
-      "lastCheckedAt": "2026-12-15T13:10:09.347Z",
-      "sourceDetail": "api",
-      "shopName": "Jorge.store"
-    },
+      "sold": 619
+    }
+  },
+  "queue": [
     {
       "id": "shopee:23416656133",
       "source": "shopee",
@@ -2712,9 +2701,9 @@
   "paused": false,
   "postsToday": {
     "date": "2026-12-18",
-    "count": 10
+    "count": 11
   },
-  "lastRunAt": "2026-12-18T13:10:13.152Z",
+  "lastRunAt": "2026-12-18T13:25:21.517Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -3545,12 +3534,18 @@
         "price": 59,
         "at": "2026-12-18T12:55:13.580Z"
       }
+    ],
+    "22997144174": [
+      {
+        "price": 15.99,
+        "at": "2026-12-18T13:25:21.517Z"
+      }
     ]
   },
-  "nextPostAfter": "2026-12-18T13:12:13.580Z",
+  "nextPostAfter": "2026-12-18T13:44:21.517Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-18T13:10:13.152Z"
+    "checkedAt": "2026-12-18T13:25:21.517Z"
   },
   "channelMembersHistory": [
     {
