@@ -1601,55 +1601,21 @@
       "discountPct": 63,
       "rating": 4.7,
       "sold": 678
-    }
-  },
-  "queue": [
-    {
-      "id": "shopee:12215133954",
-      "source": "shopee",
-      "itemId": "12215133954",
-      "title": "Massageador Corporal Pistola Elétrico Recarregável Portátil Alívio Dores Cervicais Lombar Pernas 4 Ponteiras\n",
-      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820m7-mus2ryskapkz17",
-      "price": 35.8,
-      "originalPrice": 89.99,
-      "discountPct": 61,
-      "rating": 4.8,
-      "sold": 406,
-      "commissionRate": 3,
-      "commission": 1.074,
-      "affiliateUrl": "https://s.shopee.com.br/5AupXgbuQT",
-      "keyword": "massageador cervical",
-      "category": "massageador cervical",
-      "score": 78,
-      "firstSeenAt": "2026-12-15T16:25:07.045Z",
-      "lastPrice": 35.8,
-      "lastCheckedAt": "2026-12-15T16:25:07.045Z",
-      "sourceDetail": "api",
-      "shopName": "Alan Store4"
     },
-    {
-      "id": "shopee:20199773414",
-      "source": "shopee",
-      "itemId": "20199773414",
-      "title": "Mini Processador Multifunções 120W - Kian",
-      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-81zu0-mkjkq4x8mltv8f",
+    "20199773414": {
+      "postedAt": "2026-12-18T14:23:58.547Z",
       "price": 75.9,
+      "title": "Mini Processador Multifunções 120W - Kian",
+      "category": "mini processador",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-81zu0-mkjkq4x8mltv8f",
+      "affiliateUrl": "https://s.shopee.com.br/50bTeoAJs1",
       "originalPrice": 75.9,
       "discountPct": 34,
       "rating": 4.9,
-      "sold": 2188,
-      "commissionRate": 6,
-      "commission": 4.554,
-      "affiliateUrl": "https://s.shopee.com.br/6AnPBZ5W0a",
-      "keyword": "mini processador",
-      "category": "mini processador",
-      "score": 78,
-      "firstSeenAt": "2026-12-16T11:10:07.400Z",
-      "lastPrice": 75.9,
-      "lastCheckedAt": "2026-12-16T11:10:07.400Z",
-      "sourceDetail": "api",
-      "shopName": "Tubarão Max"
-    },
+      "sold": 1982
+    }
+  },
+  "queue": [
     {
       "id": "shopee:58216433905",
       "source": "shopee",
@@ -2690,9 +2656,9 @@
   "paused": false,
   "postsToday": {
     "date": "2026-12-18",
-    "count": 12
+    "count": 13
   },
-  "lastRunAt": "2026-12-18T14:10:37.718Z",
+  "lastRunAt": "2026-12-18T14:23:58.547Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -3535,12 +3501,24 @@
         "price": 32.99,
         "at": "2026-12-18T13:55:21.349Z"
       }
+    ],
+    "12215133954": [
+      {
+        "price": 89.99,
+        "at": "2026-12-18T14:23:58.547Z"
+      }
+    ],
+    "20199773414": [
+      {
+        "price": 75.9,
+        "at": "2026-12-18T14:23:58.547Z"
+      }
     ]
   },
-  "nextPostAfter": "2026-12-18T14:12:21.349Z",
+  "nextPostAfter": "2026-12-18T14:39:58.547Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-18T14:10:37.718Z"
+    "checkedAt": "2026-12-18T14:23:58.547Z"
   },
   "channelMembersHistory": [
     {
