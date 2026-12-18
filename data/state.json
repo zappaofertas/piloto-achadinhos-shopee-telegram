@@ -1589,32 +1589,21 @@
       "discountPct": 80,
       "rating": 4.8,
       "sold": 619
-    }
-  },
-  "queue": [
-    {
-      "id": "shopee:23416656133",
-      "source": "shopee",
-      "itemId": "23416656133",
-      "title": "Seladora a Vácuo Elétrica Embaladora Portátil Alimentos Domésticos",
-      "imageUrl": "https://cf.shopee.com.br/file/br-11134201-23010-eihhm2rigylvfc",
+    },
+    "23416656133": {
+      "postedAt": "2026-12-18T13:55:21.349Z",
       "price": 32.99,
+      "title": "Seladora a Vácuo Elétrica Embaladora Portátil Alimentos Domésticos",
+      "category": "seladora a vácuo",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134201-23010-eihhm2rigylvfc",
+      "affiliateUrl": "https://s.shopee.com.br/5VXk3LfsWB",
       "originalPrice": 36.99,
       "discountPct": 63,
       "rating": 4.7,
-      "sold": 817,
-      "commissionRate": 3,
-      "commission": 0.9897,
-      "affiliateUrl": "https://s.shopee.com.br/7KzK7o460u",
-      "keyword": "seladora a vácuo",
-      "category": "seladora a vácuo",
-      "score": 78,
-      "firstSeenAt": "2026-12-14T22:18:11.984Z",
-      "lastPrice": 32.99,
-      "lastCheckedAt": "2026-12-14T22:18:11.984Z",
-      "sourceDetail": "api",
-      "shopName": "KARINA_Life Store"
-    },
+      "sold": 678
+    }
+  },
+  "queue": [
     {
       "id": "shopee:12215133954",
       "source": "shopee",
@@ -2701,9 +2690,9 @@
   "paused": false,
   "postsToday": {
     "date": "2026-12-18",
-    "count": 11
+    "count": 12
   },
-  "lastRunAt": "2026-12-18T13:40:07.053Z",
+  "lastRunAt": "2026-12-18T13:55:21.349Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -3540,12 +3529,18 @@
         "price": 15.99,
         "at": "2026-12-18T13:25:21.517Z"
       }
+    ],
+    "23416656133": [
+      {
+        "price": 32.99,
+        "at": "2026-12-18T13:55:21.349Z"
+      }
     ]
   },
-  "nextPostAfter": "2026-12-18T13:44:21.517Z",
+  "nextPostAfter": "2026-12-18T14:12:21.349Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-18T13:40:07.053Z"
+    "checkedAt": "2026-12-18T13:55:21.349Z"
   },
   "channelMembersHistory": [
     {
