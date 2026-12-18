@@ -1649,6 +1649,18 @@
       "discountPct": 42,
       "rating": 4.8,
       "sold": 889
+    },
+    "58251057398": {
+      "postedAt": "2026-12-18T16:10:13.525Z",
+      "price": 162.99,
+      "title": "Bomba Pressurizadora Automática 150w para Chuveiro e Torneira Solução para Baixa Pressão de Água Instalação Fácil",
+      "category": "chuveiro pressurizador",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820lz-mvlp0z8c311f59",
+      "affiliateUrl": "https://s.shopee.com.br/6AnShxZiJJ",
+      "originalPrice": 162.99,
+      "discountPct": 49,
+      "rating": 4.9,
+      "sold": 224
     }
   },
   "queue": [
@@ -2646,9 +2658,9 @@
   "paused": false,
   "postsToday": {
     "date": "2026-12-18",
-    "count": 16
+    "count": 17
   },
-  "lastRunAt": "2026-12-18T15:55:12.305Z",
+  "lastRunAt": "2026-12-18T16:10:13.525Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -3527,12 +3539,18 @@
         "price": 32.99,
         "at": "2026-12-18T15:40:06.390Z"
       }
+    ],
+    "58251057398": [
+      {
+        "price": 162.99,
+        "at": "2026-12-18T16:10:13.525Z"
+      }
     ]
   },
-  "nextPostAfter": "2026-12-18T16:00:06.390Z",
+  "nextPostAfter": "2026-12-18T16:26:13.525Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-18T15:55:12.305Z"
+    "checkedAt": "2026-12-18T16:10:13.525Z"
   },
   "channelMembersHistory": [
     {
