@@ -1625,55 +1625,21 @@
       "discountPct": 49,
       "rating": 4.9,
       "sold": 3778
-    }
-  },
-  "queue": [
-    {
-      "id": "shopee:58216433905",
-      "source": "shopee",
-      "itemId": "58216433905",
-      "title": "Fone De Ouvido Sem Fio Bluetooth 5.0 E6s e A6s Pronta Entrega no Brasil - CAROLSTORE",
-      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-8257t-ms1imvza172869",
-      "price": 17.99,
-      "originalPrice": 49,
-      "discountPct": 55,
-      "rating": 4.8,
-      "sold": 2597,
-      "commissionRate": 3,
-      "commission": 0.5397,
-      "affiliateUrl": "https://s.shopee.com.br/3LTCPr0LMf",
-      "keyword": "fone bluetooth sem fio",
-      "category": "fone bluetooth sem fio",
-      "score": 77,
-      "firstSeenAt": "2026-12-15T14:10:29.950Z",
-      "lastPrice": 17.99,
-      "lastCheckedAt": "2026-12-15T14:10:29.950Z",
-      "sourceDetail": "api",
-      "shopName": "CAROL STORE BR"
     },
-    {
-      "id": "shopee:22198068260",
-      "source": "shopee",
-      "itemId": "22198068260",
-      "title": "Mini Liquidificador Portátil Shake 6 Laminas + Cabo USB-SE3095",
-      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-7r98o-m326ai6rx4gl9c",
+    "22198068260": {
+      "postedAt": "2026-12-18T15:10:32.466Z",
       "price": 23.88,
+      "title": "Mini Liquidificador Portátil Shake 6 Laminas + Cabo USB-SE3095",
+      "category": "mini liquidificador portátil",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-7r98o-m326ai6rx4gl9c",
+      "affiliateUrl": "https://s.shopee.com.br/2Laib6ci4s",
       "originalPrice": 26.88,
       "discountPct": 51,
       "rating": 4.7,
-      "sold": 2865,
-      "commissionRate": 4,
-      "commission": 0.9552,
-      "affiliateUrl": "https://s.shopee.com.br/20xnsf2LXu",
-      "keyword": "mini liquidificador portátil",
-      "category": "mini liquidificador portátil",
-      "score": 77,
-      "firstSeenAt": "2026-12-14T23:55:06.168Z",
-      "lastPrice": 23.88,
-      "lastCheckedAt": "2026-12-14T23:55:06.168Z",
-      "sourceDetail": "api",
-      "shopName": "Super store!"
-    },
+      "sold": 3009
+    }
+  },
+  "queue": [
     {
       "id": "shopee:58254952015",
       "source": "shopee",
@@ -2691,9 +2657,9 @@
   "paused": false,
   "postsToday": {
     "date": "2026-12-18",
-    "count": 14
+    "count": 15
   },
-  "lastRunAt": "2026-12-18T14:55:19.760Z",
+  "lastRunAt": "2026-12-18T15:10:32.466Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -3554,12 +3520,24 @@
         "price": 31.96,
         "at": "2026-12-18T14:40:28.372Z"
       }
+    ],
+    "58216433905": [
+      {
+        "price": 21.5,
+        "at": "2026-12-18T15:10:32.466Z"
+      }
+    ],
+    "22198068260": [
+      {
+        "price": 23.88,
+        "at": "2026-12-18T15:10:32.466Z"
+      }
     ]
   },
-  "nextPostAfter": "2026-12-18T14:59:28.372Z",
+  "nextPostAfter": "2026-12-18T15:26:32.466Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-18T14:55:19.760Z"
+    "checkedAt": "2026-12-18T15:10:32.466Z"
   },
   "channelMembersHistory": [
     {
