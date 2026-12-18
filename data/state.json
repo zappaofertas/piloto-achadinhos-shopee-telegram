@@ -2204,6 +2204,29 @@
       "shopName": "Tudo Barato e Bom-_"
     },
     {
+      "id": "shopee:23395177285",
+      "source": "shopee",
+      "itemId": "23395177285",
+      "title": "Mini Processador De Alimentos 3 Lâminas Inox Bateria Recarregável Chopper Elétrico Para Papinha E Molhos",
+      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-8259i-ms9pz5ik6tqh12",
+      "price": 20.99,
+      "originalPrice": 22.49,
+      "discountPct": 50,
+      "rating": 4.7,
+      "sold": 250,
+      "commissionRate": 8,
+      "commission": 1.6792,
+      "affiliateUrl": "https://s.shopee.com.br/80F5EJytnE",
+      "keyword": "mini processador elétrico",
+      "category": "mini processador elétrico",
+      "score": 71,
+      "firstSeenAt": "2026-12-18T14:55:26.820Z",
+      "lastPrice": 20.99,
+      "lastCheckedAt": "2026-12-18T14:55:26.820Z",
+      "sourceDetail": "api",
+      "shopName": "liquida_tudo1"
+    },
+    {
       "id": "shopee:40417489995",
       "source": "shopee",
       "itemId": "40417489995",
@@ -2670,7 +2693,7 @@
     "date": "2026-12-18",
     "count": 14
   },
-  "lastRunAt": "2026-12-18T14:40:28.372Z",
+  "lastRunAt": "2026-12-18T14:55:19.760Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -3536,7 +3559,7 @@
   "nextPostAfter": "2026-12-18T14:59:28.372Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-18T14:40:28.372Z"
+    "checkedAt": "2026-12-18T14:55:19.760Z"
   },
   "channelMembersHistory": [
     {
