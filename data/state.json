@@ -1637,32 +1637,21 @@
       "discountPct": 51,
       "rating": 4.7,
       "sold": 3009
-    }
-  },
-  "queue": [
-    {
-      "id": "shopee:58254952015",
-      "source": "shopee",
-      "itemId": "58254952015",
-      "title": "Caixa De Som C/ 2 Microfones Bluetooth 5.0 Karaokê Luzes led, Entretenimento em Casa",
-      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-8261m-mkj091yi7w1yb2",
+    },
+    "58254952015": {
+      "postedAt": "2026-12-18T15:40:06.390Z",
       "price": 32.99,
+      "title": "Caixa De Som C/ 2 Microfones Bluetooth 5.0 Karaokê Luzes led, Entretenimento em Casa",
+      "category": "caixa de som bluetooth",
+      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-8261m-mkj091yi7w1yb2",
+      "affiliateUrl": "https://s.shopee.com.br/60U0pbJyuy",
       "originalPrice": 106.99,
       "discountPct": 42,
       "rating": 4.8,
-      "sold": 988,
-      "commissionRate": 9,
-      "commission": 2.9691,
-      "affiliateUrl": "https://s.shopee.com.br/9KkPpLN2vJ",
-      "keyword": "caixa de som bluetooth",
-      "category": "caixa de som bluetooth",
-      "score": 77,
-      "firstSeenAt": "2026-12-16T10:55:10.356Z",
-      "lastPrice": 32.99,
-      "lastCheckedAt": "2026-12-16T10:55:10.356Z",
-      "sourceDetail": "api",
-      "shopName": "tola2brasil"
-    },
+      "sold": 889
+    }
+  },
+  "queue": [
     {
       "id": "shopee:58202696910",
       "source": "shopee",
@@ -2657,9 +2646,9 @@
   "paused": false,
   "postsToday": {
     "date": "2026-12-18",
-    "count": 15
+    "count": 16
   },
-  "lastRunAt": "2026-12-18T15:26:02.404Z",
+  "lastRunAt": "2026-12-18T15:40:06.390Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -3532,12 +3521,18 @@
         "price": 23.88,
         "at": "2026-12-18T15:10:32.466Z"
       }
+    ],
+    "58254952015": [
+      {
+        "price": 32.99,
+        "at": "2026-12-18T15:40:06.390Z"
+      }
     ]
   },
-  "nextPostAfter": "2026-12-18T15:26:32.466Z",
+  "nextPostAfter": "2026-12-18T16:00:06.390Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-18T15:26:02.404Z"
+    "checkedAt": "2026-12-18T15:40:06.390Z"
   },
   "channelMembersHistory": [
     {
