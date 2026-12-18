@@ -1613,6 +1613,18 @@
       "discountPct": 34,
       "rating": 4.9,
       "sold": 1982
+    },
+    "58254729932": {
+      "postedAt": "2026-12-18T14:40:28.372Z",
+      "price": 31.96,
+      "title": "Caixinha Caixa De Som Bluetooth Portátil Speaker MP3 AL-006",
+      "category": "caixa de som portátil",
+      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-8260z-mkcuz65ruigy31",
+      "affiliateUrl": "https://s.shopee.com.br/5VXkEgLsvp",
+      "originalPrice": 34.96,
+      "discountPct": 49,
+      "rating": 4.9,
+      "sold": 3778
     }
   },
   "queue": [
@@ -2656,9 +2668,9 @@
   "paused": false,
   "postsToday": {
     "date": "2026-12-18",
-    "count": 13
+    "count": 14
   },
-  "lastRunAt": "2026-12-18T14:23:58.547Z",
+  "lastRunAt": "2026-12-18T14:40:28.372Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -3513,12 +3525,18 @@
         "price": 75.9,
         "at": "2026-12-18T14:23:58.547Z"
       }
+    ],
+    "58254729932": [
+      {
+        "price": 31.96,
+        "at": "2026-12-18T14:40:28.372Z"
+      }
     ]
   },
-  "nextPostAfter": "2026-12-18T14:39:58.547Z",
+  "nextPostAfter": "2026-12-18T14:59:28.372Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-18T14:23:58.547Z"
+    "checkedAt": "2026-12-18T14:40:28.372Z"
   },
   "channelMembersHistory": [
     {
