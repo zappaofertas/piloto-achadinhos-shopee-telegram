@@ -1517,55 +1517,21 @@
       "discountPct": 52,
       "rating": 5,
       "sold": 6710
-    }
-  },
-  "queue": [
-    {
-      "id": "shopee:19599212641",
-      "source": "shopee",
-      "itemId": "19599212641",
-      "title": "Cesto De Roupa Suja Bambu 72L Dobravel Organizador Forrado Banheiro 60cm Grande Cesto Retangular",
-      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-7r98o-lsf2ra3r2fwt16",
-      "price": 54.05,
-      "originalPrice": 54.05,
-      "discountPct": 46,
-      "rating": 4.9,
-      "sold": 5361,
-      "commissionRate": 6,
-      "commission": 3.243,
-      "affiliateUrl": "https://s.shopee.com.br/80F5Qg2GaG",
-      "keyword": "dobrável",
-      "category": "dobrável",
-      "score": 88,
-      "firstSeenAt": "2026-12-17T18:10:15.183Z",
-      "lastPrice": 54.05,
-      "lastCheckedAt": "2026-12-17T18:10:15.183Z",
-      "sourceDetail": "api",
-      "shopName": "ROMALIZ"
     },
-    {
-      "id": "shopee:22892935281",
-      "source": "shopee",
-      "itemId": "22892935281",
-      "title": "Kit 10 Organizador Multiuso Modular Gavetas Acrilico Cristal Rebirth",
-      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-81z1k-mfslf1kjohz9d7",
+    "22892935281": {
+      "postedAt": "2026-12-18T11:55:13.880Z",
       "price": 44.9,
+      "title": "Kit 10 Organizador Multiuso Modular Gavetas Acrilico Cristal Rebirth",
+      "category": "organizador acrílico",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-81z1k-mfslf1kjohz9d7",
+      "affiliateUrl": "https://s.shopee.com.br/1gL2FiTygs",
       "originalPrice": 44.9,
       "discountPct": 55,
       "rating": 4.9,
-      "sold": 1116,
-      "commissionRate": 7.000000000000001,
-      "commission": 3.143,
-      "affiliateUrl": "https://s.shopee.com.br/1gL2FiTygs",
-      "keyword": "organizador acrílico",
-      "category": "organizador acrílico",
-      "score": 87,
-      "firstSeenAt": "2026-12-17T23:40:29.123Z",
-      "lastPrice": 44.9,
-      "lastCheckedAt": "2026-12-17T23:40:29.123Z",
-      "sourceDetail": "api",
-      "shopName": "EM CASA ENCONTRA"
-    },
+      "sold": 1116
+    }
+  },
+  "queue": [
     {
       "id": "shopee:20098187347",
       "source": "shopee",
@@ -2813,9 +2779,9 @@
   "paused": false,
   "postsToday": {
     "date": "2026-12-18",
-    "count": 5
+    "count": 6
   },
-  "lastRunAt": "2026-12-18T11:40:14.771Z",
+  "lastRunAt": "2026-12-18T11:55:13.880Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -3598,12 +3564,24 @@
         "price": 64.88,
         "at": "2026-12-18T11:40:14.771Z"
       }
+    ],
+    "19599212641": [
+      {
+        "price": 57.99,
+        "at": "2026-12-18T11:55:13.880Z"
+      }
+    ],
+    "22892935281": [
+      {
+        "price": 44.9,
+        "at": "2026-12-18T11:55:13.880Z"
+      }
     ]
   },
-  "nextPostAfter": "2026-12-18T11:54:14.771Z",
+  "nextPostAfter": "2026-12-18T12:12:13.880Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-18T11:40:14.771Z"
+    "checkedAt": "2026-12-18T11:55:13.880Z"
   },
   "channelMembersHistory": [
     {
