@@ -1485,6 +1485,29 @@
   },
   "queue": [
     {
+      "id": "shopee:23298826349",
+      "source": "shopee",
+      "itemId": "23298826349",
+      "title": "DLI V88 Drone Profissional Alta Definição Câmera Dupla Fotografia Fluxo Dobrável RC Quadcopter",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-7r98o-mdoezhcymnypde",
+      "price": 136.88,
+      "originalPrice": 138.88,
+      "discountPct": 63,
+      "rating": 4.6,
+      "sold": 3906,
+      "commissionRate": 3,
+      "commission": 4.1064,
+      "affiliateUrl": "https://s.shopee.com.br/8AYVcz1dFJ",
+      "keyword": "dobrável",
+      "category": "dobrável",
+      "score": 91,
+      "firstSeenAt": "2026-12-18T10:40:40.827Z",
+      "lastPrice": 136.88,
+      "lastCheckedAt": "2026-12-18T10:40:40.827Z",
+      "sourceDetail": "api",
+      "shopName": "DLI Drone Loja"
+    },
+    {
       "id": "shopee:23999166108",
       "source": "shopee",
       "itemId": "23999166108",
@@ -2825,7 +2848,7 @@
     "date": "2026-12-18",
     "count": 2
   },
-  "lastRunAt": "2026-12-18T10:25:17.585Z",
+  "lastRunAt": "2026-12-18T10:40:36.611Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -3595,7 +3618,7 @@
   "nextPostAfter": "2026-12-18T10:44:17.585Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-18T10:25:17.585Z"
+    "checkedAt": "2026-12-18T10:40:36.611Z"
   },
   "channelMembersHistory": [
     {
