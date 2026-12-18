@@ -1541,6 +1541,18 @@
       "discountPct": 55,
       "rating": 4.6,
       "sold": 3020
+    },
+    "52550276444": {
+      "postedAt": "2026-12-18T12:13:41.989Z",
+      "price": 46.99,
+      "title": "Homedecoração Controle Remoto Barata Falsa RC Brinquedo Brincadeira Insetos Piada Truque Assustador Brinquedos H6L1",
+      "category": "brinquedo pegadinha controle remoto",
+      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-825aw-mgd6xl8a73m2ba",
+      "affiliateUrl": "https://s.shopee.com.br/8AYWpOuZIS",
+      "originalPrice": 46.99,
+      "discountPct": 64,
+      "rating": 4,
+      "sold": 0
     }
   },
   "queue": [
@@ -2768,9 +2780,9 @@
   "paused": false,
   "postsToday": {
     "date": "2026-12-18",
-    "count": 7
+    "count": 8
   },
-  "lastRunAt": "2026-12-18T12:12:50.859Z",
+  "lastRunAt": "2026-12-18T12:13:41.989Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -3571,12 +3583,18 @@
         "price": 49.99,
         "at": "2026-12-18T12:12:50.859Z"
       }
+    ],
+    "52550276444": [
+      {
+        "price": 46.99,
+        "at": "2026-12-18T12:13:41.989Z"
+      }
     ]
   },
-  "nextPostAfter": "2026-12-18T12:31:50.859Z",
+  "nextPostAfter": "2026-12-18T12:29:41.989Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-18T12:12:50.859Z"
+    "checkedAt": "2026-12-18T12:13:41.989Z"
   },
   "channelMembersHistory": [
     {
