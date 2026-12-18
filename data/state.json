@@ -1469,6 +1469,18 @@
       "discountPct": 70,
       "rating": 4.9,
       "sold": 3932
+    },
+    "58270107598": {
+      "postedAt": "2026-12-18T10:25:17.585Z",
+      "price": 33.89,
+      "title": "Luminária de Mesa Abajur Cabeceira Escrivaninha LED 3 em 1 Recarregável Tipo C Preto Cromado Dourado",
+      "category": "led recarregável",
+      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-8259q-mu34lij5zldufd",
+      "affiliateUrl": "https://s.shopee.com.br/20xsGbgZ6W",
+      "originalPrice": 41.89,
+      "discountPct": 69,
+      "rating": 4.8,
+      "sold": 4636
     }
   },
   "queue": [
@@ -2811,9 +2823,9 @@
   "paused": false,
   "postsToday": {
     "date": "2026-12-18",
-    "count": 1
+    "count": 2
   },
-  "lastRunAt": "2026-12-18T10:10:04.026Z",
+  "lastRunAt": "2026-12-18T10:25:17.585Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -3572,12 +3584,18 @@
         "price": 45.99,
         "at": "2026-12-18T10:10:04.026Z"
       }
+    ],
+    "58270107598": [
+      {
+        "price": 33.89,
+        "at": "2026-12-18T10:25:17.585Z"
+      }
     ]
   },
-  "nextPostAfter": "2026-12-18T10:25:04.026Z",
+  "nextPostAfter": "2026-12-18T10:44:17.585Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-18T10:10:04.026Z"
+    "checkedAt": "2026-12-18T10:25:17.585Z"
   },
   "channelMembersHistory": [
     {
