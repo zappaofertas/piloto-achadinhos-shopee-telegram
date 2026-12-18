@@ -1701,6 +1701,29 @@
   },
   "queue": [
     {
+      "id": "shopee:26979350831",
+      "source": "shopee",
+      "itemId": "26979350831",
+      "title": "Y39 Mini Fone De Ouvido Sem Fio TWS Para Dormir Jogos HIFI Fones À Prova D'água",
+      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-7rd3p-m79l5cz09autf9",
+      "price": 28.99,
+      "originalPrice": 28.99,
+      "discountPct": 58,
+      "rating": 4.8,
+      "sold": 31047,
+      "commissionRate": 3,
+      "commission": 0.8697,
+      "affiliateUrl": "https://s.shopee.com.br/1qeRorP4Wg",
+      "keyword": "fone de ouvido",
+      "category": "fone de ouvido",
+      "score": 88,
+      "firstSeenAt": "2026-12-18T17:25:22.308Z",
+      "lastPrice": 28.99,
+      "lastCheckedAt": "2026-12-18T17:25:22.308Z",
+      "sourceDetail": "api",
+      "shopName": "baobentuo.br"
+    },
+    {
       "id": "shopee:23098579259",
       "source": "shopee",
       "itemId": "23098579259",
@@ -2673,7 +2696,7 @@
     "date": "2026-12-18",
     "count": 20
   },
-  "lastRunAt": "2026-12-18T17:10:26.766Z",
+  "lastRunAt": "2026-12-18T17:25:14.749Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -3581,7 +3604,7 @@
   "nextPostAfter": "2026-12-18T17:24:26.766Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-18T17:10:26.766Z"
+    "checkedAt": "2026-12-18T17:25:14.749Z"
   },
   "channelMembersHistory": [
     {
