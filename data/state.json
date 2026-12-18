@@ -1565,32 +1565,21 @@
       "discountPct": 59,
       "rating": 4.7,
       "sold": 345
-    }
-  },
-  "queue": [
-    {
-      "id": "shopee:40878630024",
-      "source": "shopee",
-      "itemId": "40878630024",
-      "title": "Lanterna mais poderosa forte luz táctica tocha  grande  luz recarregável tocha de longo alcance",
-      "imageUrl": "https://cf.shopee.com.br/file/cn-11134207-820l4-mmvl941zp43qe6",
+    },
+    "40878630024": {
+      "postedAt": "2026-12-18T12:55:13.580Z",
       "price": 59,
+      "title": "Lanterna mais poderosa forte luz táctica tocha  grande  luz recarregável tocha de longo alcance",
+      "category": "led recarregável",
+      "imageUrl": "https://cf.shopee.com.br/file/cn-11134207-820l4-mmvl941zp43qe6",
+      "affiliateUrl": "https://s.shopee.com.br/9pgjb0CkCt",
       "originalPrice": 59,
       "discountPct": 40,
       "rating": 4.9,
-      "sold": 4866,
-      "commissionRate": 3,
-      "commission": 1.77,
-      "affiliateUrl": "https://s.shopee.com.br/9pgjb0CkCt",
-      "keyword": "led recarregável",
-      "category": "led recarregável",
-      "score": 79,
-      "firstSeenAt": "2026-12-17T17:55:03.726Z",
-      "lastPrice": 59,
-      "lastCheckedAt": "2026-12-17T17:55:03.726Z",
-      "sourceDetail": "api",
-      "shopName": "Dreemstar188.br"
-    },
+      "sold": 4536
+    }
+  },
+  "queue": [
     {
       "id": "shopee:22997144174",
       "source": "shopee",
@@ -2723,9 +2712,9 @@
   "paused": false,
   "postsToday": {
     "date": "2026-12-18",
-    "count": 9
+    "count": 10
   },
-  "lastRunAt": "2026-12-18T12:40:04.092Z",
+  "lastRunAt": "2026-12-18T12:55:13.580Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -3550,12 +3539,18 @@
         "price": 68.99,
         "at": "2026-12-18T12:40:04.092Z"
       }
+    ],
+    "40878630024": [
+      {
+        "price": 59,
+        "at": "2026-12-18T12:55:13.580Z"
+      }
     ]
   },
-  "nextPostAfter": "2026-12-18T12:54:04.092Z",
+  "nextPostAfter": "2026-12-18T13:12:13.580Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-18T12:40:04.092Z"
+    "checkedAt": "2026-12-18T12:55:13.580Z"
   },
   "channelMembersHistory": [
     {
