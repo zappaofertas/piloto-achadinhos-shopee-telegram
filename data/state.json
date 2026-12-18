@@ -1461,6 +1461,29 @@
   },
   "queue": [
     {
+      "id": "shopee:20999580796",
+      "source": "shopee",
+      "itemId": "20999580796",
+      "title": "Carregador de carro retrátil com luz LED, carregador de carro rápido 4 em 1 de 120 W para iPhone e Android",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-7r98o-mdmsrbntex15d7",
+      "price": 45.99,
+      "originalPrice": 59.88,
+      "discountPct": 70,
+      "rating": 4.9,
+      "sold": 3932,
+      "commissionRate": 12,
+      "commission": 5.5188,
+      "affiliateUrl": "https://s.shopee.com.br/6q37vJtgbD",
+      "keyword": "carregador",
+      "category": "carregador",
+      "score": 100,
+      "firstSeenAt": "2026-12-18T00:11:12.399Z",
+      "lastPrice": 45.99,
+      "lastCheckedAt": "2026-12-18T00:11:12.399Z",
+      "sourceDetail": "api",
+      "shopName": "TRADENO ECOMERCE"
+    },
+    {
       "id": "shopee:23999166108",
       "source": "shopee",
       "itemId": "23999166108",
@@ -2778,7 +2801,7 @@
     "date": "2026-12-17",
     "count": 20
   },
-  "lastRunAt": "2026-12-17T23:55:07.512Z",
+  "lastRunAt": "2026-12-18T00:11:00.124Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -3536,7 +3559,7 @@
   "nextPostAfter": "2026-12-17T18:56:03.528Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-17T23:55:07.512Z"
+    "checkedAt": "2026-12-18T00:11:00.124Z"
   },
   "channelMembersHistory": [
     {
