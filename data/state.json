@@ -1493,32 +1493,21 @@
       "discountPct": 63,
       "rating": 4.6,
       "sold": 3906
-    }
-  },
-  "queue": [
-    {
-      "id": "shopee:23999166108",
-      "source": "shopee",
-      "itemId": "23999166108",
-      "title": "Carregador de bateria automotivo inteligente 12 V Display Digital Automático Energia Reparação Puls-envio imediato",
-      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-81z1k-mh092vsbhvd3c0",
+    },
+    "23999166108": {
+      "postedAt": "2026-12-18T11:14:17.999Z",
       "price": 45.99,
+      "title": "Carregador de bateria automotivo inteligente 12 V Display Digital Automático Energia Reparação Puls-envio imediato",
+      "category": "automático usb",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-81z1k-mh092vsbhvd3c0",
+      "affiliateUrl": "https://s.shopee.com.br/3g66HkItdO",
       "originalPrice": 48.99,
       "discountPct": 64,
       "rating": 4.9,
-      "sold": 472,
-      "commissionRate": 7.000000000000001,
-      "commission": 3.2193,
-      "affiliateUrl": "https://s.shopee.com.br/3g66HkItdO",
-      "keyword": "automático usb",
-      "category": "automático usb",
-      "score": 89,
-      "firstSeenAt": "2026-12-17T18:25:17.116Z",
-      "lastPrice": 45.99,
-      "lastCheckedAt": "2026-12-17T18:25:17.116Z",
-      "sourceDetail": "api",
-      "shopName": "TW1 TECH LTDA"
-    },
+      "sold": 436
+    }
+  },
+  "queue": [
     {
       "id": "shopee:58256596821",
       "source": "shopee",
@@ -2835,9 +2824,9 @@
   "paused": false,
   "postsToday": {
     "date": "2026-12-18",
-    "count": 3
+    "count": 4
   },
-  "lastRunAt": "2026-12-18T10:55:20.291Z",
+  "lastRunAt": "2026-12-18T11:14:17.999Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -3608,12 +3597,18 @@
         "price": 136.88,
         "at": "2026-12-18T10:55:20.291Z"
       }
+    ],
+    "23999166108": [
+      {
+        "price": 45.99,
+        "at": "2026-12-18T11:14:17.999Z"
+      }
     ]
   },
-  "nextPostAfter": "2026-12-18T11:12:20.291Z",
+  "nextPostAfter": "2026-12-18T11:32:17.999Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-18T10:55:20.291Z"
+    "checkedAt": "2026-12-18T11:14:17.999Z"
   },
   "channelMembersHistory": [
     {
