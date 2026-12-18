@@ -1481,32 +1481,21 @@
       "discountPct": 69,
       "rating": 4.8,
       "sold": 4636
-    }
-  },
-  "queue": [
-    {
-      "id": "shopee:23298826349",
-      "source": "shopee",
-      "itemId": "23298826349",
-      "title": "DLI V88 Drone Profissional Alta Definição Câmera Dupla Fotografia Fluxo Dobrável RC Quadcopter",
-      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-7r98o-mdoezhcymnypde",
+    },
+    "23298826349": {
+      "postedAt": "2026-12-18T10:55:20.291Z",
       "price": 136.88,
+      "title": "DLI V88 Drone Profissional Alta Definição Câmera Dupla Fotografia Fluxo Dobrável RC Quadcopter",
+      "category": "dobrável",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-7r98o-mdoezhcymnypde",
+      "affiliateUrl": "https://s.shopee.com.br/8AYVcz1dFJ",
       "originalPrice": 138.88,
       "discountPct": 63,
       "rating": 4.6,
-      "sold": 3906,
-      "commissionRate": 3,
-      "commission": 4.1064,
-      "affiliateUrl": "https://s.shopee.com.br/8AYVcz1dFJ",
-      "keyword": "dobrável",
-      "category": "dobrável",
-      "score": 91,
-      "firstSeenAt": "2026-12-18T10:40:40.827Z",
-      "lastPrice": 136.88,
-      "lastCheckedAt": "2026-12-18T10:40:40.827Z",
-      "sourceDetail": "api",
-      "shopName": "DLI Drone Loja"
-    },
+      "sold": 3906
+    }
+  },
+  "queue": [
     {
       "id": "shopee:23999166108",
       "source": "shopee",
@@ -2846,9 +2835,9 @@
   "paused": false,
   "postsToday": {
     "date": "2026-12-18",
-    "count": 2
+    "count": 3
   },
-  "lastRunAt": "2026-12-18T10:40:36.611Z",
+  "lastRunAt": "2026-12-18T10:55:20.291Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -3613,12 +3602,18 @@
         "price": 33.89,
         "at": "2026-12-18T10:25:17.585Z"
       }
+    ],
+    "23298826349": [
+      {
+        "price": 136.88,
+        "at": "2026-12-18T10:55:20.291Z"
+      }
     ]
   },
-  "nextPostAfter": "2026-12-18T10:44:17.585Z",
+  "nextPostAfter": "2026-12-18T11:12:20.291Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-18T10:40:36.611Z"
+    "checkedAt": "2026-12-18T10:55:20.291Z"
   },
   "channelMembersHistory": [
     {
