@@ -1661,32 +1661,21 @@
       "discountPct": 49,
       "rating": 4.9,
       "sold": 224
-    }
-  },
-  "queue": [
-    {
-      "id": "shopee:58202696910",
-      "source": "shopee",
-      "itemId": "58202696910",
-      "title": "2 em 1 Selador de Saco Recarregável – Mini Portátil, Magnético de Calor",
-      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-81ztc-mito4deu7jeq44",
+    },
+    "58202696910": {
+      "postedAt": "2026-12-18T16:40:00.777Z",
       "price": 15.99,
+      "title": "2 em 1 Selador de Saco Recarregável – Mini Portátil, Magnético de Calor",
+      "category": "magnético",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-81ztc-mito4deu7jeq44",
+      "affiliateUrl": "https://s.shopee.com.br/BWE29Gm4J",
       "originalPrice": 42.98,
       "discountPct": 40,
       "rating": 4.7,
-      "sold": 5239,
-      "commissionRate": 8,
-      "commission": 1.2792,
-      "affiliateUrl": "https://s.shopee.com.br/70MTqsWevz",
-      "keyword": "magnético",
-      "category": "magnético",
-      "score": 77,
-      "firstSeenAt": "2026-12-15T00:10:05.903Z",
-      "lastPrice": 15.99,
-      "lastCheckedAt": "2026-12-15T00:10:05.903Z",
-      "sourceDetail": "api",
-      "shopName": "vxcs4mh5zv"
-    },
+      "sold": 5461
+    }
+  },
+  "queue": [
     {
       "id": "shopee:58220921041",
       "source": "shopee",
@@ -2658,9 +2647,9 @@
   "paused": false,
   "postsToday": {
     "date": "2026-12-18",
-    "count": 17
+    "count": 18
   },
-  "lastRunAt": "2026-12-18T16:25:35.376Z",
+  "lastRunAt": "2026-12-18T16:40:00.777Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -3545,12 +3534,18 @@
         "price": 162.99,
         "at": "2026-12-18T16:10:13.525Z"
       }
+    ],
+    "58202696910": [
+      {
+        "price": 15.99,
+        "at": "2026-12-18T16:40:00.777Z"
+      }
     ]
   },
-  "nextPostAfter": "2026-12-18T16:26:13.525Z",
+  "nextPostAfter": "2026-12-18T16:54:00.777Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-18T16:25:35.376Z"
+    "checkedAt": "2026-12-18T16:40:00.777Z"
   },
   "channelMembersHistory": [
     {
