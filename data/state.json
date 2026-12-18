@@ -1529,32 +1529,21 @@
       "discountPct": 55,
       "rating": 4.9,
       "sold": 1116
-    }
-  },
-  "queue": [
-    {
-      "id": "shopee:20098187347",
-      "source": "shopee",
-      "itemId": "20098187347",
-      "title": "KIT de Travesseiro Magnético Anti Ronco Alivia Dor Ortopédico Massageador Anatomico ENVIO IMEDIATO",
-      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-7r98o-md0uct14cq2p15",
+    },
+    "20098187347": {
+      "postedAt": "2026-12-18T12:12:50.859Z",
       "price": 49.99,
+      "title": "KIT de Travesseiro Magnético Anti Ronco Alivia Dor Ortopédico Massageador Anatomico ENVIO IMEDIATO",
+      "category": "massageador",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-7r98o-md0uct14cq2p15",
+      "affiliateUrl": "https://s.shopee.com.br/4B2MoXsPNd",
       "originalPrice": 99.99,
       "discountPct": 55,
       "rating": 4.6,
-      "sold": 2923,
-      "commissionRate": 3,
-      "commission": 1.4997,
-      "affiliateUrl": "https://s.shopee.com.br/4B2MoXsPNd",
-      "keyword": "massageador",
-      "category": "massageador",
-      "score": 81,
-      "firstSeenAt": "2026-12-17T17:25:18.703Z",
-      "lastPrice": 49.99,
-      "lastCheckedAt": "2026-12-17T17:25:18.703Z",
-      "sourceDetail": "api",
-      "shopName": "Kalaari"
-    },
+      "sold": 3020
+    }
+  },
+  "queue": [
     {
       "id": "shopee:22192647025",
       "source": "shopee",
@@ -2779,9 +2768,9 @@
   "paused": false,
   "postsToday": {
     "date": "2026-12-18",
-    "count": 6
+    "count": 7
   },
-  "lastRunAt": "2026-12-18T12:10:12.328Z",
+  "lastRunAt": "2026-12-18T12:12:50.859Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -3576,12 +3565,18 @@
         "price": 44.9,
         "at": "2026-12-18T11:55:13.880Z"
       }
+    ],
+    "20098187347": [
+      {
+        "price": 49.99,
+        "at": "2026-12-18T12:12:50.859Z"
+      }
     ]
   },
-  "nextPostAfter": "2026-12-18T12:12:13.880Z",
+  "nextPostAfter": "2026-12-18T12:31:50.859Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-18T12:10:12.328Z"
+    "checkedAt": "2026-12-18T12:12:50.859Z"
   },
   "channelMembersHistory": [
     {
