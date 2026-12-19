@@ -1697,32 +1697,21 @@
       "discountPct": 36,
       "rating": 4.8,
       "sold": 1500
-    }
-  },
-  "queue": [
-    {
-      "id": "shopee:26979350831",
-      "source": "shopee",
-      "itemId": "26979350831",
-      "title": "Y39 Mini Fone De Ouvido Sem Fio TWS Para Dormir Jogos HIFI Fones À Prova D'água",
-      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-7rd3p-m79l5cz09autf9",
+    },
+    "26979350831": {
+      "postedAt": "2026-12-19T12:57:04.598Z",
       "price": 28.99,
+      "title": "Y39 Mini Fone De Ouvido Sem Fio TWS Para Dormir Jogos HIFI Fones À Prova D'água",
+      "category": "fone de ouvido",
+      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-7rd3p-m79l5cz09autf9",
+      "affiliateUrl": "https://s.shopee.com.br/1qeRorP4Wg",
       "originalPrice": 28.99,
       "discountPct": 58,
       "rating": 4.8,
-      "sold": 31047,
-      "commissionRate": 3,
-      "commission": 0.8697,
-      "affiliateUrl": "https://s.shopee.com.br/1qeRorP4Wg",
-      "keyword": "fone de ouvido",
-      "category": "fone de ouvido",
-      "score": 88,
-      "firstSeenAt": "2026-12-18T17:25:22.308Z",
-      "lastPrice": 28.99,
-      "lastCheckedAt": "2026-12-18T17:25:22.308Z",
-      "sourceDetail": "api",
-      "shopName": "baobentuo.br"
-    },
+      "sold": 31288
+    }
+  },
+  "queue": [
     {
       "id": "shopee:23698466561",
       "source": "shopee",
@@ -2763,9 +2752,9 @@
   "paused": false,
   "postsToday": {
     "date": "2026-12-19",
-    "count": 0
+    "count": 1
   },
-  "lastRunAt": "2026-12-19T06:58:23.261Z",
+  "lastRunAt": "2026-12-19T12:57:04.598Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -3668,12 +3657,18 @@
         "price": 31.99,
         "at": "2026-12-18T17:10:26.766Z"
       }
+    ],
+    "26979350831": [
+      {
+        "price": 28.99,
+        "at": "2026-12-19T12:57:04.598Z"
+      }
     ]
   },
-  "nextPostAfter": "2026-12-18T17:24:26.766Z",
+  "nextPostAfter": "2026-12-19T13:15:04.598Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-19T06:58:23.261Z"
+    "checkedAt": "2026-12-19T12:57:04.598Z"
   },
   "channelMembersHistory": [
     {
