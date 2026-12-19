@@ -1709,32 +1709,21 @@
       "discountPct": 58,
       "rating": 4.8,
       "sold": 31288
-    }
-  },
-  "queue": [
-    {
-      "id": "shopee:23698466561",
-      "source": "shopee",
-      "itemId": "23698466561",
-      "title": "Prateleira Organizadora Multifuncional com Prateleiras Para Banheiro",
-      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-7rfew-m9j8x6iwawk9bd",
+    },
+    "23698466561": {
+      "postedAt": "2026-12-19T17:27:09.697Z",
       "price": 46.99,
+      "title": "Prateleira Organizadora Multifuncional com Prateleiras Para Banheiro",
+      "category": "organizador",
+      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-7rfew-m9j8x6iwawk9bd",
+      "affiliateUrl": "https://s.shopee.com.br/115KwX6094",
       "originalPrice": 48.99,
       "discountPct": 57,
       "rating": 4.6,
-      "sold": 3187,
-      "commissionRate": 3,
-      "commission": 1.4097,
-      "affiliateUrl": "https://s.shopee.com.br/115KwX6094",
-      "keyword": "organizador",
-      "category": "organizador",
-      "score": 81,
-      "firstSeenAt": "2026-12-18T22:44:36.987Z",
-      "lastPrice": 46.99,
-      "lastCheckedAt": "2026-12-18T22:44:36.987Z",
-      "sourceDetail": "api",
-      "shopName": "Link&LinkShop_Brasil"
-    },
+      "sold": 3187
+    }
+  },
+  "queue": [
     {
       "id": "shopee:23099337262",
       "source": "shopee",
@@ -2752,9 +2741,9 @@
   "paused": false,
   "postsToday": {
     "date": "2026-12-19",
-    "count": 1
+    "count": 2
   },
-  "lastRunAt": "2026-12-19T12:57:04.598Z",
+  "lastRunAt": "2026-12-19T17:27:09.697Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -3663,12 +3652,18 @@
         "price": 28.99,
         "at": "2026-12-19T12:57:04.598Z"
       }
+    ],
+    "23698466561": [
+      {
+        "price": 46.99,
+        "at": "2026-12-19T17:27:09.697Z"
+      }
     ]
   },
-  "nextPostAfter": "2026-12-19T13:15:04.598Z",
+  "nextPostAfter": "2026-12-19T17:42:09.697Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-19T12:57:04.598Z"
+    "checkedAt": "2026-12-19T17:27:09.697Z"
   },
   "channelMembersHistory": [
     {
