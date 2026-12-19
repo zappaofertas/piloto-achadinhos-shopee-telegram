@@ -1721,6 +1721,18 @@
       "discountPct": 57,
       "rating": 4.6,
       "sold": 3187
+    },
+    "58267563058": {
+      "postedAt": "2026-12-19T20:25:25.901Z",
+      "price": 15.99,
+      "title": "Prendedor Porta Magnético Redondo Ultra Fino Aço 304 Inoxidável Prateado KIT 1/2/3/4",
+      "category": "magnético",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820ln-mspq21nxs1l0eb",
+      "affiliateUrl": "https://s.shopee.com.br/9V3t9IhF8F",
+      "originalPrice": 46.99,
+      "discountPct": 57,
+      "rating": 4.9,
+      "sold": 1191
     }
   },
   "queue": [
@@ -2741,9 +2753,9 @@
   "paused": false,
   "postsToday": {
     "date": "2026-12-19",
-    "count": 2
+    "count": 3
   },
-  "lastRunAt": "2026-12-19T17:27:09.697Z",
+  "lastRunAt": "2026-12-19T20:25:25.901Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -3658,12 +3670,18 @@
         "price": 46.99,
         "at": "2026-12-19T17:27:09.697Z"
       }
+    ],
+    "58267563058": [
+      {
+        "price": 15.99,
+        "at": "2026-12-19T20:25:25.901Z"
+      }
     ]
   },
-  "nextPostAfter": "2026-12-19T17:42:09.697Z",
+  "nextPostAfter": "2026-12-19T20:40:25.901Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-19T17:27:09.697Z"
+    "checkedAt": "2026-12-19T20:25:25.901Z"
   },
   "channelMembersHistory": [
     {
