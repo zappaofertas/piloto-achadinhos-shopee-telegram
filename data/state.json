@@ -2798,10 +2798,10 @@
   "failures": 0,
   "paused": false,
   "postsToday": {
-    "date": "2026-12-19",
-    "count": 4
+    "date": "2026-12-20",
+    "count": 0
   },
-  "lastRunAt": "2026-12-20T01:56:57.796Z",
+  "lastRunAt": "2026-12-20T07:29:13.411Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -3731,7 +3731,7 @@
   "nextPostAfter": "2026-12-19T23:29:45.089Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-20T01:56:57.796Z"
+    "checkedAt": "2026-12-20T07:29:13.411Z"
   },
   "channelMembersHistory": [
     {
