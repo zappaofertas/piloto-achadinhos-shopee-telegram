@@ -2611,6 +2611,29 @@
       "shopName": "TOP LOJA ELETRONICO"
     },
     {
+      "id": "shopee:21097978180",
+      "source": "shopee",
+      "itemId": "21097978180",
+      "title": "Mixer 3 em 1 Elgin Power Lunar com 600W Mini Processador Fouet e Copo 700ml Cinza",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134201-820lr-mts58gkttg5db9",
+      "price": 149.9,
+      "originalPrice": 149.9,
+      "discountPct": 25,
+      "rating": 4.9,
+      "sold": 841,
+      "commissionRate": 3,
+      "commission": 4.497,
+      "affiliateUrl": "https://s.shopee.com.br/7pvf20zX7v",
+      "keyword": "mini processador",
+      "category": "mini processador",
+      "score": 68,
+      "firstSeenAt": "2026-12-20T01:57:02.296Z",
+      "lastPrice": 149.9,
+      "lastCheckedAt": "2026-12-20T01:57:02.296Z",
+      "sourceDetail": "api",
+      "shopName": "Bwinx"
+    },
+    {
       "id": "shopee:22592823806",
       "source": "shopee",
       "itemId": "22592823806",
@@ -2778,7 +2801,7 @@
     "date": "2026-12-19",
     "count": 4
   },
-  "lastRunAt": "2026-12-19T23:14:45.089Z",
+  "lastRunAt": "2026-12-20T01:56:57.796Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -3708,7 +3731,7 @@
   "nextPostAfter": "2026-12-19T23:29:45.089Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-19T23:14:45.089Z"
+    "checkedAt": "2026-12-20T01:56:57.796Z"
   },
   "channelMembersHistory": [
     {
