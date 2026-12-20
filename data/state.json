@@ -1745,32 +1745,21 @@
       "discountPct": 37,
       "rating": 4.9,
       "sold": 11364
+    },
+    "23098579259": {
+      "postedAt": "2026-12-20T17:56:09.347Z",
+      "price": 39.89,
+      "title": "Mini Máquina de Waffles Elétrica Portátil Casa Cozinha Fazer Waffle Panquecas BIVOLT 110V-220V",
+      "category": "mini portátil",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-7r98o-maobqugm0s8p2a",
+      "affiliateUrl": "https://s.shopee.com.br/2VuDeHUkwB",
+      "originalPrice": 39.89,
+      "discountPct": 31,
+      "rating": 4.8,
+      "sold": 5405
     }
   },
   "queue": [
-    {
-      "id": "shopee:23098579259",
-      "source": "shopee",
-      "itemId": "23098579259",
-      "title": "Mini Máquina de Waffles Elétrica Portátil Casa Cozinha Fazer Waffle Panquecas BIVOLT 110V-220V",
-      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-7r98o-maobqugm0s8p2a",
-      "price": 41.59,
-      "originalPrice": 41.59,
-      "discountPct": 28,
-      "rating": 4.8,
-      "sold": 5524,
-      "commissionRate": 7.000000000000001,
-      "commission": 2.9113,
-      "affiliateUrl": "https://s.shopee.com.br/2Laei3UQKK",
-      "keyword": "mini portátil",
-      "category": "mini portátil",
-      "score": 77,
-      "firstSeenAt": "2026-12-15T23:25:12.873Z",
-      "lastPrice": 41.59,
-      "lastCheckedAt": "2026-12-15T23:25:12.873Z",
-      "sourceDetail": "api",
-      "shopName": "JZHANG"
-    },
     {
       "id": "shopee:58254432544",
       "source": "shopee",
@@ -2788,9 +2777,9 @@
   "paused": false,
   "postsToday": {
     "date": "2026-12-20",
-    "count": 1
+    "count": 2
   },
-  "lastRunAt": "2026-12-20T13:39:05.640Z",
+  "lastRunAt": "2026-12-20T17:56:09.347Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -3721,12 +3710,18 @@
         "price": 94.9,
         "at": "2026-12-20T13:39:05.640Z"
       }
+    ],
+    "23098579259": [
+      {
+        "price": 39.89,
+        "at": "2026-12-20T17:56:09.347Z"
+      }
     ]
   },
-  "nextPostAfter": "2026-12-20T13:55:05.640Z",
+  "nextPostAfter": "2026-12-20T18:10:09.347Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-20T13:39:05.640Z"
+    "checkedAt": "2026-12-20T17:56:09.347Z"
   },
   "channelMembersHistory": [
     {
