@@ -1757,6 +1757,18 @@
       "discountPct": 31,
       "rating": 4.8,
       "sold": 5405
+    },
+    "23197313587": {
+      "postedAt": "2026-12-20T20:57:44.466Z",
+      "price": 79.96,
+      "title": "Massageador lombar pescoço Colete Shiatsu Massageador Cervical Ombros Lombar Pescoço Infravermelho Elétrico Bivolt",
+      "category": "massageador cervical",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820l6-mpu4kh45czk18a",
+      "affiliateUrl": "https://s.shopee.com.br/BWJ4SYxI7",
+      "originalPrice": 90.96,
+      "discountPct": 56,
+      "rating": 4.8,
+      "sold": 222
     }
   },
   "queue": [
@@ -2777,9 +2789,9 @@
   "paused": false,
   "postsToday": {
     "date": "2026-12-20",
-    "count": 2
+    "count": 3
   },
-  "lastRunAt": "2026-12-20T17:56:09.347Z",
+  "lastRunAt": "2026-12-20T20:57:44.466Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -3716,12 +3728,18 @@
         "price": 39.89,
         "at": "2026-12-20T17:56:09.347Z"
       }
+    ],
+    "23197313587": [
+      {
+        "price": 79.96,
+        "at": "2026-12-20T20:57:44.466Z"
+      }
     ]
   },
-  "nextPostAfter": "2026-12-20T18:10:09.347Z",
+  "nextPostAfter": "2026-12-20T21:16:44.466Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-20T17:56:09.347Z"
+    "checkedAt": "2026-12-20T20:57:44.466Z"
   },
   "channelMembersHistory": [
     {
