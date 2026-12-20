@@ -1733,32 +1733,21 @@
       "discountPct": 57,
       "rating": 4.9,
       "sold": 1191
-    }
-  },
-  "queue": [
-    {
-      "id": "shopee:23099337262",
-      "source": "shopee",
-      "itemId": "23099337262",
-      "title": "Liquidificador Britânia 2,6L 4 Velocidades Diamante 1100",
-      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-8259c-muw81gu2o9hf5b",
+    },
+    "23099337262": {
+      "postedAt": "2026-12-20T13:39:05.640Z",
       "price": 94.9,
+      "title": "Liquidificador Britânia 2,6L 4 Velocidades Diamante 1100",
+      "category": "liquidificador",
+      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-8259c-muw81gu2o9hf5b",
+      "affiliateUrl": "https://s.shopee.com.br/9KkUfy4KCX",
       "originalPrice": 94.9,
       "discountPct": 37,
       "rating": 4.9,
-      "sold": 10341,
-      "commissionRate": 3,
-      "commission": 2.847,
-      "affiliateUrl": "https://s.shopee.com.br/9KkUfy4KCX",
-      "keyword": "liquidificador",
-      "category": "liquidificador",
-      "score": 80,
-      "firstSeenAt": "2026-12-18T19:07:46.995Z",
-      "lastPrice": 94.9,
-      "lastCheckedAt": "2026-12-18T19:07:46.995Z",
-      "sourceDetail": "api",
-      "shopName": "Britânia Oficial"
-    },
+      "sold": 11364
+    }
+  },
+  "queue": [
     {
       "id": "shopee:23098579259",
       "source": "shopee",
@@ -2799,9 +2788,9 @@
   "paused": false,
   "postsToday": {
     "date": "2026-12-20",
-    "count": 0
+    "count": 1
   },
-  "lastRunAt": "2026-12-20T07:29:13.411Z",
+  "lastRunAt": "2026-12-20T13:39:05.640Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -3726,12 +3715,18 @@
         "price": 15.99,
         "at": "2026-12-19T20:25:25.901Z"
       }
+    ],
+    "23099337262": [
+      {
+        "price": 94.9,
+        "at": "2026-12-20T13:39:05.640Z"
+      }
     ]
   },
-  "nextPostAfter": "2026-12-19T23:29:45.089Z",
+  "nextPostAfter": "2026-12-20T13:55:05.640Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-20T07:29:13.411Z"
+    "checkedAt": "2026-12-20T13:39:05.640Z"
   },
   "channelMembersHistory": [
     {
