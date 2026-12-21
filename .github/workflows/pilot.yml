@@ -26,146 +26,31 @@ on:
     - cron: '*/15 * * * *' # ciclo do piloto
     - cron: '0 9 * * 0' # health-check semanal (domingo 09:00 UTC = 06:00 -03)
   workflow_dispatch: # execução manual (para testes)
+    # GitHub limita workflow_dispatch a 25 inputs. Radar fases 1-3
+    # viaja agrupado em validated_payload_json (ver docs/criterio-selecao.md).
     inputs:
       keyword:
         description: 'Keyword para buscar neste ciclo (vazio = rodízio automático)'
         required: false
         type: string
       interval_minutes:
-        description: 'Intervalo entre posts em minutos — SÓ para o catch-up inicial (vazio = 25–45 padrão)'
+        description: 'Intervalo entre posts em minutos — SÓ para o catch-up inicial (vazio = padrão)'
         required: false
         type: string
       search_pages:
-        description: 'Páginas de 50 ofertas buscadas por ciclo (vazio = 1; 3 no catch-up inicial)'
+        description: 'Páginas de 50 ofertas buscadas por ciclo (vazio = 1)'
         required: false
         type: string
       window_start_hour:
-        description: 'Hora de abertura da janela de postagem NESTE ciclo manual (vazio = 7 padrão)'
+        description: 'Hora de abertura da janela NESTE ciclo manual (vazio = 7 padrão)'
         required: false
         type: string
       validated_product:
-        description: 'Carona em produto validado por perfil grande (true = nota/vendas não travam)'
+        description: 'Carona validada neste ciclo (true/false; payload também pode ligar)'
         required: false
         type: string
-      validated_terms:
-        description: 'Termos de fidelidade do título, separados por vírgula'
-        required: false
-        type: string
-      validated_tier:
-        description: 'Camada validada: outlier, recent ou adjacent'
-        required: false
-        type: string
-      validated_plays:
-        description: 'Plays externos do produto validado'
-        required: false
-        type: string
-      validated_fidelity:
-        description: 'Fidelidade: faithful ou adjacent'
-        required: false
-        type: string
-      validated_comments:
-        description: 'Comentários do post de referência'
-        required: false
-        type: string
-      validated_profile_median_plays:
-        description: 'Mediana de plays do perfil de referência'
-        required: false
-        type: string
-      validated_form:
-        description: 'Forma conferida imagem/descrição (true/false)'
-        required: false
-        type: string
-      validated_mechanism:
-        description: 'Mecanismo conferido imagem/descrição (true/false)'
-        required: false
-        type: string
-      validated_image_description:
-        description: 'Imagem/descrição do anúncio conferidas (true/false)'
-        required: false
-        type: string
-      validated_curated_profile:
-        description: 'Perfil grande de curadoria apurada, sinal prévio (true/false)'
-        required: false
-        type: string
-      validated_timestamps:
-        description: 'Publicação;snapshot atual (ISO; ex. 2026-12-21T10:00:00-03:00;2026-12-21T14:00:00-03:00)'
-        required: false
-        type: string
-      validated_previous_plays:
-        description: 'Plays na leitura anterior (impulso entre snapshots)'
-        required: false
-        type: string
-      validated_previous_comments:
-        description: 'Comentários na leitura anterior'
-        required: false
-        type: string
-      validated_previous_snapshot_at:
-        description: 'Snapshot anterior (ISO)'
-        required: false
-        type: string
-      reference_profile:
-        description: 'Perfil de referência (@...)'
-        required: false
-        type: string
-      reference_post_url:
-        description: 'URL do post de referência'
-        required: false
-        type: string
-      validated_source:
-        description: 'Fonte: reference-profile ou shopee-videos'
-        required: false
-        type: string
-      video_demonstrated:
-        description: 'Shopee Vídeos: produto demonstrado em uso (true/false)'
-        required: false
-        type: string
-      video_sales:
-        description: 'Shopee Vídeos: vendas visíveis (0 se não visível)'
-        required: false
-        type: string
-      video_creators:
-        description: 'Shopee Vídeos: divulgadores verificáveis (0 se não verificável)'
-        required: false
-        type: string
-
-      validated_comment_samples:
-        description: 'Amostras de comentários separadas por | (intenção de compra)'
-        required: false
-        type: string
-      validated_product_key:
-        description: 'Chave do produto no Radar (disseminação/saturação)'
-        required: false
-        type: string
-      validated_observations_json:
-        description: 'Observações Radar JSON (fontes, snapshots, plays/comentários)'
-        required: false
-        type: string
-      validated_reference_title:
-        description: 'Produto de referência: título'
-        required: false
-        type: string
-      validated_reference_category:
-        description: 'Produto de referência: categoria'
-        required: false
-        type: string
-      validated_reference_form:
-        description: 'Produto de referência: forma'
-        required: false
-        type: string
-      validated_reference_mechanism:
-        description: 'Produto de referência: mecanismo'
-        required: false
-        type: string
-      validated_reference_image_description:
-        description: 'Produto de referência: imagem/descrição'
-        required: false
-        type: string
-      validated_distinctive_features:
-        description: 'Características distintivas separadas por |'
-        required: false
-        type: string
-      validated_candidate_evidence_json:
-        description: 'Evidência por itemId JSON: checks, observedFeatures, conflictingFeatures, descrição'
+      validated_payload_json:
+        description: 'Radar fases 1-3 em JSON: terms,tier,plays,comments,form,mechanism,imageDescription,curatedProfile,publishedAt,snapshotAt,previous*,referenceProfile,referencePostUrl,source,video*,commentSamples,productKey,observations,reference,distinctiveFeatures,candidateEvidence'
         required: false
         type: string
 
@@ -206,37 +91,8 @@ jobs:
       # envios não podem parar"). O input window_start_hour permite
       # override só num ciclo manual; schedule e watchdog usam o 7.
       WINDOW_START_HOUR: ${{ inputs.window_start_hour || '7' }}
-      VALIDATED_PRODUCT: ${{ inputs.validated_product || 'false' }}
-      VALIDATED_TERMS: ${{ inputs.validated_terms }}
-      VALIDATED_TIER: ${{ inputs.validated_tier || 'recent' }}
-      VALIDATED_PLAYS: ${{ inputs.validated_plays || '0' }}
-      VALIDATED_FIDELITY: ${{ inputs.validated_fidelity || 'faithful' }}
-      VALIDATED_COMMENTS: ${{ inputs.validated_comments || '0' }}
-      VALIDATED_PROFILE_MEDIAN_PLAYS: ${{ inputs.validated_profile_median_plays || '0' }}
-      VALIDATED_FORM: ${{ inputs.validated_form || 'false' }}
-      VALIDATED_MECHANISM: ${{ inputs.validated_mechanism || 'false' }}
-      VALIDATED_IMAGE_DESCRIPTION: ${{ inputs.validated_image_description || 'false' }}
-      VALIDATED_CURATED_PROFILE: ${{ inputs.validated_curated_profile || 'false' }}
-      VALIDATED_TIMESTAMPS: ${{ inputs.validated_timestamps }}
-      VALIDATED_PREVIOUS_PLAYS: ${{ inputs.validated_previous_plays || '0' }}
-      VALIDATED_PREVIOUS_COMMENTS: ${{ inputs.validated_previous_comments || '0' }}
-      VALIDATED_PREVIOUS_SNAPSHOT_AT: ${{ inputs.validated_previous_snapshot_at }}
-      REFERENCE_PROFILE: ${{ inputs.reference_profile }}
-      REFERENCE_POST_URL: ${{ inputs.reference_post_url }}
-      VALIDATED_SOURCE: ${{ inputs.validated_source || 'reference-profile' }}
-      VIDEO_DEMONSTRATED: ${{ inputs.video_demonstrated || 'false' }}
-      VIDEO_SALES: ${{ inputs.video_sales || '0' }}
-      VIDEO_CREATORS: ${{ inputs.video_creators || '0' }}
-      VALIDATED_COMMENT_SAMPLES: ${{ inputs.validated_comment_samples }}
-      VALIDATED_PRODUCT_KEY: ${{ inputs.validated_product_key }}
-      VALIDATED_OBSERVATIONS_JSON: ${{ inputs.validated_observations_json }}
-      VALIDATED_REFERENCE_TITLE: ${{ inputs.validated_reference_title }}
-      VALIDATED_REFERENCE_CATEGORY: ${{ inputs.validated_reference_category }}
-      VALIDATED_REFERENCE_FORM: ${{ inputs.validated_reference_form }}
-      VALIDATED_REFERENCE_MECHANISM: ${{ inputs.validated_reference_mechanism }}
-      VALIDATED_REFERENCE_IMAGE_DESCRIPTION: ${{ inputs.validated_reference_image_description }}
-      VALIDATED_DISTINCTIVE_FEATURES: ${{ inputs.validated_distinctive_features }}
-      VALIDATED_CANDIDATE_EVIDENCE_JSON: ${{ inputs.validated_candidate_evidence_json }}
+      VALIDATED_PRODUCT: ${{ inputs.validated_product }}
+      VALIDATED_PAYLOAD_JSON: ${{ inputs.validated_payload_json }}
       TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
       TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
       TELEGRAM_ADMIN_IDS: ${{ secrets.TELEGRAM_ADMIN_IDS }}

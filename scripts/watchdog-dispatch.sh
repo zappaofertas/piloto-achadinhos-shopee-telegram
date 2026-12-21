@@ -17,7 +17,9 @@
 # USO: bash scripts/watchdog-dispatch.sh (precisa de `gh` autenticado).
 set -euo pipefail
 REPO="zappaofertas/piloto-achadinhos-shopee-telegram"
-WORKFLOW="pilot-shopee-telegram"
+# gh resolve o workflow pelo arquivo quando o name: não é indexado
+# (pilot.yml inválido aparece só pelo caminho em `gh workflow list`).
+WORKFLOW="pilot.yml"
 GUARD_MINUTES=12
 
 LAST=$(gh run list --repo "$REPO" --workflow "$WORKFLOW" --limit 1 --json createdAt --jq '.[0].createdAt // empty' 2>/dev/null || true)

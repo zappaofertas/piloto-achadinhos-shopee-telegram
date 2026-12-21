@@ -118,6 +118,67 @@ function envBool(name: string, fallback: boolean): boolean {
   return raw.trim().toLowerCase() === 'true';
 }
 
+type Payload = Record<string, unknown>;
+
+function parseValidatedPayload(raw: string | undefined): Payload {
+  if (!raw?.trim()) return {};
+  try {
+    const parsed: unknown = JSON.parse(raw);
+    return parsed && typeof parsed === 'object' && !Array.isArray(parsed)
+      ? parsed as Payload
+      : {};
+  } catch {
+    return {};
+  }
+}
+
+function payloadValue(payload: Payload, ...keys: string[]): unknown {
+  for (const key of keys) {
+    if (payload[key] !== undefined && payload[key] !== '') return payload[key];
+  }
+  return undefined;
+}
+
+function payloadString(payload: Payload, ...keys: string[]): string {
+  const value = payloadValue(payload, ...keys);
+  if (typeof value === 'string') return value;
+  if (typeof value === 'number' || typeof value === 'boolean') return String(value);
+  return '';
+}
+
+function payloadBool(payload: Payload, ...keys: string[]): boolean | undefined {
+  const value = payloadValue(payload, ...keys);
+  if (typeof value === 'boolean') return value;
+  if (typeof value === 'string' && value.trim() !== '') {
+    return value.trim().toLowerCase() === 'true';
+  }
+  return undefined;
+}
+
+function payloadInt(payload: Payload, ...keys: string[]): number | undefined {
+  const value = payloadValue(payload, ...keys);
+  const n = typeof value === 'number' ? value : Number.parseInt(String(value ?? ''), 10);
+  return Number.isFinite(n) ? n : undefined;
+}
+
+function payloadList(payload: Payload, separator: string, ...keys: string[]): string[] {
+  const value = payloadValue(payload, ...keys);
+  if (Array.isArray(value)) {
+    return value.map((item) => String(item).trim()).filter(Boolean);
+  }
+  if (typeof value === 'string') {
+    return value.split(separator).map((item) => item.trim()).filter(Boolean);
+  }
+  return [];
+}
+
+function payloadJson(payload: Payload, ...keys: string[]): string {
+  const value = payloadValue(payload, ...keys);
+  if (typeof value === 'string') return value;
+  if (value !== undefined) return JSON.stringify(value);
+  return '';
+}
+
 export function loadConfig(envObj: Record<string, string | undefined> = process.env): PilotConfig {
   const get = (name: string, fallback = ''): string => {
     const v = envObj[name];
@@ -134,6 +195,19 @@ export function loadConfig(envObj: Record<string, string | undefined> = process.
     if (raw === undefined || raw === '') return fallback;
     return raw.trim().toLowerCase() === 'true';
   };
+
+  // GitHub limita workflow_dispatch a 25 inputs. As fases 1–3 do Radar
+  // viajam agrupadas em VALIDATED_PAYLOAD_JSON; envs individuais antigas
+  // continuam aceitas e têm precedência quando presentes.
+  const payload = parseValidatedPayload(envObj['VALIDATED_PAYLOAD_JSON']);
+  const referenceRaw = payloadValue(payload, 'reference', 'validatedReference', 'validated_reference');
+  const reference: Payload = referenceRaw && typeof referenceRaw === 'object' && !Array.isArray(referenceRaw)
+    ? referenceRaw as Payload
+    : {};
+  const pString = (...keys: string[]) => payloadString(payload, ...keys);
+  const pBool = (fallback: boolean, ...keys: string[]) => payloadBool(payload, ...keys) ?? fallback;
+  const pInt = (fallback: number, ...keys: string[]) => payloadInt(payload, ...keys) ?? fallback;
+  const timestamps = pString('timestamps', 'validatedTimestamps', 'validated_timestamps');
 
   return {
     shopeeAppId: get('SHOPEE_APP_ID'),
@@ -167,38 +241,81 @@ export function loadConfig(envObj: Record<string, string | undefined> = process.
       'https://open-api.affiliate.shopee.com.br/graphql',
     ),
     telegramAdminIds: parseAdminIds(get('TELEGRAM_ADMIN_IDS')),
-    validatedProduct: getBool('VALIDATED_PRODUCT', false),
-    validatedTerms: parseAdminIds(get('VALIDATED_TERMS')),
-    validatedTier: (['outlier','recent','adjacent'].includes(get('VALIDATED_TIER')) ? get('VALIDATED_TIER') : 'recent') as ValidatedTier,
-    validatedPlays: getInt('VALIDATED_PLAYS', 0),
-    validatedFidelity: get('VALIDATED_FIDELITY') === 'adjacent' ? 'adjacent' : 'faithful',
-    validatedComments: getInt('VALIDATED_COMMENTS', 0),
-    validatedProfileMedianPlays: getInt('VALIDATED_PROFILE_MEDIAN_PLAYS', 0),
-    validatedForm: getBool('VALIDATED_FORM', false),
-    validatedMechanism: getBool('VALIDATED_MECHANISM', false),
-    validatedImageDescription: getBool('VALIDATED_IMAGE_DESCRIPTION', false),
-    validatedCuratedProfile: getBool('VALIDATED_CURATED_PROFILE', false),
-    validatedPublishedAt: get('VALIDATED_PUBLISHED_AT') || (get('VALIDATED_TIMESTAMPS').split(';')[0] ?? ''),
-    validatedSnapshotAt: get('VALIDATED_SNAPSHOT_AT') || (get('VALIDATED_TIMESTAMPS').split(';')[1] ?? ''),
-    validatedPreviousPlays: getInt('VALIDATED_PREVIOUS_PLAYS', 0),
-    validatedPreviousComments: getInt('VALIDATED_PREVIOUS_COMMENTS', 0),
-    validatedPreviousSnapshotAt: get('VALIDATED_PREVIOUS_SNAPSHOT_AT'),
-    referenceProfile: get('REFERENCE_PROFILE'),
-    referencePostUrl: get('REFERENCE_POST_URL'),
-    validatedSource: (['reference-profile','shopee-videos'].includes(get('VALIDATED_SOURCE')) ? get('VALIDATED_SOURCE') : 'reference-profile') as DiscoverySource,
-    videoDemonstrated: getBool('VIDEO_DEMONSTRATED', false),
-    videoSales: getInt('VIDEO_SALES', 0),
-    videoCreators: getInt('VIDEO_CREATORS', 0),
-    validatedCommentSamples: get('VALIDATED_COMMENT_SAMPLES').split('|').map(x=>x.trim()).filter(Boolean),
-    validatedObservationsJson: get('VALIDATED_OBSERVATIONS_JSON'),
-    validatedProductKey: get('VALIDATED_PRODUCT_KEY'),
-    validatedReferenceTitle: get('VALIDATED_REFERENCE_TITLE'),
-    validatedReferenceCategory: get('VALIDATED_REFERENCE_CATEGORY'),
-    validatedReferenceForm: get('VALIDATED_REFERENCE_FORM'),
-    validatedReferenceMechanism: get('VALIDATED_REFERENCE_MECHANISM'),
-    validatedReferenceImageDescription: get('VALIDATED_REFERENCE_IMAGE_DESCRIPTION'),
-    validatedDistinctiveFeatures: get('VALIDATED_DISTINCTIVE_FEATURES').split('|').map(x=>x.trim()).filter(Boolean),
-    validatedCandidateEvidenceJson: get('VALIDATED_CANDIDATE_EVIDENCE_JSON'),
+    validatedProduct: envObj['VALIDATED_PRODUCT']
+      ? getBool('VALIDATED_PRODUCT', false)
+      : pBool(false, 'validatedProduct', 'validated_product', 'product'),
+    validatedTerms: get('VALIDATED_TERMS')
+      ? parseAdminIds(get('VALIDATED_TERMS'))
+      : payloadList(payload, ',', 'terms', 'validatedTerms', 'validated_terms'),
+    validatedTier: (['outlier','recent','adjacent'].includes(get('VALIDATED_TIER') || pString('tier', 'validatedTier', 'validated_tier'))
+      ? (get('VALIDATED_TIER') || pString('tier', 'validatedTier', 'validated_tier'))
+      : 'recent') as ValidatedTier,
+    validatedPlays: envObj['VALIDATED_PLAYS'] ? getInt('VALIDATED_PLAYS', 0) : pInt(0, 'plays', 'validatedPlays', 'validated_plays'),
+    validatedFidelity: (get('VALIDATED_FIDELITY') || pString('fidelity', 'validatedFidelity', 'validated_fidelity')) === 'adjacent' ? 'adjacent' : 'faithful',
+    validatedComments: envObj['VALIDATED_COMMENTS'] ? getInt('VALIDATED_COMMENTS', 0) : pInt(0, 'comments', 'validatedComments', 'validated_comments'),
+    validatedProfileMedianPlays: envObj['VALIDATED_PROFILE_MEDIAN_PLAYS']
+      ? getInt('VALIDATED_PROFILE_MEDIAN_PLAYS', 0)
+      : pInt(0, 'profileMedianPlays', 'validatedProfileMedianPlays', 'validated_profile_median_plays'),
+    validatedForm: envObj['VALIDATED_FORM'] ? getBool('VALIDATED_FORM', false) : pBool(false, 'form', 'validatedForm', 'validated_form'),
+    validatedMechanism: envObj['VALIDATED_MECHANISM'] ? getBool('VALIDATED_MECHANISM', false) : pBool(false, 'mechanism', 'validatedMechanism', 'validated_mechanism'),
+    validatedImageDescription: envObj['VALIDATED_IMAGE_DESCRIPTION']
+      ? getBool('VALIDATED_IMAGE_DESCRIPTION', false)
+      : pBool(false, 'imageDescription', 'validatedImageDescription', 'validated_image_description'),
+    validatedCuratedProfile: envObj['VALIDATED_CURATED_PROFILE']
+      ? getBool('VALIDATED_CURATED_PROFILE', false)
+      : pBool(false, 'curatedProfile', 'validatedCuratedProfile', 'validated_curated_profile'),
+    validatedPublishedAt: get('VALIDATED_PUBLISHED_AT')
+      || pString('publishedAt', 'validatedPublishedAt', 'validated_published_at')
+      || (get('VALIDATED_TIMESTAMPS') || timestamps).split(';')[0]
+      || '',
+    validatedSnapshotAt: get('VALIDATED_SNAPSHOT_AT')
+      || pString('snapshotAt', 'validatedSnapshotAt', 'validated_snapshot_at')
+      || (get('VALIDATED_TIMESTAMPS') || timestamps).split(';')[1]
+      || '',
+    validatedPreviousPlays: envObj['VALIDATED_PREVIOUS_PLAYS']
+      ? getInt('VALIDATED_PREVIOUS_PLAYS', 0)
+      : pInt(0, 'previousPlays', 'validatedPreviousPlays', 'validated_previous_plays'),
+    validatedPreviousComments: envObj['VALIDATED_PREVIOUS_COMMENTS']
+      ? getInt('VALIDATED_PREVIOUS_COMMENTS', 0)
+      : pInt(0, 'previousComments', 'validatedPreviousComments', 'validated_previous_comments'),
+    validatedPreviousSnapshotAt: get('VALIDATED_PREVIOUS_SNAPSHOT_AT')
+      || pString('previousSnapshotAt', 'validatedPreviousSnapshotAt', 'validated_previous_snapshot_at'),
+    referenceProfile: get('REFERENCE_PROFILE') || pString('referenceProfile', 'reference_profile', 'profile'),
+    referencePostUrl: get('REFERENCE_POST_URL') || pString('referencePostUrl', 'reference_post_url', 'postUrl', 'post_url'),
+    validatedSource: (['reference-profile','shopee-videos'].includes(get('VALIDATED_SOURCE') || pString('source', 'validatedSource', 'validated_source'))
+      ? (get('VALIDATED_SOURCE') || pString('source', 'validatedSource', 'validated_source'))
+      : 'reference-profile') as DiscoverySource,
+    videoDemonstrated: envObj['VIDEO_DEMONSTRATED']
+      ? getBool('VIDEO_DEMONSTRATED', false)
+      : pBool(false, 'videoDemonstrated', 'video_demonstrated'),
+    videoSales: envObj['VIDEO_SALES'] ? getInt('VIDEO_SALES', 0) : pInt(0, 'videoSales', 'video_sales'),
+    videoCreators: envObj['VIDEO_CREATORS'] ? getInt('VIDEO_CREATORS', 0) : pInt(0, 'videoCreators', 'video_creators'),
+    validatedCommentSamples: get('VALIDATED_COMMENT_SAMPLES')
+      ? get('VALIDATED_COMMENT_SAMPLES').split('|').map(x=>x.trim()).filter(Boolean)
+      : payloadList(payload, '|', 'commentSamples', 'validatedCommentSamples', 'validated_comment_samples'),
+    validatedObservationsJson: get('VALIDATED_OBSERVATIONS_JSON')
+      || payloadJson(payload, 'observations', 'observationsJson', 'validatedObservations', 'validatedObservationsJson', 'validated_observations_json'),
+    validatedProductKey: get('VALIDATED_PRODUCT_KEY') || pString('productKey', 'validatedProductKey', 'validated_product_key'),
+    validatedReferenceTitle: get('VALIDATED_REFERENCE_TITLE')
+      || pString('referenceTitle', 'validatedReferenceTitle', 'validated_reference_title')
+      || payloadString(reference, 'title'),
+    validatedReferenceCategory: get('VALIDATED_REFERENCE_CATEGORY')
+      || pString('referenceCategory', 'validatedReferenceCategory', 'validated_reference_category')
+      || payloadString(reference, 'category'),
+    validatedReferenceForm: get('VALIDATED_REFERENCE_FORM')
+      || pString('referenceForm', 'validatedReferenceForm', 'validated_reference_form')
+      || payloadString(reference, 'form'),
+    validatedReferenceMechanism: get('VALIDATED_REFERENCE_MECHANISM')
+      || pString('referenceMechanism', 'validatedReferenceMechanism', 'validated_reference_mechanism')
+      || payloadString(reference, 'mechanism'),
+    validatedReferenceImageDescription: get('VALIDATED_REFERENCE_IMAGE_DESCRIPTION')
+      || pString('referenceImageDescription', 'validatedReferenceImageDescription', 'validated_reference_image_description')
+      || payloadString(reference, 'imageDescription', 'image_description'),
+    validatedDistinctiveFeatures: get('VALIDATED_DISTINCTIVE_FEATURES')
+      ? get('VALIDATED_DISTINCTIVE_FEATURES').split('|').map(x=>x.trim()).filter(Boolean)
+      : payloadList(payload, '|', 'distinctiveFeatures', 'validatedDistinctiveFeatures', 'validated_distinctive_features'),
+    validatedCandidateEvidenceJson: get('VALIDATED_CANDIDATE_EVIDENCE_JSON')
+      || payloadJson(payload, 'candidateEvidence', 'candidateEvidenceJson', 'validatedCandidateEvidence', 'validatedCandidateEvidenceJson', 'validated_candidate_evidence_json'),
   };
 }
 

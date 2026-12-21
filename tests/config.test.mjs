@@ -1,6 +1,7 @@
 /** Config: defaults seguros, TELEGRAM_ADMIN_IDS, canPostReally. */
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { canPostReally, hasShopeeCredentials, loadConfig, parseAdminIds } from '../dist/config.js';
 
 test('defaults seguros: dry-run ligado, postagem desligada, janela 07–22, teto 20, limiar 60', () => {
@@ -51,4 +52,87 @@ test('valores inválidos caem para o default (não quebram o ciclo)', () => {
   const cfg = loadConfig({ MAX_POSTS_PER_DAY: 'banana', DRY_RUN: 'sim' });
   assert.equal(cfg.maxPostsPerDay, 20);
   assert.equal(cfg.dryRun, false); // 'sim' !== 'true' -> false (só 'true' liga)
+});
+
+test('VALIDATED_PAYLOAD_JSON agrupa Radar fases 1-3 sem estourar inputs do GitHub', () => {
+  const cfg = loadConfig({
+    VALIDATED_PAYLOAD_JSON: JSON.stringify({
+      validatedProduct: true,
+      terms: ['tesoura', 'cinco lâminas'],
+      tier: 'outlier',
+      plays: 137505,
+      fidelity: 'faithful',
+      comments: 1397,
+      profileMedianPlays: 20000,
+      form: true,
+      mechanism: true,
+      imageDescription: true,
+      curatedProfile: true,
+      publishedAt: '2026-12-21T08:00:00-03:00',
+      snapshotAt: '2026-12-21T14:00:00-03:00',
+      previousPlays: 90000,
+      previousComments: 900,
+      previousSnapshotAt: '2026-12-21T11:00:00-03:00',
+      referenceProfile: '@achadinhos_imperr',
+      referencePostUrl: 'https://example.invalid/post',
+      source: 'shopee-videos',
+      videoDemonstrated: true,
+      videoSales: 1200,
+      videoCreators: 3,
+      commentSamples: ['quero link', 'vou comprar'],
+      productKey: 'tesoura-5-laminas',
+      observations: [{ source: '@achadinhos_imperr', plays: 137505 }],
+      reference: {
+        title: 'Tesoura 5 lâminas',
+        category: 'cozinha',
+        form: 'tesoura',
+        mechanism: 'cinco lâminas paralelas',
+        imageDescription: 'foto conferida',
+      },
+      distinctiveFeatures: ['cinco lâminas', 'corte em tiras'],
+      candidateEvidence: { '123': { checks: { form: true } } },
+    }),
+  });
+  assert.equal(cfg.validatedProduct, true);
+  assert.deepEqual(cfg.validatedTerms, ['tesoura', 'cinco lâminas']);
+  assert.equal(cfg.validatedTier, 'outlier');
+  assert.equal(cfg.validatedPlays, 137505);
+  assert.equal(cfg.validatedComments, 1397);
+  assert.equal(cfg.validatedCuratedProfile, true);
+  assert.equal(cfg.validatedPreviousPlays, 90000);
+  assert.equal(cfg.referenceProfile, '@achadinhos_imperr');
+  assert.equal(cfg.validatedSource, 'shopee-videos');
+  assert.equal(cfg.videoDemonstrated, true);
+  assert.deepEqual(cfg.validatedCommentSamples, ['quero link', 'vou comprar']);
+  assert.equal(cfg.validatedProductKey, 'tesoura-5-laminas');
+  assert.match(cfg.validatedObservationsJson, /137505/);
+  assert.equal(cfg.validatedReferenceMechanism, 'cinco lâminas paralelas');
+  assert.deepEqual(cfg.validatedDistinctiveFeatures, ['cinco lâminas', 'corte em tiras']);
+  assert.match(cfg.validatedCandidateEvidenceJson, /"123"/);
+});
+
+test('payload inválido não quebra ciclo e env individual antiga tem precedência', () => {
+  assert.equal(loadConfig({ VALIDATED_PAYLOAD_JSON: '{quebrado' }).validatedProduct, false);
+  const cfg = loadConfig({
+    VALIDATED_PRODUCT: 'false',
+    VALIDATED_PLAYS: '42',
+    VALIDATED_PAYLOAD_JSON: JSON.stringify({ validatedProduct: true, plays: 999 }),
+  });
+  assert.equal(cfg.validatedProduct, false);
+  assert.equal(cfg.validatedPlays, 42);
+});
+
+test('pilot.yml respeita limite de 25 inputs do workflow_dispatch', () => {
+  const yml = readFileSync(new URL('../.github/workflows/pilot.yml', import.meta.url), 'utf8');
+  const dispatch = yml.split('workflow_dispatch:')[1].split('\npermissions:')[0];
+  const inputs = [...dispatch.matchAll(/^      ([a-z][a-z0-9_]*):$/gm)].map((m) => m[1]);
+  assert.ok(inputs.length <= 25, `inputs=${inputs.length}`);
+  assert.deepEqual(inputs, [
+    'keyword',
+    'interval_minutes',
+    'search_pages',
+    'window_start_hour',
+    'validated_product',
+    'validated_payload_json',
+  ]);
 });
