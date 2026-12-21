@@ -1889,6 +1889,18 @@
       "discountPct": 44,
       "rating": 0,
       "sold": 0
+    },
+    "19897976088": {
+      "postedAt": "2026-12-21T15:59:57.223Z",
+      "price": 30,
+      "title": "Fantasma Sarcástico Dedo Do Meio 3D – Decoração Geek, Presente Criativo e Engraçado",
+      "category": "fantasma sarcastico dedo meio",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-7r98o-m9kfnlf66fqx14",
+      "affiliateUrl": "https://s.shopee.com.br/7KzUs4WMRo",
+      "originalPrice": 30,
+      "discountPct": 0,
+      "rating": 4.9,
+      "sold": 0
     }
   },
   "queue": [
@@ -2955,9 +2967,9 @@
   "paused": false,
   "postsToday": {
     "date": "2026-12-21",
-    "count": 9
+    "count": 10
   },
-  "lastRunAt": "2026-12-21T15:58:48.397Z",
+  "lastRunAt": "2026-12-21T15:59:57.223Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -3960,12 +3972,18 @@
         "price": 26.05,
         "at": "2026-12-21T15:54:49.517Z"
       }
+    ],
+    "19897976088": [
+      {
+        "price": 30,
+        "at": "2026-12-21T15:59:57.223Z"
+      }
     ]
   },
-  "nextPostAfter": "2026-12-21T16:08:49.517Z",
+  "nextPostAfter": "2026-12-21T16:17:57.223Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-21T15:58:48.397Z"
+    "checkedAt": "2026-12-21T15:59:57.223Z"
   },
   "channelMembersHistory": [
     {
