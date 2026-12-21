@@ -2092,22 +2092,22 @@
       "originalPrice": 38,
       "discountPct": 38,
       "rating": 4.8,
-      "sold": 3214,
+      "sold": 3400,
       "commissionRate": 21,
       "commission": 7.98,
       "affiliateUrl": "https://s.shopee.com.br/6AnXgDwYoD",
-      "keyword": "feed top performance vendidos",
-      "category": "feed top performance vendidos",
+      "keyword": "feed top performance relevancia",
+      "category": "feed top performance relevancia",
       "score": 75,
       "firstSeenAt": "2026-12-21T19:17:15.055Z",
       "lastPrice": 38,
-      "lastCheckedAt": "2026-12-21T19:23:46.964Z",
+      "lastCheckedAt": "2026-12-21T19:55:22.898Z",
       "sourceDetail": "api",
       "shopName": "Lá vida cosméticos",
       "discoveryLane": "core",
       "scoreComponents": {
         "desire": 23,
-        "proof": 21.151785878164258,
+        "proof": 21.243381088753424,
         "commercial": 15.639906223815899,
         "freshnessRisk": 15,
         "learning": 0,
@@ -2188,22 +2188,22 @@
       "originalPrice": 27.99,
       "discountPct": 20,
       "rating": 4.9,
-      "sold": 323,
+      "sold": 386,
       "commissionRate": 8,
       "commission": 2.2392,
       "affiliateUrl": "https://s.shopee.com.br/1W1i7eEKGz",
-      "keyword": "feed top performance vendidos",
-      "category": "feed top performance vendidos",
+      "keyword": "feed top performance relevancia",
+      "category": "feed top performance relevancia",
       "score": 73,
       "firstSeenAt": "2026-12-21T19:23:46.964Z",
       "lastPrice": 27.99,
-      "lastCheckedAt": "2026-12-21T19:23:46.964Z",
+      "lastCheckedAt": "2026-12-21T19:55:22.898Z",
       "sourceDetail": "api",
       "shopName": "NEST&NOOK",
       "discoveryLane": "core",
       "scoreComponents": {
         "desire": 31,
-        "proof": 18.41444157738458,
+        "proof": 18.70381076630173,
         "commercial": 8.318663351889283,
         "freshnessRisk": 15,
         "learning": 0,
@@ -2371,6 +2371,38 @@
       }
     },
     {
+      "id": "shopee:22299464538",
+      "source": "shopee",
+      "itemId": "22299464538",
+      "title": "Espelho LED de Mesa com Bandeja Porta Maquiagem Luz 3 Cores Ajustável Touch USB",
+      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-820le-mnelqkm3efb465",
+      "price": 26.99,
+      "originalPrice": 26.99,
+      "discountPct": 45,
+      "rating": 4.9,
+      "sold": 2934,
+      "commissionRate": 3,
+      "commission": 0.8097,
+      "affiliateUrl": "https://s.shopee.com.br/AKd6hlG9gp",
+      "keyword": "espelho led maquiagem",
+      "category": "espelho led maquiagem",
+      "score": 70,
+      "firstSeenAt": "2026-12-21T19:55:35.881Z",
+      "lastPrice": 26.99,
+      "lastCheckedAt": "2026-12-21T19:55:35.881Z",
+      "sourceDetail": "api",
+      "shopName": "YL MIX Loja",
+      "discoveryLane": "core",
+      "scoreComponents": {
+        "desire": 23,
+        "proof": 22.00338922049267,
+        "commercial": 9.808208721065968,
+        "freshnessRisk": 15,
+        "learning": 0,
+        "total": 70
+      }
+    },
+    {
       "id": "shopee:18025626583",
       "source": "shopee",
       "itemId": "18025626583",
@@ -2416,12 +2448,12 @@
       "commissionRate": 4,
       "commission": 0.9996,
       "affiliateUrl": "https://s.shopee.com.br/6VQO4pvhjF",
-      "keyword": "feed top performance vendidos",
-      "category": "feed top performance vendidos",
+      "keyword": "feed top performance relevancia",
+      "category": "feed top performance relevancia",
       "score": 67,
       "firstSeenAt": "2026-12-21T19:10:51.486Z",
       "lastPrice": 24.99,
-      "lastCheckedAt": "2026-12-21T19:23:47.725Z",
+      "lastCheckedAt": "2026-12-21T19:55:23.740Z",
       "sourceDetail": "api",
       "shopName": "EletroTop Store",
       "discoveryLane": "core",
@@ -2441,7 +2473,7 @@
     "date": "2026-12-21",
     "count": 16
   },
-  "lastRunAt": "2026-12-21T19:40:11.729Z",
+  "lastRunAt": "2026-12-21T19:55:20.455Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -3602,6 +3634,12 @@
         "price": 35.55,
         "at": "2026-12-21T19:40:31.359Z"
       }
+    ],
+    "22299464538": [
+      {
+        "price": 26.99,
+        "at": "2026-12-21T19:55:35.881Z"
+      }
     ]
   },
   "nextPostAfter": "2026-12-21T19:57:11.729Z",
@@ -4068,7 +4106,7 @@
   },
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-21T19:40:11.729Z"
+    "checkedAt": "2026-12-21T19:55:20.455Z"
   },
   "channelMembersHistory": [
     {
