@@ -1865,32 +1865,24 @@
       "discountPct": 69,
       "rating": 4.8,
       "sold": 1697
-    }
-  },
-  "queue": [
-    {
-      "id": "shopee:44178838862",
-      "source": "shopee",
-      "itemId": "44178838862",
-      "title": "Bola Inteligente Automática USB Recarregável Resistente Que Corre Sozinha Alivia Tédio Cães Gatos",
-      "imageUrl": "https://cf.shopee.com.br/file/cn-11134207-820l4-ml2xeh2qyvwg7c",
+    },
+    "44178838862": {
+      "postedAt": "2026-12-21T16:25:26.616Z",
       "price": 19.8,
+      "title": "Bola Inteligente Automática USB Recarregável Resistente Que Corre Sozinha Alivia Tédio Cães Gatos",
+      "category": "automático usb",
+      "mechanism": "brinquedo-pet",
+      "broadCategory": "pet",
+      "shopName": "kimi.br",
+      "imageUrl": "https://cf.shopee.com.br/file/cn-11134207-820l4-ml2xeh2qyvwg7c",
+      "affiliateUrl": "https://s.shopee.com.br/1LiHeWrum8",
       "originalPrice": 19.9,
       "discountPct": 50,
       "rating": 4.7,
-      "sold": 656,
-      "commissionRate": 14.000000000000002,
-      "commission": 2.772,
-      "affiliateUrl": "https://s.shopee.com.br/1LiHeWrum8",
-      "keyword": "automático usb",
-      "category": "automático usb",
-      "score": 78,
-      "firstSeenAt": "2026-12-21T14:54:16.050Z",
-      "lastPrice": 19.8,
-      "lastCheckedAt": "2026-12-21T14:54:16.050Z",
-      "sourceDetail": "api",
-      "shopName": "kimi.br"
-    },
+      "sold": 656
+    }
+  },
+  "queue": [
     {
       "id": "shopee:58254432544",
       "source": "shopee",
@@ -2287,9 +2279,9 @@
   "paused": false,
   "postsToday": {
     "date": "2026-12-21",
-    "count": 7
+    "count": 8
   },
-  "lastRunAt": "2026-12-21T16:17:57.520Z",
+  "lastRunAt": "2026-12-21T16:25:26.616Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -3280,12 +3272,18 @@
         "price": 18.96,
         "at": "2026-12-21T15:40:13.484Z"
       }
+    ],
+    "44178838862": [
+      {
+        "price": 19.8,
+        "at": "2026-12-21T16:25:26.616Z"
+      }
     ]
   },
-  "nextPostAfter": "2026-12-21T16:17:57.223Z",
+  "nextPostAfter": "2026-12-21T16:45:26.616Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-21T16:08:21.924Z"
+    "checkedAt": "2026-12-21T16:25:26.616Z"
   },
   "channelMembersHistory": [
     {
