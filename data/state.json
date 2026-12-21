@@ -1892,6 +1892,29 @@
       "shopName": "Fuxi Store"
     },
     {
+      "id": "shopee:23694442714",
+      "source": "shopee",
+      "itemId": "23694442714",
+      "title": "Liquidificador portátil mini USB sem fio, pode ser agitado, com 6 lâminas, liquidificador elétrico recarregável",
+      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-824g0-mf892ur0r5e0d2",
+      "price": 29.99,
+      "originalPrice": 31.99,
+      "discountPct": 57,
+      "rating": 4.6,
+      "sold": 676,
+      "commissionRate": 14.000000000000002,
+      "commission": 4.1986,
+      "affiliateUrl": "https://s.shopee.com.br/4LLoimNMM7",
+      "keyword": "mini liquidificador portátil",
+      "category": "mini liquidificador portátil",
+      "score": 85,
+      "firstSeenAt": "2026-12-21T15:25:25.029Z",
+      "lastPrice": 29.99,
+      "lastCheckedAt": "2026-12-21T15:25:25.029Z",
+      "sourceDetail": "api",
+      "shopName": "YYYNN"
+    },
+    {
       "id": "shopee:44178838862",
       "source": "shopee",
       "itemId": "44178838862",
@@ -2933,7 +2956,7 @@
     "date": "2026-12-21",
     "count": 7
   },
-  "lastRunAt": "2026-12-21T15:07:48.757Z",
+  "lastRunAt": "2026-12-21T15:25:18.310Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -3929,7 +3952,7 @@
   "nextPostAfter": "2026-12-21T15:27:48.757Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-21T15:07:48.757Z"
+    "checkedAt": "2026-12-21T15:25:18.310Z"
   },
   "channelMembersHistory": [
     {
