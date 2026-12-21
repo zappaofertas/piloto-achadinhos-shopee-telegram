@@ -2343,7 +2343,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-21T20:40:13.864Z"
+        "assessedAt": "2026-12-21T20:45:33.357Z"
       }
     },
     {
@@ -2444,7 +2444,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-21T20:40:13.864Z"
+        "assessedAt": "2026-12-21T20:45:33.357Z"
       }
     },
     {
@@ -2552,7 +2552,115 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-21T20:40:13.864Z"
+        "assessedAt": "2026-12-21T20:45:33.357Z"
+      }
+    },
+    {
+      "id": "shopee:23394969574",
+      "source": "shopee",
+      "itemId": "23394969574",
+      "title": "Bomba Elétrica Portátil para Inflar e Esvaziar Colchão, Boia e Piscina 3 Bicos",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820lq-mspacxekk8hy85",
+      "price": 27.99,
+      "originalPrice": 27.99,
+      "discountPct": 57,
+      "rating": 4.8,
+      "sold": 1465,
+      "commissionRate": 10,
+      "commission": 2.799,
+      "affiliateUrl": "https://s.shopee.com.br/8VBSZpgH3l",
+      "keyword": "bomba inflar eletrica",
+      "category": "bomba inflar eletrica",
+      "score": 73,
+      "firstSeenAt": "2026-12-21T20:45:41.903Z",
+      "lastPrice": 27.99,
+      "lastCheckedAt": "2026-12-21T20:45:41.903Z",
+      "sourceDetail": "api",
+      "shopName": "VIDCOR VARIEDADES",
+      "shopId": "1772983370",
+      "sellerCommissionRate": 7.000000000000001,
+      "shopeeCommissionRate": 3,
+      "variantPriceMin": 27.99,
+      "variantPriceMax": 27.99,
+      "offerPeriodStart": "1787713200",
+      "offerPeriodEnd": "32503651199",
+      "discoveryLane": "core",
+      "scoreComponents": {
+        "desire": 23,
+        "proof": 19.87287348700314,
+        "commercial": 14.957407221261489,
+        "freshnessRisk": 15,
+        "learning": 0,
+        "total": 73
+      },
+      "opportunity": {
+        "total": 56.7,
+        "dimensions": {
+          "demand": 18.5,
+          "discovery": 14.5,
+          "commercial": 13.7,
+          "editorial": 10
+        },
+        "classification": "C",
+        "type": "madura",
+        "types": [
+          "madura"
+        ],
+        "confidence": "baixa",
+        "justification": [
+          "demanda 18.5/30 (desejo 23/35, prova 20/25)",
+          "descoberta 14.5/25 (sem disseminação medida; mecanismo com 0 post(s) anterior(es))",
+          "comercial 13.7/25; editorial 10/20",
+          "classe C (56.7/100), tipo madura, confiança baixa",
+          "aprovações: comercial monitorar, editorial monitorar, Telegram monitorar, Reel monitorar"
+        ],
+        "missingEvidence": [
+          "score de fonte",
+          "disseminação/saturação de mercado",
+          "amostra de intenção nos comentários",
+          "comparação de anúncios",
+          "resultado próprio (clique/pedido/comissão)"
+        ],
+        "approvals": {
+          "commercial": {
+            "status": "monitorar",
+            "score": 13.7,
+            "reasons": [
+              "comercial 13.7/25 (desconto oficial provisório 43%, comissão R$ 2.80)",
+              "sem comparação de anúncios"
+            ]
+          },
+          "editorial": {
+            "status": "monitorar",
+            "score": 10,
+            "reasons": [
+              "editorial 10/20; sinais independentes: demonstracao, especializado, comercial"
+            ]
+          },
+          "distribution": {
+            "telegram": {
+              "status": "monitorar",
+              "score": 23.7,
+              "reasons": [
+                "classe C; comercial monitorar, editorial monitorar"
+              ]
+            },
+            "reel": {
+              "status": "monitorar",
+              "score": 10,
+              "reasons": [
+                "demonstração/uau filmável presente; Reel review de uso real é o formato"
+              ]
+            }
+          }
+        },
+        "exploration": {
+          "mode": "confirmar",
+          "targetConfirmPct": 75,
+          "targetExplorePct": 25,
+          "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
+        },
+        "assessedAt": "2026-12-21T20:45:33.357Z"
       }
     },
     {
@@ -2660,7 +2768,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-21T20:40:13.864Z"
+        "assessedAt": "2026-12-21T20:45:33.357Z"
       }
     },
     {
@@ -2761,7 +2869,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-21T20:40:13.864Z"
+        "assessedAt": "2026-12-21T20:45:33.357Z"
       }
     },
     {
@@ -2862,7 +2970,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-21T20:40:13.864Z"
+        "assessedAt": "2026-12-21T20:45:33.357Z"
       }
     },
     {
@@ -2963,7 +3071,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-21T20:40:13.864Z"
+        "assessedAt": "2026-12-21T20:45:33.357Z"
       }
     },
     {
@@ -3064,7 +3172,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-21T20:40:13.864Z"
+        "assessedAt": "2026-12-21T20:45:33.357Z"
       }
     },
     {
@@ -3172,7 +3280,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-21T20:40:13.864Z"
+        "assessedAt": "2026-12-21T20:45:33.357Z"
       }
     },
     {
@@ -3273,7 +3381,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-21T20:40:13.864Z"
+        "assessedAt": "2026-12-21T20:45:33.357Z"
       }
     },
     {
@@ -3374,7 +3482,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-21T20:40:13.864Z"
+        "assessedAt": "2026-12-21T20:45:33.357Z"
       }
     }
   ],
@@ -3384,7 +3492,7 @@
     "date": "2026-12-21",
     "count": 18
   },
-  "lastRunAt": "2026-12-21T20:40:13.864Z",
+  "lastRunAt": "2026-12-21T20:45:33.357Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -4558,6 +4666,12 @@
       {
         "price": 26.99,
         "at": "2026-12-21T19:55:35.881Z"
+      }
+    ],
+    "23394969574": [
+      {
+        "price": 27.99,
+        "at": "2026-12-21T20:45:41.903Z"
       }
     ]
   },
@@ -11377,10 +11491,11 @@
       }
     }
   },
+  "expansionSourcePerformance": {},
   "lastResultImportAt": "2026-12-21T20:24:11.888Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-21T20:40:13.864Z"
+    "checkedAt": "2026-12-21T20:45:33.357Z"
   },
   "channelMembersHistory": [
     {
