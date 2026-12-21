@@ -13,7 +13,8 @@
  * - paused: true se qualquer lado pausou (segurança);
  * - priceHistory: união sem duplicar (at+price);
  * - mechanismResults: por mecanismo, o de mais posts;
- * - radarObservations: união por produto sem duplicar snapshot.
+ * - radarObservations: união por produto sem duplicar snapshot;
+ * - resultado fase 4: união por hash, registro mais recente vence; agregados do lado com importação mais nova.
  *
  * Uso CLI: node scripts/merge-state.mjs <local.json> <remoto.json> <saida.json>
  */
@@ -72,6 +73,20 @@ export function mergeStates(local, remote) {
     for (const e of entries ?? []) if (!seen.has(`${e.source}|${e.postUrl ?? ''}|${e.snapshotAt}`)) union.push(e);
     merged.radarObservations[key] = union.slice(-100);
   }
+  for (const field of ['conversionResults', 'clickResults', 'resultImports']) {
+    merged[field] = { ...(remote[field] ?? {}) };
+    for (const [key, rec] of Object.entries(local[field] ?? {})) {
+      const existing = merged[field][key];
+      const recAt = String(rec.updatedAt ?? rec.importedAt ?? '');
+      const existingAt = String(existing?.updatedAt ?? existing?.importedAt ?? '');
+      if (!existing || recAt >= existingAt) merged[field][key] = rec;
+    }
+  }
+  merged.lastResultImportAt = String(local.lastResultImportAt ?? '') >= String(remote.lastResultImportAt ?? '')
+    ? local.lastResultImportAt : remote.lastResultImportAt;
+  merged.resultAggregates = String(local.lastResultImportAt ?? '') >= String(remote.lastResultImportAt ?? '')
+    ? (local.resultAggregates ?? remote.resultAggregates)
+    : (remote.resultAggregates ?? local.resultAggregates);
   return merged;
 }
 

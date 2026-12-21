@@ -1,0 +1,74 @@
+# Radar fase 4 — resultado real oficial Shopee.
+# Diário 08:40 America/Sao_Paulo (11:40 UTC), antes do monitoramento
+# 09:10. conversionReport via Affiliate Open API com GitHub Secrets.
+# Cliques não têm endpoint: entram por CSV oficial via CLI local.
+name: import-results-shopee
+
+on:
+  schedule:
+    - cron: '40 11 * * *'
+  workflow_dispatch:
+    inputs:
+      days:
+        description: 'Dias do conversionReport (máx. 90)'
+        required: false
+        type: string
+        default: '90'
+      validation_id:
+        description: 'validationId do validatedReport (opcional)'
+        required: false
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pilot-shopee-telegram
+  cancel-in-progress: false
+
+jobs:
+  import-results:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      TZ: America/Sao_Paulo
+      SHOPEE_APP_ID: ${{ secrets.SHOPEE_APP_ID }}
+      SHOPEE_APP_SECRET: ${{ secrets.SHOPEE_APP_SECRET }}
+      RESULT_IMPORT_DAYS: ${{ inputs.days || '90' }}
+      RESULT_VALIDATION_ID: ${{ inputs.validation_id }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: bash scripts/check-secrets.sh
+      - run: npm ci
+      - run: |
+          npm run typecheck
+          npm run build
+      - name: Importar conversionReport oficial
+        run: node dist/import-results.js --api --days "${RESULT_IMPORT_DAYS:-90}"
+      - name: Persistir resultado no estado
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]" || true
+          git config user.email "github-actions[bot]@users.noreply.github.com" || true
+          git add -f data/state.json || { echo "::warning::Não consegui preparar o estado."; exit 0; }
+          if git diff --cached --quiet; then echo "Resultado sem mudanças."; exit 0; fi
+          git commit -m "chore: resultado oficial Shopee $(date -u +%Y-%m-%dT%H:%M:%SZ)" || exit 0
+          if git push origin main; then exit 0; fi
+          for i in 1 2 3; do
+            cp data/state.json /tmp/state-local.json
+            git fetch origin main && git reset --hard origin/main || break
+            git show origin/main:data/state.json > /tmp/state-remote.json || break
+            node scripts/merge-state.mjs /tmp/state-local.json /tmp/state-remote.json data/state.json || break
+            git add -f data/state.json
+            if git diff --cached --quiet; then echo "Resultado já unido no remoto."; exit 0; fi
+            git commit -m "chore: resultado oficial Shopee (merge) $(date -u +%Y-%m-%dT%H:%M:%SZ)" || break
+            if git push origin main; then exit 0; fi
+          done
+          echo "::warning::Não consegui persistir o resultado; próxima importação idempotente tenta de novo."

@@ -31,6 +31,7 @@ import { loadState, markPosted, recordChannelMembers, recordPrice, resetDailyCou
 import { analyzeDissemination, parseRadarObservations, sourceByHandle, sourceScore, summarizeCommentIntent } from './radar.js';
 import { assessIdentification, compareListings, parseCandidateEvidence, type IdentificationAssessment } from './identification.js';
 import { assessOpportunity, explorationQuotaReason } from './opportunity.js';
+import { resultCalibrationForOffer } from './results.js';
 import { createOfferSender, getChatMemberCount, sendText } from './telegram.js';
 import type { Offer, OfferSender, PilotState, RunCycleOptions, RunCycleResult } from './types.js';
 
@@ -156,6 +157,20 @@ function enrichOffer(offer: Offer, state: PilotState, now: Date): Offer {
   const mechanism = mechanismOf(withTier);
   const breakdown = scoreBreakdown({ ...withTier, priceHistory: priceHistoryFor(state, withTier),
     mechanismResult: state.mechanismResults?.[mechanism], nowIso: now.toISOString() });
+  // Fase 4: categoria/fonte só ajustam margem do aprendizado do
+  // mecanismo, com amostra mínima; total continua limitado a ±5.
+  const resultCalibration = resultCalibrationForOffer(state, {
+    mechanism, category: broadCategoryOf(withTier),
+    source: withTier.referenceProfile ?? withTier.discoverySource ?? withTier.discoveryLane,
+  });
+  const learningDelta = Math.round((resultCalibration.total - breakdown.learning) * 10) / 10;
+  if (learningDelta !== 0) {
+    breakdown.learning = resultCalibration.total;
+    breakdown.total = Math.round(Math.max(0, Math.min(100, breakdown.total + learningDelta)));
+  }
+  if (withTier.radarSourceScore !== undefined && resultCalibration.source !== 0) {
+    withTier.radarSourceScore = Math.max(0, Math.min(100, Math.round((withTier.radarSourceScore + resultCalibration.source) * 10) / 10));
+  }
   const scored: Offer = { ...withTier, discoveryLane, score: breakdown.total,
     scoreComponents: { desire: breakdown.desire, proof: breakdown.proof, commercial: breakdown.commercial,
       freshnessRisk: breakdown.freshnessRisk, learning: breakdown.learning, total: breakdown.total } };
@@ -928,7 +943,7 @@ async function tryPostOffer(
   offer: Offer,
   ctx: {
     cfg: PilotConfig;
-    client: { getOffer(itemId: string, keyword?: string): Promise<Offer | null>; generateShortLink(url: string, keyword?: string): Promise<string> };
+    client: { getOffer(itemId: string, keyword?: string): Promise<Offer | null>; generateShortLink(url: string, keyword?: string, subIds?: string[]): Promise<string> };
     state: ReturnType<typeof loadState>;
     dryRun: boolean;
     sender?: (offer: Offer, opts?: { priceDropFrom?: number }) => Promise<void>;
@@ -1007,7 +1022,12 @@ async function tryPostOffer(
   // Short link (só com credenciais; sem elas, usa a URL original).
   if (hasShopeeCredentials(cfg) && offer.affiliateUrl && !offer.shortUrl) {
     try {
-      offer.shortUrl = await client.generateShortLink(offer.affiliateUrl, offer.keyword);
+      // Fase 4: cadeia explícita zappa|canal|mecanismo|fonte no
+      // utmContent/Sub ID. Sem isso, conversão vira agregado sem dono.
+      const source = (offer.referenceProfile ?? offer.discoverySource ?? offer.discoveryLane ?? 'core')
+        .toLowerCase().replace(/^@/, '').replace(/[^a-z0-9]+/g, '-').slice(0, 40);
+      offer.subIds = ['zappa', 'telegram', mechanismOf(offer).slice(0, 40), source].filter(Boolean);
+      offer.shortUrl = await client.generateShortLink(offer.affiliateUrl, offer.keyword, offer.subIds);
     } catch {
       // Falha no encurtador não bloqueia: usa o link longo.
     }

@@ -96,7 +96,7 @@ function statusReply(ctx: CommandContext): string {
   const results = Object.entries(state.mechanismResults ?? {}).sort((a,b)=>(b[1].sales+b[1].entries)-(a[1].sales+a[1].entries)).slice(0,5);
   if (results.length) {
     lines.push('', '📈 Resultado por mecanismo:');
-    for (const [mech,r] of results) lines.push(`• ${mech}: ${r.posts} posts, ${r.clicks} cliques, ${r.entries} entradas, ${r.sales} vendas`);
+    for (const [mech,r] of results) lines.push(`• ${mech}: ${r.posts} posts, ${r.clicks} cliques, ${r.completedOrders ?? r.sales}/${r.orders ?? r.sales} pedidos, ${r.cancelledOrders ?? 0} cancelados, calibração ${r.calibration ?? 0}`);
   }
   return lines.join('\n');
 }

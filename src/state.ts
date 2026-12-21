@@ -20,7 +20,7 @@ export function emptyState(): PilotState {
     lastRunAt: null,
     priceHistory: {},
     nextPostAfter: null,
-    mechanismResults: {}, radarObservations: {},
+    mechanismResults: {}, radarObservations: {}, conversionResults: {}, clickResults: {}, resultImports: {}, resultAggregates: { mechanism:{}, category:{}, source:{}, channel:{}, product:{}, listing:{} },
   };
 }
 
@@ -43,6 +43,11 @@ export function loadState(statePath: string = DEFAULT_STATE_PATH): PilotState {
       nextPostAfter: typeof parsed.nextPostAfter === 'string' ? parsed.nextPostAfter : null,
       mechanismResults: parsed.mechanismResults && typeof parsed.mechanismResults === 'object' ? parsed.mechanismResults : {},
       radarObservations: parsed.radarObservations && typeof parsed.radarObservations === 'object' ? parsed.radarObservations : {},
+      conversionResults: parsed.conversionResults && typeof parsed.conversionResults === 'object' ? parsed.conversionResults : {},
+      clickResults: parsed.clickResults && typeof parsed.clickResults === 'object' ? parsed.clickResults : {},
+      resultImports: parsed.resultImports && typeof parsed.resultImports === 'object' ? parsed.resultImports : {},
+      resultAggregates: parsed.resultAggregates && typeof parsed.resultAggregates === 'object' ? parsed.resultAggregates : base.resultAggregates,
+      ...(typeof parsed.lastResultImportAt === 'string' ? { lastResultImportAt: parsed.lastResultImportAt } : {}),
       ...(parsed.channelMembers &&
       typeof parsed.channelMembers.count === 'number' &&
       typeof parsed.channelMembers.checkedAt === 'string'
@@ -123,6 +128,10 @@ export function markPosted(state: PilotState, offer: Offer, at = new Date().toIS
     mechanism: mechanismOf(offer),
     broadCategory: broadCategoryOf(offer),
     ...(offer.shopName ? { shopName: offer.shopName } : {}),
+    ...(offer.shopId ? { shopId: offer.shopId } : {}),
+    channel: 'telegram',
+    ...(offer.subIds?.length ? { subIds: offer.subIds } : {}),
+    ...(offer.shortUrl ? { shortUrl: offer.shortUrl } : {}),
     // Snapshot para a página de pacotes do WhatsApp (ofertas postadas).
     imageUrl: offer.imageUrl,
     affiliateUrl: offer.affiliateUrl,

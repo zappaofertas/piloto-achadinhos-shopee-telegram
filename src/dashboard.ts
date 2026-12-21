@@ -150,10 +150,11 @@ ${state ? `
 <li><b>Falhas consecutivas:</b> ${state.failures}</li>
 <li><b>Último ciclo:</b> ${formatDateTime(state.lastRunAt)}</li>
 <li><b>Itens com histórico de preço:</b> ${priceHistoryCount}</li>
+${(() => { const conv=Object.values(state.conversionResults ?? {}); const clicks=Object.values(state.clickResults ?? {}).reduce((a,c)=>a+c.clicks,0); const approved=conv.reduce((a,c)=>a+(c.approvedCommission ?? 0),0); const estimated=conv.reduce((a,c)=>a+(c.estimatedCommission ?? 0),0); const cancelled=conv.filter(c=>c.status==='CANCELLED').length; return `<li><b>Resultado oficial:</b> ${clicks} cliques CSV, ${conv.length} itens de pedido, ${cancelled} cancelados, comissão aprovada ${formatBRL(approved)} (estimada ${formatBRL(estimated)}), última importação ${formatDateTime(state.lastResultImportAt)}</li>`; })()}
 </ul>
 ${(() => { const rows = Object.entries(state.mechanismResults ?? {}).sort((a,b)=>(b[1].sales+b[1].entries)-(a[1].sales+a[1].entries)).slice(0,10)
-  .map(([mech,r])=>`<tr><td>${escapeHtml(mech)}</td><td>${r.posts}</td><td>${r.clicks}</td><td>${r.entries}</td><td>${r.sales}</td><td>${formatBRL(r.commission)}</td></tr>`).join('');
-  return rows ? `<h2>Resultado por mecanismo</h2><table><thead><tr><th>Mecanismo</th><th>Posts</th><th>Cliques</th><th>Entradas</th><th>Vendas</th><th>Comissão</th></tr></thead><tbody>${rows}</tbody></table>` : ''; })()}
+  .map(([mech,r])=>`<tr><td>${escapeHtml(mech)}</td><td>${r.posts}</td><td>${r.clicks}</td><td>${r.completedOrders ?? r.sales}/${r.orders ?? r.sales}</td><td>${r.cancelledOrders ?? 0}</td><td>${formatBRL(r.approvedCommission ?? r.commission)}</td><td>${r.calibration ?? 0}</td></tr>`).join('');
+  return rows ? `<h2>Resultado por mecanismo</h2><table><thead><tr><th>Mecanismo</th><th>Posts</th><th>Cliques</th><th>Pedidos concl./total</th><th>Cancelados</th><th>Comissão aprovada</th><th>Calibração</th></tr></thead><tbody>${rows}</tbody></table>` : ''; })()}
 <h2>Próximas da fila</h2>
 ${queue.length === 0 ? '<p class="muted">Fila vazia.</p>' : `<table><thead><tr><th>Score</th><th>D/P/C/F</th><th>Oportunidade</th><th>Cota</th><th>Título</th><th>Preço</th><th>Desconto</th><th>Keyword</th></tr></thead><tbody>${queueRows}</tbody></table>`}
 ${queue.length > 10 ? `<p class="muted">…e mais ${queue.length - 10} na fila.</p>` : ''}

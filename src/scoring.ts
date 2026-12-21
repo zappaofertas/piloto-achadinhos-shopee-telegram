@@ -305,7 +305,12 @@ function freshnessPoints(offer: ScoreInput): number {
   return 0;
 }
 function learningPoints(result?: MechanismResult): number {
-  if (!result || result.posts < 3) return 0;
+  if (!result) return 0;
+  // Fase 4: calibração oficial já exige amostra mínima e shrinkage.
+  if (typeof result.calibration === 'number' && ((result.orders ?? 0) > 0 || result.clicks > 0)) {
+    return Math.max(-5, Math.min(5, result.calibration));
+  }
+  if (result.posts < 3) return 0;
   const conversions = (result.sales + result.entries) / result.posts;
   const clicks = result.clicks / result.posts;
   if (conversions >= 1 || clicks >= 20) return 5;

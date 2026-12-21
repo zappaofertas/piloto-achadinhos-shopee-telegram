@@ -11,7 +11,12 @@ export interface ScoreComponents { desire:number; proof:number; commercial:numbe
 import type { DisseminationAnalysis, RadarObservation } from './radar.js';
 import type { IdentificationAssessment, ListingComparison } from './identification.js';
 import type { OpportunityAssessment } from './opportunity.js';
-export interface MechanismResult { posts:number; clicks:number; entries:number; sales:number; commission:number; lastPostedAt?:string; updatedAt?:string }
+export interface MechanismResult { posts:number; clicks:number; entries:number; sales:number; commission:number; orders?:number; completedOrders?:number; pendingOrders?:number; cancelledOrders?:number; unpaidOrders?:number; estimatedCommission?:number; approvedCommission?:number; refundAmount?:number; calibration?:number; lastPostedAt?:string; updatedAt?:string }
+export type ResultAttribution='direct-item'|'subid-chain'|'aggregate-only';
+export interface ConversionResultRecord { key:string; conversionHash?:string; orderHash?:string; source:string; attribution:ResultAttribution; status:string; purchaseAt?:string; clickAt?:string; itemId?:string; itemName?:string; shopId?:string; shopName?:string; mechanism?:string; category?:string; sourceProfile?:string; channel?:string; subIds:string[]; qty:number; itemPrice?:number; estimatedCommission?:number; approvedCommission?:number; refundAmount?:number; attributionType?:string; validationId?:string; importedAt:string; updatedAt:string }
+export interface ClickResultRecord { key:string; source:string; attribution:ResultAttribution; clickAt?:string; itemId?:string; itemName?:string; shopId?:string; shopName?:string; mechanism?:string; category?:string; sourceProfile?:string; channel?:string; subIds:string[]; clicks:number; importedAt:string; updatedAt:string }
+export interface ResultAggregate { key:string; posts:number; clicks:number; orders:number; completedOrders:number; pendingOrders:number; cancelledOrders:number; unpaidOrders:number; qty:number; estimatedCommission:number; approvedCommission:number; refundAmount:number; directOrders:number; indirectOrders:number; conversionRate?:number; cancellationRate?:number; calibration:number; samplePosts:number; sampleClicks:number; sampleOrders:number; lastPostedAt?:string; updatedAt?:string }
+export interface ResultImportRecord { id:string; source:string; rows:number; inserted:number; updated:number; skipped:number; direct:number; subidChain:number; aggregateOnly:number; periodStart?:string; periodEnd?:string; checksum:string; importedAt:string }
 
 /** Uma oferta de produto Shopee pronta para entrar na fila. */
 export interface Offer {
@@ -95,6 +100,8 @@ export interface Offer {
   scoreComponents?: ScoreComponents;
   /** Nome da loja, quando a API devolve (shopName). Prova real, nunca inventado. */
   shopName?: string;
+  /** Fase 4: Sub IDs explícitos da cadeia fonte→produto→canal. */
+  subIds?: string[];
   /** Dados reais de anúncio superior; ausente = API/coleta não expôs. */
   shopId?: string;
   shopType?: string;
@@ -159,6 +166,10 @@ export interface PostedRecord {
   discoverySource?: DiscoverySource;
   scoreComponents?: ScoreComponents;
   shopName?: string;
+  shopId?: string;
+  channel?: string;
+  subIds?: string[];
+  shortUrl?: string;
   /**
    * Snapshot da oferta no momento do post (desde 2026-12-11), para a
    * página de pacotes do WhatsApp mostrar as ofertas JÁ postadas no
@@ -214,6 +225,12 @@ export interface PilotState {
   mechanismResults?: Record<string, MechanismResult>;
   /** Radar fase 1: observações sociais por productKey/mecanismo. */
   radarObservations?: Record<string, RadarObservation[]>;
+  /** Radar fase 4: resultado oficial normalizado, IDs só em hash. */
+  conversionResults?: Record<string, ConversionResultRecord>;
+  clickResults?: Record<string, ClickResultRecord>;
+  resultImports?: Record<string, ResultImportRecord>;
+  resultAggregates?: { mechanism:Record<string,ResultAggregate>; category:Record<string,ResultAggregate>; source:Record<string,ResultAggregate>; channel:Record<string,ResultAggregate>; product:Record<string,ResultAggregate>; listing:Record<string,ResultAggregate> };
+  lastResultImportAt?: string;
 }
 
 /**
@@ -223,7 +240,7 @@ export interface PilotState {
 export interface ShopeeClientLike {
   searchOffers(keyword: string, page?: number, limit?: number): Promise<Offer[]>;
   getOffer(itemId: string, keyword?: string): Promise<Offer | null>;
-  generateShortLink(url: string, keyword?: string): Promise<string>;
+  generateShortLink(url: string, keyword?: string, subIds?: string[]): Promise<string>;
 }
 
 /** Sender injetável: o agente de Telegram implementa o envio real.

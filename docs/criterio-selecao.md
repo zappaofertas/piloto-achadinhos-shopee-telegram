@@ -337,3 +337,40 @@ Aprovações separadas, podendo divergir: **comercial**, **editorial** e **distr
 Exploração inicial **75% confirmar/aprofundar e 25% explorar**, por cima da cota 70/20/10: confirmar = core provado no marketplace, carona fiel ou anúncio superior; explorar = ocasião/emoção, adjacente comum, Shopee Vídeos sem carona fiel ou descoberta antecipada de fonte descobridora. A trava de janela rolante só segura exploração fraca C/D acima de 25% (+1 slot de tolerância), nunca A/B nem carona fiel, e abre com fila postável curta (<3) para não estrangular suprimento. Oportunidade persiste na oferta e no post; dashboard mostra classe/total/tipo e o log de enfileiramento registra classe/tipo/modo.
 
 Aplicação à fila real de 21/12 (snapshot em `workspace/ofertas/referencias/radar-fase3-fila-atual-2026-12-21.json`): 13 itens, todos **C/madura/confirmar** (53,7–60,4), nenhum A/B — fila abastecida pelos pisos, mas sem evidência externa de demanda, disseminação, intenção ou anúncio comparado para sustentar classe maior. Mini chapinha lidera a fila por oportunidade (60,4) e é a única com Reel aprovado; cama pet tem comercial aprovado e Reel rejeitado. O motor não infla: A/B exige referência, intenção, identificação/anúncio ou resultado próprio.
+
+## Radar Shopee fase 4 — resultado real (2026-12-21)
+Agregado aos critérios originais e às fases 1–3. Fonte oficial apenas:
+`conversionReport` da Affiliate Open API (pedidos, status
+UNPAID/PENDING/COMPLETED/CANCELLED, comissão estimada, utmContent/Sub IDs,
+item/loja/atribuição), `validatedReport` por `validationId` (comissão final
+e reembolso) e CSV oficial do Portal do Afiliado de vendas/cliques. A API
+**não expõe feed de cliques**; clique só entra pelo Relatório de Cliques
+exportado. Sem credencial/arquivo, importador falha limpo e nada é estimado.
+
+Importação idempotente em `src/results.ts` + `src/import-results.ts`:
+`node dist/import-results.js --api --days 90`,
+`--validated <validationId>` ou `--csv <arquivo> [--type sales|clicks]`.
+Workflow `import-results-shopee` roda diariamente 08:40 SP com GitHub
+Secrets e persiste estado com merge; CSV é importação local/manual quando
+exportado do portal. IDs de conversão/pedido/clique são gravados só como
+hash SHA-256; reimportar atualiza status sem duplicar agregado.
+
+Cadeia fonte → produto → anúncio → canal → resultado: posts novos geram
+short link com Sub IDs `zappa|telegram|mecanismo|fonte` (utmContent).
+Atribuição: **direct-item** quando itemId casa com post anterior dentro da
+janela de 7 dias; **subid-chain** quando Sub ID explícito prova
+canal/mecanismo/fonte (compra indireta credita fonte/canal, mecanismo é do
+item realmente comprado); **aggregate-only** sem item/Sub ID utilizável,
+entra no total e não calibra mecanismo/fonte/categoria. Nada de atribuição
+individual inventada a partir de agregado.
+
+Agregados recalculados por mecanismo, categoria ampla, fonte, canal,
+produto e anúncio/loja: posts, cliques, pedidos por status, cancelamentos,
+quantidade, comissão estimada/aprovada, reembolso, conversão e taxa de
+cancelamento. Recalibração com amostra mínima e shrinkage, teto ±5:
+mecanismo/fonte exigem 3+ posts e 30+ cliques ou 3+ pedidos;
+categoria/canal exigem 5+ posts e 50+ cliques ou 5+ pedidos. Sem amostra,
+calibração zero. Score usa calibração do mecanismo e margem de
+categoria/fonte; motor de oportunidade só cita resultado próprio como
+evidência com amostra mínima. Pisos, diferencial, fidelidade,
+anti-repetição e tetos continuam duros.

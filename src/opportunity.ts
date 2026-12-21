@@ -179,8 +179,8 @@ export function assessOpportunity(offer: Offer, context: OpportunityContext = {}
   if (offer.listingComparison) evidence.push('anúncio comparado'); else missingEvidence.push('comparação de anúncios');
   if (diff.discountVerified) evidence.push('desconto verificado por histórico');
   if (context.mechanismResult && context.mechanismResult.posts >= 3 &&
-      (context.mechanismResult.clicks > 0 || context.mechanismResult.sales > 0 || context.mechanismResult.entries > 0)) {
-    evidence.push('resultado próprio do mecanismo');
+      (context.mechanismResult.clicks >= 30 || (context.mechanismResult.orders ?? 0) >= 3)) {
+    evidence.push(`resultado oficial do mecanismo (${context.mechanismResult.clicks} cliques, ${context.mechanismResult.completedOrders ?? context.mechanismResult.sales} pedidos concluídos, calibração ${context.mechanismResult.calibration ?? 0})`);
   } else missingEvidence.push('resultado próprio (clique/pedido/comissão)');
   if (offer.sold > 0 && offer.rating > 0) evidence.push('prova comercial Shopee (vendas/nota)');
 

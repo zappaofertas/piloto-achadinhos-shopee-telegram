@@ -41,6 +41,7 @@
 import { createHash } from 'node:crypto';
 import type { PilotConfig } from './config.js';
 import type { Offer } from './types.js';
+import type { RawConversion } from './results.js';
 
 export class ShopeeCredentialsError extends Error {
   constructor() {
@@ -110,6 +111,34 @@ const PRODUCT_OFFER_QUERY = `
   }
 `;
 
+const CONVERSION_REPORT_QUERY = `
+  query ConversionReport($purchaseTimeStart: Int, $purchaseTimeEnd: Int, $orderStatus: String, $scrollId: String, $limit: Int) {
+    conversionReport(purchaseTimeStart: $purchaseTimeStart, purchaseTimeEnd: $purchaseTimeEnd, orderStatus: $orderStatus, scrollId: $scrollId, limit: $limit) {
+      nodes {
+        purchaseTime clickTime conversionId totalCommission estimatedTotalCommission
+        grossCommission sellerCommission shopeeCommissionCapped cappedCommission
+        totalBrandCommission buyerType device utmContent
+        orders { orderId orderStatus items {
+          itemId itemName shopName itemPrice qty itemTotalCommission attributionType
+        } }
+      }
+      pageInfo { limit hasNextPage scrollId }
+    }
+  }
+`;
+const VALIDATED_REPORT_QUERY = `
+  query ValidatedReport($validationId: Int, $scrollId: String, $limit: Int) {
+    validatedReport(validationId: $validationId, scrollId: $scrollId, limit: $limit) {
+      nodes {
+        conversionId netCommission totalCommission
+        orders { orderId orderStatus items {
+          itemId itemName shopName itemPrice qty itemTotalCommission refundAmount attributionType
+        } }
+      }
+      pageInfo { limit hasNextPage scrollId }
+    }
+  }
+`;
 const SHORT_LINK_MUTATION = `
   mutation GenerateShortLink($originUrl: String!, $subIds: [String]) {
     generateShortLink(input: { originUrl: $originUrl, subIds: $subIds }) {
@@ -428,16 +457,62 @@ export class ShopeeClient {
    * subId1='telegram', subId2=keyword. Sem credenciais, devolve a URL
    * original (não inventa link curto).
    */
-  async generateShortLink(url: string, keyword = ''): Promise<string> {
+  async generateShortLink(url: string, keyword = '', subIds?: string[]): Promise<string> {
     if (!this.cfg.shopeeAppId || !this.cfg.shopeeAppSecret) return url;
     try {
       const data = await this.graphql<{ generateShortLink?: { shortLink?: string } }>(
         SHORT_LINK_MUTATION,
-        { originUrl: url, subIds: ['telegram', keyword].filter(Boolean) },
+        { originUrl: url, subIds: (subIds?.length ? subIds : ['telegram', keyword]).filter(Boolean).slice(0, 5) },
       );
       return data.generateShortLink?.shortLink ?? url;
     } catch {
       return url;
     }
+  }
+
+  /**
+   * Fase 4: conversionReport oficial. Janela máxima ~90 dias por chamada;
+   * scrollId expira rápido, por isso paginação imediata e sequencial.
+   * Cliques NÃO têm endpoint nesta API — vêm do CSV oficial de cliques.
+   */
+  async fetchConversionReport(start: Date, end: Date, orderStatus?: string): Promise<RawConversion[]> {
+    this.requireCredentials();
+    const out: RawConversion[] = [];
+    let scrollId = '';
+    for (let page = 0; page < 100; page++) {
+      const data = await this.graphql<{ conversionReport?: { nodes?: RawConversion[]; pageInfo?: { hasNextPage?: boolean; scrollId?: string } } }>(
+        CONVERSION_REPORT_QUERY,
+        {
+          purchaseTimeStart: Math.floor(start.getTime() / 1000),
+          purchaseTimeEnd: Math.floor(end.getTime() / 1000),
+          ...(orderStatus ? { orderStatus } : {}),
+          ...(scrollId ? { scrollId } : {}),
+          limit: 500,
+        },
+      );
+      out.push(...(data.conversionReport?.nodes ?? []));
+      if (!data.conversionReport?.pageInfo?.hasNextPage) break;
+      scrollId = data.conversionReport.pageInfo.scrollId ?? '';
+      if (!scrollId) break;
+    }
+    return out;
+  }
+
+  /** Fase 4: validatedReport oficial (comissão final) por validationId. */
+  async fetchValidatedReport(validationId: number): Promise<RawConversion[]> {
+    this.requireCredentials();
+    const out: RawConversion[] = [];
+    let scrollId = '';
+    for (let page = 0; page < 100; page++) {
+      const data = await this.graphql<{ validatedReport?: { nodes?: RawConversion[]; pageInfo?: { hasNextPage?: boolean; scrollId?: string } } }>(
+        VALIDATED_REPORT_QUERY,
+        { validationId, ...(scrollId ? { scrollId } : {}), limit: 500 },
+      );
+      out.push(...(data.validatedReport?.nodes ?? []).map((n) => ({ ...n, validationId: String(validationId) })));
+      if (!data.validatedReport?.pageInfo?.hasNextPage) break;
+      scrollId = data.validatedReport.pageInfo.scrollId ?? '';
+      if (!scrollId) break;
+    }
+    return out;
   }
 }
