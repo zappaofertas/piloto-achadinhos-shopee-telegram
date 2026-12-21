@@ -250,8 +250,11 @@ Classificação no robô (`validated_source=shopee-videos`):
 Fábio questionou envelope natalino (66), papa-bolinhas (64) e comedouro
 (62): passavam porque frescor dava 15 pontos só pela descoberta e a
 busca de ocasião era genérica. Correção sem apagar critérios originais:
-portão de qualidade sem frescor (desejo>=20 e núcleo desejo/prova/
-comercial>=53, ou desejo>=28 e núcleo>=45; manual/carona fiel isentos),
+portão de qualidade sem frescor (desejo>=28 e núcleo>=45; ou desejo>=20
+com núcleo desejo/prova/comercial>=56; ou uau demonstrável com desejo>=20
+e núcleo>=53; manual/carona fiel isentos). Isso também barra outro
+bebedouro/comedouro comum com desejo 23 e núcleo 54,9, sem uau/mecanismo
+novo, sem barrar produto caro diferenciado com uau demonstrável;
 ocasião só com produto/mecanismo específico, keywords de referência/
 demonstração na frente, 24 tentativas de keyword e variantes API por
 página. `priceMax` deixou de virar `originalPrice`: é faixa de variantes,

@@ -211,15 +211,20 @@ export function differentialReason(offer: DifferentialInput): string | null {
  * (15 pts só por ter sido descoberto agora) não pode carregar produto
  * fraco para a fila. Sem frescor, candidato comum precisa de desejo
  * real + núcleo desejo/prova/comercial forte; 3 categorias de desejo
- * compensam núcleo menor. Manual e carona fiel isentos.
+ * compensam núcleo menor. Candidato de só 2 categorias precisa de
+ * efeito uau ou núcleo >=56: isso evita repetir o erro com outro
+ * comedouro/bebedouro comum que só raspava o portão anterior (desejo
+ * 23, núcleo 54,9, sem uau/mecanismo novo), sem barrar produto caro
+ * diferenciado com uau demonstrável. Manual e carona fiel isentos.
  */
 export function marginalQualityReason(offer: DifferentialInput & ScoreInput): string | null {
   if (offer.sourceDetail === 'manual') return null;
   if (offer.validated && (offer.validatedTier === 'outlier' || offer.validatedTier === 'recent')) return null;
   const b = scoreBreakdown(offer);
   const core = b.desire + b.proof + b.commercial;
-  if ((b.desire >= 20 && core >= 53) || (b.desire >= 28 && core >= 45)) return null;
-  return `candidato marginal sem desejo/prova suficientes (desejo ${Math.round(b.desire)}/35, núcleo sem frescor ${Math.round(core)}/85; exige desejo>=20 e núcleo>=53 ou desejo>=28 e núcleo>=45)`;
+  const hasWow = differentialOf(offer).categories.includes('uau');
+  if ((b.desire >= 28 && core >= 45) || (b.desire >= 20 && core >= 56) || (hasWow && b.desire >= 20 && core >= 53)) return null;
+  return `candidato marginal sem desejo/prova suficientes (desejo ${Math.round(b.desire)}/35, núcleo sem frescor ${Math.round(core)}/85; exige desejo>=28 e núcleo>=45, ou desejo>=20 com núcleo>=56, ou uau demonstrável com núcleo>=53)`;
 }
 
 export type ImpulseInput = Pick<Offer, 'discountPct' | 'sold'> &

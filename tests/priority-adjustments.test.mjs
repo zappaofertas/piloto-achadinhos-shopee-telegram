@@ -206,6 +206,7 @@ test('fila fraca 21/12: envelope, papa-bolinhas e comedouro não passam no port�
     { title:'Envelope de Dinheiro Foldable Natalino com Cartão e Envelope Vermelho – Presente Criativo de Natal', price:35, originalPrice:35, discountPct:71, rating:5, sold:759, commission:1.05 },
     { title:'Papa Bolinhas Eletrico Tira Pelos de Roupas Removedor Aparador Sem Fio Recarregável', price:21.5, originalPrice:21.5, discountPct:23, rating:4.9, sold:7903, commission:0.645 },
     { title:'Alimentador Comedouro Automático Cães e Gatos 4 Litros Dispenser Ração Pet Digital Programável', price:159, originalPrice:159, discountPct:20, rating:4.8, sold:175, commission:4.77 },
+    { title:'Bebedouro E Comedouro Tigela Inox Alimentador Automático Gravidade Pet Cachorros Gatos', price:79.9, originalPrice:79.9, discountPct:50, rating:4.9, sold:355, commission:2.397 },
   ];
   for (const o of weak) assert.match(marginalQualityReason(o), /candidato marginal/, o.title);
   assert.equal(marginalQualityReason({ title:'Descascador elétrico automático de legumes', price:49.9, originalPrice:49.9, discountPct:50, rating:4.8, sold:1200, commission:4.99 }), null);

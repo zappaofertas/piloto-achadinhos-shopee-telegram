@@ -1960,47 +1960,14 @@
       }
     }
   },
-  "queue": [
-    {
-      "id": "shopee:20099569830",
-      "source": "shopee",
-      "itemId": "20099569830",
-      "title": "Bebedouro E Comedouro Tigela Inox Alimentador Automático Gravidade Pet Cachorros Gatos",
-      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820mg-ms9y7rdsj5s4ff",
-      "price": 79.9,
-      "originalPrice": 79.9,
-      "discountPct": 50,
-      "rating": 4.9,
-      "sold": 355,
-      "commissionRate": 3,
-      "commission": 2.397,
-      "affiliateUrl": "https://s.shopee.com.br/5VXqpm12KS",
-      "keyword": "bebedouro automático pet",
-      "category": "bebedouro automático pet",
-      "score": 70,
-      "firstSeenAt": "2026-12-21T18:09:36.105Z",
-      "lastPrice": 79.9,
-      "lastCheckedAt": "2026-12-21T18:20:26.394Z",
-      "sourceDetail": "api",
-      "shopName": "Mega_Ecommerce",
-      "discoveryLane": "core",
-      "scoreComponents": {
-        "desire": 23,
-        "proof": 18.56783361615843,
-        "commercial": 13.346669754414563,
-        "freshnessRisk": 15,
-        "learning": 0,
-        "total": 70
-      }
-    }
-  ],
+  "queue": [],
   "failures": 0,
   "paused": false,
   "postsToday": {
     "date": "2026-12-21",
     "count": 12
   },
-  "lastRunAt": "2026-12-21T18:19:18.335Z",
+  "lastRunAt": "2026-12-21T18:23:29.931Z",
   "priceHistory": {
     "58202078013": [
       {
