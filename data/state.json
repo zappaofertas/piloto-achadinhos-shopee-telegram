@@ -1817,6 +1817,18 @@
       "discountPct": 32,
       "rating": 0,
       "sold": 0
+    },
+    "50016873728": {
+      "postedAt": "2026-12-21T15:03:57.551Z",
+      "price": 35.9,
+      "title": "Caneca Mágica Dragon Ball Shenlong 325ml Preta Termossensível Dragão Esferas do Dragão Presente para Fãs de Anime",
+      "category": "caneca magica dragao termossensivel",
+      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-8258c-mseoq2nrdm2x4f",
+      "affiliateUrl": "https://s.shopee.com.br/qm14HU7ct",
+      "originalPrice": 35.9,
+      "discountPct": 28,
+      "rating": 4.8,
+      "sold": 8
     }
   },
   "queue": [
@@ -2883,9 +2895,9 @@
   "paused": false,
   "postsToday": {
     "date": "2026-12-21",
-    "count": 3
+    "count": 4
   },
-  "lastRunAt": "2026-12-21T15:02:41.996Z",
+  "lastRunAt": "2026-12-21T15:03:57.551Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -3852,12 +3864,18 @@
         "price": 33.99,
         "at": "2026-12-21T14:56:57.740Z"
       }
+    ],
+    "50016873728": [
+      {
+        "price": 35.9,
+        "at": "2026-12-21T15:03:57.551Z"
+      }
     ]
   },
-  "nextPostAfter": "2026-12-21T15:14:57.740Z",
+  "nextPostAfter": "2026-12-21T15:19:57.551Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-21T15:02:41.996Z"
+    "checkedAt": "2026-12-21T15:03:57.551Z"
   },
   "channelMembersHistory": [
     {
