@@ -214,13 +214,14 @@ const MECHANISM_RULES: [RegExp, string][] = [
   [/cortador.*legumes|fatiador/, 'cortador-legumes'],
   [/bebedouro.*(gato|pet)|fonte.*gato/, 'bebedouro-pet'],
   [/bola inteligente.*(cao|gato|pet)|brinquedo.*pet/, 'brinquedo-pet'],
+  [/ventilador/, 'ventilador-portatil'],
   [/ar condicionado/, 'ar-condicionado-portatil'],
 ];
 const BROAD: Record<string,string> = {
   'bracos-musculosos-pet':'pet','bebedouro-pet':'pet','brinquedo-pet':'pet',
   smartwatch:'relogios', fone:'audio','caixa-de-som':'audio',
   'air-fryer':'cozinha',processador:'cozinha',liquidificador:'cozinha',panelas:'cozinha','seladora-vacuo':'cozinha','cortador-legumes':'cozinha',descascador:'cozinha',caneca:'cozinha',tesoura:'utilidades',
-  organizador:'casa',aspirador:'casa','escova-limpeza':'casa',umidificador:'casa','ar-condicionado-portatil':'casa','guarda-chuva':'utilidades',travesseiro:'sono',
+  organizador:'casa',aspirador:'casa','escova-limpeza':'casa',umidificador:'casa','ar-condicionado-portatil':'casa','ventilador-portatil':'casa','guarda-chuva':'utilidades',travesseiro:'sono',
   luminaria:'iluminacao',led:'iluminacao',massageador:'bem-estar','garrafa-termica':'utilidades','escova-dental':'higiene',
   carregador:'eletronicos','suporte-celular':'eletronicos',drone:'eletronicos',chuveiro:'banho',torneira:'banho',
 };
