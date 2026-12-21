@@ -1880,32 +1880,24 @@
       "discountPct": 50,
       "rating": 4.7,
       "sold": 656
-    }
-  },
-  "queue": [
-    {
-      "id": "shopee:21698102990",
-      "source": "shopee",
-      "itemId": "21698102990",
-      "title": "Torneira Bomba Elétrica Garrafão Galão Água Automático Recarregável USB Premium bosco",
-      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-7reou-m8mfwie48zrpd4",
+    },
+    "21698102990": {
+      "postedAt": "2026-12-21T16:55:20.860Z",
       "price": 16.99,
+      "title": "Torneira Bomba Elétrica Garrafão Galão Água Automático Recarregável USB Premium bosco",
+      "category": "torneira elétrica",
+      "mechanism": "torneira",
+      "broadCategory": "banho",
+      "shopName": "maxbel.loja",
+      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-7reou-m8mfwie48zrpd4",
+      "affiliateUrl": "https://s.shopee.com.br/5VXqcBc3JZ",
       "originalPrice": 25.99,
       "discountPct": 62,
       "rating": 4.8,
-      "sold": 878,
-      "commissionRate": 3,
-      "commission": 0.5097,
-      "affiliateUrl": "https://s.shopee.com.br/7fcAVsL1rC",
-      "keyword": "torneira elétrica",
-      "category": "torneira elétrica",
-      "score": 76,
-      "firstSeenAt": "2026-12-15T15:55:12.138Z",
-      "lastPrice": 16.99,
-      "lastCheckedAt": "2026-12-15T15:55:12.138Z",
-      "sourceDetail": "api",
-      "shopName": "maxbel.loja"
-    },
+      "sold": 665
+    }
+  },
+  "queue": [
     {
       "id": "shopee:23599005465",
       "source": "shopee",
@@ -2233,9 +2225,9 @@
   "paused": false,
   "postsToday": {
     "date": "2026-12-21",
-    "count": 8
+    "count": 9
   },
-  "lastRunAt": "2026-12-21T16:40:33.357Z",
+  "lastRunAt": "2026-12-21T16:55:20.860Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -3232,12 +3224,18 @@
         "price": 19.8,
         "at": "2026-12-21T16:25:26.616Z"
       }
+    ],
+    "21698102990": [
+      {
+        "price": 16.99,
+        "at": "2026-12-21T16:55:20.860Z"
+      }
     ]
   },
-  "nextPostAfter": "2026-12-21T16:45:26.616Z",
+  "nextPostAfter": "2026-12-21T17:10:20.860Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-21T16:40:33.357Z"
+    "checkedAt": "2026-12-21T16:55:20.860Z"
   },
   "channelMembersHistory": [
     {
