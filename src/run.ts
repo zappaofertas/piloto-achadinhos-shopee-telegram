@@ -43,6 +43,17 @@ export const DEFAULT_MANUAL_LINKS_PATH = resolve('data/manual-links.json');
  * dedup/diversidade NÃO mudam — muda a largura da busca.
  */
 export const TARGET_POSTABLE_QUEUE = 6;
+const SEARCH_VARIANTS = [
+  { listType: 0, sortType: 2 }, // recomendados / vendidos
+  { listType: 2, sortType: 2 }, // top performance / vendidos
+  { listType: 0, sortType: 1 }, // recomendados / relevância
+  { listType: 1, sortType: 5 }, // maior comissão / comissão
+  { listType: 2, sortType: 1 },
+  { listType: 0, sortType: 5 },
+] as const;
+export function searchVariantForAttempt(attempt: number, slot = 0) {
+  return SEARCH_VARIANTS[Math.abs(attempt + slot) % SEARCH_VARIANTS.length];
+}
 export const MAX_KEYWORD_ATTEMPTS = 12;
 export const MAX_VALIDATED_PER_DAY = 2;
 export const MAX_VALIDATED_PER_THEME_PER_DAY = 1;
@@ -426,9 +437,10 @@ export async function runCycle(opts: RunCycleOptions = {}): Promise<RunCycleResu
       const seenIds = new Set<string>();
       for (let page = 1; page <= pages; page++) {
         try {
-          const pageOffers = await client.searchOffers(kw, page, 50);
+          const variant = searchVariantForAttempt(attempt, Math.floor(now.getTime() / 900000));
+          const pageOffers = await client.searchOffers(kw, page, 50, variant.listType, variant.sortType);
           if (page === 1 && state.failures > 0) state.failures = 0;
-          log(`[piloto] Shopee: ${pageOffers.length} ofertas para "${kw}" (página ${page}/${pages}).`);
+          log(`[piloto] Shopee: ${pageOffers.length} ofertas para "${kw}" (página ${page}/${pages}, listType=${variant.listType}, sortType=${variant.sortType}).`);
           for (const o of pageOffers) {
             if (!seenIds.has(o.itemId)) {
               seenIds.add(o.itemId);

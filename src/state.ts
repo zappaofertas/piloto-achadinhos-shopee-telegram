@@ -198,3 +198,24 @@ export function recordMechanismResult(
   };
   return results[mechanism];
 }
+
+
+/** Backfill honesto: conta posts históricos por mecanismo; cliques,
+ * entradas, vendas e comissão continuam zero até fonte real registrar. */
+export function backfillMechanismPosts(state: PilotState): void {
+  const results = state.mechanismResults ?? (state.mechanismResults = {});
+  const counts = new Map<string, { posts: number; lastPostedAt: string }>();
+  for (const posted of Object.values(state.posted)) {
+    const mech = posted.mechanism ?? mechanismOf({ title: posted.title ?? '', category: posted.category ?? '', keyword: posted.category ?? '' });
+    const current = counts.get(mech) ?? { posts: 0, lastPostedAt: '' };
+    current.posts += 1;
+    if (posted.postedAt > current.lastPostedAt) current.lastPostedAt = posted.postedAt;
+    counts.set(mech, current);
+  }
+  for (const [mech, count] of counts) {
+    const current = results[mech] ?? { posts: 0, clicks: 0, entries: 0, sales: 0, commission: 0 };
+    if (current.posts < count.posts) {
+      results[mech] = { ...current, posts: count.posts, lastPostedAt: count.lastPostedAt, updatedAt: current.updatedAt ?? count.lastPostedAt };
+    }
+  }
+}

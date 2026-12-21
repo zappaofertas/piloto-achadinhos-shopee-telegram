@@ -123,3 +123,16 @@ test('Shopee Vídeos: demonstração obrigatória, evidência visível classific
   assert.equal(classifyValidatedTier(cfg({ VIDEO_DEMONSTRATED:'false' })), 'adjacent');
   assert.equal(classifyValidatedTier(cfg({ VALIDATED_PLAYS:'20000', VALIDATED_COMMENTS:'20', VIDEO_SALES:'150' })), 'recent');
 });
+
+test('abastecimento: variantes API giram e backfill conta posts sem inventar resultado', async () => {
+  const { searchVariantForAttempt } = await import('../dist/run.js');
+  const { backfillMechanismPosts } = await import('../dist/state.js');
+  const variants = new Set([0,1,2,3,4,5].map(i => JSON.stringify(searchVariantForAttempt(i,0))));
+  assert.equal(variants.size, 6);
+  const state = { posted: { a:{postedAt:'2026-12-20T00:00:00Z',title:'Luminária LED sensor',category:'luminária',mechanism:'luminaria-led'},
+    b:{postedAt:'2026-12-21T00:00:00Z',title:'Luminária LED solar',category:'luminária',mechanism:'luminaria-led'} },
+    queue:[], priceHistory:{}, mechanismResults:{} };
+  backfillMechanismPosts(state);
+  assert.equal(state.mechanismResults['luminaria-led'].posts, 2);
+  assert.equal(state.mechanismResults['luminaria-led'].sales, 0);
+});
