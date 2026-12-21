@@ -87,6 +87,26 @@ on:
         description: 'Perfil grande de curadoria apurada, sinal prévio (true/false)'
         required: false
         type: string
+      validated_published_at:
+        description: 'Publicação do post/vídeo de referência (ISO, ex. 2026-12-21T10:00:00-03:00)'
+        required: false
+        type: string
+      validated_snapshot_at:
+        description: 'Snapshot atual plays/comentários (ISO; vazio = agora)'
+        required: false
+        type: string
+      validated_previous_plays:
+        description: 'Plays na leitura anterior (impulso entre snapshots)'
+        required: false
+        type: string
+      validated_previous_comments:
+        description: 'Comentários na leitura anterior'
+        required: false
+        type: string
+      validated_previous_snapshot_at:
+        description: 'Snapshot anterior (ISO)'
+        required: false
+        type: string
       reference_profile:
         description: 'Perfil de referência (@...)'
         required: false
@@ -160,6 +180,11 @@ jobs:
       VALIDATED_MECHANISM: ${{ inputs.validated_mechanism || 'false' }}
       VALIDATED_IMAGE_DESCRIPTION: ${{ inputs.validated_image_description || 'false' }}
       VALIDATED_CURATED_PROFILE: ${{ inputs.validated_curated_profile || 'false' }}
+      VALIDATED_PUBLISHED_AT: ${{ inputs.validated_published_at }}
+      VALIDATED_SNAPSHOT_AT: ${{ inputs.validated_snapshot_at }}
+      VALIDATED_PREVIOUS_PLAYS: ${{ inputs.validated_previous_plays || '0' }}
+      VALIDATED_PREVIOUS_COMMENTS: ${{ inputs.validated_previous_comments || '0' }}
+      VALIDATED_PREVIOUS_SNAPSHOT_AT: ${{ inputs.validated_previous_snapshot_at }}
       REFERENCE_PROFILE: ${{ inputs.reference_profile }}
       REFERENCE_POST_URL: ${{ inputs.reference_post_url }}
       VALIDATED_SOURCE: ${{ inputs.validated_source || 'reference-profile' }}

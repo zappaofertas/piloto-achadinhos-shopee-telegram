@@ -105,7 +105,7 @@ test('aprendizado: resultado por mecanismo registrado e calibra score', () => {
   assert.equal(learned.learning, 5);
 });
 
-import { classifyValidatedTier, CURATED_REFERENCE_PROFILES } from '../dist/run.js';
+import { classifyValidatedTier, CURATED_REFERENCE_PROFILES, validatedMomentum, MOMENTUM_THRESHOLDS } from '../dist/run.js';
 import { loadConfig } from '../dist/config.js';
 test('referência: fidelidade forma+mecanismo+imagem/descrição e evidência decidem camada', () => {
   const cfg = (o) => loadConfig({ VALIDATED_PRODUCT:'true', VALIDATED_TIER:'outlier', VALIDATED_PLAYS:'958866', VALIDATED_COMMENTS:'3619', VALIDATED_FORM:'true', VALIDATED_MECHANISM:'true', VALIDATED_IMAGE_DESCRIPTION:'true', ...o });
@@ -161,4 +161,41 @@ test('abastecimento: variantes API giram e backfill conta posts sem inventar res
   backfillMechanismPosts(state);
   assert.equal(state.mechanismResults['luminaria-led'].posts, 2);
   assert.equal(state.mechanismResults['luminaria-led'].sales, 0);
+});
+
+test('recência/velocidade/impulso: recente acelerando sobe, velho sem impulso cai', () => {
+  const cfg = (o) => loadConfig({ VALIDATED_PRODUCT:'true', VALIDATED_TIER:'recent',
+    VALIDATED_FORM:'true', VALIDATED_MECHANISM:'true', VALIDATED_IMAGE_DESCRIPTION:'true',
+    REFERENCE_PROFILE:'@achadinhos_imperr',
+    VALIDATED_PUBLISHED_AT:'2026-12-21T08:00:00-03:00',
+    VALIDATED_SNAPSHOT_AT:'2026-12-21T14:00:00-03:00', ...o });
+  // 30 mil em 6h = 5.000/h: outlier mesmo com total menor que 100 mil.
+  assert.equal(classifyValidatedTier(cfg({ VALIDATED_PLAYS:'30000', VALIDATED_COMMENTS:'120' })), 'outlier');
+  const m = validatedMomentum(cfg({ VALIDATED_PLAYS:'30000', VALIDATED_COMMENTS:'120' }));
+  assert.equal(m.ageHours, 6); assert.equal(m.playsPerHour, 5000); assert.equal(m.commentsPerHour, 20);
+  assert.equal(m.snapshotAt, '2026-12-21T17:00:00.000Z');
+  // 4 mil em 6h (~667/h): recente fiel por velocidade, sem total de recente clássico.
+  assert.equal(classifyValidatedTier(cfg({ VALIDATED_PLAYS:'4000', VALIDATED_COMMENTS:'10' })), 'recent');
+  // Impulso: 2 mil às 11h -> 8 mil às 14h (2.000/h no intervalo, acelera) = outlier.
+  const impulse = cfg({ VALIDATED_PLAYS:'8000', VALIDATED_COMMENTS:'60',
+    VALIDATED_PREVIOUS_PLAYS:'2000', VALIDATED_PREVIOUS_COMMENTS:'10',
+    VALIDATED_PREVIOUS_SNAPSHOT_AT:'2026-12-21T11:00:00-03:00' });
+  assert.ok(validatedMomentum(impulse).impulseRatio >= MOMENTUM_THRESHOLDS.impulseOutlierRatio);
+  assert.equal(classifyValidatedTier(impulse), 'outlier');
+  // Outlier velho sem impulso: 110 mil há 10 dias, velocidade baixa = recente, não outlier.
+  assert.equal(classifyValidatedTier(cfg({ VALIDATED_PLAYS:'110000', VALIDATED_COMMENTS:'600',
+    VALIDATED_PUBLISHED_AT:'2026-12-11T14:00:00-03:00' })), 'recent');
+  // Muito velho e parado: 150 mil há 20 dias = adjacente comum.
+  assert.equal(classifyValidatedTier(cfg({ VALIDATED_PLAYS:'150000', VALIDATED_COMMENTS:'600',
+    VALIDATED_PUBLISHED_AT:'2026-12-01T14:00:00-03:00' })), 'adjacent');
+  // Curadoria sem performance fora da janela fresca não sustenta recente.
+  assert.equal(classifyValidatedTier(cfg({ VALIDATED_PUBLISHED_AT:'2026-12-15T14:00:00-03:00' })), 'adjacent');
+  // Shopee Vídeos: mesma régua de velocidade (views/h), demonstração obrigatória.
+  const video = (o) => loadConfig({ VALIDATED_PRODUCT:'true', VALIDATED_SOURCE:'shopee-videos',
+    VALIDATED_FORM:'true', VALIDATED_MECHANISM:'true', VALIDATED_IMAGE_DESCRIPTION:'true',
+    VIDEO_DEMONSTRATED:'true', VALIDATED_PUBLISHED_AT:'2026-12-21T10:00:00-03:00',
+    VALIDATED_SNAPSHOT_AT:'2026-12-21T14:00:00-03:00', ...o });
+  assert.equal(classifyValidatedTier(video({ VALIDATED_PLAYS:'16000', VALIDATED_COMMENTS:'40' })), 'outlier');
+  assert.equal(classifyValidatedTier(video({ VALIDATED_PLAYS:'16000', VALIDATED_COMMENTS:'40',
+    VALIDATED_PUBLISHED_AT:'2026-12-05T14:00:00-03:00' })), 'adjacent');
 });

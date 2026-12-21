@@ -133,6 +133,13 @@ export function markPosted(state: PilotState, offer: Offer, at = new Date().toIS
     ...(offer.validatedTier ? { validatedTier: offer.validatedTier } : {}),
     ...(offer.referenceProfile ? { referenceProfile: offer.referenceProfile } : {}),
     ...(offer.referencePostUrl ? { referencePostUrl: offer.referencePostUrl } : {}),
+    ...(offer.referencePublishedAt ? { referencePublishedAt: offer.referencePublishedAt } : {}),
+    ...(offer.referenceSnapshotAt ? { referenceSnapshotAt: offer.referenceSnapshotAt } : {}),
+    ...(offer.validatedAgeHours !== undefined ? { validatedAgeHours: offer.validatedAgeHours } : {}),
+    ...(offer.validatedPlaysPerHour !== undefined ? { validatedPlaysPerHour: offer.validatedPlaysPerHour } : {}),
+    ...(offer.validatedCommentsPerHour !== undefined ? { validatedCommentsPerHour: offer.validatedCommentsPerHour } : {}),
+    ...(offer.validatedImpulseRatio !== undefined ? { validatedImpulseRatio: offer.validatedImpulseRatio } : {}),
+    ...(offer.validatedMomentumScore !== undefined ? { validatedMomentumScore: offer.validatedMomentumScore } : {}),
     ...(offer.discoverySource ? { discoverySource: offer.discoverySource } : {}),
     ...(offer.scoreComponents ? { scoreComponents: offer.scoreComponents } : {}),
   };

@@ -75,7 +75,8 @@ export function validatedRank(o: Offer): number {
 export function compareQueue(a: Offer, b: Offer): number {
   const rank = validatedRank(b) - validatedRank(a);
   if (rank) return rank;
-  if (validatedRank(a) > 0) return (b.firstSeenAt ?? '').localeCompare(a.firstSeenAt ?? '');
+  if (validatedRank(a) > 0) return (b.validatedMomentumScore ?? 0) - (a.validatedMomentumScore ?? 0) ||
+    (b.firstSeenAt ?? '').localeCompare(a.firstSeenAt ?? '');
   return b.score - a.score || b.discountPct - a.discountPct;
 }
 /** Idade da descoberta na fila, em horas. */

@@ -156,34 +156,112 @@ export function isCuratedReference(cfg: PilotConfig): boolean {
   return CURATED_REFERENCE_PROFILES.includes(handle);
 }
 /**
+ * Recência, velocidade e impulso da referência (Fábio, 2026-12-21):
+ * tempo de postagem recente, plays/comentários por hora desde a
+ * publicação e aceleração entre duas leituras (snapshots) contam —
+ * para perfis de referência e Shopee Vídeos.
+ * Janela de frescor: quente ≤24h, fresca ≤72h, velha >7 dias.
+ * - Recente acelerando sobe de camada mesmo com total menor:
+ *   ≤48h e ≥2.500 plays/h (ou ≥25 comentários/h) com ≥10 mil plays
+ *   = outlier; ≤72h e ≥500 plays/h (ou ≥5 comentários/h) com ≥3 mil
+ *   plays = no mínimo recente fiel.
+ * - Impulso entre snapshots: velocidade do intervalo ≥1,5× a
+ *   velocidade anterior (e ≥500 plays/h) sustenta/sobe camada;
+ *   ≥2× com ≥1.000 plays/h dentro de 72h = outlier.
+ * - Outlier velho sem impulso perde prioridade: >7 dias com
+ *   <500 plays/h e <5 comentários/h (sem aceleração) cai para
+ *   recente; >14 dias com <500 plays/h e <5 comentários/h cai para
+ *   adjacente comum. Esfriando (impulso ≤0,5) fora da janela fresca
+ *   também rebaixa uma camada.
+ * Sem timestamps, comportamento legado (sem promoção por velocidade).
+ */
+export const MOMENTUM_THRESHOLDS = {
+  hotHours: 24, freshHours: 72, oldHours: 7 * 24, staleHours: 14 * 24,
+  outlierPlaysPerHour: 2500, outlierCommentsPerHour: 25, outlierMinPlays: 10000,
+  recentPlaysPerHour: 500, recentCommentsPerHour: 5, recentMinPlays: 3000,
+  impulseUpRatio: 1.5, impulseOutlierRatio: 2, impulseOutlierPlaysPerHour: 1000,
+  coolingRatio: 0.5,
+} as const;
+export interface ValidatedMomentum {
+  ageHours?: number; playsPerHour?: number; commentsPerHour?: number;
+  intervalPlaysPerHour?: number; intervalCommentsPerHour?: number;
+  impulseRatio?: number; momentumScore: number; snapshotAt: string;
+}
+export function validatedMomentum(cfg: PilotConfig, now = new Date()): ValidatedMomentum {
+  const snapshotMs = Date.parse(cfg.validatedSnapshotAt || '');
+  const snapshotAt = Number.isFinite(snapshotMs) ? new Date(snapshotMs).toISOString() : now.toISOString();
+  const snap = Date.parse(snapshotAt);
+  const published = Date.parse(cfg.validatedPublishedAt || '');
+  const out: ValidatedMomentum = { momentumScore: 0, snapshotAt };
+  if (!Number.isFinite(published) || published > snap) return out;
+  const ageHours = (snap - published) / 3600000;
+  const denom = Math.max(ageHours, 0.5);
+  out.ageHours = Math.round(ageHours * 10) / 10;
+  out.playsPerHour = Math.round(cfg.validatedPlays / denom);
+  out.commentsPerHour = Math.round((cfg.validatedComments / denom) * 10) / 10;
+  const prevSnap = Date.parse(cfg.validatedPreviousSnapshotAt || '');
+  if (Number.isFinite(prevSnap) && prevSnap > published && prevSnap < snap &&
+      (cfg.validatedPreviousPlays > 0 || cfg.validatedPreviousComments > 0)) {
+    const intervalHours = Math.max((snap - prevSnap) / 3600000, 0.25);
+    out.intervalPlaysPerHour = Math.round(Math.max(0, cfg.validatedPlays - cfg.validatedPreviousPlays) / intervalHours);
+    out.intervalCommentsPerHour = Math.round((Math.max(0, cfg.validatedComments - cfg.validatedPreviousComments) / intervalHours) * 10) / 10;
+    const prevAge = Math.max((prevSnap - published) / 3600000, 0.5);
+    const prevVelocity = cfg.validatedPreviousPlays / prevAge;
+    if (prevVelocity > 0) out.impulseRatio = Math.round((out.intervalPlaysPerHour / prevVelocity) * 100) / 100;
+  }
+  const velocity = out.intervalPlaysPerHour ?? out.playsPerHour;
+  const freshness = ageHours <= MOMENTUM_THRESHOLDS.hotHours ? 30
+    : ageHours <= MOMENTUM_THRESHOLDS.freshHours ? 20
+    : ageHours <= MOMENTUM_THRESHOLDS.oldHours ? 8 : 0;
+  out.momentumScore = Math.round(freshness +
+    Math.min(40, Math.log10(velocity + 1) * 12) +
+    Math.min(20, (out.intervalCommentsPerHour ?? out.commentsPerHour) * 2) +
+    (out.impulseRatio === undefined ? 0 : Math.max(-10, Math.min(10, (out.impulseRatio - 1) * 10))));
+  return out;
+}
+/**
  * Classificação da referência (Fábio, 2026-12-21): tamanho/curadoria do
  * perfil grande abre a porta e é sinal prévio; a PERFORMANCE do post
  * decide prioridade/camada; a FIDELIDADE decide a entrada.
- * - Fidelidade forma+mecanismo+imagem/descrição é portão: sem os três,
- *   adjacente comum, por maior que seja o perfil.
- * - Outlier exige performance comprovada; sem performance, nunca outlier
- *   (curadoria sozinha tem teto de recente fiel).
- * - Produto comum, sem efeito uau, curado por perfil grande e com reação
- *   acima da média do perfil (plays > mediana) pode ser recente fiel:
- *   curadoria + reação substituem o uau/diferencial.
- * - Curadoria sem performance conhecida = recente fiel (prior).
- *   Performance conhecida e fraca contradiz o prior: adjacente comum.
+ * Recência/velocidade/impulso modulam a camada (ver acima).
  */
-export function classifyValidatedTier(cfg: PilotConfig): 'outlier' | 'recent' | 'adjacent' {
+export function classifyValidatedTier(cfg: PilotConfig, now = new Date()): 'outlier' | 'recent' | 'adjacent' {
   if (cfg.validatedFidelity === 'adjacent' || cfg.validatedTier === 'adjacent' ||
       !cfg.validatedForm || !cfg.validatedMechanism || !cfg.validatedImageDescription) return 'adjacent';
   if (cfg.validatedSource === 'shopee-videos' && !cfg.videoDemonstrated) return 'adjacent';
   const plays = cfg.validatedPlays; const comments = cfg.validatedComments; const median = cfg.validatedProfileMedianPlays;
   const curated = isCuratedReference(cfg);
+  const m = validatedMomentum(cfg, now); const T = MOMENTUM_THRESHOLDS;
+  const velocity = m.intervalPlaysPerHour ?? m.playsPerHour ?? 0;
+  const commentVelocity = m.intervalCommentsPerHour ?? m.commentsPerHour ?? 0;
+  const accelerating = (m.impulseRatio ?? 0) >= T.impulseUpRatio && velocity >= T.recentPlaysPerHour;
+  const cooling = m.impulseRatio !== undefined && m.impulseRatio <= T.coolingRatio;
   const outlierEvidence = plays >= 100000 || comments >= 500 || cfg.videoSales >= 1000 || (median > 0 && plays >= median * 3 && comments >= 300);
   const aboveProfileAverage = median > 0 && plays > median;
   const recentEvidence = plays >= 10000 || comments >= 100 || cfg.videoSales >= 100 ||
     (median > 0 && plays >= median * 1.5) || (curated && aboveProfileAverage);
-  if (outlierEvidence) return 'outlier';
-  if (recentEvidence) return 'recent';
-  const performanceKnown = plays > 0 || comments > 0 || cfg.videoSales > 0;
-  if (curated && !performanceKnown) return 'recent';
-  return 'adjacent';
+  let tier: 'outlier' | 'recent' | 'adjacent' = outlierEvidence ? 'outlier'
+    : recentEvidence ? 'recent'
+    : curated && !(plays > 0 || comments > 0 || cfg.videoSales > 0) ? 'recent' : 'adjacent';
+  if (m.ageHours !== undefined) {
+    // Promoção por velocidade/impulso dentro da janela fresca.
+    if (m.ageHours <= 48 && plays >= T.outlierMinPlays &&
+        (velocity >= T.outlierPlaysPerHour || commentVelocity >= T.outlierCommentsPerHour)) tier = 'outlier';
+    if (m.ageHours <= T.freshHours && (m.impulseRatio ?? 0) >= T.impulseOutlierRatio &&
+        velocity >= T.impulseOutlierPlaysPerHour && plays >= T.recentMinPlays) tier = 'outlier';
+    if (tier === 'adjacent' && m.ageHours <= T.freshHours && plays >= T.recentMinPlays &&
+        (velocity >= T.recentPlaysPerHour || commentVelocity >= T.recentCommentsPerHour || accelerating)) tier = 'recent';
+    // Rebaixamento: velho sem impulso não tem a mesma prioridade.
+    if (!accelerating && m.ageHours > T.staleHours && velocity < T.recentPlaysPerHour && commentVelocity < T.recentCommentsPerHour) tier = 'adjacent';
+    else if (!accelerating && tier === 'outlier' && m.ageHours > T.oldHours &&
+        velocity < T.recentPlaysPerHour && commentVelocity < T.recentCommentsPerHour) tier = 'recent';
+    else if (cooling && m.ageHours > T.freshHours && tier === 'outlier') tier = 'recent';
+    else if (cooling && m.ageHours > T.oldHours && tier === 'recent') tier = 'adjacent';
+    // Curadoria sem performance só sustenta recente dentro da janela fresca.
+    if (tier === 'recent' && !(plays > 0 || comments > 0 || cfg.videoSales > 0) &&
+        m.ageHours > T.freshHours) tier = 'adjacent';
+  }
+  return tier;
 }
 
 /**
@@ -537,7 +615,21 @@ export async function runCycle(opts: RunCycleOptions = {}): Promise<RunCycleResu
         if (existing) {
           const refreshed = enrichOffer({ ...raw, firstSeenAt: existing.firstSeenAt,
             validated: existing.validated, validatedTier: existing.validatedTier,
-            validatedPlays: existing.validatedPlays, discoveryLane: existing.discoveryLane }, state, now);
+            validatedPlays: existing.validatedPlays, validatedComments: existing.validatedComments,
+            validatedCuratedProfile: existing.validatedCuratedProfile,
+            referenceProfile: existing.referenceProfile, referencePostUrl: existing.referencePostUrl,
+            referencePublishedAt: existing.referencePublishedAt, referenceSnapshotAt: existing.referenceSnapshotAt,
+            referencePreviousPlays: existing.referencePreviousPlays, referencePreviousComments: existing.referencePreviousComments,
+            referencePreviousSnapshotAt: existing.referencePreviousSnapshotAt,
+            validatedAgeHours: existing.validatedAgeHours, validatedPlaysPerHour: existing.validatedPlaysPerHour,
+            validatedCommentsPerHour: existing.validatedCommentsPerHour,
+            validatedIntervalPlaysPerHour: existing.validatedIntervalPlaysPerHour,
+            validatedIntervalCommentsPerHour: existing.validatedIntervalCommentsPerHour,
+            validatedImpulseRatio: existing.validatedImpulseRatio,
+            validatedMomentumScore: existing.validatedMomentumScore,
+            fidelity: existing.fidelity, discoverySource: existing.discoverySource,
+            videoDemonstrated: existing.videoDemonstrated, videoSales: existing.videoSales,
+            videoCreators: existing.videoCreators, discoveryLane: existing.discoveryLane }, state, now);
           if (filterReason(refreshed,cfg,priceHistoryFor(state,refreshed)) || refreshed.score < minScoreFor(refreshed,cfg)) {
             state.queue = state.queue.filter(o=>o.itemId!==raw.itemId); queuedItemIds.delete(raw.itemId);
             log(`[piloto] Revalidação removeu da fila: "${existing.title.slice(0,50)}".`);
@@ -549,7 +641,8 @@ export async function runCycle(opts: RunCycleOptions = {}): Promise<RunCycleResu
         reject('já na fila/revalidado'); result.filtered += 1; continue;
       }
       if (cfg.validatedProduct && validatedQueued >= 1) { reject('validado já enfileirado no ciclo'); result.filtered += 1; continue; }
-      const tier = cfg.validatedProduct ? classifyValidatedTier(cfg) : raw.validatedTier;
+      const tier = cfg.validatedProduct ? classifyValidatedTier(cfg, now) : raw.validatedTier;
+      const momentum = cfg.validatedProduct ? validatedMomentum(cfg, now) : undefined;
       const scored: Offer = enrichOffer(cfg.validatedProduct
         ? { ...raw, validated: tier !== 'adjacent', validatedTier: tier, validatedPlays: cfg.validatedPlays || undefined,
             validatedComments: cfg.validatedComments || undefined,
@@ -557,6 +650,17 @@ export async function runCycle(opts: RunCycleOptions = {}): Promise<RunCycleResu
             referenceProfile: cfg.referenceProfile || undefined,
             referencePostUrl: cfg.referencePostUrl || undefined,
             fidelity: { form: cfg.validatedForm, mechanism: cfg.validatedMechanism, imageDescription: cfg.validatedImageDescription },
+            referencePublishedAt: cfg.validatedPublishedAt || undefined,
+            referenceSnapshotAt: momentum?.snapshotAt,
+            referencePreviousPlays: cfg.validatedPreviousPlays || undefined,
+            referencePreviousComments: cfg.validatedPreviousComments || undefined,
+            referencePreviousSnapshotAt: cfg.validatedPreviousSnapshotAt || undefined,
+            validatedAgeHours: momentum?.ageHours, validatedPlaysPerHour: momentum?.playsPerHour,
+            validatedCommentsPerHour: momentum?.commentsPerHour,
+            validatedIntervalPlaysPerHour: momentum?.intervalPlaysPerHour,
+            validatedIntervalCommentsPerHour: momentum?.intervalCommentsPerHour,
+            validatedImpulseRatio: momentum?.impulseRatio,
+            validatedMomentumScore: momentum?.momentumScore,
             discoverySource: cfg.validatedSource, videoDemonstrated: cfg.videoDemonstrated,
             videoSales: cfg.videoSales || undefined, videoCreators: cfg.videoCreators || undefined }
         : raw, state, now);
@@ -705,7 +809,19 @@ async function tryPostOffer(
     // descoberta/camada e recalculando score separado + filtros.
     offer = enrichOffer({ ...fresh, firstSeenAt: offer.firstSeenAt, validated: offer.validated,
       validatedTier: offer.validatedTier, validatedPlays: offer.validatedPlays,
-      discoveryLane: offer.discoveryLane }, state, now);
+      validatedComments: offer.validatedComments, validatedCuratedProfile: offer.validatedCuratedProfile,
+      referenceProfile: offer.referenceProfile, referencePostUrl: offer.referencePostUrl,
+      referencePublishedAt: offer.referencePublishedAt, referenceSnapshotAt: offer.referenceSnapshotAt,
+      referencePreviousPlays: offer.referencePreviousPlays, referencePreviousComments: offer.referencePreviousComments,
+      referencePreviousSnapshotAt: offer.referencePreviousSnapshotAt,
+      validatedAgeHours: offer.validatedAgeHours, validatedPlaysPerHour: offer.validatedPlaysPerHour,
+      validatedCommentsPerHour: offer.validatedCommentsPerHour,
+      validatedIntervalPlaysPerHour: offer.validatedIntervalPlaysPerHour,
+      validatedIntervalCommentsPerHour: offer.validatedIntervalCommentsPerHour,
+      validatedImpulseRatio: offer.validatedImpulseRatio, validatedMomentumScore: offer.validatedMomentumScore,
+      fidelity: offer.fidelity, discoverySource: offer.discoverySource,
+      videoDemonstrated: offer.videoDemonstrated, videoSales: offer.videoSales,
+      videoCreators: offer.videoCreators, discoveryLane: offer.discoveryLane }, state, now);
     const freshReason = filterReason(offer, cfg, priceHistoryFor(state,offer));
     if (freshReason || offer.score < minScoreFor(offer,cfg)) {
       log(`[piloto] Descartada "${offer.title.slice(0,60)}" na revalidação: ${freshReason ?? `score ${offer.score}`}.`);

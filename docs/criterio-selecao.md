@@ -153,39 +153,56 @@ score mudou para não contar o mesmo sinal várias vezes:
    entrada**. Sem performance comprovada, nunca outlier: o teto da
    curadoria é recente fiel. Performance conhecida e fraca contradiz o
    prior e rebaixa para adjacente comum.
-3. **Classificação da evidência**: outlier = plays ≥100 mil ou ≥3× a
+3. **Recência, velocidade e impulso (Fábio, 2026-12-21)**: tempo de
+   postagem recente conta. Cada leitura registra timestamp do
+   snapshot, publicação, plays/comentários e snapshot anterior.
+   Janela de frescor: quente ≤24h, fresca ≤72h, velha >7 dias.
+   Velocidade = plays/comentários por hora desde a publicação;
+   impulso = velocidade entre snapshots ÷ velocidade anterior
+   (>1 acelera, ≤0,5 esfria). Recente acelerando sobe de camada
+   mesmo com total menor: ≤48h com ≥2.500 plays/h (ou ≥25
+   comentários/h) e ≥10 mil plays = outlier; ≤72h com ≥500 plays/h
+   (ou ≥5 comentários/h) e ≥3 mil plays = no mínimo recente fiel;
+   impulso ≥2× com ≥1.000 plays/h em ≤72h = outlier. Outlier velho
+   sem impulso perde prioridade: >7 dias com <500 plays/h e <5
+   comentários/h cai para recente; >14 dias na mesma velocidade cai
+   para adjacente comum. Curadoria sem performance só sustenta
+   recente dentro da janela fresca. Vale igual para Shopee Vídeos
+   (views/h). Dentro da mesma camada, a fila ordena por
+   momentumScore (frescor + velocidade + comentários/h + impulso).
+4. **Classificação da evidência**: outlier = plays ≥100 mil ou ≥3× a
    mediana do perfil com ≥300 comentários; recente fiel = post novo com
    plays ≥10 mil, ≥100 comentários, ≥1,5× a mediana ou — vindo de
    perfil curado — reação acima da média do perfil (plays > mediana).
    Produto comum, sem efeito uau, curado + reação acima da média pode
    ser recente fiel: curadoria + reação substituem o uau/diferencial.
    Evidência fraca rebaixa a camada no robô (`classifyValidatedTier`).
-4. **Busca profunda no mesmo dia** (nunca pendente, nunca busca rasa):
+5. **Busca profunda no mesmo dia** (nunca pendente, nunca busca rasa):
    muitas keywords PT/EN, sinônimos, mecanismo, categoria, uso/ocasião,
    Shopee web além da API. Descarte só com evidência registrada.
-5. **Portão de fidelidade**: forma + mecanismo + imagem/descrição do
+6. **Portão de fidelidade**: forma + mecanismo + imagem/descrição do
    anúncio conferidos contra o produto da referência. Sem os três, o
    robô rebaixa para **adjacente comum**: sem score artificial, sem
    isenção de nota/vendas/desconto/diferencial, sem furar fila/intervalo.
    Termo de título precisa ser frase distintiva; palavra solta não valida.
-6. **Camadas e prioridade**: outlier fiel fura fila e intervalo, prova
+7. **Camadas e prioridade**: outlier fiel fura fila e intervalo, prova
    externa maior no score, isento de nota/vendas/desconto/diferencial;
    recente fiel fura fila, isento de nota/vendas e do
    diferencial/uau (curadoria + reação substituem); desconto continua. Nenhuma camada fura anti-repetição, teto de
    mecanismo/categoria, janela ou teto diário.
-7. **Cota e limites**: validado ocupa a cota de descoberta de **20%**
+8. **Cota e limites**: validado ocupa a cota de descoberta de **20%**
    (70% demonstrável/provado, 20% referência, 10% ocasião/emoção),
    máximo **2 caronas/dia** e **1 por tema amplo/dia**. Adjacente entra
    na cota comum e compete pelo score separado.
-8. **Fila → post**: 1 por mecanismo, TTL 48–72h, pré-envio revalida
+9. **Fila → post**: 1 por mecanismo, TTL 48–72h, pré-envio revalida
    preço/desconto/repetição contra postados+fila. Fonte da referência
    (perfil, URL do post, plays/comentários, fidelidade) fica gravada na
    oferta e no registro do post.
-9. **Post → resultado → aprendizado**: `mechanismResults` agrega posts
+10. **Post → resultado → aprendizado**: `mechanismResults` agrega posts
    e, com fonte real via `/resultado mecanismo cliques= entradas=
    vendas= comissao=`, cliques/entradas/vendas/comissão por mecanismo;
    com 3+ posts calibra o score em ±5 e aparece em /status e painel.
-10. **Keywords de ocasião derivadas dos outliers**: presente/amigo
+11. **Keywords de ocasião derivadas dos outliers**: presente/amigo
    secreto engraçado (gatinho 958 mil), presente jogador/esporte
    interativo (projetor vôlei 863 mil), caneca que muda de cor
    (204 mil), kit gel sem tela (218 mil), presente pet (73 mil),
@@ -217,8 +234,8 @@ Coleta viável:
 
 Classificação no robô (`validated_source=shopee-videos`):
 - Demonstração em uso é obrigatória; sem demonstração, adjacente comum.
-- Outlier: views ≥100 mil, comentários ≥500 ou vendas visíveis ≥1.000.
-- Recente: views ≥10 mil, comentários ≥100 ou vendas visíveis ≥100.
+- Outlier: views ≥100 mil, comentários ≥500, vendas visíveis ≥1.000 ou velocidade/impulso da régua de recência (≤48h com ≥2.500 views/h etc.).
+- Recente: views ≥10 mil, comentários ≥100, vendas visíveis ≥100 ou ≤72h com ≥500 views/h. Vídeo velho sem impulso rebaixa igual a perfil.
 - Poucos divulgadores verificáveis (≤5) dão bônus pequeno de prova;
   desconhecido vale zero, nunca chute.
 - Mesmo portão de fidelidade forma + mecanismo + imagem/descrição,

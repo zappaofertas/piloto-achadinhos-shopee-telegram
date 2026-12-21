@@ -55,6 +55,20 @@ export interface Offer {
   validatedComments?: number;
   /** Veio de perfil grande monitorado (curadoria apurada = sinal prévio). */
   validatedCuratedProfile?: boolean;
+  /** Recência/impulso: publicação, snapshot atual/anterior e velocidades. */
+  referencePublishedAt?: string;
+  referenceSnapshotAt?: string;
+  referencePreviousPlays?: number;
+  referencePreviousComments?: number;
+  referencePreviousSnapshotAt?: string;
+  validatedAgeHours?: number;
+  validatedPlaysPerHour?: number;
+  validatedCommentsPerHour?: number;
+  validatedIntervalPlaysPerHour?: number;
+  validatedIntervalCommentsPerHour?: number;
+  /** >1 acelera, <1 esfria (velocidade do intervalo / velocidade anterior). */
+  validatedImpulseRatio?: number;
+  validatedMomentumScore?: number;
   referenceProfile?: string;
   referencePostUrl?: string;
   fidelity?: { form: boolean; mechanism: boolean; imageDescription: boolean };
@@ -99,6 +113,13 @@ export interface PostedRecord {
   validatedTier?: ValidatedTier;
   referenceProfile?: string;
   referencePostUrl?: string;
+  referencePublishedAt?: string;
+  referenceSnapshotAt?: string;
+  validatedAgeHours?: number;
+  validatedPlaysPerHour?: number;
+  validatedCommentsPerHour?: number;
+  validatedImpulseRatio?: number;
+  validatedMomentumScore?: number;
   discoverySource?: DiscoverySource;
   scoreComponents?: ScoreComponents;
   shopName?: string;
