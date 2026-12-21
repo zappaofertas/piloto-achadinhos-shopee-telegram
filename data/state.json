@@ -1829,6 +1829,18 @@
       "discountPct": 28,
       "rating": 4.8,
       "sold": 8
+    },
+    "22298876929": {
+      "postedAt": "2026-12-21T15:05:43.899Z",
+      "price": 43.9,
+      "title": "Acessório Braço Musculoso para Gatos - Dedo do Meio - Fantasia Halloween",
+      "category": "fantasia cachorro bracos musculosos",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134201-820l8-mqxmasnodxqeaf",
+      "affiliateUrl": "https://s.shopee.com.br/AAJgAx2JF0",
+      "originalPrice": 46.55,
+      "discountPct": 6,
+      "rating": 4.8,
+      "sold": 4
     }
   },
   "queue": [
@@ -2895,9 +2907,9 @@
   "paused": false,
   "postsToday": {
     "date": "2026-12-21",
-    "count": 4
+    "count": 5
   },
-  "lastRunAt": "2026-12-21T15:03:57.551Z",
+  "lastRunAt": "2026-12-21T15:05:43.899Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -3870,12 +3882,18 @@
         "price": 35.9,
         "at": "2026-12-21T15:03:57.551Z"
       }
+    ],
+    "22298876929": [
+      {
+        "price": 43.9,
+        "at": "2026-12-21T15:05:43.899Z"
+      }
     ]
   },
-  "nextPostAfter": "2026-12-21T15:19:57.551Z",
+  "nextPostAfter": "2026-12-21T15:25:43.899Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-21T15:03:57.551Z"
+    "checkedAt": "2026-12-21T15:05:43.899Z"
   },
   "channelMembersHistory": [
     {
