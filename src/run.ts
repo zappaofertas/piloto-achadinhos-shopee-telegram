@@ -146,6 +146,8 @@ export function pickKeyword(keywords: string[], statePostsToday: number, now = n
 /** Perfis grandes monitorados: curadoria apurada, sinal prévio da carona. */
 export const CURATED_REFERENCE_PROFILES = [
   'achadinhos_imperr', 'samuraidosachadinhos', 'elegancia_economica_', 'topsdosachadoss',
+  'achadinhos.imperdiveis', 'achadinhoschef', 'achadinhodeverdade', 'achadinhos.excelentes',
+  'shopirados', 'achadinhos', 'becodosachadinhos', 'especialistautilitario',
 ];
 export function isCuratedReference(cfg: PilotConfig): boolean {
   if (cfg.validatedSource === 'shopee-videos') return false;

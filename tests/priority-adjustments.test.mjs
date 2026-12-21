@@ -105,7 +105,7 @@ test('aprendizado: resultado por mecanismo registrado e calibra score', () => {
   assert.equal(learned.learning, 5);
 });
 
-import { classifyValidatedTier } from '../dist/run.js';
+import { classifyValidatedTier, CURATED_REFERENCE_PROFILES } from '../dist/run.js';
 import { loadConfig } from '../dist/config.js';
 test('referência: fidelidade forma+mecanismo+imagem/descrição e evidência decidem camada', () => {
   const cfg = (o) => loadConfig({ VALIDATED_PRODUCT:'true', VALIDATED_TIER:'outlier', VALIDATED_PLAYS:'958866', VALIDATED_COMMENTS:'3619', VALIDATED_FORM:'true', VALIDATED_MECHANISM:'true', VALIDATED_IMAGE_DESCRIPTION:'true', ...o });
@@ -132,6 +132,13 @@ test('curadoria: sinal prévio abre a porta, performance decide camada, fidelida
   assert.equal(classifyValidatedTier(cfg({ VALIDATED_PLAYS:'958866', VALIDATED_IMAGE_DESCRIPTION:'false' })), 'adjacent');
   // Flag explícita de curadoria vale para perfil grande fora da lista monitorada.
   assert.equal(classifyValidatedTier(cfg({ REFERENCE_PROFILE:'@outro.grande', VALIDATED_CURATED_PROFILE:'true' })), 'recent');
+  // Lista monitorada expandida em 2026-12-21: 4 originais + 8 grandes verificados.
+  assert.equal(CURATED_REFERENCE_PROFILES.length, 12);
+  for (const handle of ['achadinhos.imperdiveis','achadinhoschef','achadinhodeverdade',
+    'achadinhos.excelentes','shopirados','achadinhos','becodosachadinhos','especialistautilitario']) {
+    assert.ok(CURATED_REFERENCE_PROFILES.includes(handle), handle);
+    assert.equal(classifyValidatedTier(cfg({ REFERENCE_PROFILE:`@${handle}` })), 'recent');
+  }
 });
 
 test('Shopee Vídeos: demonstração obrigatória, evidência visível classifica, sem inventar divulgadores', () => {

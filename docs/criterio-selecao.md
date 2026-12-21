@@ -137,9 +137,12 @@ score mudou para não contar o mesmo sinal várias vezes:
 
 ## Referências: como entram na lógica (fluxo completo)
 
-1. **Monitoramento diário ~09:10 SP** dos 4 perfis
+1. **Monitoramento diário ~09:10 SP** dos 12 perfis
    (@achadinhos_imperr, @samuraidosachadinhos, @elegancia_economica_,
-   @topsdosachadoss), antes da rotina Instagram 09:30. Lê posts novos,
+   @topsdosachadoss, @achadinhos.imperdiveis, @achadinhoschef,
+   @achadinhodeverdade, @achadinhos.excelentes, @shopirados,
+   @achadinhos, @becodosachadinhos, @especialistautilitario), antes da
+   rotina Instagram 09:30. Lê posts novos,
    plays/comentários/curtidas, formato/hook/CTA e mudança de funil.
    Nunca copia anúncio, texto, hook, capa ou criativo.
 2. **Curadoria como sinal prévio (Fábio, 2026-12-21)**: os perfis
