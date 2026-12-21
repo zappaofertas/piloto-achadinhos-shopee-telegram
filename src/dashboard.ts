@@ -121,7 +121,8 @@ export function renderDashboard(state: PilotState | null, error: string | null):
     const discount = offer.discountPct > 0 ? `−${offer.discountPct}%` : '—';
     const c = offer.scoreComponents;
     const comp = c ? `D${Math.round(c.desire)} P${Math.round(c.proof)} C${Math.round(c.commercial)} F${Math.round(c.freshnessRisk)}` : '—';
-    return `<tr><td>${offer.score}</td><td>${comp}</td><td>${escapeHtml(offer.discoveryLane ?? 'core')}</td><td title="${title}">${title.slice(0, 70)}</td><td>${formatBRL(offer.price)}</td><td>${discount}</td><td>${escapeHtml(offer.keyword)}</td></tr>`;
+    const opp = offer.opportunity ? `${offer.opportunity.classification} ${Math.round(offer.opportunity.total)} ${offer.opportunity.type}` : '—';
+    return `<tr><td>${offer.score}</td><td>${comp}</td><td>${escapeHtml(opp)}</td><td>${escapeHtml(offer.discoveryLane ?? 'core')}</td><td title="${title}">${title.slice(0, 70)}</td><td>${formatBRL(offer.price)}</td><td>${discount}</td><td>${escapeHtml(offer.keyword)}</td></tr>`;
   }).join('\n');
 
   return `<!DOCTYPE html>
@@ -154,7 +155,7 @@ ${(() => { const rows = Object.entries(state.mechanismResults ?? {}).sort((a,b)=
   .map(([mech,r])=>`<tr><td>${escapeHtml(mech)}</td><td>${r.posts}</td><td>${r.clicks}</td><td>${r.entries}</td><td>${r.sales}</td><td>${formatBRL(r.commission)}</td></tr>`).join('');
   return rows ? `<h2>Resultado por mecanismo</h2><table><thead><tr><th>Mecanismo</th><th>Posts</th><th>Cliques</th><th>Entradas</th><th>Vendas</th><th>Comissão</th></tr></thead><tbody>${rows}</tbody></table>` : ''; })()}
 <h2>Próximas da fila</h2>
-${queue.length === 0 ? '<p class="muted">Fila vazia.</p>' : `<table><thead><tr><th>Score</th><th>D/P/C/F</th><th>Cota</th><th>Título</th><th>Preço</th><th>Desconto</th><th>Keyword</th></tr></thead><tbody>${queueRows}</tbody></table>`}
+${queue.length === 0 ? '<p class="muted">Fila vazia.</p>' : `<table><thead><tr><th>Score</th><th>D/P/C/F</th><th>Oportunidade</th><th>Cota</th><th>Título</th><th>Preço</th><th>Desconto</th><th>Keyword</th></tr></thead><tbody>${queueRows}</tbody></table>`}
 ${queue.length > 10 ? `<p class="muted">…e mais ${queue.length - 10} na fila.</p>` : ''}
 ${(() => {
   const { next } = dequeue(queue);

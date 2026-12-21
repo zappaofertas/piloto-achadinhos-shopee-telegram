@@ -10,6 +10,7 @@ export type DiscoverySource = 'shopee-api' | 'reference-profile' | 'shopee-video
 export interface ScoreComponents { desire:number; proof:number; commercial:number; freshnessRisk:number; learning:number; total:number }
 import type { DisseminationAnalysis, RadarObservation } from './radar.js';
 import type { IdentificationAssessment, ListingComparison } from './identification.js';
+import type { OpportunityAssessment } from './opportunity.js';
 export interface MechanismResult { posts:number; clicks:number; entries:number; sales:number; commission:number; lastPostedAt?:string; updatedAt?:string }
 
 /** Uma oferta de produto Shopee pronta para entrar na fila. */
@@ -78,6 +79,8 @@ export interface Offer {
   radarDissemination?: DisseminationAnalysis;
   identification?: IdentificationAssessment;
   listingComparison?: ListingComparison;
+  /** Radar fase 3: motor de oportunidade A–E (agrega, não substitui score/pisos). */
+  opportunity?: OpportunityAssessment;
   referenceProfile?: string;
   referencePostUrl?: string;
   fidelity?: { form: boolean; mechanism: boolean; imageDescription: boolean };
@@ -152,6 +155,7 @@ export interface PostedRecord {
   radarDissemination?: DisseminationAnalysis;
   identification?: IdentificationAssessment;
   listingComparison?: ListingComparison;
+  opportunity?: OpportunityAssessment;
   discoverySource?: DiscoverySource;
   scoreComponents?: ScoreComponents;
   shopName?: string;

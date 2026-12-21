@@ -30,6 +30,7 @@ import { isTransientShopeeError, ShopeeClient } from './shopee.js';
 import { loadState, markPosted, recordChannelMembers, recordPrice, resetDailyCounterIfNeeded, saveState, todayInSaoPaulo, DEFAULT_STATE_PATH } from './state.js';
 import { analyzeDissemination, parseRadarObservations, sourceByHandle, sourceScore, summarizeCommentIntent } from './radar.js';
 import { assessIdentification, compareListings, parseCandidateEvidence, type IdentificationAssessment } from './identification.js';
+import { assessOpportunity, explorationQuotaReason } from './opportunity.js';
 import { createOfferSender, getChatMemberCount, sendText } from './telegram.js';
 import type { Offer, OfferSender, PilotState, RunCycleOptions, RunCycleResult } from './types.js';
 
@@ -152,11 +153,21 @@ function enrichOffer(offer: Offer, state: PilotState, now: Date): Offer {
   const validatedTier = offer.validated && !offer.validatedTier ? 'recent' as const : offer.validatedTier;
   const withTier = { ...offer, ...(validatedTier ? { validatedTier } : {}) };
   const discoveryLane = discoveryLaneOf(withTier);
+  const mechanism = mechanismOf(withTier);
   const breakdown = scoreBreakdown({ ...withTier, priceHistory: priceHistoryFor(state, withTier),
-    mechanismResult: state.mechanismResults?.[mechanismOf(withTier)], nowIso: now.toISOString() });
-  return { ...withTier, discoveryLane, score: breakdown.total,
+    mechanismResult: state.mechanismResults?.[mechanism], nowIso: now.toISOString() });
+  const scored: Offer = { ...withTier, discoveryLane, score: breakdown.total,
     scoreComponents: { desire: breakdown.desire, proof: breakdown.proof, commercial: breakdown.commercial,
       freshnessRisk: breakdown.freshnessRisk, learning: breakdown.learning, total: breakdown.total } };
+  // Radar fase 3: oportunidade A–E agrega ao score/pisos; não os substitui.
+  const mechanismPosts = Object.values(state.posted)
+    .filter((posted) => (posted.mechanism ?? mechanismOf(posted)) === mechanism).length;
+  scored.opportunity = assessOpportunity(scored, {
+    now, mechanismPosts,
+    mechanismResult: state.mechanismResults?.[mechanism],
+    priceHistory: priceHistoryFor(state, scored),
+  });
+  return scored;
 }
 function minScoreFor(offer: Offer, cfg: PilotConfig): number {
   if (offer.validatedTier === 'outlier') return 0;
@@ -591,7 +602,7 @@ export async function runCycle(opts: RunCycleOptions = {}): Promise<RunCycleResu
       ? buildDiscoverySequence(rotation, startIdx, Math.floor(now.getTime() / 900000))
       : [keyword];
   const recentPostedLanes = Object.values(state.posted).sort((a,b)=>b.postedAt.localeCompare(a.postedAt)).slice(0,20)
-    .map(p => ({ discoveryLane: p.discoveryLane ?? 'core' as const }));
+    .map(p => ({ discoveryLane: p.discoveryLane ?? 'core' as const, opportunity: p.opportunity }));
   const occasionDeficit = recentPostedLanes.filter(p=>p.discoveryLane==='occasion').length < 2 &&
     !state.queue.some(o=>discoveryLaneOf(o)==='occasion');
   if (!opts.keyword) {
@@ -805,6 +816,14 @@ export async function runCycle(opts: RunCycleOptions = {}): Promise<RunCycleResu
         : raw, state, now);
       const fReason = filterReason(scored, cfg, priceHistoryFor(state,scored)); if (fReason) { reject(fReason.replace(/^(preço|ticket) R\$ [0-9.]+.*/, '$1 fora/sem diferencial').replace(/^(vendas|avaliação|desconto) [0-9.]+%?.*/, '$1 abaixo do piso').split(' (')[0].split(':')[0]); result.filtered += 1; continue; }
       if (scored.score < minScoreFor(scored,cfg)) { reject(`score abaixo de ${minScoreFor(scored,cfg)}`); result.filtered += 1; continue; }
+      // Radar fase 3: E = eliminada (commodity/sem evidência mínima);
+      // manual sem preço nunca posta, mas também não é eliminado aqui.
+      if (scored.opportunity?.classification === 'E' && scored.sourceDetail !== 'manual') {
+        reject('oportunidade E eliminada'); result.filtered += 1; continue;
+      }
+      const exploration = explorationQuotaReason(scored,
+        [...recentPostedLanes, ...state.queue, ...toQueue], { postableQueue: postableCount() });
+      if (exploration) { reject(exploration.split(':')[0]); log(`[piloto] ${exploration}: "${scored.title.slice(0,50)}".`); result.filtered += 1; continue; }
       const laneWindow = [...recentPostedLanes, ...state.queue, ...toQueue];
       const quota = discoveryQuotaReason(scored, laneWindow);
       if (quota) { reject(quota.split(':')[0]); log(`[piloto] ${quota}: "${scored.title.slice(0,50)}".`); result.filtered += 1; continue; }
@@ -839,7 +858,7 @@ export async function runCycle(opts: RunCycleOptions = {}): Promise<RunCycleResu
     state.queue = enqueue(state.queue, toQueue);
     result.queued += toQueue.length;
     for (const q of toQueue) {
-      log(`[piloto] Enfileirada: "${q.title.slice(0, 80)}" | R$ ${q.price.toFixed(2)} | desconto ${q.discountPct}% | nota ${q.rating} | vendidos ${q.sold} | score ${q.score} | mecanismo ${mechanismOf(q)} | item ${q.itemId} | fonte "${kw}".`);
+      log(`[piloto] Enfileirada: "${q.title.slice(0, 80)}" | R$ ${q.price.toFixed(2)} | desconto ${q.discountPct}% | nota ${q.rating} | vendidos ${q.sold} | score ${q.score} | oportunidade ${q.opportunity ? `${q.opportunity.classification}/${Math.round(q.opportunity.total)} ${q.opportunity.type} ${q.opportunity.exploration.mode}` : 'sem'} | mecanismo ${mechanismOf(q)} | item ${q.itemId} | fonte "${kw}".`);
     }
     log(`[piloto] Fila: ${state.queue.length} oferta(s) (${postableCount()} postável(is)); ${toQueue.length} nova(s) de "${kw}".`);
 
