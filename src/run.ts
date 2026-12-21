@@ -29,6 +29,7 @@ import { differentialReason, isCommodityTitle, marginalQualityReason, scoreBreak
 import { isTransientShopeeError, ShopeeClient } from './shopee.js';
 import { loadState, markPosted, recordChannelMembers, recordPrice, resetDailyCounterIfNeeded, saveState, todayInSaoPaulo, DEFAULT_STATE_PATH } from './state.js';
 import { analyzeDissemination, parseRadarObservations, sourceByHandle, sourceScore, summarizeCommentIntent } from './radar.js';
+import { assessIdentification, compareListings, parseCandidateEvidence, type IdentificationAssessment } from './identification.js';
 import { createOfferSender, getChatMemberCount, sendText } from './telegram.js';
 import type { Offer, OfferSender, PilotState, RunCycleOptions, RunCycleResult } from './types.js';
 
@@ -271,15 +272,42 @@ export function validatedMomentum(cfg: PilotConfig, now = new Date()): Validated
     (out.impulseRatio === undefined ? 0 : Math.max(-10, Math.min(10, (out.impulseRatio - 1) * 10))));
   return out;
 }
+export function assessValidatedCandidate(cfg: PilotConfig, offer: Offer): IdentificationAssessment {
+  const candidateEvidence = parseCandidateEvidence(cfg.validatedCandidateEvidenceJson)[offer.itemId] ?? {};
+  return assessIdentification({
+    title: cfg.validatedReferenceTitle || undefined,
+    category: cfg.validatedReferenceCategory || undefined,
+    form: cfg.validatedReferenceForm || undefined,
+    mechanism: cfg.validatedReferenceMechanism || undefined,
+    imageDescription: cfg.validatedReferenceImageDescription || undefined,
+    distinctiveFeatures: cfg.validatedDistinctiveFeatures,
+  }, {
+    ...candidateEvidence,
+    title: candidateEvidence.title ?? offer.title,
+    category: candidateEvidence.category ?? offer.category,
+    checks: {
+      form: candidateEvidence.checks?.form ?? (cfg.validatedForm ? true : null),
+      mechanism: candidateEvidence.checks?.mechanism ?? (cfg.validatedMechanism ? true : null),
+      imageDescription: candidateEvidence.checks?.imageDescription ?? (cfg.validatedImageDescription ? true : null),
+      category: candidateEvidence.checks?.category ?? null,
+    },
+  });
+}
 /**
  * Classificação da referência (Fábio, 2026-12-21): tamanho/curadoria do
  * perfil grande abre a porta e é sinal prévio; a PERFORMANCE do post
  * decide prioridade/camada; a FIDELIDADE decide a entrada.
  * Recência/velocidade/impulso modulam a camada (ver acima).
  */
-export function classifyValidatedTier(cfg: PilotConfig, now = new Date()): 'outlier' | 'recent' | 'adjacent' {
-  if (cfg.validatedFidelity === 'adjacent' || cfg.validatedTier === 'adjacent' ||
-      !cfg.validatedForm || !cfg.validatedMechanism || !cfg.validatedImageDescription) return 'adjacent';
+export function classifyValidatedTier(cfg: PilotConfig, now = new Date(), identification?: IdentificationAssessment): 'outlier' | 'recent' | 'adjacent' {
+  if (cfg.validatedFidelity === 'adjacent' || cfg.validatedTier === 'adjacent') return 'adjacent';
+  // Fase 2: sem correspondência forte/confirmada, adjacente comum e
+  // sem herança de prioridade. Sem evidência de referência detalhada,
+  // os três checks legados verdadeiros equivalem a forte; qualquer
+  // check ausente sem prova textual/distintiva não sustenta carona.
+  if (identification) {
+    if (!identification.eligibleForValidatedPriority) return 'adjacent';
+  } else if (!cfg.validatedForm || !cfg.validatedMechanism || !cfg.validatedImageDescription) return 'adjacent';
   if (cfg.validatedSource === 'shopee-videos' && !cfg.videoDemonstrated) return 'adjacent';
   const plays = cfg.validatedPlays; const comments = cfg.validatedComments; const median = cfg.validatedProfileMedianPlays;
   const curated = isCuratedReference(cfg);
@@ -675,10 +703,35 @@ export async function runCycle(opts: RunCycleOptions = {}): Promise<RunCycleResu
     const toQueue: Offer[] = [];
     // Carona validada: só anúncios fiéis ao produto, melhor primeiro
     // (desconto, comissão, preço razoável) e no máximo 1 por ciclo.
+    const validatedAssessments = new Map<string, IdentificationAssessment>();
+    const validatedListings = new Map<string, ReturnType<typeof compareListings> extends Map<string, infer T> ? T : never>();
+    if (cfg.validatedProduct) {
+      const candidates = offers.filter((o) => isValidatedTitle(o.title, cfg.validatedTerms));
+      for (const o of candidates) validatedAssessments.set(o.itemId, assessValidatedCandidate(cfg, o));
+      const faithful = candidates.filter(o => validatedAssessments.get(o.itemId)?.eligibleForValidatedPriority);
+      // Anúncio superior só compara fiéis entre si; se nenhum é fiel,
+      // compara adjacentes como candidatos comuns, sem prioridade.
+      for (const [itemId, comparison] of compareListings(faithful.length ? faithful : candidates)) {
+        validatedListings.set(itemId, comparison);
+      }
+      if (candidates.length) {
+        const top = [...candidates].sort((a,b) =>
+          Number(validatedAssessments.get(b.itemId)?.eligibleForValidatedPriority ?? false) -
+          Number(validatedAssessments.get(a.itemId)?.eligibleForValidatedPriority ?? false) ||
+          (validatedListings.get(b.itemId)?.score ?? 0) - (validatedListings.get(a.itemId)?.score ?? 0))[0];
+        const assessment = validatedAssessments.get(top.itemId);
+        const comparison = validatedListings.get(top.itemId);
+        log(`[piloto] Radar fase 2: ${candidates.length} anúncio(s) avaliado(s), ${faithful.length} fiel(is) forte/confirmado; melhor item ${top.itemId} identificação=${assessment?.level}/${assessment?.score} anúncio=${comparison?.score}/100 completude=${comparison?.dataCompleteness}% faltam=${comparison?.missingFields.join(',') || 'nada'}.`);
+      }
+    }
     const orderedOffers = cfg.validatedProduct
       ? [...offers]
           .filter((o) => isValidatedTitle(o.title, cfg.validatedTerms))
-          .sort((a, b) => b.discountPct - a.discountPct || b.commission - a.commission || a.price - b.price)
+          .sort((a, b) =>
+            Number(validatedAssessments.get(b.itemId)?.eligibleForValidatedPriority ?? false) -
+            Number(validatedAssessments.get(a.itemId)?.eligibleForValidatedPriority ?? false) ||
+            (validatedListings.get(b.itemId)?.score ?? 0) - (validatedListings.get(a.itemId)?.score ?? 0) ||
+            (validatedAssessments.get(b.itemId)?.score ?? 0) - (validatedAssessments.get(a.itemId)?.score ?? 0))
       : [...offers].sort((a,b) =>
           Number(b.rating>=cfg.minRating && b.sold>=cfg.minSold && b.discountPct>=cfg.minDiscountPct) -
           Number(a.rating>=cfg.minRating && a.sold>=cfg.minSold && a.discountPct>=cfg.minDiscountPct) ||
@@ -708,7 +761,7 @@ export async function runCycle(opts: RunCycleOptions = {}): Promise<RunCycleResu
             validatedMomentumScore: existing.validatedMomentumScore,
             fidelity: existing.fidelity, discoverySource: existing.discoverySource,
             videoDemonstrated: existing.videoDemonstrated, videoSales: existing.videoSales,
-            videoCreators: existing.videoCreators, discoveryLane: existing.discoveryLane, radarSourceScore: existing.radarSourceScore, radarSourceRole: existing.radarSourceRole, radarCommentIntentScore: existing.radarCommentIntentScore, radarPurchaseIntentRate: existing.radarPurchaseIntentRate, radarDissemination: existing.radarDissemination }, state, now);
+            videoCreators: existing.videoCreators, discoveryLane: existing.discoveryLane, radarSourceScore: existing.radarSourceScore, radarSourceRole: existing.radarSourceRole, radarCommentIntentScore: existing.radarCommentIntentScore, radarPurchaseIntentRate: existing.radarPurchaseIntentRate, radarDissemination: existing.radarDissemination, identification: existing.identification, listingComparison: existing.listingComparison }, state, now);
           if (filterReason(refreshed,cfg,priceHistoryFor(state,refreshed)) || refreshed.score < minScoreFor(refreshed,cfg)) {
             state.queue = state.queue.filter(o=>o.itemId!==raw.itemId); queuedItemIds.delete(raw.itemId);
             log(`[piloto] Revalidação removeu da fila: "${existing.title.slice(0,50)}".`);
@@ -720,7 +773,8 @@ export async function runCycle(opts: RunCycleOptions = {}): Promise<RunCycleResu
         reject('já na fila/revalidado'); result.filtered += 1; continue;
       }
       if (cfg.validatedProduct && validatedQueued >= 1) { reject('validado já enfileirado no ciclo'); result.filtered += 1; continue; }
-      const tier = cfg.validatedProduct ? classifyValidatedTier(cfg, now) : raw.validatedTier;
+      const identification = cfg.validatedProduct ? validatedAssessments.get(raw.itemId) : undefined;
+      const tier = cfg.validatedProduct ? classifyValidatedTier(cfg, now, identification) : raw.validatedTier;
       const momentum = cfg.validatedProduct ? validatedMomentum(cfg, now) : undefined;
       const scored: Offer = enrichOffer(cfg.validatedProduct
         ? { ...raw, validated: tier !== 'adjacent', validatedTier: tier, validatedPlays: cfg.validatedPlays || undefined,
@@ -729,6 +783,7 @@ export async function runCycle(opts: RunCycleOptions = {}): Promise<RunCycleResu
             referenceProfile: cfg.referenceProfile || undefined,
             referencePostUrl: cfg.referencePostUrl || undefined,
             fidelity: { form: cfg.validatedForm, mechanism: cfg.validatedMechanism, imageDescription: cfg.validatedImageDescription },
+            identification, listingComparison: validatedListings.get(raw.itemId),
             referencePublishedAt: cfg.validatedPublishedAt || undefined,
             referenceSnapshotAt: momentum?.snapshotAt,
             referencePreviousPlays: cfg.validatedPreviousPlays || undefined,
@@ -917,7 +972,7 @@ async function tryPostOffer(
       validatedImpulseRatio: offer.validatedImpulseRatio, validatedMomentumScore: offer.validatedMomentumScore,
       fidelity: offer.fidelity, discoverySource: offer.discoverySource,
       videoDemonstrated: offer.videoDemonstrated, videoSales: offer.videoSales,
-      videoCreators: offer.videoCreators, discoveryLane: offer.discoveryLane, radarSourceScore: offer.radarSourceScore, radarSourceRole: offer.radarSourceRole, radarCommentIntentScore: offer.radarCommentIntentScore, radarPurchaseIntentRate: offer.radarPurchaseIntentRate, radarDissemination: offer.radarDissemination }, state, now);
+      videoCreators: offer.videoCreators, discoveryLane: offer.discoveryLane, radarSourceScore: offer.radarSourceScore, radarSourceRole: offer.radarSourceRole, radarCommentIntentScore: offer.radarCommentIntentScore, radarPurchaseIntentRate: offer.radarPurchaseIntentRate, radarDissemination: offer.radarDissemination, identification: offer.identification, listingComparison: offer.listingComparison }, state, now);
     const freshReason = filterReason(offer, cfg, priceHistoryFor(state,offer));
     if (freshReason || offer.score < minScoreFor(offer,cfg)) {
       log(`[piloto] Descartada "${offer.title.slice(0,60)}" na revalidação: ${freshReason ?? `score ${offer.score}`}.`);

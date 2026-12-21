@@ -9,6 +9,7 @@ export type ValidatedTier = 'outlier' | 'recent' | 'adjacent';
 export type DiscoverySource = 'shopee-api' | 'reference-profile' | 'shopee-videos' | 'manual';
 export interface ScoreComponents { desire:number; proof:number; commercial:number; freshnessRisk:number; learning:number; total:number }
 import type { DisseminationAnalysis, RadarObservation } from './radar.js';
+import type { IdentificationAssessment, ListingComparison } from './identification.js';
 export interface MechanismResult { posts:number; clicks:number; entries:number; sales:number; commission:number; lastPostedAt?:string; updatedAt?:string }
 
 /** Uma oferta de produto Shopee pronta para entrar na fila. */
@@ -75,6 +76,8 @@ export interface Offer {
   radarCommentIntentScore?: number;
   radarPurchaseIntentRate?: number;
   radarDissemination?: DisseminationAnalysis;
+  identification?: IdentificationAssessment;
+  listingComparison?: ListingComparison;
   referenceProfile?: string;
   referencePostUrl?: string;
   fidelity?: { form: boolean; mechanism: boolean; imageDescription: boolean };
@@ -89,6 +92,22 @@ export interface Offer {
   scoreComponents?: ScoreComponents;
   /** Nome da loja, quando a API devolve (shopName). Prova real, nunca inventado. */
   shopName?: string;
+  /** Dados reais de anúncio superior; ausente = API/coleta não expôs. */
+  shopId?: string;
+  shopType?: string;
+  sellerRating?: number;
+  sellerCommissionRate?: number;
+  shopeeCommissionRate?: number;
+  shippingFee?: number;
+  deliveryDaysMin?: number;
+  deliveryDaysMax?: number;
+  stock?: number;
+  variantsCount?: number;
+  variantPriceMin?: number;
+  variantPriceMax?: number;
+  presentationScore?: number;
+  offerPeriodStart?: string;
+  offerPeriodEnd?: string;
   /**
    * Código de cupom SOMENTE se a API um dia devolver campo real de
    * voucher/coupon. Hoje a Shopee Affiliate Open API NÃO expõe cupom
@@ -131,6 +150,8 @@ export interface PostedRecord {
   radarCommentIntentScore?: number;
   radarPurchaseIntentRate?: number;
   radarDissemination?: DisseminationAnalysis;
+  identification?: IdentificationAssessment;
+  listingComparison?: ListingComparison;
   discoverySource?: DiscoverySource;
   scoreComponents?: ScoreComponents;
   shopName?: string;

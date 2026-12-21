@@ -128,6 +128,47 @@ on:
         required: false
         type: string
 
+      validated_comment_samples:
+        description: 'Amostras de comentários separadas por | (intenção de compra)'
+        required: false
+        type: string
+      validated_product_key:
+        description: 'Chave do produto no Radar (disseminação/saturação)'
+        required: false
+        type: string
+      validated_observations_json:
+        description: 'Observações Radar JSON (fontes, snapshots, plays/comentários)'
+        required: false
+        type: string
+      validated_reference_title:
+        description: 'Produto de referência: título'
+        required: false
+        type: string
+      validated_reference_category:
+        description: 'Produto de referência: categoria'
+        required: false
+        type: string
+      validated_reference_form:
+        description: 'Produto de referência: forma'
+        required: false
+        type: string
+      validated_reference_mechanism:
+        description: 'Produto de referência: mecanismo'
+        required: false
+        type: string
+      validated_reference_image_description:
+        description: 'Produto de referência: imagem/descrição'
+        required: false
+        type: string
+      validated_distinctive_features:
+        description: 'Características distintivas separadas por |'
+        required: false
+        type: string
+      validated_candidate_evidence_json:
+        description: 'Evidência por itemId JSON: checks, observedFeatures, conflictingFeatures, descrição'
+        required: false
+        type: string
+
 permissions:
   contents: read
 
@@ -186,6 +227,16 @@ jobs:
       VIDEO_DEMONSTRATED: ${{ inputs.video_demonstrated || 'false' }}
       VIDEO_SALES: ${{ inputs.video_sales || '0' }}
       VIDEO_CREATORS: ${{ inputs.video_creators || '0' }}
+      VALIDATED_COMMENT_SAMPLES: ${{ inputs.validated_comment_samples }}
+      VALIDATED_PRODUCT_KEY: ${{ inputs.validated_product_key }}
+      VALIDATED_OBSERVATIONS_JSON: ${{ inputs.validated_observations_json }}
+      VALIDATED_REFERENCE_TITLE: ${{ inputs.validated_reference_title }}
+      VALIDATED_REFERENCE_CATEGORY: ${{ inputs.validated_reference_category }}
+      VALIDATED_REFERENCE_FORM: ${{ inputs.validated_reference_form }}
+      VALIDATED_REFERENCE_MECHANISM: ${{ inputs.validated_reference_mechanism }}
+      VALIDATED_REFERENCE_IMAGE_DESCRIPTION: ${{ inputs.validated_reference_image_description }}
+      VALIDATED_DISTINCTIVE_FEATURES: ${{ inputs.validated_distinctive_features }}
+      VALIDATED_CANDIDATE_EVIDENCE_JSON: ${{ inputs.validated_candidate_evidence_json }}
       TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
       TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
       TELEGRAM_ADMIN_IDS: ${{ secrets.TELEGRAM_ADMIN_IDS }}

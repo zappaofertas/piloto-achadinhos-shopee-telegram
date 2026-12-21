@@ -293,6 +293,29 @@ export class ShopeeClient {
       node.couponLabel ?? node.voucherLabel ?? node.coupon_label ?? node.voucher_label,
     ).trim();
     const shopName = str(node.shopName).trim();
+    const shopId = str(node.shopId).trim();
+    const shopType = str(node.shopType).trim();
+    const optionalNum = (...values: unknown[]) => {
+      for (const value of values) {
+        if (value === undefined || value === null || value === '') continue;
+        const n = num(value, NaN);
+        if (Number.isFinite(n)) return n;
+      }
+      return undefined;
+    };
+    const sellerRating = optionalNum(node.sellerRating, node.shopRating, node.shop_rating);
+    const sellerCommissionRate = optionalNum(node.sellerCommissionRate);
+    const shopeeCommissionRate = optionalNum(node.shopeeCommissionRate);
+    const shippingFee = optionalNum(node.shippingFee, node.shipping_fee, node.freight, node.deliveryFee);
+    const deliveryDaysMin = optionalNum(node.deliveryDaysMin, node.minDeliveryDays, node.delivery_time_min);
+    const deliveryDaysMax = optionalNum(node.deliveryDaysMax, node.maxDeliveryDays, node.delivery_time_max);
+    const stock = optionalNum(node.stock, node.inventory, node.availableStock);
+    const variantsCount = optionalNum(node.variantsCount, node.variationCount, node.modelCount);
+    const variantPriceMin = optionalNum(node.priceMin);
+    const variantPriceMax = optionalNum(node.priceMax);
+    const presentationScore = optionalNum(node.presentationScore);
+    const offerPeriodStart = str(node.periodStartTime).trim();
+    const offerPeriodEnd = str(node.periodEndTime).trim();
 
     return {
       id: `shopee:${itemId}`,
@@ -316,6 +339,21 @@ export class ShopeeClient {
       lastCheckedAt: now,
       sourceDetail: 'api',
       ...(shopName !== '' ? { shopName } : {}),
+      ...(shopId !== '' ? { shopId } : {}),
+      ...(shopType !== '' ? { shopType } : {}),
+      ...(sellerRating !== undefined ? { sellerRating } : {}),
+      ...(sellerCommissionRate !== undefined ? { sellerCommissionRate: toPercent(sellerCommissionRate) } : {}),
+      ...(shopeeCommissionRate !== undefined ? { shopeeCommissionRate: toPercent(shopeeCommissionRate) } : {}),
+      ...(shippingFee !== undefined ? { shippingFee } : {}),
+      ...(deliveryDaysMin !== undefined ? { deliveryDaysMin } : {}),
+      ...(deliveryDaysMax !== undefined ? { deliveryDaysMax } : {}),
+      ...(stock !== undefined ? { stock } : {}),
+      ...(variantsCount !== undefined ? { variantsCount } : {}),
+      ...(variantPriceMin !== undefined ? { variantPriceMin } : {}),
+      ...(variantPriceMax !== undefined ? { variantPriceMax } : {}),
+      ...(presentationScore !== undefined ? { presentationScore } : {}),
+      ...(offerPeriodStart !== '' ? { offerPeriodStart } : {}),
+      ...(offerPeriodEnd !== '' ? { offerPeriodEnd } : {}),
       ...(couponCode !== '' ? { couponCode } : {}),
       ...(couponCode !== '' && couponLabel !== '' ? { couponLabel } : {}),
     };

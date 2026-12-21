@@ -84,6 +84,14 @@ export interface PilotConfig {
   validatedCommentSamples: string[];
   validatedObservationsJson: string;
   validatedProductKey: string;
+  /** Radar fase 2: evidência do produto de referência e candidatos. */
+  validatedReferenceTitle: string;
+  validatedReferenceCategory: string;
+  validatedReferenceForm: string;
+  validatedReferenceMechanism: string;
+  validatedReferenceImageDescription: string;
+  validatedDistinctiveFeatures: string[];
+  validatedCandidateEvidenceJson: string;
 }
 
 /** "123, 456" -> ["123", "456"]. Lista vazia quando não configurada. */
@@ -184,6 +192,13 @@ export function loadConfig(envObj: Record<string, string | undefined> = process.
     validatedCommentSamples: get('VALIDATED_COMMENT_SAMPLES').split('|').map(x=>x.trim()).filter(Boolean),
     validatedObservationsJson: get('VALIDATED_OBSERVATIONS_JSON'),
     validatedProductKey: get('VALIDATED_PRODUCT_KEY'),
+    validatedReferenceTitle: get('VALIDATED_REFERENCE_TITLE'),
+    validatedReferenceCategory: get('VALIDATED_REFERENCE_CATEGORY'),
+    validatedReferenceForm: get('VALIDATED_REFERENCE_FORM'),
+    validatedReferenceMechanism: get('VALIDATED_REFERENCE_MECHANISM'),
+    validatedReferenceImageDescription: get('VALIDATED_REFERENCE_IMAGE_DESCRIPTION'),
+    validatedDistinctiveFeatures: get('VALIDATED_DISTINCTIVE_FEATURES').split('|').map(x=>x.trim()).filter(Boolean),
+    validatedCandidateEvidenceJson: get('VALIDATED_CANDIDATE_EVIDENCE_JSON'),
   };
 }
 
