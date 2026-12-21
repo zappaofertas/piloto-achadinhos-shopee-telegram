@@ -72,8 +72,16 @@ export function occasionKeywordsForDate(now = new Date()): string[] {
   return [...(seasonal[month] ?? []), ...OCCASION_KEYWORDS.filter(k=>!(seasonal[month]??[]).includes(k))];
 }
 function priceHistoryFor(state: PilotState, offer: Offer): number[] {
+  const firstSeen = Date.parse(offer.firstSeenAt ?? '');
   return (state.priceHistory[offer.itemId] ?? [])
-    .filter(h => h.at < (offer.lastCheckedAt ?? '') || h.price !== offer.price)
+    .filter(h => {
+      const at = Date.parse(h.at);
+      if (!Number.isFinite(at) || !Number.isFinite(firstSeen)) return h.price !== offer.price;
+      // Baseline gravada ao enfileirar não é evidência anterior e não
+      // pode derrubar o próprio desconto na reavaliação seguinte.
+      if (h.price === offer.price && Math.abs(at - firstSeen) < 3600000) return false;
+      return at < firstSeen || h.price !== offer.price;
+    })
     .map(h => h.price);
 }
 function enrichOffer(offer: Offer, state: PilotState, now: Date): Offer {
@@ -330,7 +338,8 @@ export async function runCycle(opts: RunCycleOptions = {}): Promise<RunCycleResu
     const before = state.queue.length;
     state.queue = state.queue.filter((o) => {
       if (o.sourceDetail === 'manual' || o.price <= 0) return true; // manual sem preço validado fica (nunca posta assim)
-      const reason = filterReason(o, cfg, priceHistoryFor(state,o));
+      const reason = filterReason(o, cfg, priceHistoryFor(state,o)) ??
+        (o.score < minScoreFor(o,cfg) ? `score separado ${o.score} abaixo de ${minScoreFor(o,cfg)}` : null);
       if (reason) log(`[piloto] Fila limpa pelo critério atual: "${o.title.slice(0, 50)}" (${reason}).`);
       return !reason;
     });
@@ -522,7 +531,7 @@ export async function runCycle(opts: RunCycleOptions = {}): Promise<RunCycleResu
       if (block) { reject(block.replace(/^itemId \d+.*/, 'item já postado').split(':')[0]); result.filtered += 1; continue; }
       if (repost) log(`[piloto] Repost por queda de preço: "${scored.title.slice(0, 60)}".`);
       toQueue.push(scored);
-      recordPrice(state, scored.itemId, scored.price, now.toISOString());
+      recordPrice(state, scored.itemId, scored.price, scored.lastCheckedAt || now.toISOString());
       if (scored.validated) {
         validatedQueued += 1;
         log(`[piloto] Produto validado enfileirado prioritário: "${scored.title.slice(0, 80)}" | R$ ${scored.price.toFixed(2)} | desconto ${scored.discountPct}% | comissão R$ ${scored.commission.toFixed(2)} | item ${scored.itemId}.`);
