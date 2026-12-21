@@ -1865,32 +1865,21 @@
       "discountPct": 60,
       "rating": 0,
       "sold": 0
-    }
-  },
-  "queue": [
-    {
-      "id": "shopee:22998840922",
-      "source": "shopee",
-      "itemId": "22998840922",
-      "title": "Lâmpada Recarregável Para Barraca De Acampamento E Pesca Luz Portátil Usb de Pendurar",
-      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-81z1k-mdup1149u6822f",
+    },
+    "22998840922": {
+      "postedAt": "2026-12-21T15:40:13.484Z",
       "price": 18.96,
+      "title": "Lâmpada Recarregável Para Barraca De Acampamento E Pesca Luz Portátil Usb de Pendurar",
+      "category": "led recarregável",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-81z1k-mdup1149u6822f",
+      "affiliateUrl": "https://s.shopee.com.br/1W1hkh8iza",
       "originalPrice": 48.96,
       "discountPct": 69,
       "rating": 4.8,
-      "sold": 1697,
-      "commissionRate": 7.000000000000001,
-      "commission": 1.3272,
-      "affiliateUrl": "https://s.shopee.com.br/1W1hkh8iza",
-      "keyword": "led recarregável",
-      "category": "led recarregável",
-      "score": 89,
-      "firstSeenAt": "2026-12-21T13:24:51.810Z",
-      "lastPrice": 18.96,
-      "lastCheckedAt": "2026-12-21T13:24:51.810Z",
-      "sourceDetail": "api",
-      "shopName": "Fuxi Store"
-    },
+      "sold": 1697
+    }
+  },
+  "queue": [
     {
       "id": "shopee:23694442714",
       "source": "shopee",
@@ -2954,9 +2943,9 @@
   "paused": false,
   "postsToday": {
     "date": "2026-12-21",
-    "count": 7
+    "count": 8
   },
-  "lastRunAt": "2026-12-21T15:25:18.310Z",
+  "lastRunAt": "2026-12-21T15:40:13.484Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -3947,12 +3936,18 @@
         "price": 34.3,
         "at": "2026-12-21T15:07:48.757Z"
       }
+    ],
+    "22998840922": [
+      {
+        "price": 18.96,
+        "at": "2026-12-21T15:40:13.484Z"
+      }
     ]
   },
-  "nextPostAfter": "2026-12-21T15:27:48.757Z",
+  "nextPostAfter": "2026-12-21T15:56:13.484Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-21T15:25:18.310Z"
+    "checkedAt": "2026-12-21T15:40:13.484Z"
   },
   "channelMembersHistory": [
     {
