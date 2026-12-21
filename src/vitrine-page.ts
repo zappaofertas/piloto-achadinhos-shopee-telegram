@@ -24,7 +24,7 @@ import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { DEFAULT_STATE_PATH, loadState } from './state.js';
 import { escapeHtml, formatBRL, formatCompactNumber, offerLink, truncate } from './templates.js';
-import { postedOffersForPacks, sanitizeImageBase } from './whatsapp-page.js';
+import { downloadPackImages, postedOffersForPacks, sanitizeImageBase, type FetchLike } from './whatsapp-page.js';
 import { normalizeTitle } from './dedup.js';
 import type { Offer } from './types.js';
 
@@ -291,6 +291,7 @@ export interface GenerateVitrineOptions {
   outDir?: string;
   log?: (msg: string) => void;
   now?: Date;
+  fetchFn?: FetchLike;
 }
 
 export interface GenerateVitrineResult {
@@ -308,6 +309,9 @@ export async function generateVitrinePage(
   const state = loadState(statePath);
   const offers = dedupeSimilarOffers(postedOffersForPacks(state, VITRINE_LIMIT));
   const packsImgDir = join(outDir, '..', 'pacotes', 'img');
+  // Cache local permanente: baixa o que falta para a vitrine nunca depender
+  // de URL remota temporária (CDN do Telegram expira e o cartão caía no logo).
+  await downloadPackImages(offers, packsImgDir, opts.fetchFn ?? fetch, opts.log ?? (() => {}));
   const localImages = new Set(
     existsSync(packsImgDir) ? readdirSync(packsImgDir) : [],
   );

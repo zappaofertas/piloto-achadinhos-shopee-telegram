@@ -111,7 +111,16 @@ test('gera a página das postadas com snapshot, mais nova primeiro', async () =>
   const statePath = join(dir, 'state.json');
   writeFileSync(statePath, JSON.stringify(state));
   const outDir = join(dir, 'vitrine');
-  const result = await generateVitrinePage({ statePath, outDir });
+  const result = await generateVitrinePage({
+    statePath,
+    outDir,
+    fetchFn: async () => ({
+      ok: true,
+      status: 200,
+      headers: { get: () => 'image/jpeg' },
+      arrayBuffer: async () => new Uint8Array([255, 216, 255]).buffer,
+    }),
+  });
   assert.equal(result.offers, 2);
   assert.ok(existsSync(result.pagePath));
   const html = readFileSync(result.pagePath, 'utf-8');
