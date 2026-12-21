@@ -1769,9 +1769,44 @@
       "discountPct": 56,
       "rating": 4.8,
       "sold": 222
+    },
+    "18799900509": {
+      "postedAt": "2026-12-21T00:10:12.569Z",
+      "price": 39.9,
+      "title": "T900 Ultra Smartwatch Relógio Inteligente Prova Bluetooth Monitoramento De Saúde Exercício Contagem NFC",
+      "category": "relógio smartwatch",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-81z1k-mfffhm1n60p1be",
+      "affiliateUrl": "https://s.shopee.com.br/A00EzkWLTp",
+      "originalPrice": 58.8,
+      "discountPct": 73,
+      "rating": 4.7,
+      "sold": 1318
     }
   },
   "queue": [
+    {
+      "id": "shopee:58202231060",
+      "source": "shopee",
+      "itemId": "58202231060",
+      "title": "Novo Smartwatch Relógio Inteligente Assistente De Voz Bluetooth Chamada À Prova D'água Homens Mulheres Fitness Esportivo",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-81z1k-mifw3g727rb70d",
+      "price": 69.9,
+      "originalPrice": 138.9,
+      "discountPct": 53,
+      "rating": 4.7,
+      "sold": 2241,
+      "commissionRate": 13,
+      "commission": 9.087,
+      "affiliateUrl": "https://s.shopee.com.br/AKd5OMV4nv",
+      "keyword": "relógio smartwatch",
+      "category": "relógio smartwatch",
+      "score": 94,
+      "firstSeenAt": "2026-12-21T00:10:17.299Z",
+      "lastPrice": 69.9,
+      "lastCheckedAt": "2026-12-21T00:10:17.299Z",
+      "sourceDetail": "api",
+      "shopName": "LUNANA Shop"
+    },
     {
       "id": "shopee:58254432544",
       "source": "shopee",
@@ -2789,9 +2824,9 @@
   "paused": false,
   "postsToday": {
     "date": "2026-12-20",
-    "count": 3
+    "count": 4
   },
-  "lastRunAt": "2026-12-20T20:57:44.466Z",
+  "lastRunAt": "2026-12-21T00:10:12.569Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -3734,12 +3769,18 @@
         "price": 79.96,
         "at": "2026-12-20T20:57:44.466Z"
       }
+    ],
+    "18799900509": [
+      {
+        "price": 39.9,
+        "at": "2026-12-21T00:10:12.569Z"
+      }
     ]
   },
-  "nextPostAfter": "2026-12-20T21:16:44.466Z",
+  "nextPostAfter": "2026-12-21T00:25:12.569Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-20T20:57:44.466Z"
+    "checkedAt": "2026-12-21T00:10:12.569Z"
   },
   "channelMembersHistory": [
     {
