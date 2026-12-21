@@ -305,7 +305,8 @@ export function mechanismOf(input: MechanismInput): string {
     .join(' ');
   const text = plain(source);
   for (const [re, mech] of MECHANISM_RULES) if (re.test(text)) return mech;
-  const cat = plain(source || input.title || '').trim();
+  const cat = plain([input.category, input.keyword]
+    .find((v) => typeof v === 'string' && v.trim() !== '' && !plain(v).startsWith('feed ')) ?? input.title ?? '').trim();
   if (GENERIC_CATEGORY.has(cat)) return 'outros';
   const toks = normalizeTitle(cat).filter(t=>!['mini','portatil','eletrico','eletrica','automatico','automatica','usb','recarregavel','bluetooth','sem','fio','magnetico','dobravel','em'].includes(t)).map(stem);
   return toks.length ? toks.join('-') : 'outros';
