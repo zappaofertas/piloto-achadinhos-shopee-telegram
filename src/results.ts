@@ -250,7 +250,7 @@ export function importConversions(
           updated++;
           // Validated report é a palavra final de comissão; conversion
           // posterior não apaga netCommission já validado.
-          if (existing.approvedCommission !== undefined && record.approvedCommission === undefined) {
+          if ((existing.source === 'shopee-api-validated' || existing.validationId) && existing.approvedCommission !== undefined && record.approvedCommission === undefined) {
             record.approvedCommission = existing.approvedCommission;
           }
           record.importedAt = existing.importedAt;
