@@ -1980,7 +1980,7 @@
       "score": 70,
       "firstSeenAt": "2026-12-21T18:09:36.105Z",
       "lastPrice": 79.9,
-      "lastCheckedAt": "2026-12-21T18:12:07.200Z",
+      "lastCheckedAt": "2026-12-21T18:20:26.394Z",
       "sourceDetail": "api",
       "shopName": "Mega_Ecommerce",
       "discoveryLane": "core",
@@ -2000,7 +2000,7 @@
     "date": "2026-12-21",
     "count": 12
   },
-  "lastRunAt": "2026-12-21T18:17:04.527Z",
+  "lastRunAt": "2026-12-21T18:19:18.335Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -3411,7 +3411,7 @@
   },
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-21T18:17:04.527Z"
+    "checkedAt": "2026-12-21T18:19:18.335Z"
   },
   "channelMembersHistory": [
     {
