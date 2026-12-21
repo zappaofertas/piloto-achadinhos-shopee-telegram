@@ -1877,6 +1877,18 @@
       "discountPct": 69,
       "rating": 4.8,
       "sold": 1697
+    },
+    "51517909358": {
+      "postedAt": "2026-12-21T15:54:49.517Z",
+      "price": 26.05,
+      "title": "Qimiaojun história quatro pequenos gatos sinceros emblema branco de neve barra fofa 58mm broche de Anime acessórios para",
+      "category": "gato sincero",
+      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-8259z-mt6tnq1y0uf950",
+      "affiliateUrl": "https://s.shopee.com.br/3LTM6Mq4jO",
+      "originalPrice": 46.76,
+      "discountPct": 44,
+      "rating": 0,
+      "sold": 0
     }
   },
   "queue": [
@@ -2943,9 +2955,9 @@
   "paused": false,
   "postsToday": {
     "date": "2026-12-21",
-    "count": 8
+    "count": 9
   },
-  "lastRunAt": "2026-12-21T15:52:57.928Z",
+  "lastRunAt": "2026-12-21T15:54:49.517Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -3942,12 +3954,18 @@
         "price": 18.96,
         "at": "2026-12-21T15:40:13.484Z"
       }
+    ],
+    "51517909358": [
+      {
+        "price": 26.05,
+        "at": "2026-12-21T15:54:49.517Z"
+      }
     ]
   },
-  "nextPostAfter": "2026-12-21T15:56:13.484Z",
+  "nextPostAfter": "2026-12-21T16:08:49.517Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-21T15:52:57.928Z"
+    "checkedAt": "2026-12-21T15:54:49.517Z"
   },
   "channelMembersHistory": [
     {
