@@ -1929,7 +1929,7 @@
       "affiliateUrl": "https://s.shopee.com.br/Lpkce64Qs",
       "keyword": "presente natal criativo",
       "category": "presente natal criativo",
-      "score": 66,
+      "score": 52,
       "firstSeenAt": "2026-12-21T17:19:13.856Z",
       "lastPrice": 35,
       "lastCheckedAt": "2026-12-21T17:19:13.856Z",
@@ -1939,10 +1939,10 @@
       "scoreComponents": {
         "desire": 13,
         "proof": 20.802933685554947,
-        "commercial": 16.810395753414685,
+        "commercial": 3.1175386105575424,
         "freshnessRisk": 15,
         "learning": 0,
-        "total": 66
+        "total": 52
       }
     }
   ],
@@ -1952,7 +1952,7 @@
     "date": "2026-12-21",
     "count": 10
   },
-  "lastRunAt": "2026-12-21T17:19:09.727Z",
+  "lastRunAt": "2026-12-21T17:19:55.217Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -2973,7 +2973,7 @@
   "mechanismResults": {},
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-21T17:19:09.727Z"
+    "checkedAt": "2026-12-21T17:19:55.217Z"
   },
   "channelMembersHistory": [
     {
