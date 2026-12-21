@@ -111,6 +111,12 @@ export const BATIDO_TERMS = [
   'garrafa termica','copo termico','carregador','power bank','organizador',
   'escova de dente','escova eletrica','escova sonica','oleo nutritivo','oleo capilar','shampoo','toalha',
   'lencol','travesseiro','aspirador','suporte para celular','suporte de celular','suporte magnetico','suporte para telefone','suporte de telefone',
+  // Comedouro/bebedouro pet comum é mecanismo batido: "3 em 1" +
+  // "automático" + "pet" no título inflava desejo para 31 e score 81
+  // sem novidade demonstrável (Fábio questionou comedouro em 21/12).
+  // Só passa com mecanismo novo específico (ex.: fonte automática com
+  // sensor) + 3 categorias, ou carona fiel/manual.
+  'comedouro','bebedouro',
 ] as const;
 // Mecanismo realmente novo/funcional, não adjetivo empilhado. Produto
 // batido só passa com uma destas evidências + 3 categorias independentes.

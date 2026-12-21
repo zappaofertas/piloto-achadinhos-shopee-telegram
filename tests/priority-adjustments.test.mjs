@@ -209,6 +209,9 @@ test('fila fraca 21/12: envelope, papa-bolinhas e comedouro não passam no port�
     { title:'Bebedouro E Comedouro Tigela Inox Alimentador Automático Gravidade Pet Cachorros Gatos', price:79.9, originalPrice:79.9, discountPct:50, rating:4.9, sold:355, commission:2.397 },
   ];
   for (const o of weak) assert.match(marginalQualityReason(o), /candidato marginal/, o.title);
+  // Título recheado não transforma comedouro comum em achadinho forte:
+  // 3 em 1 + automático + pet dava desejo 31/score 81 sem mecanismo novo.
+  assert.match(differentialReason({ title:'Comedouro E Bebedouro Elevado Pet 3 Em 1 Com Tigelas Removíveis E Abastecimento Automático', price:25.89, originalPrice:25.89, discountPct:57, rating:5, sold:304, commission:3.3657 }), /batido sem mecanismo novo/);
   assert.equal(marginalQualityReason({ title:'Descascador elétrico automático de legumes', price:49.9, originalPrice:49.9, discountPct:50, rating:4.8, sold:1200, commission:4.99 }), null);
 });
 

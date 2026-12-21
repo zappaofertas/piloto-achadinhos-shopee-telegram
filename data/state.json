@@ -1984,40 +1984,7 @@
       }
     }
   },
-  "queue": [
-    {
-      "id": "shopee:58206817126",
-      "source": "shopee",
-      "itemId": "58206817126",
-      "title": "Comedouro E Bebedouro Elevado  Pet 3 Em 1 Rosa/Azul/Cinza Com Tigelas Removíveis E Abastecimento Automático",
-      "imageUrl": "https://cf.shopee.com.br/file/br-11134201-820ly-mqygkohqvabr69",
-      "price": 25.89,
-      "originalPrice": 25.89,
-      "discountPct": 57,
-      "rating": 5,
-      "sold": 304,
-      "commissionRate": 13,
-      "commission": 3.3657,
-      "affiliateUrl": "https://s.shopee.com.br/5LEQdT1ffR",
-      "keyword": "bebedouro automático pet",
-      "category": "bebedouro automático pet",
-      "score": 81,
-      "firstSeenAt": "2026-12-21T18:35:23.595Z",
-      "lastPrice": 25.89,
-      "lastCheckedAt": "2026-12-21T18:35:23.595Z",
-      "sourceDetail": "api",
-      "shopName": "WGECOMM",
-      "discoveryLane": "core",
-      "scoreComponents": {
-        "desire": 31,
-        "proof": 19.31602325517016,
-        "commercial": 15.561253173378123,
-        "freshnessRisk": 15,
-        "learning": 0,
-        "total": 81
-      }
-    }
-  ],
+  "queue": [],
   "failures": 0,
   "paused": false,
   "postsToday": {

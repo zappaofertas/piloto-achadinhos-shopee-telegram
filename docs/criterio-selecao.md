@@ -254,7 +254,13 @@ portão de qualidade sem frescor (desejo>=28 e núcleo>=45; ou desejo>=20
 com núcleo desejo/prova/comercial>=56; ou uau demonstrável com desejo>=20
 e núcleo>=53; manual/carona fiel isentos). Isso também barra outro
 bebedouro/comedouro comum com desejo 23 e núcleo 54,9, sem uau/mecanismo
-novo, sem barrar produto caro diferenciado com uau demonstrável;
+novo, sem barrar produto caro diferenciado com uau demonstrável.
+Comedouro/bebedouro pet entrou na lista de mecanismo batido: título
+recheado ("3 em 1" + "automático" + "pet") inflava desejo para 31 e
+score para 81 sem novidade; só passa com mecanismo novo específico +
+3 categorias, ou carona fiel/manual. Keywords de bebedouro saíram do
+rodízio core e foram trocadas por mecanismos de demonstração do
+Shopee Vídeos (espuma limpa-estofado, capa de colchão impermeável);
 ocasião só com produto/mecanismo específico, keywords de referência/
 demonstração na frente, 24 tentativas de keyword e variantes API por
 página. `priceMax` deixou de virar `originalPrice`: é faixa de variantes,
