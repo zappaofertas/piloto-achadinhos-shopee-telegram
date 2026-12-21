@@ -2140,40 +2140,31 @@
         "learning": 0,
         "total": 73
       }
-    }
-  },
-  "queue": [
-    {
-      "id": "shopee:23493174538",
-      "source": "shopee",
-      "itemId": "23493174538",
-      "title": "Roçadeira Aparador Cortador De Grama Elétrico Recarregável Com Rodas 2 Baterias de Lítio kit completo",
-      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820lw-mpxs829vhqm8eb",
+    },
+    "23493174538": {
+      "postedAt": "2026-12-21T20:40:13.864Z",
       "price": 159.9,
+      "title": "Roçadeira Aparador Cortador De Grama Elétrico Recarregável Com Rodas 2 Baterias de Lítio kit completo",
+      "category": "feed recomendados vendidos",
+      "mechanism": "rocadeira-eletrica",
+      "broadCategory": "jardim",
+      "shopName": "BMB OFICIAL",
+      "shopId": "828971089",
+      "channel": "telegram",
+      "subIds": [
+        "zappa",
+        "telegram",
+        "rocadeira-eletrica",
+        "core"
+      ],
+      "shortUrl": "https://s.shopee.com.br/3qPcwlMkMl",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820lw-mpxs829vhqm8eb",
+      "affiliateUrl": "https://s.shopee.com.br/3qPcwlMkMl",
       "originalPrice": 159.9,
       "discountPct": 49,
       "rating": 4.7,
       "sold": 977,
-      "commissionRate": 13,
-      "commission": 20.787,
-      "affiliateUrl": "https://s.shopee.com.br/AAJgSqbotF",
-      "keyword": "feed recomendados vendidos",
-      "category": "feed recomendados vendidos",
-      "score": 73,
-      "firstSeenAt": "2026-12-21T19:17:37.221Z",
-      "lastPrice": 159.9,
-      "lastCheckedAt": "2026-12-21T19:17:37.221Z",
-      "sourceDetail": "api",
-      "shopName": "BMB OFICIAL",
       "discoveryLane": "core",
-      "scoreComponents": {
-        "desire": 22,
-        "proof": 18.21364896089399,
-        "commercial": 17.875,
-        "freshnessRisk": 15,
-        "learning": 0,
-        "total": 73
-      },
       "opportunity": {
         "total": 58,
         "dimensions": {
@@ -2241,9 +2232,19 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-21T20:16:31.079Z"
+        "assessedAt": "2026-12-21T20:40:13.864Z"
+      },
+      "scoreComponents": {
+        "desire": 22,
+        "proof": 18.21364896089399,
+        "commercial": 17.875,
+        "freshnessRisk": 15,
+        "learning": 0,
+        "total": 73
       }
-    },
+    }
+  },
+  "queue": [
     {
       "id": "shopee:50816385464",
       "source": "shopee",
@@ -2342,7 +2343,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-21T20:16:31.079Z"
+        "assessedAt": "2026-12-21T20:40:13.864Z"
       }
     },
     {
@@ -2443,7 +2444,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-21T20:16:31.079Z"
+        "assessedAt": "2026-12-21T20:40:13.864Z"
       }
     },
     {
@@ -2456,7 +2457,7 @@
       "originalPrice": 27.99,
       "discountPct": 20,
       "rating": 4.9,
-      "sold": 323,
+      "sold": 386,
       "commissionRate": 8,
       "commission": 2.2392,
       "affiliateUrl": "https://s.shopee.com.br/1W1i7eEKGz",
@@ -2465,22 +2466,29 @@
       "score": 73,
       "firstSeenAt": "2026-12-21T19:23:46.964Z",
       "lastPrice": 27.99,
-      "lastCheckedAt": "2026-12-21T19:23:46.964Z",
+      "lastCheckedAt": "2026-12-21T20:40:16.771Z",
       "sourceDetail": "api",
       "shopName": "NEST&NOOK",
+      "shopId": "1388228431",
+      "sellerCommissionRate": 5,
+      "shopeeCommissionRate": 3,
+      "variantPriceMin": 27.99,
+      "variantPriceMax": 48.99,
+      "offerPeriodStart": "1787713200",
+      "offerPeriodEnd": "32503651199",
       "discoveryLane": "core",
       "scoreComponents": {
         "desire": 31,
-        "proof": 18.41444157738458,
+        "proof": 18.70381076630173,
         "commercial": 8.318663351889283,
         "freshnessRisk": 15,
         "learning": 0,
         "total": 73
       },
       "opportunity": {
-        "total": 56.7,
+        "total": 56.9,
         "dimensions": {
-          "demand": 21.5,
+          "demand": 21.7,
           "discovery": 14.5,
           "commercial": 9.2,
           "editorial": 11.5
@@ -2492,10 +2500,10 @@
         ],
         "confidence": "baixa",
         "justification": [
-          "demanda 21.5/30 (desejo 31/35, prova 18/25)",
+          "demanda 21.7/30 (desejo 31/35, prova 19/25)",
           "descoberta 14.5/25 (sem disseminação medida; mecanismo com 0 post(s) anterior(es))",
           "comercial 9.2/25; editorial 11.5/20",
-          "classe C (56.7/100), tipo madura, confiança baixa",
+          "classe C (56.9/100), tipo madura, confiança baixa",
           "aprovações: comercial monitorar, editorial monitorar, Telegram monitorar, Reel monitorar"
         ],
         "missingEvidence": [
@@ -2544,7 +2552,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-21T20:16:31.079Z"
+        "assessedAt": "2026-12-21T20:40:13.864Z"
       }
     },
     {
@@ -2557,7 +2565,7 @@
       "originalPrice": 38,
       "discountPct": 38,
       "rating": 4.8,
-      "sold": 3214,
+      "sold": 3400,
       "commissionRate": 21,
       "commission": 7.98,
       "affiliateUrl": "https://s.shopee.com.br/6AnXgDwYoD",
@@ -2566,13 +2574,20 @@
       "score": 75,
       "firstSeenAt": "2026-12-21T19:17:15.055Z",
       "lastPrice": 38,
-      "lastCheckedAt": "2026-12-21T19:23:46.964Z",
+      "lastCheckedAt": "2026-12-21T20:40:16.772Z",
       "sourceDetail": "api",
       "shopName": "Lá vida cosméticos",
+      "shopId": "315246297",
+      "sellerCommissionRate": 18,
+      "shopeeCommissionRate": 3,
+      "variantPriceMin": 38,
+      "variantPriceMax": 149,
+      "offerPeriodStart": "1787713200",
+      "offerPeriodEnd": "32503651199",
       "discoveryLane": "core",
       "scoreComponents": {
         "desire": 23,
-        "proof": 21.151785878164258,
+        "proof": 21.243381088753424,
         "commercial": 15.639906223815899,
         "freshnessRisk": 15,
         "learning": 0,
@@ -2645,7 +2660,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-21T20:16:31.079Z"
+        "assessedAt": "2026-12-21T20:40:13.864Z"
       }
     },
     {
@@ -2746,7 +2761,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-21T20:16:31.079Z"
+        "assessedAt": "2026-12-21T20:40:13.864Z"
       }
     },
     {
@@ -2847,7 +2862,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-21T20:16:31.079Z"
+        "assessedAt": "2026-12-21T20:40:13.864Z"
       }
     },
     {
@@ -2948,7 +2963,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-21T20:16:31.079Z"
+        "assessedAt": "2026-12-21T20:40:13.864Z"
       }
     },
     {
@@ -3049,7 +3064,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-21T20:16:31.079Z"
+        "assessedAt": "2026-12-21T20:40:13.864Z"
       }
     },
     {
@@ -3068,20 +3083,27 @@
       "affiliateUrl": "https://s.shopee.com.br/6VQO4pvhjF",
       "keyword": "feed top performance vendidos",
       "category": "feed top performance vendidos",
-      "score": 67,
+      "score": 72,
       "firstSeenAt": "2026-12-21T19:10:51.486Z",
       "lastPrice": 24.99,
-      "lastCheckedAt": "2026-12-21T19:23:47.725Z",
+      "lastCheckedAt": "2026-12-21T20:40:17.217Z",
       "sourceDetail": "api",
       "shopName": "EletroTop Store",
+      "shopId": "1553736756",
+      "sellerCommissionRate": 1,
+      "shopeeCommissionRate": 3,
+      "variantPriceMin": 24.99,
+      "variantPriceMax": 59.98,
+      "offerPeriodStart": "1793635680",
+      "offerPeriodEnd": "32503651199",
       "discoveryLane": "core",
       "scoreComponents": {
         "desire": 21,
         "proof": 21.03211919730316,
         "commercial": 15.063002709376955,
         "freshnessRisk": 15,
-        "learning": -5,
-        "total": 67
+        "learning": 0,
+        "total": 72
       },
       "opportunity": {
         "total": 55.2,
@@ -3150,7 +3172,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-21T20:16:31.079Z"
+        "assessedAt": "2026-12-21T20:40:13.864Z"
       }
     },
     {
@@ -3251,7 +3273,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-21T20:16:31.079Z"
+        "assessedAt": "2026-12-21T20:40:13.864Z"
       }
     },
     {
@@ -3352,7 +3374,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-21T20:16:31.079Z"
+        "assessedAt": "2026-12-21T20:40:13.864Z"
       }
     }
   ],
@@ -3360,9 +3382,9 @@
   "paused": false,
   "postsToday": {
     "date": "2026-12-21",
-    "count": 17
+    "count": 18
   },
-  "lastRunAt": "2026-12-21T20:16:31.079Z",
+  "lastRunAt": "2026-12-21T20:40:13.864Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -4492,6 +4514,10 @@
       {
         "price": 159.9,
         "at": "2026-12-21T19:17:37.221Z"
+      },
+      {
+        "price": 159.9,
+        "at": "2026-12-21T20:40:13.864Z"
       }
     ],
     "18025626583": [
@@ -4535,7 +4561,7 @@
       }
     ]
   },
-  "nextPostAfter": "2026-12-21T20:33:31.079Z",
+  "nextPostAfter": "2026-12-21T20:57:13.864Z",
   "mechanismResults": {
     "fone": {
       "posts": 10,
@@ -5472,6 +5498,15 @@
       "calibration": 0,
       "lastPostedAt": "2026-12-21T20:16:31.079Z",
       "updatedAt": "2026-12-21T20:24:11.888Z"
+    },
+    "rocadeira-eletrica": {
+      "posts": 1,
+      "clicks": 0,
+      "entries": 0,
+      "sales": 0,
+      "commission": 0,
+      "lastPostedAt": "2026-12-21T20:40:13.864Z",
+      "updatedAt": "2026-12-21T20:40:13.864Z"
     }
   },
   "radarObservations": {
@@ -11345,7 +11380,7 @@
   "lastResultImportAt": "2026-12-21T20:24:11.888Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-21T20:16:31.079Z"
+    "checkedAt": "2026-12-21T20:40:13.864Z"
   },
   "channelMembersHistory": [
     {
