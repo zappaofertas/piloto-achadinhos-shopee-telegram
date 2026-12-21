@@ -195,7 +195,11 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
         with:
-          # Histórico completo: o passo de persistir o estado faz rebase/push.
+          # ref main (não o SHA do disparo): run enfileirada na
+          # concurrency partia de estado velho e o push do estado
+          # conflituava, perdendo fila/postado (run 50874706871).
+          ref: main
+          # Histórico completo: o passo de persistir o estado faz merge/push.
           fetch-depth: 0
 
       - name: Setup Node.js 22
@@ -233,7 +237,21 @@ jobs:
           git add -f data/state.json || { echo "::warning::Não consegui preparar o estado para commit."; exit 0; }
           if git diff --cached --quiet; then echo "Estado sem mudanças."; exit 0; fi
           git commit -m "chore: estado do piloto $(date -u +%Y-%m-%dT%H:%M:%SZ)" || { echo "::warning::Não consegui commitar o estado."; exit 0; }
-          git push origin main || { git fetch origin main && git rebase origin/main && git push origin main; } || echo "::warning::Não consegui persistir o estado; o próximo ciclo recomeça do último estado commitado."
+          if git push origin main; then exit 0; fi
+          # Perdeu a corrida para outro commit: une os estados sem
+          # perder postado/fila de nenhum lado (rebase puro conflita
+          # em state.json e já apagou dedup de post real no Telegram).
+          for i in 1 2 3; do
+            cp data/state.json /tmp/state-local.json
+            git fetch origin main && git reset --hard origin/main || break
+            git show origin/main:data/state.json > /tmp/state-remote.json || break
+            node scripts/merge-state.mjs /tmp/state-local.json /tmp/state-remote.json data/state.json || break
+            git add -f data/state.json
+            if git diff --cached --quiet; then echo "Estado já unido no remoto."; exit 0; fi
+            git commit -m "chore: estado do piloto (merge) $(date -u +%Y-%m-%dT%H:%M:%SZ)" || break
+            if git push origin main; then exit 0; fi
+          done
+          echo "::warning::Não consegui persistir o estado; o próximo ciclo recomeça do último estado commitado."
 
       # EVOLUÇÃO 2026-12-10 (Fase 1 WhatsApp "hands-off"): a página de
       # pacotes (zappa/pacotes/) deixa o encaminhamento ao canal num só
@@ -246,6 +264,7 @@ jobs:
       - name: Gerar página de pacotes do WhatsApp (best-effort)
         if: always()
         run: |
+          node -e "JSON.parse(require('fs').readFileSync('data/state.json','utf8'))" || { echo "::warning::state.json inválido — páginas não regeneradas neste ciclo."; exit 0; }
           node dist/whatsapp-page.js || echo "::warning::Não consegui gerar a página de pacotes do WhatsApp; o ciclo e o Telegram não foram afetados."
           node dist/vitrine-page.js || echo "::warning::Não consegui gerar a vitrine; o ciclo e o Telegram não foram afetados."
           node dist/ponte-page.js || echo "::warning::Não consegui gerar a ponte; o ciclo e o Telegram não foram afetados."
@@ -258,7 +277,7 @@ jobs:
           git add zappa/pacotes zappa/vitrine zappa/ponte || { echo "::warning::Não consegui preparar a página de pacotes para commit."; exit 0; }
           if git diff --cached --quiet; then echo "Página de pacotes sem mudanças."; exit 0; fi
           git commit -m "chore: página de pacotes WhatsApp $(date -u +%Y-%m-%dT%H:%M:%SZ)" || { echo "::warning::Não consegui commitar a página de pacotes."; exit 0; }
-          git push origin main || { git fetch origin main && git rebase origin/main && git push origin main; } || echo "::warning::Não consegui publicar a página de pacotes; o próximo ciclo tenta de novo."
+          git push origin main || { git fetch origin main && { git rebase origin/main || git rebase --abort; } && git push origin main; } || echo "::warning::Não consegui publicar a página de pacotes; o próximo ciclo tenta de novo."
 
   health-check:
     # Roda SÓ no cron semanal. Valida o token sem postar nada (getMe) e

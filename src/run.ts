@@ -47,6 +47,8 @@ const SEARCH_VARIANTS = [
   { listType: 2, sortType: 2 }, // top performance / vendidos
   { listType: 0, sortType: 2 }, // recomendados / vendidos
   { listType: 1, sortType: 2 }, // maior comissão / vendidos
+  { listType: 2, sortType: 2 }, // vendidos de novo: piso de vendas é o que mais reprova
+  { listType: 0, sortType: 4 }, // recomendados / menor preço (desconto é o 2º piso)
   { listType: 2, sortType: 1 }, // top performance / relevância
   { listType: 0, sortType: 1 }, // recomendados / relevância
   { listType: 1, sortType: 5 }, // maior comissão / comissão
@@ -60,10 +62,44 @@ const SEARCH_VARIANTS = [
 export const DISCOVERY_FEEDS = [
   { label: 'feed top performance vendidos', listType: 2, sortType: 2 },
   { label: 'feed recomendados vendidos', listType: 0, sortType: 2 },
-  { label: 'feed maior comissao vendidos', listType: 1, sortType: 2 },
   { label: 'feed top performance relevancia', listType: 2, sortType: 1 },
+  { label: 'feed recomendados relevancia', listType: 0, sortType: 1 },
+  { label: 'feed maior comissao comissao', listType: 1, sortType: 5 },
 ] as const;
 const feedToken = (i: number) => `__feed__:${i % DISCOVERY_FEEDS.length}`;
+/**
+ * Sequência de descoberta (auditoria 2026-12-21, run 50874706871):
+ * 1.814 ofertas avaliadas, 4 enfileiradas — TODAS dos feeds amplos;
+ * keywords renderam 0 (desconto/vendas/nota abaixo dos pisos).
+ * Correção só de descoberta, pisos intactos:
+ * - cada feed entra UMA vez por ciclo, cedo (1 a cada 5 tentativas) e
+ *   com paginação profunda (ver pages no ciclo); repetir o mesmo feed
+ *   no mesmo ciclo só reavalia os mesmos itens;
+ * - feed maior-comissão/vendidos saiu: devolveu 0 nós com keyword vazia;
+ * - keywords amostradas por stride primo sobre a lista inteira: o
+ *   rodízio sequencial cobria só uma fatia vizinha de mecanismos por
+ *   ciclo e nunca chegava às keywords prioritárias do topo.
+ */
+export function buildDiscoverySequence(keywords: string[], startIdx: number, slot = 0): string[] {
+  const n = keywords.length;
+  if (n === 0) return DISCOVERY_FEEDS.map((_, i) => feedToken(i + slot));
+  let stride = 29;
+  const gcd = (a: number, b: number): number => (b === 0 ? a : gcd(b, a % b));
+  while (gcd(stride, n) !== 1) stride += 2;
+  const sampled: string[] = [];
+  for (let i = 0; i < n; i++) sampled.push(keywords[(startIdx + i * stride) % n]);
+  const sequence: string[] = [];
+  let feedIdx = 0;
+  sampled.forEach((kw, i) => {
+    if (i % 4 === 0 && feedIdx < DISCOVERY_FEEDS.length) {
+      sequence.push(feedToken(feedIdx + slot));
+      feedIdx += 1;
+    }
+    sequence.push(kw);
+  });
+  while (feedIdx < DISCOVERY_FEEDS.length) { sequence.push(feedToken(feedIdx + slot)); feedIdx += 1; }
+  return sequence;
+}
 export function searchVariantForAttempt(attempt: number, slot = 0) {
   return SEARCH_VARIANTS[Math.abs(attempt + slot) % SEARCH_VARIANTS.length];
 }
@@ -515,7 +551,7 @@ export async function runCycle(opts: RunCycleOptions = {}): Promise<RunCycleResu
   let keywordSequence = opts.keyword
     ? [keyword]
     : rotation.length > 0
-      ? [...rotation.slice(startIdx), ...rotation.slice(0, startIdx)]
+      ? buildDiscoverySequence(rotation, startIdx, Math.floor(now.getTime() / 900000))
       : [keyword];
   const recentPostedLanes = Object.values(state.posted).sort((a,b)=>b.postedAt.localeCompare(a.postedAt)).slice(0,20)
     .map(p => ({ discoveryLane: p.discoveryLane ?? 'core' as const }));
@@ -528,15 +564,11 @@ export async function runCycle(opts: RunCycleOptions = {}): Promise<RunCycleResu
   }
   if (!opts.keyword && occasionDeficit) {
     const occasion = occasionKeywordsForDate(now)[now.getHours() % 2];
-    keywordSequence = [...keywordSequence.slice(0,2), occasion, ...keywordSequence.slice(2)];
+    keywordSequence = [...keywordSequence.slice(0,3), occasion, ...keywordSequence.slice(3)];
   }
-  if (!opts.keyword && !cfg.validatedProduct) {
-    const interleaved: string[] = [];
-    keywordSequence.forEach((kw, i) => {
-      if (i % 6 === 0) interleaved.push(feedToken(Math.floor(i / 6) + Math.floor(now.getTime() / 900000)));
-      interleaved.push(kw);
-    });
-    keywordSequence = interleaved;
+  if (!opts.keyword && cfg.validatedProduct) {
+    // Carona validada busca só o produto fiel: sem feeds amplos.
+    keywordSequence = keywordSequence.filter(kw => !kw.startsWith('__feed__:'));
   }
   const postableCount = (): number => {
     const { blockedCategories } = diversitySets(state, now);
@@ -566,8 +598,12 @@ export async function runCycle(opts: RunCycleOptions = {}): Promise<RunCycleResu
 
     // 1. Coleta via Open API (ou modo manual se não houver credenciais).
     if (hasShopeeCredentials(cfg)) {
-      const pages = Math.max(postableCount() < 2 ? 2 : 1, Math.min(5, cfg.shopeeSearchPages || 1));
       const feed = rawKw.startsWith('__feed__:') ? DISCOVERY_FEEDS[Number(rawKw.split(':')[1]) % DISCOVERY_FEEDS.length] : null;
+      const basePages = Math.max(postableCount() < 2 ? 2 : 1, Math.min(5, cfg.shopeeSearchPages || 1));
+      // Feed rendeu 4/4 enfileiradas e keyword 0 (run 50874706871):
+      // feed pagina fundo, keyword no máximo 2 páginas (a 3ª só
+      // acumulava rejeição por piso e erro transitório da API).
+      const pages = feed ? Math.min(6, basePages + 3) : Math.min(2, basePages);
       const searchKeyword = feed ? '' : kw;
       const searchLabel = feed ? feed.label : kw;
       const seenIds = new Set<string>();
@@ -724,6 +760,9 @@ export async function runCycle(opts: RunCycleOptions = {}): Promise<RunCycleResu
     if (rejection.size) log(`[piloto] Rejeições "${kw}": ${[...rejection.entries()].sort((a,b)=>b[1]-a[1]).map(([r,n])=>`${r}=${n}`).join('; ')}.`);
     state.queue = enqueue(state.queue, toQueue);
     result.queued += toQueue.length;
+    for (const q of toQueue) {
+      log(`[piloto] Enfileirada: "${q.title.slice(0, 80)}" | R$ ${q.price.toFixed(2)} | desconto ${q.discountPct}% | nota ${q.rating} | vendidos ${q.sold} | score ${q.score} | mecanismo ${mechanismOf(q)} | item ${q.itemId} | fonte "${kw}".`);
+    }
     log(`[piloto] Fila: ${state.queue.length} oferta(s) (${postableCount()} postável(is)); ${toQueue.length} nova(s) de "${kw}".`);
 
     if (opts.keyword) break;

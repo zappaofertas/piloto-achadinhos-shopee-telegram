@@ -153,8 +153,10 @@ test('Shopee Vídeos: demonstração obrigatória, evidência visível classific
 test('abastecimento: variantes API giram e backfill conta posts sem inventar resultado', async () => {
   const { searchVariantForAttempt } = await import('../dist/run.js');
   const { backfillMechanismPosts } = await import('../dist/state.js');
-  const variants = new Set([0,1,2,3,4,5].map(i => JSON.stringify(searchVariantForAttempt(i,0))));
-  assert.equal(variants.size, 6);
+  const attempts = [0,1,2,3,4,5,6,7].map(i => JSON.stringify(searchVariantForAttempt(i,0)));
+  assert.equal(new Set(attempts).size, 7);
+  // vendidos pesa dobrado: piso de vendas é o que mais reprova keyword
+  assert.equal(attempts.filter(v => v === JSON.stringify({ listType: 2, sortType: 2 })).length, 2);
   const state = { posted: { a:{postedAt:'2026-12-20T00:00:00Z',title:'Luminária LED sensor',category:'luminária',mechanism:'luminaria-led'},
     b:{postedAt:'2026-12-21T00:00:00Z',title:'Luminária LED solar',category:'luminária',mechanism:'luminaria-led'} },
     queue:[], priceHistory:{}, mechanismResults:{} };

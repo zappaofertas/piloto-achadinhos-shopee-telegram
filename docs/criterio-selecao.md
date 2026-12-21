@@ -282,11 +282,18 @@ desconto abaixo dos pisos originais; página 2 mudava a variante em vez
 de paginar a mesma busca; 3 erros transitórios intermitentes encerravam
 o abastecimento. Correção só na descoberta, sem baixar qualidade:
 
-- Feeds amplos `productOfferV2` com keyword vazia intercalados a cada
-  6 tentativas: top performance/vendidos, recomendados/vendidos,
-  maior comissão/vendidos e top performance/relevância. Não é Shopee
-  Vídeos e não inventa views/divulgadores; mesmos pisos/diferencial/
-  anti-repetição para todo candidato.
+- Feeds amplos `productOfferV2` com keyword vazia: top
+  performance/vendidos, recomendados/vendidos, top
+  performance/relevância, recomendados/relevância e maior
+  comissão/comissão. Não é Shopee Vídeos e não inventa
+  views/divulgadores; mesmos pisos/diferencial/anti-repetição para
+  todo candidato. Auditoria do run 50874706871 (1.814 avaliadas, 4
+  enfileiradas, todas dos feeds; keywords 0 por piso de
+  desconto/vendas/nota): cada feed entra uma vez por ciclo, cedo
+  (1 a cada 5 tentativas), paginando até 6 páginas; keyword no
+  máximo 2 páginas e amostrada por stride primo sobre a lista
+  inteira (rodízio sequencial cobria só uma fatia vizinha). Feed
+  maior-comissão/vendidos saiu: 0 nós com keyword vazia.
 - Keywords curtas de mecanismos demonstráveis/ocasião/referência
   (descascador de abacaxi espiral, espremedor de alho tambor, cortina
   de pia antimofo, porta-ovos em andares, raquete mosquito dobrável,
@@ -302,3 +309,8 @@ o abastecimento. Correção só na descoberta, sem baixar qualidade:
   nem dispara cooldown errado. Anti-repetição continua dura.
 - Ritmo: teto continua 20/dia e intervalo da janela; fila forte é
   meta operacional, nunca promessa pública de quota.
+
+- Persistência do estado: checkout parte do `main` mais novo e, se o
+  push perder a corrida, `scripts/merge-state.mjs` une postado/fila
+  dos dois lados — rebase puro já perdeu dedup de post real
+  (run 50874706871, churrasqueira msg 187 registrada manualmente).

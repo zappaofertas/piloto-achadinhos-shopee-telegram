@@ -1982,6 +1982,23 @@
         "learning": 0,
         "total": 72
       }
+    },
+    "telegram-187": {
+      "postedAt": "2026-12-21T19:05:28.494Z",
+      "price": 99.95,
+      "title": "EPS-3091 Churrasqueira Elétrica De Mesa Epsilon Controle De Temperatura Grill Grelhador Portátil Cozinha",
+      "category": "churrasqueira elétrica",
+      "mechanism": "churrasqueira-eletrica",
+      "broadCategory": "cozinha",
+      "discoveryLane": "core",
+      "scoreComponents": {
+        "desire": 0,
+        "proof": 0,
+        "commercial": 0,
+        "freshnessRisk": 0,
+        "learning": 0,
+        "total": 76
+      }
     }
   },
   "queue": [],
@@ -1989,9 +2006,9 @@
   "paused": false,
   "postsToday": {
     "date": "2026-12-21",
-    "count": 13
+    "count": 14
   },
-  "lastRunAt": "2026-12-21T18:55:51.298Z",
+  "lastRunAt": "2026-12-21T19:05:28.922Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -3062,7 +3079,7 @@
       }
     ]
   },
-  "nextPostAfter": "2026-12-21T18:48:20.515Z",
+  "nextPostAfter": "2026-12-21T19:23:28.494Z",
   "mechanismResults": {
     "guarda-chuva": {
       "posts": 2,
