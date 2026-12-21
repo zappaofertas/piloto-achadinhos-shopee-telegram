@@ -1805,6 +1805,18 @@
       "discountPct": 53,
       "rating": 4.7,
       "sold": 2241
+    },
+    "23797313833": {
+      "postedAt": "2026-12-21T14:56:57.740Z",
+      "price": 33.99,
+      "title": "Camiseta Gato Gatinho Cat Dedo do Meio Camisa Streetwear Algodão Confortável Estilo Moda Unissex Envio Rápido",
+      "category": "gato dedo do meio",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-7r98o-lqwfkiqx6algda",
+      "affiliateUrl": "https://s.shopee.com.br/5LEQQ4Ki39",
+      "originalPrice": 33.99,
+      "discountPct": 32,
+      "rating": 0,
+      "sold": 0
     }
   },
   "queue": [
@@ -2871,9 +2883,9 @@
   "paused": false,
   "postsToday": {
     "date": "2026-12-21",
-    "count": 2
+    "count": 3
   },
-  "lastRunAt": "2026-12-21T14:55:50.520Z",
+  "lastRunAt": "2026-12-21T14:56:57.740Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -3834,12 +3846,18 @@
         "price": 69.9,
         "at": "2026-12-21T14:54:11.352Z"
       }
+    ],
+    "23797313833": [
+      {
+        "price": 33.99,
+        "at": "2026-12-21T14:56:57.740Z"
+      }
     ]
   },
-  "nextPostAfter": "2026-12-21T15:10:11.352Z",
+  "nextPostAfter": "2026-12-21T15:14:57.740Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-21T14:55:50.520Z"
+    "checkedAt": "2026-12-21T14:56:57.740Z"
   },
   "channelMembersHistory": [
     {
