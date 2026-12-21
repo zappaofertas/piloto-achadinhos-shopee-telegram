@@ -1912,14 +1912,47 @@
       "sold": 734
     }
   },
-  "queue": [],
+  "queue": [
+    {
+      "id": "shopee:49519324714",
+      "source": "shopee",
+      "itemId": "49519324714",
+      "title": "Envelope de Dinheiro Foldable Natalino com Cartão e Envelope Vermelho – Presente Criativo de Natal",
+      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-8259k-mud0w7hiejgic2",
+      "price": 35,
+      "originalPrice": 119,
+      "discountPct": 71,
+      "rating": 5,
+      "sold": 759,
+      "commissionRate": 3,
+      "commission": 1.05,
+      "affiliateUrl": "https://s.shopee.com.br/Lpkce64Qs",
+      "keyword": "presente natal criativo",
+      "category": "presente natal criativo",
+      "score": 66,
+      "firstSeenAt": "2026-12-21T17:19:13.856Z",
+      "lastPrice": 35,
+      "lastCheckedAt": "2026-12-21T17:19:13.856Z",
+      "sourceDetail": "api",
+      "shopName": "CasaViva01",
+      "discoveryLane": "occasion",
+      "scoreComponents": {
+        "desire": 13,
+        "proof": 20.802933685554947,
+        "commercial": 16.810395753414685,
+        "freshnessRisk": 15,
+        "learning": 0,
+        "total": 66
+      }
+    }
+  ],
   "failures": 0,
   "paused": false,
   "postsToday": {
     "date": "2026-12-21",
     "count": 10
   },
-  "lastRunAt": "2026-12-21T17:18:28.959Z",
+  "lastRunAt": "2026-12-21T17:19:09.727Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -2928,13 +2961,19 @@
         "price": 74.9,
         "at": "2026-12-21T17:10:37.767Z"
       }
+    ],
+    "49519324714": [
+      {
+        "price": 35,
+        "at": "2026-12-21T17:19:09.727Z"
+      }
     ]
   },
   "nextPostAfter": "2026-12-21T17:28:37.767Z",
   "mechanismResults": {},
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-21T17:10:37.767Z"
+    "checkedAt": "2026-12-21T17:19:09.727Z"
   },
   "channelMembersHistory": [
     {
