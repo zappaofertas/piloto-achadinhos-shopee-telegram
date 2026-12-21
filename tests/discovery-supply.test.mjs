@@ -36,6 +36,11 @@ test('taxonomia nova: título manda, keyword adjacente não rotula mecanismo', (
   assert.equal(mechanismOf({ title:'Kit stop mofo Mata Mofo Bolor Fungo', keyword:'feed top performance vendidos' }), 'anti-mofo');
   assert.equal(mechanismOf({ title:'Roçadeira Aparador Cortador De Grama Elétrico Recarregável', keyword:'feed recomendados vendidos' }), 'rocadeira-eletrica');
   assert.ok(!mechanismOf({ title:'Produto Novo Diferente XYZ', keyword:'feed top performance vendidos' }).startsWith('feed'));
+  // referências 21/12 + colisão falsa fone/telefone
+  assert.equal(mechanismOf({ title:'Pato Pelúcia Som Cachorro Mordedor' }), 'pato-pelucia-pet');
+  assert.equal(mechanismOf({ title:'Almofada Giratória 360 Assento Carro Idoso' }), 'almofada-giratoria');
+  assert.equal(mechanismOf({ title:'Capa Chuva Tênis Silicone Impermeável Cano Alto' }), 'capa-tenis-chuva');
+  assert.equal(mechanismOf({ title:'Bolsa Telefone Retrô' }), 'bolsa-telefone-retro');
 });
 
 test('mecanismos demonstráveis novos têm diferencial independente', () => {

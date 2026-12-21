@@ -227,6 +227,17 @@ const MECHANISM_RULES: [RegExp, string][] = [
   [/mosquiteiro.*(dobravel|portatil|retravel|retratil)/, 'mosquiteiro-dobravel'],
   [/stop mofo|anti[- ]?mofo|mata mofo/, 'anti-mofo'],
   [/rocadeira|aparador.*grama|cortador.*grama.*eletrico/, 'rocadeira-eletrica'],
+  // Referências 21/12 (12 perfis): mecanismos validados/minerados com
+  // fingerprint próprio antes de entrar na busca — sem cair em
+  // brinquedo-pet/led/fone genéricos nem furar anti-repetição.
+  [/pato.*pelucia|pelucia.*pato/, 'pato-pelucia-pet'],
+  [/almofada giratoria|assento giratorio.*(carro|idoso)/, 'almofada-giratoria'],
+  [/capa.*(tenis|sapato).*(chuva|impermeavel|silicone)|protetor.*tenis.*chuva/, 'capa-tenis-chuva'],
+  [/cinto termico.*(colica|menstrual)|faixa termica.*colica/, 'cinto-termico-colica'],
+  [/bide portatil|ducha higienica portatil/, 'bide-portatil'],
+  [/protetor auricular.*(pet|cachorro)|abafador.*(pet|cachorro).*fogos/, 'protetor-auricular-pet'],
+  [/colher medidora digital|colher.*balanca digital/, 'colher-medidora-digital'],
+  [/porta sanfonada/, 'porta-sanfonada'],
   [/construcao magnetico|blocos magneticos/, 'brinquedo-construcao-magnetico'],
   [/escova.*pelos.*pet|luva.*escova.*pet/, 'escova-pet'],
   [/tapete gelado.*pet/, 'tapete-pet'],
@@ -248,7 +259,7 @@ const MECHANISM_RULES: [RegExp, string][] = [
   [/escova (de dente|dental)|escova eletrica infantil|escova sonica infantil/, 'escova-dental'],
   [/(suporte|base|holder).*(celular|telefone|smartphone)|(celular|telefone|smartphone).*(suporte|magnetico)|suporte magnetico.*(carro|mesa|360)/, 'suporte-celular'],
   [/caixa de som|speaker bluetooth/, 'caixa-de-som'],
-  [/fone|earbud|airpod/, 'fone'],
+  [/(^|[^a-z])fones?\b|earbud|airpod/, 'fone'],
   [/air ?fryer|fritadeira/, 'air-fryer'],
   [/mini processador|processador (eletrico|de alimentos)|triturador eletrico/, 'processador'],
   [/liquidificador|mixer/, 'liquidificador'],
@@ -287,7 +298,7 @@ const BROAD: Record<string,string> = {
   organizador:'casa',aspirador:'casa','escova-limpeza':'casa',umidificador:'casa','ventilador-climatizador-portatil':'casa','ar-condicionado-portatil':'casa','ventilador-portatil':'casa','guarda-chuva':'utilidades',travesseiro:'sono',
   luminaria:'iluminacao',led:'iluminacao',massageador:'bem-estar','garrafa-termica':'utilidades','escova-dental':'higiene',
   carregador:'eletronicos','suporte-celular':'eletronicos',drone:'eletronicos',chuveiro:'banho',torneira:'banho',
-  'descascador-abacaxi':'cozinha','espremedor-alho-tambor':'cozinha','cortina-pia':'casa','porta-ovos-andares':'cozinha','raquete-mosquito':'casa','varal-dobravel':'casa','capa-celular-impermeavel':'viagem','barraca-praia-automatica':'viagem','bomba-inflar':'viagem','colchao-inflavel':'viagem','escova-vapor-pet':'pet','pipoqueira':'cozinha','acendedor-churrasqueira':'churrasco','saca-rolhas-eletrico':'cozinha','peneira-tapioca':'cozinha','mop-agua-separada':'casa','limpador-cravos':'beleza','camera-seguranca':'seguranca','lixeira-sensor':'casa',lanterna:'utilidades','irrigador-oral':'higiene',depilador:'beleza','escova-secadora':'beleza','modelador-cachos':'beleza','compressor-pneu':'automotivo','lavadora-pressao':'casa','furadeira-parafusadeira':'ferramentas','trena-laser':'ferramentas','casa-inteligente':'eletronicos','fechadura-digital':'seguranca','campainha-video':'seguranca','maquina-algodao-doce':'cozinha',crepeira:'cozinha','grill-eletrico':'cozinha',cafeteira:'cozinha','moedor-cafe':'cozinha','espumador-leite':'cozinha','abridor-eletrico':'cozinha','ralador-giratorio':'cozinha','balanca-cozinha':'cozinha','lousa-magica':'infantil','bolhas-sabao':'infantil','bolsa-praia-termica':'viagem','mosquiteiro-dobravel':'casa','anti-mofo':'casa','rocadeira-eletrica':'jardim','brinquedo-construcao-magnetico':'infantil','escova-pet':'pet','tapete-pet':'pet','cortador-unha-pet':'pet','secador-pet':'pet','aspirador-nasal':'saude','massageador-olhos':'bem-estar','aquecedor-pes':'bem-estar','tenis-led':'infantil','espelho-led':'beleza','globo-levitante':'decoracao','fonte-chocolate':'cozinha','mini-impressora':'papelaria','caneta-3d':'papelaria',
+  'descascador-abacaxi':'cozinha','espremedor-alho-tambor':'cozinha','cortina-pia':'casa','porta-ovos-andares':'cozinha','raquete-mosquito':'casa','varal-dobravel':'casa','capa-celular-impermeavel':'viagem','barraca-praia-automatica':'viagem','bomba-inflar':'viagem','colchao-inflavel':'viagem','escova-vapor-pet':'pet','pipoqueira':'cozinha','acendedor-churrasqueira':'churrasco','saca-rolhas-eletrico':'cozinha','peneira-tapioca':'cozinha','mop-agua-separada':'casa','limpador-cravos':'beleza','camera-seguranca':'seguranca','lixeira-sensor':'casa',lanterna:'utilidades','irrigador-oral':'higiene',depilador:'beleza','escova-secadora':'beleza','modelador-cachos':'beleza','compressor-pneu':'automotivo','lavadora-pressao':'casa','furadeira-parafusadeira':'ferramentas','trena-laser':'ferramentas','casa-inteligente':'eletronicos','fechadura-digital':'seguranca','campainha-video':'seguranca','maquina-algodao-doce':'cozinha',crepeira:'cozinha','grill-eletrico':'cozinha',cafeteira:'cozinha','moedor-cafe':'cozinha','espumador-leite':'cozinha','abridor-eletrico':'cozinha','ralador-giratorio':'cozinha','balanca-cozinha':'cozinha','lousa-magica':'infantil','bolhas-sabao':'infantil','bolsa-praia-termica':'viagem','mosquiteiro-dobravel':'casa','anti-mofo':'casa','rocadeira-eletrica':'jardim','pato-pelucia-pet':'pet','almofada-giratoria':'bem-estar','capa-tenis-chuva':'utilidades','cinto-termico-colica':'bem-estar','bide-portatil':'higiene','protetor-auricular-pet':'pet','colher-medidora-digital':'cozinha','porta-sanfonada':'casa','brinquedo-construcao-magnetico':'infantil','escova-pet':'pet','tapete-pet':'pet','cortador-unha-pet':'pet','secador-pet':'pet','aspirador-nasal':'saude','massageador-olhos':'bem-estar','aquecedor-pes':'bem-estar','tenis-led':'infantil','espelho-led':'beleza','globo-levitante':'decoracao','fonte-chocolate':'cozinha','mini-impressora':'papelaria','caneta-3d':'papelaria',
 };
 const GENERIC_CATEGORY = new Set(['','outros','achadinhos','eletronicos','cozinha','casa','utilidades','fitness','beleza','sono','cabelo','papelaria','decoracao','livros']);
 function plain(s=''): string { return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''); }
