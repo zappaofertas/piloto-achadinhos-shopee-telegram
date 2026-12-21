@@ -143,19 +143,44 @@ export function pickKeyword(keywords: string[], statePostsToday: number, now = n
   const slot15 = Math.floor(now.getTime() / (15 * 60 * 1000));
   return keywords[(slot15 + statePostsToday) % keywords.length];
 }
+/** Perfis grandes monitorados: curadoria apurada, sinal prévio da carona. */
+export const CURATED_REFERENCE_PROFILES = [
+  'achadinhos_imperr', 'samuraidosachadinhos', 'elegancia_economica_', 'topsdosachadoss',
+];
+export function isCuratedReference(cfg: PilotConfig): boolean {
+  if (cfg.validatedSource === 'shopee-videos') return false;
+  if (cfg.validatedCuratedProfile) return true;
+  const handle = cfg.referenceProfile.trim().toLowerCase().replace(/^@/, '');
+  return CURATED_REFERENCE_PROFILES.includes(handle);
+}
 /**
- * Classificação da referência: evidência + fidelidade decidem a camada.
- * Outlier/recente exigem forma + mecanismo + imagem/descrição conferidos;
- * sem os três, vira adjacente comum. Plays/comentários fracos rebaixam.
+ * Classificação da referência (Fábio, 2026-12-21): tamanho/curadoria do
+ * perfil grande abre a porta e é sinal prévio; a PERFORMANCE do post
+ * decide prioridade/camada; a FIDELIDADE decide a entrada.
+ * - Fidelidade forma+mecanismo+imagem/descrição é portão: sem os três,
+ *   adjacente comum, por maior que seja o perfil.
+ * - Outlier exige performance comprovada; sem performance, nunca outlier
+ *   (curadoria sozinha tem teto de recente fiel).
+ * - Produto comum, sem efeito uau, curado por perfil grande e com reação
+ *   acima da média do perfil (plays > mediana) pode ser recente fiel:
+ *   curadoria + reação substituem o uau/diferencial.
+ * - Curadoria sem performance conhecida = recente fiel (prior).
+ *   Performance conhecida e fraca contradiz o prior: adjacente comum.
  */
 export function classifyValidatedTier(cfg: PilotConfig): 'outlier' | 'recent' | 'adjacent' {
-  if (cfg.validatedFidelity === 'adjacent' || !cfg.validatedForm || !cfg.validatedMechanism || !cfg.validatedImageDescription) return 'adjacent';
+  if (cfg.validatedFidelity === 'adjacent' || cfg.validatedTier === 'adjacent' ||
+      !cfg.validatedForm || !cfg.validatedMechanism || !cfg.validatedImageDescription) return 'adjacent';
   if (cfg.validatedSource === 'shopee-videos' && !cfg.videoDemonstrated) return 'adjacent';
   const plays = cfg.validatedPlays; const comments = cfg.validatedComments; const median = cfg.validatedProfileMedianPlays;
+  const curated = isCuratedReference(cfg);
   const outlierEvidence = plays >= 100000 || comments >= 500 || cfg.videoSales >= 1000 || (median > 0 && plays >= median * 3 && comments >= 300);
-  const recentEvidence = plays >= 10000 || comments >= 100 || cfg.videoSales >= 100 || (median > 0 && plays >= median * 1.5);
-  if (cfg.validatedTier === 'outlier') return outlierEvidence || plays === 0 ? 'outlier' : recentEvidence ? 'recent' : 'adjacent';
-  if (cfg.validatedTier === 'recent') return recentEvidence || plays === 0 ? 'recent' : 'adjacent';
+  const aboveProfileAverage = median > 0 && plays > median;
+  const recentEvidence = plays >= 10000 || comments >= 100 || cfg.videoSales >= 100 ||
+    (median > 0 && plays >= median * 1.5) || (curated && aboveProfileAverage);
+  if (outlierEvidence) return 'outlier';
+  if (recentEvidence) return 'recent';
+  const performanceKnown = plays > 0 || comments > 0 || cfg.videoSales > 0;
+  if (curated && !performanceKnown) return 'recent';
   return 'adjacent';
 }
 
@@ -239,7 +264,9 @@ export function filterReason(offer: Offer, cfg: PilotConfig, priceHistory: numbe
   if (offer.sourceDetail !== 'manual' && isCommodityTitle(offer.title)) return 'commodity de lojinha (não é achadinho diferenciado)';
   // Ticket baixo só entra se for gadget diferenciado (termo uau no
   // título: mixer elétrico, magnético, LED...). Barato genérico, fora.
-  if (offer.sourceDetail !== 'manual' && offer.price < 25 && wowTermHits(offer.title) === 0) {
+  // Exceção: carona fiel (outlier/recente) — curadoria do perfil grande
+  // + reação do público substituem o uau, inclusive em produto comum.
+  if (offer.sourceDetail !== 'manual' && !outlier && !recent && offer.price < 25 && wowTermHits(offer.title) === 0) {
     return `ticket R$ ${offer.price.toFixed(2)} sem diferencial (abaixo de R$ 25 exige gadget/uau)`;
   }
   // Diferencial (Fábio, 2026-12-21): produto batido/genérico sem
@@ -523,7 +550,9 @@ export async function runCycle(opts: RunCycleOptions = {}): Promise<RunCycleResu
       const tier = cfg.validatedProduct ? classifyValidatedTier(cfg) : raw.validatedTier;
       const scored: Offer = enrichOffer(cfg.validatedProduct
         ? { ...raw, validated: tier !== 'adjacent', validatedTier: tier, validatedPlays: cfg.validatedPlays || undefined,
-            validatedComments: cfg.validatedComments || undefined, referenceProfile: cfg.referenceProfile || undefined,
+            validatedComments: cfg.validatedComments || undefined,
+            validatedCuratedProfile: isCuratedReference(cfg) || undefined,
+            referenceProfile: cfg.referenceProfile || undefined,
             referencePostUrl: cfg.referencePostUrl || undefined,
             fidelity: { form: cfg.validatedForm, mechanism: cfg.validatedMechanism, imageDescription: cfg.validatedImageDescription },
             discoverySource: cfg.validatedSource, videoDemonstrated: cfg.videoDemonstrated,

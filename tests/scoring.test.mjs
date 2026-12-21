@@ -119,7 +119,8 @@ test('diferencial: batido sem sinal fora, demonstrável/especializado passa', ()
   for (const o of bons) assert.equal(differentialReason(o), null, o.title);
   assert.ok(differentialOf(bons[0]).categories.length >= 3);
   assert.equal(differentialReason({ ...batidos[0], validated: true, validatedTier:'outlier' }), null);
-  assert.match(differentialReason({ ...batidos[0], validated: true, validatedTier:'recent' }), /batido/);
+  // Recente fiel isento: curadoria + reação substituem o diferencial.
+  assert.equal(differentialReason({ ...batidos[0], validated: true, validatedTier:'recent' }), null);
   assert.match(differentialReason({ ...batidos[0], validatedTier:'adjacent' }), /batido/);
   assert.equal(differentialReason({ ...batidos[0], sourceDetail: 'manual' }), null);
   // Score premia diferencial e penaliza batido fraco.

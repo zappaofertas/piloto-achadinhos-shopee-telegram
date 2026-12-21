@@ -44,7 +44,8 @@ test('diferencial (Fábio 21/12): batido sem novidade fora; não é regra de tic
   assert.equal(filterReason(caroDiferenciado, cfg), null);
   const validado = makeOffer({ itemId: '58254432545', title: 'Jogo de Panelas Antiaderente', price: 177.99, discountPct: 23, rating: 4.8, sold: 2989, validated: true, validatedTier: 'outlier' });
   assert.equal(filterReason(validado, cfg), null);
-  assert.match(filterReason({ ...validado, validatedTier: 'recent' }, cfg), /batido sem mecanismo novo/);
+  // Recente fiel: curadoria do perfil grande + reação substituem o uau.
+  assert.equal(filterReason({ ...validado, validatedTier: 'recent' }, cfg), null);
   assert.match(filterReason({ ...validado, validated: false, validatedTier: 'adjacent' }, cfg), /batido sem mecanismo novo/);
 });
 

@@ -66,6 +66,9 @@ export interface PilotConfig {
   validatedForm: boolean;
   validatedMechanism: boolean;
   validatedImageDescription: boolean;
+  /** Perfil grande monitorado, curadoria apurada: sinal prévio (abre a
+   * porta, teto recente fiel). Performance decide a camada final. */
+  validatedCuratedProfile: boolean;
   referenceProfile: string;
   referencePostUrl: string;
   validatedSource: DiscoverySource;
@@ -157,6 +160,7 @@ export function loadConfig(envObj: Record<string, string | undefined> = process.
     validatedForm: getBool('VALIDATED_FORM', false),
     validatedMechanism: getBool('VALIDATED_MECHANISM', false),
     validatedImageDescription: getBool('VALIDATED_IMAGE_DESCRIPTION', false),
+    validatedCuratedProfile: getBool('VALIDATED_CURATED_PROFILE', false),
     referenceProfile: get('REFERENCE_PROFILE'),
     referencePostUrl: get('REFERENCE_POST_URL'),
     validatedSource: (['reference-profile','shopee-videos'].includes(get('VALIDATED_SOURCE')) ? get('VALIDATED_SOURCE') : 'reference-profile') as DiscoverySource,

@@ -53,6 +53,8 @@ export interface Offer {
   /** Plays externos informados na carona (prova, nunca inventado). */
   validatedPlays?: number;
   validatedComments?: number;
+  /** Veio de perfil grande monitorado (curadoria apurada = sinal prévio). */
+  validatedCuratedProfile?: boolean;
   referenceProfile?: string;
   referencePostUrl?: string;
   fidelity?: { form: boolean; mechanism: boolean; imageDescription: boolean };

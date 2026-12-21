@@ -115,6 +115,25 @@ test('referência: fidelidade forma+mecanismo+imagem/descrição e evidência de
   assert.equal(classifyValidatedTier(cfg({ VALIDATED_PLAYS:'1000', VALIDATED_COMMENTS:'2' })), 'adjacent');
 });
 
+test('curadoria: sinal prévio abre a porta, performance decide camada, fidelidade decide entrada', () => {
+  const cfg = (o) => loadConfig({ VALIDATED_PRODUCT:'true', VALIDATED_TIER:'outlier',
+    VALIDATED_FORM:'true', VALIDATED_MECHANISM:'true', VALIDATED_IMAGE_DESCRIPTION:'true',
+    REFERENCE_PROFILE:'@achadinhos_imperr', ...o });
+  // Sem performance conhecida: curadoria sustenta recente fiel, nunca outlier.
+  assert.equal(classifyValidatedTier(cfg({})), 'recent');
+  assert.equal(classifyValidatedTier(cfg({ REFERENCE_PROFILE:'@perfil.desconhecido' })), 'adjacent');
+  // Produto comum sem uau, curado + reação acima da média do perfil: recente fiel.
+  assert.equal(classifyValidatedTier(cfg({ VALIDATED_PLAYS:'8000', VALIDATED_COMMENTS:'40', VALIDATED_PROFILE_MEDIAN_PLAYS:'6000' })), 'recent');
+  // Performance conhecida e fraca contradiz o prior da curadoria: adjacente.
+  assert.equal(classifyValidatedTier(cfg({ VALIDATED_PLAYS:'1000', VALIDATED_COMMENTS:'2', VALIDATED_PROFILE_MEDIAN_PLAYS:'6000' })), 'adjacent');
+  // Outlier só com performance comprovada, mesmo vindo de perfil curado.
+  assert.equal(classifyValidatedTier(cfg({ VALIDATED_PLAYS:'958866', VALIDATED_COMMENTS:'3619' })), 'outlier');
+  // Fidelidade é o portão de entrada: sem ela, nem curadoria nem performance entram.
+  assert.equal(classifyValidatedTier(cfg({ VALIDATED_PLAYS:'958866', VALIDATED_IMAGE_DESCRIPTION:'false' })), 'adjacent');
+  // Flag explícita de curadoria vale para perfil grande fora da lista monitorada.
+  assert.equal(classifyValidatedTier(cfg({ REFERENCE_PROFILE:'@outro.grande', VALIDATED_CURATED_PROFILE:'true' })), 'recent');
+});
+
 test('Shopee Vídeos: demonstração obrigatória, evidência visível classifica, sem inventar divulgadores', () => {
   const cfg = (o) => loadConfig({ VALIDATED_PRODUCT:'true', VALIDATED_SOURCE:'shopee-videos', VALIDATED_TIER:'outlier',
     VALIDATED_PLAYS:'150000', VALIDATED_COMMENTS:'600', VALIDATED_FORM:'true', VALIDATED_MECHANISM:'true',

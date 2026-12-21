@@ -124,8 +124,9 @@ score mudou para não contar o mesmo sinal várias vezes:
    professora, Natal, fé, pet, gamer, pescaria, aniversário).
 7. **Validado em camadas**: outlier fiel = prioridade máxima, prova
    externa maior, isento de nota/vendas/desconto/diferencial, fura
-   intervalo; recente fiel = prioridade média, isento só de
-   nota/vendas, desconto e diferencial continuam; adjacente = candidato
+   intervalo; recente fiel = prioridade média, isento de
+   nota/vendas e do diferencial/uau (curadoria + reação substituem),
+   desconto continua; adjacente = candidato
    comum, sem score artificial nem isenções. Limites: 2 caronas/dia e
    1 por tema amplo/dia, além de anti-repetição/tetos/janela/teto diário.
 8. **Aprendizado próprio**: `mechanismResults` registra posts e, quando
@@ -141,36 +142,47 @@ score mudou para não contar o mesmo sinal várias vezes:
    @topsdosachadoss), antes da rotina Instagram 09:30. Lê posts novos,
    plays/comentários/curtidas, formato/hook/CTA e mudança de funil.
    Nunca copia anúncio, texto, hook, capa ou criativo.
-2. **Classificação da evidência**: outlier = plays ≥100 mil ou ≥3× a
+2. **Curadoria como sinal prévio (Fábio, 2026-12-21)**: os perfis
+   grandes monitorados têm curadoria apurada — tamanho/curadoria abre a
+   porta e é sinal prévio de que o produto foi escolhido por quem sabe
+   o que funciona. Mas curadoria sozinha não decide camada nem entrada:
+   **performance do post decide prioridade/camada e fidelidade decide a
+   entrada**. Sem performance comprovada, nunca outlier: o teto da
+   curadoria é recente fiel. Performance conhecida e fraca contradiz o
+   prior e rebaixa para adjacente comum.
+3. **Classificação da evidência**: outlier = plays ≥100 mil ou ≥3× a
    mediana do perfil com ≥300 comentários; recente fiel = post novo com
-   plays ≥10 mil, ≥100 comentários ou ≥1,5× a mediana. Evidência fraca
-   rebaixa a camada no robô (`classifyValidatedTier`).
-3. **Busca profunda no mesmo dia** (nunca pendente, nunca busca rasa):
+   plays ≥10 mil, ≥100 comentários, ≥1,5× a mediana ou — vindo de
+   perfil curado — reação acima da média do perfil (plays > mediana).
+   Produto comum, sem efeito uau, curado + reação acima da média pode
+   ser recente fiel: curadoria + reação substituem o uau/diferencial.
+   Evidência fraca rebaixa a camada no robô (`classifyValidatedTier`).
+4. **Busca profunda no mesmo dia** (nunca pendente, nunca busca rasa):
    muitas keywords PT/EN, sinônimos, mecanismo, categoria, uso/ocasião,
    Shopee web além da API. Descarte só com evidência registrada.
-4. **Portão de fidelidade**: forma + mecanismo + imagem/descrição do
+5. **Portão de fidelidade**: forma + mecanismo + imagem/descrição do
    anúncio conferidos contra o produto da referência. Sem os três, o
    robô rebaixa para **adjacente comum**: sem score artificial, sem
    isenção de nota/vendas/desconto/diferencial, sem furar fila/intervalo.
    Termo de título precisa ser frase distintiva; palavra solta não valida.
-5. **Camadas e prioridade**: outlier fiel fura fila e intervalo, prova
+6. **Camadas e prioridade**: outlier fiel fura fila e intervalo, prova
    externa maior no score, isento de nota/vendas/desconto/diferencial;
-   recente fiel fura fila, isento só de nota/vendas, desconto e
-   diferencial continuam. Nenhuma camada fura anti-repetição, teto de
+   recente fiel fura fila, isento de nota/vendas e do
+   diferencial/uau (curadoria + reação substituem); desconto continua. Nenhuma camada fura anti-repetição, teto de
    mecanismo/categoria, janela ou teto diário.
-6. **Cota e limites**: validado ocupa a cota de descoberta de **20%**
+7. **Cota e limites**: validado ocupa a cota de descoberta de **20%**
    (70% demonstrável/provado, 20% referência, 10% ocasião/emoção),
    máximo **2 caronas/dia** e **1 por tema amplo/dia**. Adjacente entra
    na cota comum e compete pelo score separado.
-7. **Fila → post**: 1 por mecanismo, TTL 48–72h, pré-envio revalida
+8. **Fila → post**: 1 por mecanismo, TTL 48–72h, pré-envio revalida
    preço/desconto/repetição contra postados+fila. Fonte da referência
    (perfil, URL do post, plays/comentários, fidelidade) fica gravada na
    oferta e no registro do post.
-8. **Post → resultado → aprendizado**: `mechanismResults` agrega posts
+9. **Post → resultado → aprendizado**: `mechanismResults` agrega posts
    e, com fonte real via `/resultado mecanismo cliques= entradas=
    vendas= comissao=`, cliques/entradas/vendas/comissão por mecanismo;
    com 3+ posts calibra o score em ±5 e aparece em /status e painel.
-9. **Keywords de ocasião derivadas dos outliers**: presente/amigo
+10. **Keywords de ocasião derivadas dos outliers**: presente/amigo
    secreto engraçado (gatinho 958 mil), presente jogador/esporte
    interativo (projetor vôlei 863 mil), caneca que muda de cor
    (204 mil), kit gel sem tela (218 mil), presente pet (73 mil),

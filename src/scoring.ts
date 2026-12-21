@@ -180,11 +180,14 @@ export function differentialOf(offer: DifferentialInput): Differential {
     verifiedDiscountPct: vd.pct, discountVerified: vd.verified };
 }
 /** Motivo do bloqueio por falta de diferencial, ou null se passa.
- * Manual e outlier fiel isentos; recente fiel e adjacente passam pela
- * camada (adjacente é candidato comum, sem isenção total). */
+ * Manual, outlier fiel e recente fiel isentos: na carona fiel, a
+ * curadoria apurada do perfil grande + a reação do público substituem
+ * o efeito uau/diferencial — produto comum sem uau pode ser recente
+ * fiel (Fábio, 2026-12-21). Adjacente é candidato comum e passa pela
+ * camada, sem isenção. */
 export function differentialReason(offer: DifferentialInput): string | null {
   if (offer.sourceDetail === 'manual') return null;
-  if (offer.validated && offer.validatedTier === 'outlier') return null;
+  if (offer.validated && (offer.validatedTier === 'outlier' || offer.validatedTier === 'recent')) return null;
   const d = differentialOf(offer);
   if (d.batido && (d.categories.length < 3 || !d.novelMechanism)) {
     return `produto batido sem mecanismo novo demonstrável (sinais independentes: ${d.categories.join(', ') || 'nenhum'}; exige 3 + mecanismo novo, adjetivo não basta)`;
