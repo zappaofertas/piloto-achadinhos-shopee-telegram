@@ -2348,6 +2348,114 @@
   },
   "queue": [
     {
+      "id": "shopee:23199020709",
+      "source": "shopee",
+      "itemId": "23199020709",
+      "title": "Cozedor de Ovos Elétrico Portátil Cozinha à Vapor 110V/220V Cores disponíveis （Branco Azul Rosa Amarelo）",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-81z1k-mfytb2po8gzk07",
+      "price": 30.98,
+      "originalPrice": 30.98,
+      "discountPct": 69,
+      "rating": 4.9,
+      "sold": 5056,
+      "commissionRate": 11,
+      "commission": 3.4078,
+      "affiliateUrl": "https://s.shopee.com.br/AAJgbbq4cS",
+      "keyword": "feed recomendados relevancia",
+      "category": "feed recomendados relevancia",
+      "score": 78,
+      "firstSeenAt": "2026-12-21T21:25:12.609Z",
+      "lastPrice": 30.98,
+      "lastCheckedAt": "2026-12-21T21:25:12.609Z",
+      "sourceDetail": "api",
+      "shopName": "PENGFA TECH LTDA",
+      "shopId": "1531826276",
+      "sellerCommissionRate": 8,
+      "shopeeCommissionRate": 3,
+      "variantPriceMin": 30.98,
+      "variantPriceMax": 37.99,
+      "offerPeriodStart": "1787713200",
+      "offerPeriodEnd": "32503651199",
+      "discoveryLane": "core",
+      "scoreComponents": {
+        "desire": 23,
+        "proof": 22.889447780898482,
+        "commercial": 17.5315045199396,
+        "freshnessRisk": 15,
+        "learning": 0,
+        "total": 78
+      },
+      "opportunity": {
+        "total": 59.6,
+        "dimensions": {
+          "demand": 19.7,
+          "discovery": 14.5,
+          "commercial": 15.4,
+          "editorial": 10
+        },
+        "classification": "C",
+        "type": "madura",
+        "types": [
+          "madura"
+        ],
+        "confidence": "baixa",
+        "justification": [
+          "demanda 19.7/30 (desejo 23/35, prova 23/25)",
+          "descoberta 14.5/25 (sem disseminação medida; mecanismo com 0 post(s) anterior(es))",
+          "comercial 15.4/25; editorial 10/20",
+          "classe C (59.6/100), tipo madura, confiança baixa",
+          "aprovações: comercial aprovado, editorial monitorar, Telegram monitorar, Reel monitorar"
+        ],
+        "missingEvidence": [
+          "score de fonte",
+          "disseminação/saturação de mercado",
+          "amostra de intenção nos comentários",
+          "comparação de anúncios",
+          "resultado próprio (clique/pedido/comissão)"
+        ],
+        "approvals": {
+          "commercial": {
+            "status": "aprovado",
+            "score": 15.4,
+            "reasons": [
+              "comercial 15.4/25 (desconto oficial provisório 52%, comissão R$ 3.41)",
+              "sem comparação de anúncios"
+            ]
+          },
+          "editorial": {
+            "status": "monitorar",
+            "score": 10,
+            "reasons": [
+              "editorial 10/20; sinais independentes: demonstracao, especializado, comercial"
+            ]
+          },
+          "distribution": {
+            "telegram": {
+              "status": "monitorar",
+              "score": 25.4,
+              "reasons": [
+                "classe C; comercial aprovado, editorial monitorar"
+              ]
+            },
+            "reel": {
+              "status": "monitorar",
+              "score": 10,
+              "reasons": [
+                "demonstração/uau filmável presente; Reel review de uso real é o formato"
+              ]
+            }
+          }
+        },
+        "exploration": {
+          "mode": "confirmar",
+          "targetConfirmPct": 75,
+          "targetExplorePct": 25,
+          "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
+        },
+        "assessedAt": "2026-12-21T21:25:08.734Z"
+      }
+    },
+    {
       "id": "shopee:50816385464",
       "source": "shopee",
       "itemId": "50816385464",
@@ -2445,7 +2553,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-21T21:10:12.740Z"
+        "assessedAt": "2026-12-21T21:25:08.734Z"
       }
     },
     {
@@ -2546,7 +2654,115 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-21T21:10:12.740Z"
+        "assessedAt": "2026-12-21T21:25:08.734Z"
+      }
+    },
+    {
+      "id": "shopee:58265472733",
+      "source": "shopee",
+      "itemId": "58265472733",
+      "title": "Maquina De Cortar Cabelo Kemei 2299 Profissional Aparador De Barba Sem Fio Acabamento Bivolt",
+      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-8258y-mrft69acxoudea",
+      "price": 79.99,
+      "originalPrice": 79.99,
+      "discountPct": 47,
+      "rating": 4.9,
+      "sold": 121,
+      "commissionRate": 28.000000000000004,
+      "commission": 22.3972,
+      "affiliateUrl": "https://s.shopee.com.br/1gL8TzMQs8",
+      "keyword": "feed recomendados relevancia",
+      "category": "feed recomendados relevancia",
+      "score": 72,
+      "firstSeenAt": "2026-12-21T21:25:12.609Z",
+      "lastPrice": 79.99,
+      "lastCheckedAt": "2026-12-21T21:25:12.609Z",
+      "sourceDetail": "api",
+      "shopName": "Rivirla variedades",
+      "shopId": "768659092",
+      "sellerCommissionRate": 25,
+      "shopeeCommissionRate": 3,
+      "variantPriceMin": 79.99,
+      "variantPriceMax": 79.99,
+      "offerPeriodStart": "1787713200",
+      "offerPeriodEnd": "32503651199",
+      "discoveryLane": "core",
+      "scoreComponents": {
+        "desire": 23,
+        "proof": 16.823764423834376,
+        "commercial": 17.55357142857143,
+        "freshnessRisk": 15,
+        "learning": 0,
+        "total": 72
+      },
+      "opportunity": {
+        "total": 57.1,
+        "dimensions": {
+          "demand": 17.2,
+          "discovery": 14.5,
+          "commercial": 15.4,
+          "editorial": 10
+        },
+        "classification": "C",
+        "type": "madura",
+        "types": [
+          "madura"
+        ],
+        "confidence": "baixa",
+        "justification": [
+          "demanda 17.2/30 (desejo 23/35, prova 17/25)",
+          "descoberta 14.5/25 (sem disseminação medida; mecanismo com 0 post(s) anterior(es))",
+          "comercial 15.4/25; editorial 10/20",
+          "classe C (57.1/100), tipo madura, confiança baixa",
+          "aprovações: comercial aprovado, editorial monitorar, Telegram monitorar, Reel monitorar"
+        ],
+        "missingEvidence": [
+          "score de fonte",
+          "disseminação/saturação de mercado",
+          "amostra de intenção nos comentários",
+          "comparação de anúncios",
+          "resultado próprio (clique/pedido/comissão)"
+        ],
+        "approvals": {
+          "commercial": {
+            "status": "aprovado",
+            "score": 15.4,
+            "reasons": [
+              "comercial 15.4/25 (desconto oficial provisório 35%, comissão R$ 22.40)",
+              "sem comparação de anúncios"
+            ]
+          },
+          "editorial": {
+            "status": "monitorar",
+            "score": 10,
+            "reasons": [
+              "editorial 10/20; sinais independentes: demonstracao, especializado, comercial"
+            ]
+          },
+          "distribution": {
+            "telegram": {
+              "status": "monitorar",
+              "score": 25.4,
+              "reasons": [
+                "classe C; comercial aprovado, editorial monitorar"
+              ]
+            },
+            "reel": {
+              "status": "monitorar",
+              "score": 10,
+              "reasons": [
+                "demonstração/uau filmável presente; Reel review de uso real é o formato"
+              ]
+            }
+          }
+        },
+        "exploration": {
+          "mode": "confirmar",
+          "targetConfirmPct": 75,
+          "targetExplorePct": 25,
+          "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
+        },
+        "assessedAt": "2026-12-21T21:25:08.734Z"
       }
     },
     {
@@ -2654,7 +2870,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-21T21:10:12.740Z"
+        "assessedAt": "2026-12-21T21:25:08.734Z"
       }
     },
     {
@@ -2762,7 +2978,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-21T21:10:12.740Z"
+        "assessedAt": "2026-12-21T21:25:08.734Z"
       }
     },
     {
@@ -2870,7 +3086,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-21T21:10:12.740Z"
+        "assessedAt": "2026-12-21T21:25:08.734Z"
       }
     },
     {
@@ -2971,7 +3187,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-21T21:10:12.740Z"
+        "assessedAt": "2026-12-21T21:25:08.734Z"
       }
     },
     {
@@ -3072,7 +3288,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-21T21:10:12.740Z"
+        "assessedAt": "2026-12-21T21:25:08.734Z"
       }
     },
     {
@@ -3173,7 +3389,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-21T21:10:12.740Z"
+        "assessedAt": "2026-12-21T21:25:08.734Z"
       }
     },
     {
@@ -3274,7 +3490,115 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-21T21:10:12.740Z"
+        "assessedAt": "2026-12-21T21:25:08.734Z"
+      }
+    },
+    {
+      "id": "shopee:23894201908",
+      "source": "shopee",
+      "itemId": "23894201908",
+      "title": "Mochila Horizontal Portátil Cães Gatos com Cinto Tração Segurança",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820ma-mtg3cp77277nda",
+      "price": 47.99,
+      "originalPrice": 47.99,
+      "discountPct": 53,
+      "rating": 4.9,
+      "sold": 267,
+      "commissionRate": 10,
+      "commission": 4.799,
+      "affiliateUrl": "https://s.shopee.com.br/9AR9PltseQ",
+      "keyword": "feed recomendados relevancia",
+      "category": "feed recomendados relevancia",
+      "score": 72,
+      "firstSeenAt": "2026-12-21T21:25:12.609Z",
+      "lastPrice": 47.99,
+      "lastCheckedAt": "2026-12-21T21:25:12.609Z",
+      "sourceDetail": "api",
+      "shopName": "VIDCOR VARIEDADES",
+      "shopId": "1772983370",
+      "sellerCommissionRate": 7.000000000000001,
+      "shopeeCommissionRate": 3,
+      "variantPriceMin": 47.99,
+      "variantPriceMax": 69.99,
+      "offerPeriodStart": "1787713200",
+      "offerPeriodEnd": "32503651199",
+      "discoveryLane": "core",
+      "scoreComponents": {
+        "desire": 23,
+        "proof": 18.105406621854385,
+        "commercial": 16.151388230339297,
+        "freshnessRisk": 15,
+        "learning": 0,
+        "total": 72
+      },
+      "opportunity": {
+        "total": 55.3,
+        "dimensions": {
+          "demand": 17.8,
+          "discovery": 14.5,
+          "commercial": 14.5,
+          "editorial": 8.5
+        },
+        "classification": "C",
+        "type": "madura",
+        "types": [
+          "madura"
+        ],
+        "confidence": "baixa",
+        "justification": [
+          "demanda 17.8/30 (desejo 23/35, prova 18/25)",
+          "descoberta 14.5/25 (sem disseminação medida; mecanismo com 0 post(s) anterior(es))",
+          "comercial 14.5/25; editorial 8.5/20",
+          "classe C (55.3/100), tipo madura, confiança baixa",
+          "aprovações: comercial monitorar, editorial monitorar, Telegram monitorar, Reel rejeitado"
+        ],
+        "missingEvidence": [
+          "score de fonte",
+          "disseminação/saturação de mercado",
+          "amostra de intenção nos comentários",
+          "comparação de anúncios",
+          "resultado próprio (clique/pedido/comissão)"
+        ],
+        "approvals": {
+          "commercial": {
+            "status": "monitorar",
+            "score": 14.5,
+            "reasons": [
+              "comercial 14.5/25 (desconto oficial provisório 40%, comissão R$ 4.80)",
+              "sem comparação de anúncios"
+            ]
+          },
+          "editorial": {
+            "status": "monitorar",
+            "score": 8.5,
+            "reasons": [
+              "editorial 8.5/20; sinais independentes: problema, especializado, comercial"
+            ]
+          },
+          "distribution": {
+            "telegram": {
+              "status": "monitorar",
+              "score": 23,
+              "reasons": [
+                "classe C; comercial monitorar, editorial monitorar"
+              ]
+            },
+            "reel": {
+              "status": "rejeitado",
+              "score": 8.5,
+              "reasons": [
+                "sem demonstração/uau filmável; não priorizar Reel"
+              ]
+            }
+          }
+        },
+        "exploration": {
+          "mode": "confirmar",
+          "targetConfirmPct": 75,
+          "targetExplorePct": 25,
+          "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
+        },
+        "assessedAt": "2026-12-21T21:25:08.734Z"
       }
     },
     {
@@ -3382,7 +3706,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-21T21:10:12.740Z"
+        "assessedAt": "2026-12-21T21:25:08.734Z"
       }
     },
     {
@@ -3483,7 +3807,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-21T21:10:12.740Z"
+        "assessedAt": "2026-12-21T21:25:08.734Z"
       }
     },
     {
@@ -3584,7 +3908,115 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-21T21:10:12.740Z"
+        "assessedAt": "2026-12-21T21:25:08.734Z"
+      }
+    },
+    {
+      "id": "shopee:58202992555",
+      "source": "shopee",
+      "itemId": "58202992555",
+      "title": "Guarda Sol Gigante 2,40m Uv Praia Piscina Respirável Verão Camping Incliável Reforçado Família Churrasco",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-81ztc-mj9rrpjb9af670",
+      "price": 68,
+      "originalPrice": 68,
+      "discountPct": 32,
+      "rating": 4.8,
+      "sold": 4010,
+      "commissionRate": 3,
+      "commission": 2.04,
+      "affiliateUrl": "https://s.shopee.com.br/9KkZc4tFJN",
+      "keyword": "feed recomendados relevancia",
+      "category": "feed recomendados relevancia",
+      "score": 69,
+      "firstSeenAt": "2026-12-21T21:25:12.609Z",
+      "lastPrice": 68,
+      "lastCheckedAt": "2026-12-21T21:25:12.609Z",
+      "sourceDetail": "api",
+      "shopName": "SHOPPING WEB",
+      "shopId": "1095038259",
+      "sellerCommissionRate": 0,
+      "shopeeCommissionRate": 3,
+      "variantPriceMin": 68,
+      "variantPriceMax": 250,
+      "offerPeriodStart": "1787713200",
+      "offerPeriodEnd": "32503651199",
+      "discoveryLane": "core",
+      "scoreComponents": {
+        "desire": 23,
+        "proof": 21.512050784538573,
+        "commercial": 9.971592978944681,
+        "freshnessRisk": 15,
+        "learning": 0,
+        "total": 69
+      },
+      "opportunity": {
+        "total": 52.9,
+        "dimensions": {
+          "demand": 19.1,
+          "discovery": 14.5,
+          "commercial": 10.3,
+          "editorial": 9
+        },
+        "classification": "C",
+        "type": "madura",
+        "types": [
+          "madura"
+        ],
+        "confidence": "baixa",
+        "justification": [
+          "demanda 19.1/30 (desejo 23/35, prova 22/25)",
+          "descoberta 14.5/25 (sem disseminação medida; mecanismo com 0 post(s) anterior(es))",
+          "comercial 10.3/25; editorial 9/20",
+          "classe C (52.9/100), tipo madura, confiança baixa",
+          "aprovações: comercial monitorar, editorial monitorar, Telegram monitorar, Reel rejeitado"
+        ],
+        "missingEvidence": [
+          "score de fonte",
+          "disseminação/saturação de mercado",
+          "amostra de intenção nos comentários",
+          "comparação de anúncios",
+          "resultado próprio (clique/pedido/comissão)"
+        ],
+        "approvals": {
+          "commercial": {
+            "status": "monitorar",
+            "score": 10.3,
+            "reasons": [
+              "comercial 10.3/25 (desconto oficial provisório 24%, comissão R$ 2.04)",
+              "sem comparação de anúncios"
+            ]
+          },
+          "editorial": {
+            "status": "monitorar",
+            "score": 9,
+            "reasons": [
+              "editorial 9/20; sinais independentes: uau, especializado, comercial"
+            ]
+          },
+          "distribution": {
+            "telegram": {
+              "status": "monitorar",
+              "score": 19.3,
+              "reasons": [
+                "classe C; comercial monitorar, editorial monitorar"
+              ]
+            },
+            "reel": {
+              "status": "rejeitado",
+              "score": 9,
+              "reasons": [
+                "demonstração/uau filmável presente; Reel review de uso real é o formato"
+              ]
+            }
+          }
+        },
+        "exploration": {
+          "mode": "confirmar",
+          "targetConfirmPct": 75,
+          "targetExplorePct": 25,
+          "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
+        },
+        "assessedAt": "2026-12-21T21:25:08.734Z"
       }
     }
   ],
@@ -3594,7 +4026,7 @@
     "date": "2026-12-21",
     "count": 19
   },
-  "lastRunAt": "2026-12-21T21:10:12.740Z",
+  "lastRunAt": "2026-12-21T21:25:08.734Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -4784,6 +5216,30 @@
       {
         "price": 33.75,
         "at": "2026-12-21T21:10:12.740Z"
+      }
+    ],
+    "23199020709": [
+      {
+        "price": 30.98,
+        "at": "2026-12-21T21:25:12.609Z"
+      }
+    ],
+    "58202992555": [
+      {
+        "price": 68,
+        "at": "2026-12-21T21:25:12.609Z"
+      }
+    ],
+    "23894201908": [
+      {
+        "price": 47.99,
+        "at": "2026-12-21T21:25:12.609Z"
+      }
+    ],
+    "58265472733": [
+      {
+        "price": 79.99,
+        "at": "2026-12-21T21:25:12.609Z"
       }
     ]
   },
@@ -11616,7 +12072,7 @@
   "lastResultImportAt": "2026-12-21T20:24:11.888Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-21T21:10:12.740Z"
+    "checkedAt": "2026-12-21T21:25:08.734Z"
   },
   "channelMembersHistory": [
     {
