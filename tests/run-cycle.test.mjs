@@ -32,12 +32,18 @@ test('validated_terms: termo genérico solto não valida produto errado', () => 
   assert.equal(isValidatedTitle('Fantasma sarcástico dedo do meio 3D', ['dedo do meio']), true);
 });
 
-test('sem regra inventada de ticket/desconto: panelas e air fryer elegíveis (correção Fábio 21/12)', () => {
+test('diferencial (Fábio 21/12): batido sem novidade fora; não é regra de ticket/desconto', () => {
   const cfg = testConfig();
+  // Panelas/air fryer genéricas: fora por falta de diferencial, não
+  // pelo preço — o mesmo ticket com diferencial demonstrável passa.
   const panelas = makeOffer({ itemId: '58254432544', title: 'Jogo de Panelas Antiaderente', price: 177.99, discountPct: 23, rating: 4.8, sold: 2989 });
-  assert.equal(filterReason(panelas, cfg), null);
+  assert.match(filterReason(panelas, cfg), /batido sem diferencial/);
   const airFryer = makeOffer({ itemId: '58255909354', title: 'Fritadeira Air Fryer 3.6L Mondial', price: 219.9, discountPct: 27, rating: 4.9, sold: 1354 });
-  assert.equal(filterReason(airFryer, cfg), null);
+  assert.match(filterReason(airFryer, cfg), /batido sem diferencial/);
+  const caroDiferenciado = makeOffer({ itemId: '58255909355', title: 'Torneira Elétrica Visor Temperatura Giratória 360 Sensor', price: 219.9, discountPct: 27, rating: 4.9, sold: 1354 });
+  assert.equal(filterReason(caroDiferenciado, cfg), null);
+  const validado = makeOffer({ itemId: '58254432545', title: 'Jogo de Panelas Antiaderente', price: 177.99, discountPct: 23, rating: 4.8, sold: 2989, validated: true });
+  assert.equal(filterReason(validado, cfg), null);
 });
 
 function baseOpts(dir, extra = {}) {
@@ -143,10 +149,10 @@ test('repost: queda >= 5% após >= 3 dias posta com priceDropFrom = preço anter
   state.posted['21'] = {
     postedAt: new Date(NOW.getTime() - 4 * DAY).toISOString(),
     price: 100,
-    title: 'Garrafa térmica inox 1 litro',
+    title: 'Torneira elétrica visor temperatura giratória 360',
   };
   saveState(state, paths.statePath);
-  const oferta = makeOffer({ itemId: '21', title: 'Garrafa térmica inox 1 litro', price: 90, originalPrice: 100, discountPct: 10 });
+  const oferta = makeOffer({ itemId: '21', title: 'Torneira elétrica visor temperatura giratória 360', price: 90, originalPrice: 100, discountPct: 10 });
   // Desconto 10% < mínimo 20%: o repost precisa passar no filtro; usa preço
   // original maior para manter o desconto >= 20%.
   oferta.originalPrice = 150;
@@ -219,7 +225,7 @@ test('intervalo: após um post, o ciclo seguinte (10 min depois) não posta; ap�
   const dir = makeTempDir();
   const paths = setupPaths(dir);
   const client = new MockShopeeClient({
-    search: [makeOffer({ itemId: '41', score: 0 }), makeOffer({ itemId: '42', title: 'Fone bluetooth', score: 0 })],
+    search: [makeOffer({ itemId: '41', score: 0 }), makeOffer({ itemId: '42', title: 'Massageador elétrico cervical recarregável', score: 0 })],
   });
   const sender = makeMockSender();
   const cfg = testConfig();
@@ -286,7 +292,7 @@ test('dedup no MESMO lote: dois títulos idênticos na mesma busca — só 1 ent
   const titulo = 'Faixa De Luz De Grade LED Ultrafina 60W Neblina Branca';
   const a = makeOffer({ itemId: '41', title: titulo });
   const b = makeOffer({ itemId: '42', title: titulo });
-  const c = makeOffer({ itemId: '43', title: 'Garrafa térmica inox 1 litro preta' });
+  const c = makeOffer({ itemId: '43', title: 'Descascador elétrico automático de legumes' });
   const client = new MockShopeeClient({ search: [a, b, c] });
   const sender = makeMockSender();
   const result = await runCycle({ ...paths, now: NOW, log: silent, cfg: testConfig(), client, sender });
@@ -304,9 +310,9 @@ test('diversidade: no máximo 2 ofertas da mesma categoria entram na fila', asyn
   // (2026-12-14), "Fone modelo N bluetooth sem fio" seria o mesmo
   // produto e cairia no dedup antes da diversidade.
   const fones = [
-    makeOffer({ itemId: '51', title: 'Fone intra-auricular esportivo gancho corrida', category: 'fone de ouvido', keyword: 'fone de ouvido' }),
-    makeOffer({ itemId: '52', title: 'Headphone over-ear estúdio cabo removível', category: 'fone de ouvido', keyword: 'fone de ouvido' }),
-    makeOffer({ itemId: '53', title: 'Earbuds gamer latência baixa microfone destacável', category: 'fone de ouvido', keyword: 'fone de ouvido' }),
+    makeOffer({ itemId: '51', title: 'Fone intra-auricular esportivo corrida sensor led sem fio', category: 'fone de ouvido', keyword: 'fone de ouvido' }),
+    makeOffer({ itemId: '52', title: 'Fone over-ear estúdio gamer rgb sem fio', category: 'fone de ouvido', keyword: 'fone de ouvido' }),
+    makeOffer({ itemId: '53', title: 'Fone earbuds gamer latência baixa led destacável', category: 'fone de ouvido', keyword: 'fone de ouvido' }),
   ];
   const client = new MockShopeeClient({ search: fones });
   const sender = makeMockSender();

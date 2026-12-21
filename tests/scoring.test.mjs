@@ -99,3 +99,29 @@ test('ticket: faixa de achadinho R$25–90 vale mais que barato de lojinha', () 
   assert.ok(impulsePoints({ ...base, price: 49.9 }) > impulsePoints({ ...base, price: 11.29 }));
   assert.ok(impulsePoints({ ...base, price: 99.9 }) > impulsePoints({ ...base, price: 11.29 }));
 });
+
+import { differentialOf, differentialReason } from '../dist/scoring.js';
+
+test('diferencial: batido sem sinal fora, demonstrável/especializado passa', () => {
+  const batidos = [
+    { title: 'Jogo de Panelas Antiaderente 10 Peças', discountPct: 23, sold: 2989 },
+    { title: 'Chaleira Jarra Elétrica Inox 1.8L', discountPct: 24, sold: 12481 },
+    { title: 'Smartwatch Relógio Inteligente Bluetooth', discountPct: 55, sold: 5000 },
+    { title: 'Óleo Nutritivo 3 Em 1 120ml', discountPct: 28, sold: 11957 },
+  ];
+  for (const o of batidos) assert.match(differentialReason(o), /batido sem diferencial/, o.title);
+  const bons = [
+    { title: 'Torneira Elétrica Visor de Temperatura Giratória 360', discountPct: 42, sold: 190 },
+    { title: 'Descascador Elétrico Automático de Legumes', discountPct: 42, sold: 648 },
+    { title: 'Travesseiro Ortopédico Magnético alívio da coluna', discountPct: 48, sold: 3986 },
+    { title: 'Bebedouro Automático Pet Sensor USB', discountPct: 35, sold: 800 },
+  ];
+  for (const o of bons) assert.equal(differentialReason(o), null, o.title);
+  assert.ok(differentialOf(bons[0]).categories.length >= 3);
+  assert.equal(differentialReason({ ...batidos[0], validated: true }), null);
+  assert.equal(differentialReason({ ...batidos[0], sourceDetail: 'manual' }), null);
+  // Score premia diferencial e penaliza batido fraco.
+  const base = { discountPct: 40, commission: 3, sold: 1000, rating: 4.8, price: 49.9 };
+  assert.ok(scoreOffer({ ...base, title: 'Descascador Elétrico Automático de Legumes' }) >
+            scoreOffer({ ...base, title: 'Jogo de Panelas Antiaderente' }));
+});

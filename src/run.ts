@@ -25,7 +25,7 @@ import { BLOCKED_ITEM_IDS, broadCategoryOf, dedupReason, mechanismCapReason, mec
 import { loadManualOffers } from './manual.js';
 import { dequeueDiverse, enqueue } from './queue.js';
 import { canPostNow, isRepostEligible, nextPostTime, recordFailure, isWithinWindow } from './scheduler.js';
-import { isCommodityTitle, scoreOffer, wowTermHits } from './scoring.js';
+import { differentialReason, isCommodityTitle, scoreOffer, wowTermHits } from './scoring.js';
 import { isTransientShopeeError, ShopeeClient } from './shopee.js';
 import { loadState, markPosted, recordChannelMembers, recordPrice, resetDailyCounterIfNeeded, saveState, todayInSaoPaulo, DEFAULT_STATE_PATH } from './state.js';
 import { createOfferSender, getChatMemberCount, sendText } from './telegram.js';
@@ -143,6 +143,12 @@ export function filterReason(offer: Offer, cfg: PilotConfig): string | null {
   if (offer.sourceDetail !== 'manual' && offer.price < 25 && wowTermHits(offer.title) === 0) {
     return `ticket R$ ${offer.price.toFixed(2)} sem diferencial (abaixo de R$ 25 exige gadget/uau)`;
   }
+  // Diferencial (Fábio, 2026-12-21): produto batido/genérico sem
+  // novidade, benefício ou demonstração não entra — exige sinais
+  // fortes em 2 categorias (3 em mecanismo batido). Vale também para
+  // a fila herdada, relida por este filtro a cada ciclo.
+  const diff = differentialReason(offer);
+  if (diff) return diff;
   return null;
 }
 

@@ -82,6 +82,69 @@ export function wowTermHits(title: string | undefined): number {
   return new Set(WOW_TERMS.filter((term) => t.includes(term))).size;
 }
 
+/**
+ * INTELIGÊNCIA DE DIFERENCIAL (Fábio, 2026-12-21: "o robô está buscando
+ * produtos sem diferencial nenhum, produtos já batidos, que não
+ * transmitem novidade, benefício real, impulso, intenção de compra").
+ * Produto só entra com sinais fortes em pelo menos 2 destas categorias:
+ * efeito uau, resolve problema cotidiano, vantagem comercial
+ * verificável (dados da API), demonstração (funcionamento vende a
+ * ideia) e especializado (público específico) — demonstrável e útil.
+ * Mecanismo batido (panelas, air fryer genérica, smartwatch, fone,
+ * caixa de som, liquidificador, garrafa térmica, organizador, escova
+ * de dente, cosmético genérico...) exige 3 categorias: sem diferencial
+ * específico, não entra por mais que venda. Sem regra de ticket/
+ * desconto inventada: desconto só conta como um sinal comercial entre
+ * outros, nunca como corte sozinho em mecanismo batido.
+ */
+const SIGNAL_TERMS: Record<string, string[]> = {
+  uau: ['led','sensor','muda de cor','termossensivel','brilha','holograma','levita','flutuante','projetor','projecao','capsula','magnetico','360','visor','solar','dobravel','retratil','giratorio','automatico','inteligente','3 em 1','multifuncional','sem fio','rgb','neon'],
+  problema: ['alivio','dor','coluna','ortopedico','pressurizador','desentupidor','removedor','tira pelo','descascador','seladora','a vacuo','impermeavel','a prova d','antivazamento','anti vazamento','sem esforco','sem sujeira','bomba eletrica','garrafao','umidificador','aspirador','massageador','cortador','fatiador','triturador','processador','suporte magnetico','protecao uv','upf','antiderrapante','ergonomico'],
+  demonstracao: ['eletrico','eletrica','automatico','sensor','usb','recarregavel','sem fio','giratorio','massageador','aspirador','seladora','descascador','projetor','led','solar','vibra','sonico','sonica','ultrassonico','pressurizador','bomba','digital'],
+  especializado: ['pet','gato','gatos','cao','caes','cachorro','infantil','bebe','idoso','ortopedico','coluna','cervical','automotivo','carro','moto','bike','bicicleta','pneu','camping','pescaria','academia','gamer','viagem','escritorio','barba','unha','manicure','aquario','jardim','pesca','corrida'],
+};
+export const BATIDO_TERMS = [
+  'jogo de panelas','panela','frigideira','chaleira','air fryer','fritadeira',
+  'smartwatch','relogio inteligente','fone','caixa de som','liquidificador',
+  'garrafa termica','copo termico','carregador','power bank','organizador',
+  'escova de dente','escova eletrica','escova sonica','oleo nutritivo','oleo capilar','shampoo','toalha',
+  'lencol','travesseiro','aspirador de po','suporte para celular','suporte de celular',
+] as const;
+function plainTitle(title: string | undefined): string {
+  return (title ?? '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+}
+export interface DifferentialInput { title?: string; discountPct?: number; sold?: number; commissionRate?: number; validated?: boolean; sourceDetail?: string }
+export interface Differential { categories: string[]; batido: boolean; comercialForte: boolean; points: number; penalty: number }
+export function differentialOf(offer: DifferentialInput): Differential {
+  const t = plainTitle(offer.title);
+  const categories: string[] = [];
+  for (const [cat, terms] of Object.entries(SIGNAL_TERMS)) {
+    if (terms.some((term) => t.includes(term))) categories.push(cat);
+  }
+  const discount = offer.discountPct ?? 0; const sold = offer.sold ?? 0;
+  const comercial = discount >= 40 || (discount >= 30 && sold >= 1000) || (offer.commissionRate ?? 0) >= 10;
+  if (comercial) categories.push('comercial');
+  const comercialForte = discount >= 50 && sold >= 1000;
+  const batido = BATIDO_TERMS.some((term) => t.includes(term));
+  // Bônus só por sinal de título (uau/problema/demonstração/especializado);
+  // comercial sozinho não infla score de commodity/batido.
+  const points = Math.min(12, categories.filter((c) => c !== 'comercial').length * 3);
+  const penalty = batido ? (categories.length < 3 ? 18 : 6) : 0;
+  return { categories, batido, comercialForte, points, penalty };
+}
+/** Motivo do bloqueio por falta de diferencial, ou null se passa. Manual/validado isentos. */
+export function differentialReason(offer: DifferentialInput): string | null {
+  if (offer.validated || offer.sourceDetail === 'manual') return null;
+  const d = differentialOf(offer);
+  if (d.batido && d.categories.length < 3) {
+    return `produto batido sem diferencial específico (sinais: ${d.categories.join(', ') || 'nenhum'}; mecanismo batido exige 3)`;
+  }
+  if (d.categories.length < 2 && !d.comercialForte) {
+    return `sem diferencial demonstrável (sinais: ${d.categories.join(', ') || 'nenhum'}; exige 2 entre uau/problema/demonstração/especializado/comercial)`;
+  }
+  return null;
+}
+
 export type ImpulseInput = Pick<Offer, 'discountPct' | 'sold'> &
   Partial<Pick<Offer, 'price' | 'commissionRate' | 'title'>>;
 
@@ -126,6 +189,8 @@ export interface ScoreBreakdown {
   rating: number;
   impulse: number;
   commodityPenalty: number;
+  differential: number;
+  batidoPenalty: number;
   total: number;
 }
 
@@ -141,8 +206,11 @@ export function scoreBreakdown(offer: ScoreInput): ScoreBreakdown {
   // Commodity de lojinha: vendas em massa + desconto % alto não fazem
   // achadinho. Penalidade forte além do bloqueio no filtro.
   const commodityPenalty = isCommodityTitle(offer.title) ? 25 : 0;
-  const total = Math.round(Math.max(0, Math.min(100, discount + commission + sold + rating + impulse - commodityPenalty)));
-  return { discount, commission, sold, rating, impulse, commodityPenalty, total };
+  const diff = differentialOf(offer);
+  const differential = diff.points;
+  const batidoPenalty = diff.penalty;
+  const total = Math.round(Math.max(0, Math.min(100, discount + commission + sold + rating + impulse + differential - commodityPenalty - batidoPenalty)));
+  return { discount, commission, sold, rating, impulse, commodityPenalty, differential, batidoPenalty, total };
 }
 
 /** Score 0–100 de uma oferta. Função pura. */

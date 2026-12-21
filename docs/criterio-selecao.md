@@ -52,3 +52,39 @@ Correção sem baixar piso — pelo contrário:
 ## Tetos/cooldown por categoria normalizada (Fábio, 2026-12-21)
 
 Mecanismo normalizado (sinônimos/título, não keyword literal): máximo 1 postagem/dia e 3 em 7 dias. Categoria ampla: máximo 3/dia e 20% das últimas 40 postagens. Fila viva: máximo 2 por mecanismo e 8 por categoria ampla, excedente limpo a cada ciclo mantendo maior score/fidelidade. Pré-envio revalida contra posted+fila. Produto validado fura fila/intervalo, nunca teto/cooldown/anti-repetição: fica primeiro elegível do próximo slot permitido. Auditoria em `workspace/goals/automated-affiliate-offers-system/hidden_files/auditoria-categoria-robo-2026-12-21.md`. Implementado em 2026-12-21 após liberação de Fábio: fingerprint de mecanismo com sinônimos, dedup equivalente contra posted+fila inclusive validated/outro item/loja/título, repost sem isenção, pré-envio revalidando posted+fila e fila limpa a cada ciclo. Caso braços musculosos pet: 2 posts em 21/12 com itens/keywords diferentes; o segundo passa a ser bloqueado pelo teto de mecanismo 1/dia.
+
+## Rotina lógica de escolha — camada de diferencial (Fábio, 2026-12-21)
+
+Correção do Fábio: **não apagar critérios iniciais/inteligência
+original; somente agregar** a camada de diferencial como etapa
+adicional ordenada. Rotina completa, nesta ordem:
+
+1. **Busca**: keywords de novidade demonstrável (mecanismo/problema/
+   público específicos, ex. "descascador elétrico automático",
+   "luminária solar sensor movimento"), não categoria genérica batida
+   ("air fryer", "smartwatch", "jogo de panelas").
+2. **Critérios originais (inalterados)**: faixa de preço, desconto
+   mínimo, nota, vendas, URL de afiliado, anti-lojinha/commodity,
+   ticket baixo só gadget diferenciado, score original (desconto +
+   comissão + vendas + avaliação + bônus impulso) com limiar.
+3. **Camada de diferencial (nova, adicional)**: sinais fortes em pelo
+   menos 2 categorias — efeito uau, resolve problema cotidiano,
+   vantagem comercial verificável (dados da API), demonstração
+   (funcionamento vende a ideia), especializado (público específico).
+   Mecanismo batido (panelas, frigideira, chaleira, air fryer,
+   smartwatch, fone, caixa de som, liquidificador, garrafa térmica,
+   organizador, escova elétrica/de dente, cosmético genérico etc.)
+   exige 3 categorias. Score ganha bônus por sinal de título e
+   penalidade de batido fraco. Manual e validado por perfil grande
+   são isentos desta camada (validação externa/manual substitui),
+   nunca das travas de anti-repetição/categoria.
+4. **Anti-repetição/categoria (inalterados)**: dedup item/título,
+   fingerprint de mecanismo, tetos 1/dia e 3/7d por mecanismo,
+   categoria ampla 3/dia e 20% das últimas 40, fila 2/mecanismo.
+5. **Fila herdada** é relida pela rotina completa a cada ciclo
+   (filtro atual), não removida só pela camada nova isolada.
+6. **Postagem**: janela, teto diário, intervalo e pré-envio
+   revalidando posted+fila, como antes.
+
+Sem regra inventada de ticket/desconto: preço/desconto só entram nos
+critérios originais e como um sinal comercial entre outros.
