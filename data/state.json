@@ -2344,47 +2344,31 @@
         "learning": 0,
         "total": 75
       }
-    }
-  },
-  "queue": [
-    {
-      "id": "shopee:23199020709",
-      "source": "shopee",
-      "itemId": "23199020709",
-      "title": "Cozedor de Ovos Elétrico Portátil Cozinha à Vapor 110V/220V Cores disponíveis （Branco Azul Rosa Amarelo）",
-      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-81z1k-mfytb2po8gzk07",
+    },
+    "23199020709": {
+      "postedAt": "2026-12-21T21:40:38.125Z",
       "price": 30.98,
+      "title": "Cozedor de Ovos Elétrico Portátil Cozinha à Vapor 110V/220V Cores disponíveis （Branco Azul Rosa Amarelo）",
+      "category": "feed recomendados relevancia",
+      "mechanism": "cozedor-ovos-cozinh-vapor-110v-220v-core-disponivei-branc-azul-rosa-amarel",
+      "broadCategory": "cozedor-ovos-cozinh-vapor-110v-220v-core-disponivei-branc-azul-rosa-amarel",
+      "shopName": "PENGFA TECH LTDA",
+      "shopId": "1531826276",
+      "channel": "telegram",
+      "subIds": [
+        "zappa",
+        "telegram",
+        "cozedor-ovos-cozinh-vapor-110v-220v-core",
+        "core"
+      ],
+      "shortUrl": "https://s.shopee.com.br/AAJgbbq4cS",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-81z1k-mfytb2po8gzk07",
+      "affiliateUrl": "https://s.shopee.com.br/AAJgbbq4cS",
       "originalPrice": 30.98,
       "discountPct": 69,
       "rating": 4.9,
       "sold": 5056,
-      "commissionRate": 11,
-      "commission": 3.4078,
-      "affiliateUrl": "https://s.shopee.com.br/AAJgbbq4cS",
-      "keyword": "feed recomendados relevancia",
-      "category": "feed recomendados relevancia",
-      "score": 78,
-      "firstSeenAt": "2026-12-21T21:25:12.609Z",
-      "lastPrice": 30.98,
-      "lastCheckedAt": "2026-12-21T21:25:12.609Z",
-      "sourceDetail": "api",
-      "shopName": "PENGFA TECH LTDA",
-      "shopId": "1531826276",
-      "sellerCommissionRate": 8,
-      "shopeeCommissionRate": 3,
-      "variantPriceMin": 30.98,
-      "variantPriceMax": 37.99,
-      "offerPeriodStart": "1787713200",
-      "offerPeriodEnd": "32503651199",
       "discoveryLane": "core",
-      "scoreComponents": {
-        "desire": 23,
-        "proof": 22.889447780898482,
-        "commercial": 17.5315045199396,
-        "freshnessRisk": 15,
-        "learning": 0,
-        "total": 78
-      },
       "opportunity": {
         "total": 59.6,
         "dimensions": {
@@ -2452,9 +2436,19 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-21T21:25:08.734Z"
+        "assessedAt": "2026-12-21T21:40:38.125Z"
+      },
+      "scoreComponents": {
+        "desire": 23,
+        "proof": 22.889447780898482,
+        "commercial": 17.5315045199396,
+        "freshnessRisk": 15,
+        "learning": 0,
+        "total": 78
       }
-    },
+    }
+  },
+  "queue": [
     {
       "id": "shopee:50816385464",
       "source": "shopee",
@@ -2553,7 +2547,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-21T21:25:08.734Z"
+        "assessedAt": "2026-12-21T21:40:38.125Z"
       }
     },
     {
@@ -2654,7 +2648,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-21T21:25:08.734Z"
+        "assessedAt": "2026-12-21T21:40:38.125Z"
       }
     },
     {
@@ -2762,7 +2756,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-21T21:25:08.734Z"
+        "assessedAt": "2026-12-21T21:40:38.125Z"
       }
     },
     {
@@ -2870,7 +2864,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-21T21:25:08.734Z"
+        "assessedAt": "2026-12-21T21:40:38.125Z"
       }
     },
     {
@@ -2978,7 +2972,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-21T21:25:08.734Z"
+        "assessedAt": "2026-12-21T21:40:38.125Z"
       }
     },
     {
@@ -3086,7 +3080,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-21T21:25:08.734Z"
+        "assessedAt": "2026-12-21T21:40:38.125Z"
       }
     },
     {
@@ -3187,7 +3181,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-21T21:25:08.734Z"
+        "assessedAt": "2026-12-21T21:40:38.125Z"
       }
     },
     {
@@ -3288,7 +3282,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-21T21:25:08.734Z"
+        "assessedAt": "2026-12-21T21:40:38.125Z"
       }
     },
     {
@@ -3389,7 +3383,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-21T21:25:08.734Z"
+        "assessedAt": "2026-12-21T21:40:38.125Z"
       }
     },
     {
@@ -3490,7 +3484,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-21T21:25:08.734Z"
+        "assessedAt": "2026-12-21T21:40:38.125Z"
       }
     },
     {
@@ -3598,7 +3592,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-21T21:25:08.734Z"
+        "assessedAt": "2026-12-21T21:40:38.125Z"
       }
     },
     {
@@ -3706,7 +3700,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-21T21:25:08.734Z"
+        "assessedAt": "2026-12-21T21:40:38.125Z"
       }
     },
     {
@@ -3807,7 +3801,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-21T21:25:08.734Z"
+        "assessedAt": "2026-12-21T21:40:38.125Z"
       }
     },
     {
@@ -3908,7 +3902,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-21T21:25:08.734Z"
+        "assessedAt": "2026-12-21T21:40:38.125Z"
       }
     },
     {
@@ -4016,7 +4010,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-21T21:25:08.734Z"
+        "assessedAt": "2026-12-21T21:40:38.125Z"
       }
     }
   ],
@@ -4024,9 +4018,9 @@
   "paused": false,
   "postsToday": {
     "date": "2026-12-21",
-    "count": 19
+    "count": 20
   },
-  "lastRunAt": "2026-12-21T21:25:08.734Z",
+  "lastRunAt": "2026-12-21T21:40:38.125Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -5222,6 +5216,10 @@
       {
         "price": 30.98,
         "at": "2026-12-21T21:25:12.609Z"
+      },
+      {
+        "price": 30.98,
+        "at": "2026-12-21T21:40:38.125Z"
       }
     ],
     "58202992555": [
@@ -5243,7 +5241,7 @@
       }
     ]
   },
-  "nextPostAfter": "2026-12-21T21:29:12.740Z",
+  "nextPostAfter": "2026-12-21T21:58:38.125Z",
   "mechanismResults": {
     "fone": {
       "posts": 10,
@@ -6198,6 +6196,15 @@
       "commission": 0,
       "lastPostedAt": "2026-12-21T21:10:12.740Z",
       "updatedAt": "2026-12-21T21:10:12.740Z"
+    },
+    "cozedor-ovos-cozinh-vapor-110v-220v-core-disponivei-branc-azul-rosa-amarel": {
+      "posts": 1,
+      "clicks": 0,
+      "entries": 0,
+      "sales": 0,
+      "commission": 0,
+      "lastPostedAt": "2026-12-21T21:40:38.125Z",
+      "updatedAt": "2026-12-21T21:40:38.125Z"
     }
   },
   "radarObservations": {
@@ -12072,7 +12079,7 @@
   "lastResultImportAt": "2026-12-21T20:24:11.888Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-21T21:25:08.734Z"
+    "checkedAt": "2026-12-21T21:40:38.125Z"
   },
   "channelMembersHistory": [
     {
