@@ -176,3 +176,39 @@ score mudou para não contar o mesmo sinal várias vezes:
    (204 mil), kit gel sem tela (218 mil), presente pet (73 mil),
    luminária/fé, presente professora, tesoura de ceia (120 mil),
    além do calendário mãe/namorados/pai/Natal/aniversário.
+
+
+## Shopee Vídeos — fonte de descoberta e validação
+
+Shopee Vídeos entra como fonte de referência dentro da cota validada de
+20%, não como cota extra. Limitação real: a Shopee Affiliate Open API
+(productOfferV2) **não expõe** vídeos, views, comentários de vídeo,
+vendas do vídeo nem número de divulgadores. Nada disso é inventado ou
+estimado pelo robô; só entra o que for visível/verificável na coleta.
+
+Coleta viável:
+- **Diária, junto do monitoramento 09:10**: varredura curta de
+  tendências/busca do Shopee Vídeos nos temas do dia (ocasião,
+  demonstração, pet, casa, presente), registrando só candidatos com
+  produto demonstrado em uso e evidência visível.
+- **Semanal, leitura profunda**: categorias e keywords derivadas dos
+  outliers, repetição de mecanismo, criadores recorrentes e produtos
+  com muitas vendas/comentários visíveis. Serve para atualizar keywords
+  de ocasião/demonstração e taxonomia.
+- Cada candidato registra: URL/criador quando visível, views,
+  comentários e vendas **somente quando visíveis**, número de
+  divulgadores **somente se verificável** na busca do produto, e se o
+  produto foi demonstrado funcionando.
+
+Classificação no robô (`validated_source=shopee-videos`):
+- Demonstração em uso é obrigatória; sem demonstração, adjacente comum.
+- Outlier: views ≥100 mil, comentários ≥500 ou vendas visíveis ≥1.000.
+- Recente: views ≥10 mil, comentários ≥100 ou vendas visíveis ≥100.
+- Poucos divulgadores verificáveis (≤5) dão bônus pequeno de prova;
+  desconhecido vale zero, nunca chute.
+- Mesmo portão de fidelidade forma + mecanismo + imagem/descrição,
+  busca profunda, anti-repetição/tetos e limites: máximo 1 carona
+  Shopee Vídeos/dia, dentro de 2 validadas/dia, 1 por tema/dia e cota 20%.
+- Anti-cópia: aproveitar mecanismo, dor e ocasião; nunca copiar vídeo,
+  roteiro, hook, capa, legenda ou criador. Reel Zappa é review próprio
+  de uso real.

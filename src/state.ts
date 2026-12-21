@@ -131,6 +131,7 @@ export function markPosted(state: PilotState, offer: Offer, at = new Date().toIS
     ...(offer.validatedTier ? { validatedTier: offer.validatedTier } : {}),
     ...(offer.referenceProfile ? { referenceProfile: offer.referenceProfile } : {}),
     ...(offer.referencePostUrl ? { referencePostUrl: offer.referencePostUrl } : {}),
+    ...(offer.discoverySource ? { discoverySource: offer.discoverySource } : {}),
     ...(offer.scoreComponents ? { scoreComponents: offer.scoreComponents } : {}),
   };
   const mech = mechanismOf(offer);

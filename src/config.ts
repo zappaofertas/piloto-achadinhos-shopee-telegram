@@ -9,7 +9,7 @@
  *   nasce em dry-run e só posta quando o Fábio autorizar explicitamente.
  */
 import { readFileSync } from 'node:fs';
-import type { ValidatedTier } from './types.js';
+import type { DiscoverySource, ValidatedTier } from './types.js';
 
 export interface PilotConfig {
   shopeeAppId: string;
@@ -68,6 +68,10 @@ export interface PilotConfig {
   validatedImageDescription: boolean;
   referenceProfile: string;
   referencePostUrl: string;
+  validatedSource: DiscoverySource;
+  videoDemonstrated: boolean;
+  videoSales: number;
+  videoCreators: number;
 }
 
 /** "123, 456" -> ["123", "456"]. Lista vazia quando não configurada. */
@@ -155,6 +159,10 @@ export function loadConfig(envObj: Record<string, string | undefined> = process.
     validatedImageDescription: getBool('VALIDATED_IMAGE_DESCRIPTION', false),
     referenceProfile: get('REFERENCE_PROFILE'),
     referencePostUrl: get('REFERENCE_POST_URL'),
+    validatedSource: (['reference-profile','shopee-videos'].includes(get('VALIDATED_SOURCE')) ? get('VALIDATED_SOURCE') : 'reference-profile') as DiscoverySource,
+    videoDemonstrated: getBool('VIDEO_DEMONSTRATED', false),
+    videoSales: getInt('VIDEO_SALES', 0),
+    videoCreators: getInt('VIDEO_CREATORS', 0),
   };
 }
 

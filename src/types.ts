@@ -6,6 +6,7 @@
 
 export type DiscoveryLane = 'core' | 'validated' | 'occasion';
 export type ValidatedTier = 'outlier' | 'recent' | 'adjacent';
+export type DiscoverySource = 'shopee-api' | 'reference-profile' | 'shopee-videos' | 'manual';
 export interface ScoreComponents { desire:number; proof:number; commercial:number; freshnessRisk:number; learning:number; total:number }
 export interface MechanismResult { posts:number; clicks:number; entries:number; sales:number; commission:number; lastPostedAt?:string; updatedAt?:string }
 
@@ -55,6 +56,11 @@ export interface Offer {
   referenceProfile?: string;
   referencePostUrl?: string;
   fidelity?: { form: boolean; mechanism: boolean; imageDescription: boolean };
+  discoverySource?: DiscoverySource;
+  /** Shopee Vídeos: só quando visível/verificável na coleta. */
+  videoDemonstrated?: boolean;
+  videoSales?: number;
+  videoCreators?: number;
   /** Cota de descoberta 70/20/10. */
   discoveryLane?: DiscoveryLane;
   /** Score separado desejo/prova/comercial/frescor-risco. */
@@ -91,6 +97,7 @@ export interface PostedRecord {
   validatedTier?: ValidatedTier;
   referenceProfile?: string;
   referencePostUrl?: string;
+  discoverySource?: DiscoverySource;
   scoreComponents?: ScoreComponents;
   shopName?: string;
   /**

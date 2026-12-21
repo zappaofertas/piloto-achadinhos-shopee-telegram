@@ -91,6 +91,22 @@ on:
         description: 'URL do post de referência'
         required: false
         type: string
+      validated_source:
+        description: 'Fonte: reference-profile ou shopee-videos'
+        required: false
+        type: string
+      video_demonstrated:
+        description: 'Shopee Vídeos: produto demonstrado em uso (true/false)'
+        required: false
+        type: string
+      video_sales:
+        description: 'Shopee Vídeos: vendas visíveis (0 se não visível)'
+        required: false
+        type: string
+      video_creators:
+        description: 'Shopee Vídeos: divulgadores verificáveis (0 se não verificável)'
+        required: false
+        type: string
 
 permissions:
   contents: read
@@ -141,6 +157,10 @@ jobs:
       VALIDATED_IMAGE_DESCRIPTION: ${{ inputs.validated_image_description || 'false' }}
       REFERENCE_PROFILE: ${{ inputs.reference_profile }}
       REFERENCE_POST_URL: ${{ inputs.reference_post_url }}
+      VALIDATED_SOURCE: ${{ inputs.validated_source || 'reference-profile' }}
+      VIDEO_DEMONSTRATED: ${{ inputs.video_demonstrated || 'false' }}
+      VIDEO_SALES: ${{ inputs.video_sales || '0' }}
+      VIDEO_CREATORS: ${{ inputs.video_creators || '0' }}
       TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
       TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
       TELEGRAM_ADMIN_IDS: ${{ secrets.TELEGRAM_ADMIN_IDS }}

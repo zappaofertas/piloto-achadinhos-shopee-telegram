@@ -101,6 +101,11 @@ export function validatedLimitReason(offer: Offer, state: PilotState, queue: Off
   const sameTheme = postedToday.filter(p => (p.broadCategory ?? broadCategoryOf(p)) === theme).length +
     queued.filter(o => broadCategoryOf(o) === theme).length;
   if (sameTheme >= MAX_VALIDATED_PER_THEME_PER_DAY) return `limite de carona validada por tema ${theme}: ${MAX_VALIDATED_PER_THEME_PER_DAY}/dia`;
+  if (offer.discoverySource === 'shopee-videos') {
+    const videosToday = postedToday.filter(p => p.discoverySource === 'shopee-videos').length +
+      queued.filter(o => o.discoverySource === 'shopee-videos').length;
+    if (videosToday >= 1) return 'limite Shopee Vídeos: 1 carona/dia dentro da cota validada de 20%';
+  }
   return null;
 }
 
@@ -126,9 +131,10 @@ export function pickKeyword(keywords: string[], statePostsToday: number, now = n
  */
 export function classifyValidatedTier(cfg: PilotConfig): 'outlier' | 'recent' | 'adjacent' {
   if (cfg.validatedFidelity === 'adjacent' || !cfg.validatedForm || !cfg.validatedMechanism || !cfg.validatedImageDescription) return 'adjacent';
+  if (cfg.validatedSource === 'shopee-videos' && !cfg.videoDemonstrated) return 'adjacent';
   const plays = cfg.validatedPlays; const comments = cfg.validatedComments; const median = cfg.validatedProfileMedianPlays;
-  const outlierEvidence = plays >= 100000 || (median > 0 && plays >= median * 3 && comments >= 300);
-  const recentEvidence = plays >= 10000 || comments >= 100 || (median > 0 && plays >= median * 1.5);
+  const outlierEvidence = plays >= 100000 || comments >= 500 || cfg.videoSales >= 1000 || (median > 0 && plays >= median * 3 && comments >= 300);
+  const recentEvidence = plays >= 10000 || comments >= 100 || cfg.videoSales >= 100 || (median > 0 && plays >= median * 1.5);
   if (cfg.validatedTier === 'outlier') return outlierEvidence || plays === 0 ? 'outlier' : recentEvidence ? 'recent' : 'adjacent';
   if (cfg.validatedTier === 'recent') return recentEvidence || plays === 0 ? 'recent' : 'adjacent';
   return 'adjacent';
@@ -498,7 +504,9 @@ export async function runCycle(opts: RunCycleOptions = {}): Promise<RunCycleResu
         ? { ...raw, validated: tier !== 'adjacent', validatedTier: tier, validatedPlays: cfg.validatedPlays || undefined,
             validatedComments: cfg.validatedComments || undefined, referenceProfile: cfg.referenceProfile || undefined,
             referencePostUrl: cfg.referencePostUrl || undefined,
-            fidelity: { form: cfg.validatedForm, mechanism: cfg.validatedMechanism, imageDescription: cfg.validatedImageDescription } }
+            fidelity: { form: cfg.validatedForm, mechanism: cfg.validatedMechanism, imageDescription: cfg.validatedImageDescription },
+            discoverySource: cfg.validatedSource, videoDemonstrated: cfg.videoDemonstrated,
+            videoSales: cfg.videoSales || undefined, videoCreators: cfg.videoCreators || undefined }
         : raw, state, now);
       const fReason = filterReason(scored, cfg, priceHistoryFor(state,scored)); if (fReason) { reject(fReason.replace(/^(preço|ticket) R\$ [0-9.]+.*/, '$1 fora/sem diferencial').replace(/^(vendas|avaliação|desconto) [0-9.]+%?.*/, '$1 abaixo do piso').split(' (')[0].split(':')[0]); result.filtered += 1; continue; }
       if (scored.score < minScoreFor(scored,cfg)) { reject(`score abaixo de ${minScoreFor(scored,cfg)}`); result.filtered += 1; continue; }

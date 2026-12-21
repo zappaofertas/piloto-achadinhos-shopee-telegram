@@ -114,3 +114,12 @@ test('referência: fidelidade forma+mecanismo+imagem/descrição e evidência de
   assert.equal(classifyValidatedTier(cfg({ VALIDATED_PLAYS:'36000', VALIDATED_COMMENTS:'95' })), 'recent');
   assert.equal(classifyValidatedTier(cfg({ VALIDATED_PLAYS:'1000', VALIDATED_COMMENTS:'2' })), 'adjacent');
 });
+
+test('Shopee Vídeos: demonstração obrigatória, evidência visível classifica, sem inventar divulgadores', () => {
+  const cfg = (o) => loadConfig({ VALIDATED_PRODUCT:'true', VALIDATED_SOURCE:'shopee-videos', VALIDATED_TIER:'outlier',
+    VALIDATED_PLAYS:'150000', VALIDATED_COMMENTS:'600', VALIDATED_FORM:'true', VALIDATED_MECHANISM:'true',
+    VALIDATED_IMAGE_DESCRIPTION:'true', VIDEO_DEMONSTRATED:'true', ...o });
+  assert.equal(classifyValidatedTier(cfg({})), 'outlier');
+  assert.equal(classifyValidatedTier(cfg({ VIDEO_DEMONSTRATED:'false' })), 'adjacent');
+  assert.equal(classifyValidatedTier(cfg({ VALIDATED_PLAYS:'20000', VALIDATED_COMMENTS:'20', VIDEO_SALES:'150' })), 'recent');
+});

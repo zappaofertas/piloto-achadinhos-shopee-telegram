@@ -246,7 +246,7 @@ export interface ScoreBreakdown {
 }
 
 export type ScoreInput = Pick<Offer, 'discountPct' | 'commission' | 'sold' | 'rating'> &
-  Partial<Pick<Offer, 'price' | 'originalPrice' | 'commissionRate' | 'title' | 'firstSeenAt' | 'lastCheckedAt' | 'validated' | 'validatedTier'>> &
+  Partial<Pick<Offer, 'price' | 'originalPrice' | 'commissionRate' | 'title' | 'firstSeenAt' | 'lastCheckedAt' | 'validated' | 'validatedTier' | 'videoCreators'>> &
   { priceHistory?: number[]; mechanismResult?: MechanismResult; nowIso?: string };
 
 function ticketDesirePoints(price: number): number {
@@ -282,7 +282,7 @@ export function scoreBreakdown(offer: ScoreInput): ScoreBreakdown {
   const desire = Math.min(35, [0,10,20,28,32][Math.min(4,titleCategories)] + ticketDesirePoints(offer.price ?? 0));
   const sold = Math.min(15, (Math.log10(Math.max(0, offer.sold) + 1) / Math.log10(10001)) * 15);
   const rating = offer.rating >= 4 ? Math.min(10, (offer.rating - 4) * 10) : 0;
-  const externalProof = offer.validatedTier === 'outlier' ? 10 : offer.validatedTier === 'recent' ? 5 : 0;
+  const externalProof = (offer.validatedTier === 'outlier' ? 10 : offer.validatedTier === 'recent' ? 5 : 0) + (offer.videoCreators !== undefined && offer.videoCreators > 0 && offer.videoCreators <= 5 ? 2 : 0);
   const proof = Math.min(25, sold + rating + externalProof);
   const discount = Math.min(15, (diff.verifiedDiscountPct / 70) * 15);
   const commission = Math.min(10, Math.log10(Math.max(0, offer.commission) + 1) * 10);
