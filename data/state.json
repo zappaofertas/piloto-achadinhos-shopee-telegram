@@ -2016,12 +2016,12 @@
       "commissionRate": 3,
       "commission": 0.5697,
       "affiliateUrl": "https://s.shopee.com.br/2qX5iuKKgU",
-      "keyword": "feed top performance relevancia",
-      "category": "feed top performance relevancia",
+      "keyword": "feed top performance vendidos",
+      "category": "feed top performance vendidos",
       "score": 79,
       "firstSeenAt": "2026-12-21T19:10:52.556Z",
       "lastPrice": 18.99,
-      "lastCheckedAt": "2026-12-21T19:12:03.021Z",
+      "lastCheckedAt": "2026-12-21T19:17:16.544Z",
       "sourceDetail": "api",
       "shopName": "perfeita loja",
       "discoveryLane": "core",
@@ -2067,6 +2067,38 @@
       }
     },
     {
+      "id": "shopee:46511340814",
+      "source": "shopee",
+      "itemId": "46511340814",
+      "title": "Kit stop mofo Mata Mofo Bolor Fungo Teto De Banheiro Parede Não Volta + Borrifador",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820ma-mosi8sk49qtf86",
+      "price": 38,
+      "originalPrice": 38,
+      "discountPct": 38,
+      "rating": 4.8,
+      "sold": 3214,
+      "commissionRate": 21,
+      "commission": 7.98,
+      "affiliateUrl": "https://s.shopee.com.br/6AnXgDwYoD",
+      "keyword": "feed top performance vendidos",
+      "category": "feed top performance vendidos",
+      "score": 75,
+      "firstSeenAt": "2026-12-21T19:17:15.055Z",
+      "lastPrice": 38,
+      "lastCheckedAt": "2026-12-21T19:17:15.055Z",
+      "sourceDetail": "api",
+      "shopName": "Lá vida cosméticos",
+      "discoveryLane": "core",
+      "scoreComponents": {
+        "desire": 23,
+        "proof": 21.151785878164258,
+        "commercial": 15.639906223815899,
+        "freshnessRisk": 15,
+        "learning": 0,
+        "total": 75
+      }
+    },
+    {
       "id": "shopee:58271788751",
       "source": "shopee",
       "itemId": "58271788751",
@@ -2093,6 +2125,38 @@
         "desire": 31,
         "proof": 14.192503921031998,
         "commercial": 12.71878821322386,
+        "freshnessRisk": 15,
+        "learning": 0,
+        "total": 73
+      }
+    },
+    {
+      "id": "shopee:23493174538",
+      "source": "shopee",
+      "itemId": "23493174538",
+      "title": "Roçadeira Aparador Cortador De Grama Elétrico Recarregável Com Rodas 2 Baterias de Lítio kit completo",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820lw-mpxs829vhqm8eb",
+      "price": 159.9,
+      "originalPrice": 159.9,
+      "discountPct": 49,
+      "rating": 4.7,
+      "sold": 977,
+      "commissionRate": 13,
+      "commission": 20.787,
+      "affiliateUrl": "https://s.shopee.com.br/AAJgSqbotF",
+      "keyword": "feed recomendados vendidos",
+      "category": "feed recomendados vendidos",
+      "score": 73,
+      "firstSeenAt": "2026-12-21T19:17:37.221Z",
+      "lastPrice": 159.9,
+      "lastCheckedAt": "2026-12-21T19:17:37.221Z",
+      "sourceDetail": "api",
+      "shopName": "BMB OFICIAL",
+      "discoveryLane": "core",
+      "scoreComponents": {
+        "desire": 22,
+        "proof": 18.21364896089399,
+        "commercial": 17.875,
         "freshnessRisk": 15,
         "learning": 0,
         "total": 73
@@ -2195,6 +2259,38 @@
       }
     },
     {
+      "id": "shopee:18025626583",
+      "source": "shopee",
+      "itemId": "18025626583",
+      "title": "Suporte 4 Escovas de Dentes com Luz UV e Dispenser Automático de Pasta de Dente Recarregável",
+      "imageUrl": "https://cf.shopee.com.br/file/84309bc804ce475b6d518033eb3ada47",
+      "price": 33.5,
+      "originalPrice": 33.5,
+      "discountPct": 52,
+      "rating": 4.6,
+      "sold": 181,
+      "commissionRate": 13,
+      "commission": 4.355,
+      "affiliateUrl": "https://s.shopee.com.br/3LTMKIt6wR",
+      "keyword": "esterilizador escova dental",
+      "category": "esterilizador escova dental",
+      "score": 68,
+      "firstSeenAt": "2026-12-21T19:17:49.400Z",
+      "lastPrice": 33.5,
+      "lastCheckedAt": "2026-12-21T19:17:49.400Z",
+      "sourceDetail": "api",
+      "shopName": "Bueno-SHOP",
+      "discoveryLane": "core",
+      "scoreComponents": {
+        "desire": 23,
+        "proof": 14.475175691493723,
+        "commercial": 15.644737608821602,
+        "freshnessRisk": 15,
+        "learning": 0,
+        "total": 68
+      }
+    },
+    {
       "id": "shopee:58210259588",
       "source": "shopee",
       "itemId": "58210259588",
@@ -2208,12 +2304,12 @@
       "commissionRate": 4,
       "commission": 0.9996,
       "affiliateUrl": "https://s.shopee.com.br/6VQO4pvhjF",
-      "keyword": "feed top performance relevancia",
-      "category": "feed top performance relevancia",
+      "keyword": "feed top performance vendidos",
+      "category": "feed top performance vendidos",
       "score": 67,
       "firstSeenAt": "2026-12-21T19:10:51.486Z",
       "lastPrice": 24.99,
-      "lastCheckedAt": "2026-12-21T19:12:01.956Z",
+      "lastCheckedAt": "2026-12-21T19:17:15.406Z",
       "sourceDetail": "api",
       "shopName": "EletroTop Store",
       "discoveryLane": "core",
@@ -2233,7 +2329,7 @@
     "date": "2026-12-21",
     "count": 14
   },
-  "lastRunAt": "2026-12-21T19:10:00.554Z",
+  "lastRunAt": "2026-12-21T19:17:12.941Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -3344,6 +3440,24 @@
         "price": 36.9,
         "at": "2026-12-21T19:15:55.187Z"
       }
+    ],
+    "46511340814": [
+      {
+        "price": 38,
+        "at": "2026-12-21T19:17:15.055Z"
+      }
+    ],
+    "23493174538": [
+      {
+        "price": 159.9,
+        "at": "2026-12-21T19:17:37.221Z"
+      }
+    ],
+    "18025626583": [
+      {
+        "price": 33.5,
+        "at": "2026-12-21T19:17:49.400Z"
+      }
     ]
   },
   "nextPostAfter": "2026-12-21T19:23:28.494Z",
@@ -3792,7 +3906,7 @@
   },
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-21T19:10:00.554Z"
+    "checkedAt": "2026-12-21T19:17:12.941Z"
   },
   "channelMembersHistory": [
     {
