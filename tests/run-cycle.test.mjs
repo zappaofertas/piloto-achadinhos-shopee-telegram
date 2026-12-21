@@ -32,14 +32,12 @@ test('validated_terms: termo genérico solto não valida produto errado', () => 
   assert.equal(isValidatedTitle('Fantasma sarcástico dedo do meio 3D', ['dedo do meio']), true);
 });
 
-test('ticket alto com desconto baixo fora; panelas retiradas bloqueadas (Fábio 21/12)', () => {
+test('sem regra inventada de ticket/desconto: panelas e air fryer elegíveis (correção Fábio 21/12)', () => {
   const cfg = testConfig();
-  const panelas = makeOffer({ itemId: '58254432544', title: 'Jogo de Panelas Antiaderente', price: 177.99, discountPct: 23 });
-  assert.match(filterReason(panelas, cfg), /retirado|ticket/);
-  const outro = makeOffer({ itemId: '999', title: 'Produto caro', price: 150, discountPct: 25 });
-  assert.match(filterReason(outro, cfg), /ticket .* desconto baixo/);
-  const ok = makeOffer({ itemId: '998', title: 'Torneira Bomba Elétrica Garrafão Automático Recarregável USB', price: 16.99, discountPct: 62 });
-  assert.equal(filterReason(ok, cfg), null);
+  const panelas = makeOffer({ itemId: '58254432544', title: 'Jogo de Panelas Antiaderente', price: 177.99, discountPct: 23, rating: 4.8, sold: 2989 });
+  assert.equal(filterReason(panelas, cfg), null);
+  const airFryer = makeOffer({ itemId: '58255909354', title: 'Fritadeira Air Fryer 3.6L Mondial', price: 219.9, discountPct: 27, rating: 4.9, sold: 1354 });
+  assert.equal(filterReason(airFryer, cfg), null);
 });
 
 function baseOpts(dir, extra = {}) {

@@ -131,11 +131,6 @@ export function filterReason(offer: Offer, cfg: PilotConfig): string | null {
   if (!offer.validated && offer.discountPct < cfg.minDiscountPct) {
     return `desconto ${offer.discountPct}% abaixo do mínimo ${cfg.minDiscountPct}%`;
   }
-  // Ticket alto com desconto baixo não é achadinho de impulso
-  // (Fábio, 2026-12-21: jogo de panelas R$ 177,99/−23% fora da fila).
-  if (offer.sourceDetail !== 'manual' && offer.price > 120 && offer.discountPct < 30) {
-    return `ticket R$ ${offer.price.toFixed(2)} com desconto baixo (${offer.discountPct}%)`;
-  }
   if (!offer.validated && offer.rating < cfg.minRating) return `avaliação ${offer.rating} abaixo de ${cfg.minRating}`;
   if (!offer.validated && offer.sold < cfg.minSold) return `vendas ${offer.sold} abaixo de ${cfg.minSold}`;
   if (!offer.affiliateUrl) return 'sem URL de afiliado';
