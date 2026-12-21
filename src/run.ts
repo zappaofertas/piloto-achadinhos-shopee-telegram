@@ -43,7 +43,7 @@ export const DEFAULT_MANUAL_LINKS_PATH = resolve('data/manual-links.json');
  * dedup/diversidade NÃO mudam — muda a largura da busca.
  */
 export const TARGET_POSTABLE_QUEUE = 6;
-export const MAX_KEYWORD_ATTEMPTS = 8;
+export const MAX_KEYWORD_ATTEMPTS = 12;
 export const MAX_VALIDATED_PER_DAY = 2;
 export const MAX_VALIDATED_PER_THEME_PER_DAY = 1;
 export const OCCASION_KEYWORDS = [
@@ -453,6 +453,8 @@ export async function runCycle(opts: RunCycleOptions = {}): Promise<RunCycleResu
           .sort((a, b) => b.discountPct - a.discountPct || b.commission - a.commission || a.price - b.price)
       : offers;
     let validatedQueued = 0;
+    const rejection = new Map<string, number>();
+    const reject = (reason: string) => rejection.set(reason, (rejection.get(reason) ?? 0) + 1);
     for (const raw of orderedOffers) {
       if (queuedItemIds.has(raw.itemId)) {
         // Revalidação de item já na fila: atualiza preço/desconto/
@@ -470,27 +472,27 @@ export async function runCycle(opts: RunCycleOptions = {}): Promise<RunCycleResu
             if (refreshed.price !== existing.price) recordPrice(state, raw.itemId, refreshed.price, now.toISOString());
           }
         }
-        result.filtered += 1; continue;
+        reject('já na fila/revalidado'); result.filtered += 1; continue;
       }
-      if (cfg.validatedProduct && validatedQueued >= 1) { result.filtered += 1; continue; }
+      if (cfg.validatedProduct && validatedQueued >= 1) { reject('validado já enfileirado no ciclo'); result.filtered += 1; continue; }
       const tier = cfg.validatedProduct
         ? (cfg.validatedFidelity === 'adjacent' ? 'adjacent' as const : cfg.validatedTier)
         : raw.validatedTier;
       const scored: Offer = enrichOffer(cfg.validatedProduct
         ? { ...raw, validated: tier !== 'adjacent', validatedTier: tier, validatedPlays: cfg.validatedPlays || undefined }
         : raw, state, now);
-      if (filterReason(scored, cfg, priceHistoryFor(state,scored))) { result.filtered += 1; continue; }
-      if (scored.score < minScoreFor(scored,cfg)) { result.filtered += 1; continue; }
+      const fReason = filterReason(scored, cfg, priceHistoryFor(state,scored)); if (fReason) { reject(fReason.split(' (')[0].split(':')[0]); result.filtered += 1; continue; }
+      if (scored.score < minScoreFor(scored,cfg)) { reject(`score abaixo de ${minScoreFor(scored,cfg)}`); result.filtered += 1; continue; }
       const laneWindow = [...recentPostedLanes, ...state.queue, ...toQueue];
       const quota = discoveryQuotaReason(scored, laneWindow);
-      if (quota) { log(`[piloto] ${quota}: "${scored.title.slice(0,50)}".`); result.filtered += 1; continue; }
+      if (quota) { reject(quota.split(':')[0]); log(`[piloto] ${quota}: "${scored.title.slice(0,50)}".`); result.filtered += 1; continue; }
       const vLimit = validatedLimitReason(scored, state, [...state.queue,...toQueue], now);
-      if (vLimit) { log(`[piloto] ${vLimit}: "${scored.title.slice(0,50)}".`); result.filtered += 1; continue; }
+      if (vLimit) { reject(vLimit.split(':')[0]); log(`[piloto] ${vLimit}: "${scored.title.slice(0,50)}".`); result.filtered += 1; continue; }
       const repost = isRepostEligible(scored, state, cfg, now);
       // Sem isenção: repost só dispensa próprio item/título; mecanismo,
       // categoria ampla e tetos da fila bloqueiam inclusive validado.
       const block = dedupReason(scored, state, batchTitles, cfg.dedupDays, now, { allowRepostSameItem: repost, queue: [...state.queue, ...toQueue] });
-      if (block) { result.filtered += 1; continue; }
+      if (block) { reject(block.split(':')[0]); result.filtered += 1; continue; }
       if (repost) log(`[piloto] Repost por queda de preço: "${scored.title.slice(0, 60)}".`);
       toQueue.push(scored);
       recordPrice(state, scored.itemId, scored.price, now.toISOString());
@@ -502,6 +504,7 @@ export async function runCycle(opts: RunCycleOptions = {}): Promise<RunCycleResu
       batchTitles.push({ itemId: scored.itemId, title: scored.title, postedAt: now.toISOString() });
     }
 
+    if (rejection.size) log(`[piloto] Rejeições "${kw}": ${[...rejection.entries()].sort((a,b)=>b[1]-a[1]).map(([r,n])=>`${r}=${n}`).join('; ')}.`);
     state.queue = enqueue(state.queue, toQueue);
     result.queued += toQueue.length;
     log(`[piloto] Fila: ${state.queue.length} oferta(s) (${postableCount()} postável(is)); ${toQueue.length} nova(s) de "${kw}".`);

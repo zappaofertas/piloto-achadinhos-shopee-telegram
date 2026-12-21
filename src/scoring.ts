@@ -101,7 +101,7 @@ export function wowTermHits(title: string | undefined): number {
 // palavra ("automático", "magnético", "ortopédico") não preenche duas.
 const SIGNAL_TERMS: Record<string, string[]> = {
   uau: ['led','muda de cor','termossensivel','brilha','holograma','levita','flutuante','projetor','projecao','capsula','magnetico','360','visor','solar','dobravel','retratil','3 em 1','multifuncional','rgb','neon','galaxia'],
-  problema: ['alivio','dor','coluna','ortopedico','pressurizador','desentupidor','removedor','tira pelo','descascador','seladora','a vacuo','impermeavel','a prova d','antivazamento','anti vazamento','sem esforco','sem sujeira','garrafao','umidificador','cortador','fatiador','triturador','processador','protecao uv','upf','antiderrapante','ergonomico'],
+  problema: ['alivio','dor','coluna','ortopedico','pressurizador','desentupidor','removedor','tira pelo','descascador','seladora','a vacuo','impermeavel','a prova d','antivazamento','anti vazamento','sem esforco','sem sujeira','garrafao','umidificador','cortador','fatiador','triturador','processador','protecao uv','upf','antiderrapante','ergonomico','limpeza profunda','seguranca','monitoramento'],
   demonstracao: ['eletrico','eletrica','automatico','automatica','sensor','usb','recarregavel','sem fio','giratorio','massageador','aspirador','bomba','vibra','sonico','sonica','ultrassonico','digital','interativo','interativa'],
   especializado: ['pet','gato','gatos','cao','caes','cachorro','infantil','bebe','idoso','cervical','automotivo','carro','moto','bike','bicicleta','pneu','camping','pescaria','academia','gamer','viagem','escritorio','barba','unha','manicure','aquario','jardim','pesca','corrida','presente','personalizado','engracado','engracada','humor','religioso','religiosa','fe','professora','professor','mae','pai','namorados','natal','aniversario'],
 };
@@ -120,7 +120,7 @@ const NOVEL_MECHANISM_TERMS = [
   'projetor galaxia','projetor de galaxia','seladora a vacuo','pressurizador','removedor de pelos',
   'bebedouro automatico','fonte automatica','bola inteligente','caneta varias cores','guarda chuva capsula',
   'guarda-chuva capsula','desentupidor eletrico','cortador eletrico','torneira eletrica visor','visor de temperatura',
-  'luminaria solar','fita led rgb','brinquedo interativo','kit gel','tesoura 5 laminas','tesoura cinco laminas',
+  'luminaria solar','fita led rgb','brinquedo interativo','kit gel','mapeamento laser','timer led','tesoura 5 laminas','tesoura cinco laminas',
 ];
 function plainTitle(title: string | undefined): string {
   return (title ?? '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
