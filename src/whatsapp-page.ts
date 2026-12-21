@@ -55,6 +55,7 @@
 import { existsSync, mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { BLOCKED_ITEM_IDS } from './dedup.js';
 import { DEFAULT_STATE_PATH, loadState } from './state.js';
 import { escapeHtml, formatBRL, truncate } from './templates.js';
 import { formatWhatsAppPack, WHATSAPP_CHANNEL_UTM_MEDIUM } from './whatsapp-pack.js';
@@ -125,6 +126,7 @@ export async function downloadPackImages(
         const path = join(imgDir, name);
         return existsSync(path);
       });
+    if (cached) { files.set(offer.itemId, cached); continue; }
     try {
       const res = await fetchFn(offer.imageUrl, { signal: AbortSignal.timeout(20000) });
       if (!res.ok) {
@@ -449,7 +451,7 @@ export const PACKS_POSTED_LIMIT = 100;
  */
 export function postedOffersForPacks(state: PilotState, limit = PACKS_POSTED_LIMIT): Offer[] {
   return Object.entries(state.posted)
-    .filter(([, r]) => typeof r.affiliateUrl === 'string' && r.affiliateUrl !== '')
+    .filter(([itemId, r]) => !BLOCKED_ITEM_IDS.has(itemId) && typeof r.affiliateUrl === 'string' && r.affiliateUrl !== '')
     .sort((a, b) => b[1].postedAt.localeCompare(a[1].postedAt))
     .slice(0, limit)
     .map(([itemId, r]) => ({
@@ -495,7 +497,7 @@ export async function generatePacksPage(opts: GeneratePacksOptions = {}): Promis
   const sorted =
     source === 'posted'
       ? posted
-      : [...state.queue].sort((a, b) => b.score - a.score || b.discountPct - a.discountPct);
+      : state.queue.filter((o) => !BLOCKED_ITEM_IDS.has(o.itemId)).sort((a, b) => b.score - a.score || b.discountPct - a.discountPct);
   const imageFiles = await downloadPackImages(sorted, imgDir, opts.fetchFn ?? fetch, log);
   const pruned = prunePackImages(imgDir, new Set(imageFiles.values()));
   const generatedAt = (opts.now ?? new Date()).toISOString();

@@ -21,7 +21,7 @@
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { canPostReally, config as defaultConfig, hasShopeeCredentials, loadKeywords, type PilotConfig } from './config.js';
-import { broadCategoryOf, dedupReason, mechanismCapReason, mechanismOf, pruneDuplicateQueue, MAX_BROAD_LAST_40, MAX_BROAD_PER_DAY, MAX_MECHANISM_PER_7_DAYS, MAX_MECHANISM_PER_DAY } from './dedup.js';
+import { BLOCKED_ITEM_IDS, broadCategoryOf, dedupReason, mechanismCapReason, mechanismOf, pruneDuplicateQueue, MAX_BROAD_LAST_40, MAX_BROAD_PER_DAY, MAX_MECHANISM_PER_7_DAYS, MAX_MECHANISM_PER_DAY } from './dedup.js';
 import { loadManualOffers } from './manual.js';
 import { dequeueDiverse, enqueue } from './queue.js';
 import { canPostNow, isRepostEligible, nextPostTime, recordFailure, isWithinWindow } from './scheduler.js';
@@ -98,14 +98,29 @@ function normalizeTitle(s: string): string {
   return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 }
 
-/** Título fiel ao produto validado? Sem termos, aceita a keyword forçada. */
+const GENERIC_VALIDATED_TERMS = new Set([
+  'sincero', 'sincera', 'gato', 'gatinho', 'boneco', 'brinquedo', 'estatua',
+  'engracado', 'engracada', 'mesa', 'dedo', 'meio', 'produto', 'oferta',
+]);
+
+/**
+ * Título fiel ao produto validado? Termo genérico solto nunca basta:
+ * em 21/12, "sincero" sozinho postou um broche anime errado. Fidelidade
+ * exige frase distintiva (2+ palavras) presente no título, ou termo único
+ * não genérico. Sem termos, aceita a keyword forçada.
+ */
 export function isValidatedTitle(title: string, terms: string[]): boolean {
   if (terms.length === 0) return true;
   const t = normalizeTitle(title);
-  return terms.some((term) => t.includes(normalizeTitle(term)));
+  return terms.some((term) => {
+    const normalized = normalizeTitle(term).trim();
+    if (!normalized || GENERIC_VALIDATED_TERMS.has(normalized)) return false;
+    return t.includes(normalized);
+  });
 }
 
 export function filterReason(offer: Offer, cfg: PilotConfig): string | null {
+  if (BLOCKED_ITEM_IDS.has(offer.itemId)) return 'item retirado por ordem de Fábio (bloqueado)';
   if (offer.price < cfg.minPrice || offer.price > cfg.maxPrice) {
     return `preço R$ ${offer.price.toFixed(2)} fora da faixa R$ ${cfg.minPrice}–R$ ${cfg.maxPrice}`;
   }

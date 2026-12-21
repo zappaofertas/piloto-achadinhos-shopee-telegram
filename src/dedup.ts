@@ -29,6 +29,9 @@
  */
 import type { Offer, PilotState } from './types.js';
 
+/** Itens retirados por ordem de Fábio em 21/12: nunca reentrar nem exibir. */
+export const BLOCKED_ITEM_IDS = new Set(['51517909358', '19897976088', '23798745371']);
+
 const STOPWORDS = new Set([
   'de', 'do', 'da', 'dos', 'das', 'em', 'com', 'para', 'por', 'e', 'o', 'a',
   'os', 'as', 'um', 'uma', 'uns', 'umas', 'no', 'na', 'nos', 'nas', 'se',

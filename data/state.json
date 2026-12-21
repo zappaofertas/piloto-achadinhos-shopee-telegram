@@ -1842,18 +1842,6 @@
       "rating": 4.8,
       "sold": 4
     },
-    "23798745371": {
-      "postedAt": "2026-12-21T15:06:52.357Z",
-      "price": 29.9,
-      "title": "Braços Musculosos para Gato ou Cachorro – Acessório Engraçado",
-      "category": "acessorio braco musculoso cachorro",
-      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-7r98o-mckzdakn41dtde",
-      "affiliateUrl": "https://s.shopee.com.br/9AR8znFTpj",
-      "originalPrice": 29.9,
-      "discountPct": 0,
-      "rating": 0,
-      "sold": 0
-    },
     "52821309468": {
       "postedAt": "2026-12-21T15:07:48.757Z",
       "price": 34.3,
@@ -1877,30 +1865,6 @@
       "discountPct": 69,
       "rating": 4.8,
       "sold": 1697
-    },
-    "51517909358": {
-      "postedAt": "2026-12-21T15:54:49.517Z",
-      "price": 26.05,
-      "title": "Qimiaojun história quatro pequenos gatos sinceros emblema branco de neve barra fofa 58mm broche de Anime acessórios para",
-      "category": "gato sincero",
-      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-8259z-mt6tnq1y0uf950",
-      "affiliateUrl": "https://s.shopee.com.br/3LTM6Mq4jO",
-      "originalPrice": 46.76,
-      "discountPct": 44,
-      "rating": 0,
-      "sold": 0
-    },
-    "19897976088": {
-      "postedAt": "2026-12-21T15:59:57.223Z",
-      "price": 30,
-      "title": "Fantasma Sarcástico Dedo Do Meio 3D – Decoração Geek, Presente Criativo e Engraçado",
-      "category": "fantasma sarcastico dedo meio",
-      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-7r98o-m9kfnlf66fqx14",
-      "affiliateUrl": "https://s.shopee.com.br/7KzUs4WMRo",
-      "originalPrice": 30,
-      "discountPct": 0,
-      "rating": 4.9,
-      "sold": 0
     }
   },
   "queue": [
@@ -2323,9 +2287,9 @@
   "paused": false,
   "postsToday": {
     "date": "2026-12-21",
-    "count": 10
+    "count": 7
   },
-  "lastRunAt": "2026-12-21T16:08:21.924Z",
+  "lastRunAt": "2026-12-21T16:17:57.520Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -3305,12 +3269,6 @@
         "at": "2026-12-21T15:05:43.899Z"
       }
     ],
-    "23798745371": [
-      {
-        "price": 29.9,
-        "at": "2026-12-21T15:06:52.357Z"
-      }
-    ],
     "52821309468": [
       {
         "price": 34.3,
@@ -3321,18 +3279,6 @@
       {
         "price": 18.96,
         "at": "2026-12-21T15:40:13.484Z"
-      }
-    ],
-    "51517909358": [
-      {
-        "price": 26.05,
-        "at": "2026-12-21T15:54:49.517Z"
-      }
-    ],
-    "19897976088": [
-      {
-        "price": 30,
-        "at": "2026-12-21T15:59:57.223Z"
       }
     ]
   },

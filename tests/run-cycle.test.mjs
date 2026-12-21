@@ -7,7 +7,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { diversitySets, resolveSender, runCycle } from '../dist/run.js';
+import { diversitySets, isValidatedTitle, resolveSender, runCycle } from '../dist/run.js';
 import { ShopeeApiError } from '../dist/shopee.js';
 import { emptyState, loadState, saveState } from '../dist/state.js';
 import {
@@ -24,6 +24,13 @@ import {
 const NOW = spDate(2026, 12, 10, 10, 0);
 const DAY = 24 * 60 * 60 * 1000;
 const silent = () => {};
+
+test('validated_terms: termo genérico solto não valida produto errado', () => {
+  const broche = 'Qimiaojun gatos sinceros broche de Anime';
+  assert.equal(isValidatedTitle(broche, ['sincero']), false);
+  assert.equal(isValidatedTitle(broche, ['gato sincero dedo meio', 'sincero']), false);
+  assert.equal(isValidatedTitle('Fantasma sarcástico dedo do meio 3D', ['dedo do meio']), true);
+});
 
 function baseOpts(dir, extra = {}) {
   const paths = setupPaths(dir);
