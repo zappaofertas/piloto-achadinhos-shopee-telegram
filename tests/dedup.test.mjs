@@ -146,6 +146,6 @@ test('prune: limpa excesso fila mantendo maior score; validado em cooldown fica'
   const offers=[1,2,3].map(i=>makeOffer({itemId:String(i),title:['Fone alpha esportivo','Fone beta gamer rgb','Fone gama estudio pro'][i-1],category:i%2?'fone de ouvido':'fone bluetooth sem fio',score:100-i}));
   const validado=makeOffer({itemId:'8',title:'Relógio inteligente validado',category:'relógio smartwatch',validated:true,score:95});
   const {queue,removed}=pruneDuplicateQueue([...offers,validado],state,7,NOW);
-  assert.deepEqual(queue.map(o=>o.itemId).sort(),['1','2','8']);
-  assert.deepEqual(removed.map(o=>o.itemId),['3']);
+  assert.deepEqual(queue.map(o=>o.itemId).sort(),['1','8']);
+  assert.deepEqual(removed.map(o=>o.itemId).sort(),['2','3']);
 });

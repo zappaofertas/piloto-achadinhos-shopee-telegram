@@ -37,13 +37,15 @@ test('diferencial (Fábio 21/12): batido sem novidade fora; não é regra de tic
   // Panelas/air fryer genéricas: fora por falta de diferencial, não
   // pelo preço — o mesmo ticket com diferencial demonstrável passa.
   const panelas = makeOffer({ itemId: '58254432544', title: 'Jogo de Panelas Antiaderente', price: 177.99, discountPct: 23, rating: 4.8, sold: 2989 });
-  assert.match(filterReason(panelas, cfg), /batido sem diferencial/);
+  assert.match(filterReason(panelas, cfg), /batido sem mecanismo novo/);
   const airFryer = makeOffer({ itemId: '58255909354', title: 'Fritadeira Air Fryer 3.6L Mondial', price: 219.9, discountPct: 27, rating: 4.9, sold: 1354 });
-  assert.match(filterReason(airFryer, cfg), /batido sem diferencial/);
+  assert.match(filterReason(airFryer, cfg), /batido sem mecanismo novo/);
   const caroDiferenciado = makeOffer({ itemId: '58255909355', title: 'Torneira Elétrica Visor Temperatura Giratória 360 Sensor', price: 219.9, discountPct: 27, rating: 4.9, sold: 1354 });
   assert.equal(filterReason(caroDiferenciado, cfg), null);
-  const validado = makeOffer({ itemId: '58254432545', title: 'Jogo de Panelas Antiaderente', price: 177.99, discountPct: 23, rating: 4.8, sold: 2989, validated: true });
+  const validado = makeOffer({ itemId: '58254432545', title: 'Jogo de Panelas Antiaderente', price: 177.99, discountPct: 23, rating: 4.8, sold: 2989, validated: true, validatedTier: 'outlier' });
   assert.equal(filterReason(validado, cfg), null);
+  assert.match(filterReason({ ...validado, validatedTier: 'recent' }, cfg), /batido sem mecanismo novo/);
+  assert.match(filterReason({ ...validado, validated: false, validatedTier: 'adjacent' }, cfg), /batido sem mecanismo novo/);
 });
 
 function baseOpts(dir, extra = {}) {
@@ -109,7 +111,7 @@ test('revalidação descarta quando o preço SUBIU antes de postar', async () =>
   assert.equal(result.posted, 0);
   assert.equal(sender.calls.length, 0);
   assert.equal(loadState(paths.statePath).queue.length, 0);
-  assert.equal(loadState(paths.statePath).priceHistory['11'][0].price, 80);
+  assert.equal(loadState(paths.statePath).priceHistory['11'].at(-1).price, 80);
 });
 
 test('revalidação descarta quando o desconto SUMIU (preço igual, desconto 0)', async () => {
@@ -303,7 +305,7 @@ test('dedup no MESMO lote: dois títulos idênticos na mesma busca — só 1 ent
   assert.equal(loadState(paths.statePath).queue.length, 1);
 });
 
-test('diversidade: no máximo 2 ofertas da mesma categoria entram na fila', async () => {
+test('diversidade: fila curta com no máximo 1 oferta do mesmo mecanismo', async () => {
   const dir = makeTempDir();
   const paths = setupPaths(dir);
   // Títulos bem distintos: com a regra anti-repetição enrijecida
@@ -317,9 +319,9 @@ test('diversidade: no máximo 2 ofertas da mesma categoria entram na fila', asyn
   const client = new MockShopeeClient({ search: fones });
   const sender = makeMockSender();
   const result = await runCycle({ ...paths, now: NOW, log: silent, cfg: testConfig(), client, sender });
-  assert.equal(result.queued, 2);
-  assert.ok(result.filtered >= 1); // o 3º fone cai pela diversidade
-  assert.equal(result.posted, 1);
+  assert.equal(result.queued, 0);
+  assert.ok(result.filtered >= 1); // fone batido sem mecanismo novo não entra por adjetivo
+  assert.equal(result.posted, 0);
 });
 
 test('diversidade: categoria com 2 posts hoje não posta mais hoje; outra categoria sai', async () => {
@@ -329,7 +331,7 @@ test('diversidade: categoria com 2 posts hoje não posta mais hoje; outra catego
   const umaHoraAtras = new Date(NOW.getTime() - 60 * 60 * 1000).toISOString();
   state.posted['61'] = { postedAt: umaHoraAtras, price: 50, title: 'Fone A', category: 'fone de ouvido' };
   state.posted['62'] = { postedAt: umaHoraAtras, price: 40, title: 'Fone B', category: 'fone de ouvido' };
-  const fone = makeOffer({ itemId: '63', title: 'Fone C bluetooth', category: 'fone de ouvido', keyword: 'fone de ouvido', score: 90, validated: true }); // validado em teto fica segurado
+  const fone = makeOffer({ itemId: '63', title: 'Fone C bluetooth', category: 'fone de ouvido', keyword: 'fone de ouvido', score: 90, validated: true, validatedTier: 'outlier' }); // outlier em teto fica segurado
   const mochila = makeOffer({ itemId: '64', title: 'Mochila impermeável viagem', category: 'mochila', keyword: 'mochila', score: 70 });
   state.queue = [fone, mochila];
   saveState(state, paths.statePath);

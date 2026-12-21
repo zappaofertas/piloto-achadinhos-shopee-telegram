@@ -4,6 +4,11 @@
  * Não alterar a forma destes tipos sem alinhar com os dois.
  */
 
+export type DiscoveryLane = 'core' | 'validated' | 'occasion';
+export type ValidatedTier = 'outlier' | 'recent' | 'adjacent';
+export interface ScoreComponents { desire:number; proof:number; commercial:number; freshnessRisk:number; learning:number; total:number }
+export interface MechanismResult { posts:number; clicks:number; entries:number; sales:number; commission:number; lastPostedAt?:string; updatedAt?:string }
+
 /** Uma oferta de produto Shopee pronta para entrar na fila. */
 export interface Offer {
   id: string;
@@ -42,6 +47,14 @@ export interface Offer {
   sourceDetail?: 'api' | 'manual';
   /** Produto validado por perfil grande: nota/vendas não travam a carona. */
   validated?: boolean;
+  /** Camada da carona: outlier fiel, recente fiel ou adjacente comum. */
+  validatedTier?: ValidatedTier;
+  /** Plays externos informados na carona (prova, nunca inventado). */
+  validatedPlays?: number;
+  /** Cota de descoberta 70/20/10. */
+  discoveryLane?: DiscoveryLane;
+  /** Score separado desejo/prova/comercial/frescor-risco. */
+  scoreComponents?: ScoreComponents;
   /** Nome da loja, quando a API devolve (shopName). Prova real, nunca inventado. */
   shopName?: string;
   /**
@@ -70,6 +83,9 @@ export interface PostedRecord {
   category?: string;
   mechanism?: string;
   broadCategory?: string;
+  discoveryLane?: DiscoveryLane;
+  validatedTier?: ValidatedTier;
+  scoreComponents?: ScoreComponents;
   shopName?: string;
   /**
    * Snapshot da oferta no momento do post (desde 2026-12-11), para a
@@ -122,6 +138,8 @@ export interface PilotState {
    * entrada no canal, não por clique/conversa. Cap de 500 registros.
    */
   channelMembersHistory?: { count: number; checkedAt: string; delta: number }[];
+  /** Resultado próprio agregado por mecanismo para aprendizado. */
+  mechanismResults?: Record<string, MechanismResult>;
 }
 
 /**

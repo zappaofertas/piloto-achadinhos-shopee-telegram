@@ -17,10 +17,13 @@
  * nunca anti-repetição, teto ou cooldown de mecanismo/categoria.
  */
 import { broadCategoryOf, isSimilarTitle, mechanismOf, queueCapReason } from './dedup.js';
-import type { Offer } from './types.js';
+import type { DiscoveryLane, Offer } from './types.js';
 
-/** Máximo de ofertas da mesma categoria na fila viva. */
-export const MAX_PER_CATEGORY = 2;
+/** Máximo de ofertas do mesmo mecanismo na fila curta. */
+export const MAX_PER_CATEGORY = 1;
+export const QUEUE_REVALIDATE_AFTER_HOURS = 48;
+export const QUEUE_TTL_HOURS = 72;
+export const DISCOVERY_QUOTAS: Record<DiscoveryLane, number> = { core: 0.7, validated: 0.2, occasion: 0.1 };
 
 /** Máximo de posts da mesma categoria por dia. */
 export const MAX_PER_CATEGORY_PER_DAY = 1; // mecanismo/dia (2026-12-21)
@@ -59,19 +62,52 @@ export function enqueue(queue: Offer[], offers: Offer[]): Offer[] {
   const kept: Offer[] = [];
   for (const offer of merged) {
     if (kept.some((k) => isSimilarTitle(offer.title, k.title))) continue;
-    if (queueCapReason(offer, kept)) continue; // 2/mecanismo, 8/ampla
+    if (queueCapReason(offer, kept)) continue; // 1/mecanismo, 8/ampla
     kept.push(offer);
   }
   return kept;
 }
 
 /** Ordem da fila: validado primeiro (mais recente), depois score. */
+export function validatedRank(o: Offer): number {
+  return o.validatedTier === 'outlier' ? 3 : o.validatedTier === 'recent' ? 2 : o.validated ? 1 : 0;
+}
 export function compareQueue(a: Offer, b: Offer): number {
-  if (!!a.validated !== !!b.validated) return a.validated ? -1 : 1;
-  if (a.validated && b.validated) {
-    return (b.firstSeenAt ?? '').localeCompare(a.firstSeenAt ?? '');
-  }
+  const rank = validatedRank(b) - validatedRank(a);
+  if (rank) return rank;
+  if (validatedRank(a) > 0) return (b.firstSeenAt ?? '').localeCompare(a.firstSeenAt ?? '');
   return b.score - a.score || b.discountPct - a.discountPct;
+}
+/** Idade da descoberta na fila, em horas. */
+export function queueAgeHours(offer: Offer, now = new Date()): number {
+  const at = Date.parse(offer.firstSeenAt ?? offer.lastCheckedAt ?? '');
+  return Number.isFinite(at) ? Math.max(0, (now.getTime() - at) / 3600000) : 0;
+}
+export function isQueueExpired(offer: Offer, now = new Date()): boolean {
+  return offer.sourceDetail !== 'manual' && queueAgeHours(offer, now) > QUEUE_TTL_HOURS;
+}
+export function needsQueueRevalidation(offer: Offer, now = new Date()): boolean {
+  return offer.sourceDetail !== 'manual' && queueAgeHours(offer, now) > QUEUE_REVALIDATE_AFTER_HOURS;
+}
+const OCCASION_TERMS = ['presente','personalizado','engracado','engracada','humor','religioso','religiosa','dia das maes','dia dos pais','namorados','natal','aniversario','professora','sem tela','fe '];
+export function discoveryLaneOf(offer: Offer): DiscoveryLane {
+  if (offer.discoveryLane) return offer.discoveryLane;
+  if (offer.validated && offer.validatedTier !== 'adjacent') return 'validated';
+  const text = `${offer.keyword ?? ''} ${offer.category ?? ''} ${offer.title ?? ''}`.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+  return OCCASION_TERMS.some((t) => text.includes(t)) ? 'occasion' : 'core';
+}
+/**
+ * Cota de descoberta 70/20/10 numa janela rolante (postados recentes +
+ * fila). Core preenche o restante; validado/ocasião não dominam a fila.
+ * Tolerância de 1 slot evita travar janela pequena.
+ */
+export function discoveryQuotaReason(offer: Offer, window: { discoveryLane?: DiscoveryLane }[]): string | null {
+  const lane = discoveryLaneOf(offer);
+  if (lane === 'core') return null;
+  const total = window.length + 1;
+  const count = window.filter((o) => (o.discoveryLane ?? 'core') === lane).length + 1;
+  const max = Math.max(1, Math.ceil(total * DISCOVERY_QUOTAS[lane]));
+  return count > max ? `cota de descoberta ${lane}: ${count}/${total} acima de ${Math.round(DISCOVERY_QUOTAS[lane]*100)}%` : null;
 }
 
 /** Remove da fila e devolve o próximo (validado fura a fila). */
@@ -103,7 +139,7 @@ export function dequeueDiverse(
   // bloqueado fica segurado e outra categoria elegível pode sair.
   const allowed = sorted.filter((o) => !blocked.has(mechanismOf(o)) && !blocked.has(`ampla:${broadCategoryOf(o)}`));
   if (allowed.length === 0) return { next: null, rest: queue };
-  const preferred = allowed.find((o) => o.validated || !avoid.has(mechanismOf(o))) ?? allowed[0];
+  const preferred = allowed.find((o) => validatedRank(o) >= 2 || !avoid.has(mechanismOf(o))) ?? allowed[0];
   return { next: preferred, rest: sorted.filter((o) => o !== preferred) };
 }
 

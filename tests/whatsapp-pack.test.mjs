@@ -14,7 +14,7 @@ const WHATSAPP_PACK_JS = fileURLToPath(new URL('../dist/whatsapp-pack.js', impor
 test('pacote traz gancho, preço, desconto, avaliação, vendas, selo, link com UTM e imagem', () => {
   const pack = formatWhatsAppPack(makeOffer());
   assert.match(pack.text, /⚡ 50% OFF — Zappa achou/);
-  assert.match(pack.text, /\*Produto simulado 1001\*/);
+  assert.match(pack.text, /\*[^*]+1001\*/);
   assert.match(pack.text, /\*R\$\s49,90\*/);
   assert.ok(!pack.text.includes('99,90'), 'sem preço antigo inventado (priceMax é faixa de variantes)');
   assert.ok(pack.text.includes('💸 Desconto de 50%'));

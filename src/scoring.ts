@@ -12,7 +12,7 @@
  * (antes 25), avaliação 15. O piso de qualidade NÃO muda: desconto real
  * >= 20% e avaliação >= 4,0 continuam obrigatórios nos filtros.
  */
-import type { Offer } from './types.js';
+import type { MechanismResult, Offer, ValidatedTier } from './types.js';
 
 export const MIN_SCORE_DEFAULT = 60;
 
@@ -97,50 +97,100 @@ export function wowTermHits(title: string | undefined): number {
  * desconto inventada: desconto só conta como um sinal comercial entre
  * outros, nunca como corte sozinho em mecanismo batido.
  */
+// Cada termo pertence a UMA categoria: evidência independente. Uma
+// palavra ("automático", "magnético", "ortopédico") não preenche duas.
 const SIGNAL_TERMS: Record<string, string[]> = {
-  uau: ['led','sensor','muda de cor','termossensivel','brilha','holograma','levita','flutuante','projetor','projecao','capsula','magnetico','360','visor','solar','dobravel','retratil','giratorio','automatico','inteligente','3 em 1','multifuncional','sem fio','rgb','neon'],
-  problema: ['alivio','dor','coluna','ortopedico','pressurizador','desentupidor','removedor','tira pelo','descascador','seladora','a vacuo','impermeavel','a prova d','antivazamento','anti vazamento','sem esforco','sem sujeira','bomba eletrica','garrafao','umidificador','aspirador','massageador','cortador','fatiador','triturador','processador','suporte magnetico','protecao uv','upf','antiderrapante','ergonomico'],
-  demonstracao: ['eletrico','eletrica','automatico','sensor','usb','recarregavel','sem fio','giratorio','massageador','aspirador','seladora','descascador','projetor','led','solar','vibra','sonico','sonica','ultrassonico','pressurizador','bomba','digital'],
-  especializado: ['pet','gato','gatos','cao','caes','cachorro','infantil','bebe','idoso','ortopedico','coluna','cervical','automotivo','carro','moto','bike','bicicleta','pneu','camping','pescaria','academia','gamer','viagem','escritorio','barba','unha','manicure','aquario','jardim','pesca','corrida'],
+  uau: ['led','muda de cor','termossensivel','brilha','holograma','levita','flutuante','projetor','projecao','capsula','magnetico','360','visor','solar','dobravel','retratil','3 em 1','multifuncional','rgb','neon','galaxia'],
+  problema: ['alivio','dor','coluna','ortopedico','pressurizador','desentupidor','removedor','tira pelo','descascador','seladora','a vacuo','impermeavel','a prova d','antivazamento','anti vazamento','sem esforco','sem sujeira','garrafao','umidificador','cortador','fatiador','triturador','processador','protecao uv','upf','antiderrapante','ergonomico'],
+  demonstracao: ['eletrico','eletrica','automatico','automatica','sensor','usb','recarregavel','sem fio','giratorio','massageador','aspirador','bomba','vibra','sonico','sonica','ultrassonico','digital','interativo','interativa'],
+  especializado: ['pet','gato','gatos','cao','caes','cachorro','infantil','bebe','idoso','cervical','automotivo','carro','moto','bike','bicicleta','pneu','camping','pescaria','academia','gamer','viagem','escritorio','barba','unha','manicure','aquario','jardim','pesca','corrida','presente','personalizado','engracado','engracada','humor','religioso','religiosa','fe','professora','professor','mae','pai','namorados','natal','aniversario'],
 };
 export const BATIDO_TERMS = [
   'jogo de panelas','panela','frigideira','chaleira','air fryer','fritadeira',
   'smartwatch','relogio inteligente','fone','caixa de som','liquidificador',
   'garrafa termica','copo termico','carregador','power bank','organizador',
   'escova de dente','escova eletrica','escova sonica','oleo nutritivo','oleo capilar','shampoo','toalha',
-  'lencol','travesseiro','aspirador de po','suporte para celular','suporte de celular',
+  'lencol','travesseiro','aspirador','suporte para celular','suporte de celular','suporte magnetico','suporte para telefone','suporte de telefone',
 ] as const;
+// Mecanismo realmente novo/funcional, não adjetivo empilhado. Produto
+// batido só passa com uma destas evidências + 3 categorias independentes.
+const NOVEL_MECHANISM_TERMS = [
+  'sensor de movimento','sensor movimento','sensor de presenca','muda de cor','termossensivel',
+  'descascador eletrico','bomba eletrica para garrafao','bomba eletrica garrafao','led valvula','valvula pneu',
+  'projetor galaxia','projetor de galaxia','seladora a vacuo','pressurizador','removedor de pelos',
+  'bebedouro automatico','fonte automatica','bola inteligente','caneta varias cores','guarda chuva capsula',
+  'guarda-chuva capsula','desentupidor eletrico','cortador eletrico','torneira eletrica visor','visor de temperatura',
+  'luminaria solar','fita led rgb','brinquedo interativo','kit gel','tesoura 5 laminas','tesoura cinco laminas',
+];
 function plainTitle(title: string | undefined): string {
   return (title ?? '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 }
-export interface DifferentialInput { title?: string; discountPct?: number; sold?: number; commissionRate?: number; validated?: boolean; sourceDetail?: string }
-export interface Differential { categories: string[]; batido: boolean; comercialForte: boolean; points: number; penalty: number }
+function hasTerm(t: string, term: string): boolean {
+  if (term.includes(' ') || term.includes('-')) return t.includes(term);
+  return new RegExp(`(^|[^a-z0-9])${term}([^a-z0-9]|$)`).test(t);
+}
+export interface DifferentialInput {
+  title?: string; price?: number; originalPrice?: number; discountPct?: number;
+  sold?: number; commissionRate?: number; validated?: boolean; validatedTier?: ValidatedTier;
+  sourceDetail?: string; priceHistory?: number[];
+}
+export interface Differential {
+  categories: string[]; evidence: Record<string,string>; batido: boolean;
+  comercialForte: boolean; points: number; penalty: number; novelMechanism: boolean;
+  verifiedDiscountPct: number; discountVerified: boolean;
+}
+/**
+ * Desconto verificável: coerência preço/original + histórico próprio.
+ * Sem histórico, o desconto oficial entra provisório (75%) no score e
+ * NÃO conta como vantagem comercial verificada. Histórico que nunca
+ * esteve acima do preço atual derruba a alegação.
+ */
+export function verifiedDiscount(offer: DifferentialInput): { pct:number; verified:boolean } {
+  const price = offer.price ?? 0; const original = offer.originalPrice ?? 0;
+  const claimed = Math.max(0, offer.discountPct ?? 0);
+  if (price <= 0 || original <= price || claimed <= 0) return { pct: 0, verified: false };
+  const implied = ((original - price) / original) * 100;
+  if (Math.abs(implied - claimed) > 3) return { pct: Math.min(claimed, implied), verified: false };
+  const history = (offer.priceHistory ?? []).filter((v) => Number.isFinite(v) && v > 0);
+  if (history.length === 0) return { pct: claimed * 0.9, verified: false };
+  const reference = Math.max(...history);
+  if (reference <= price) return { pct: 0, verified: false };
+  const historical = ((reference - price) / reference) * 100;
+  return { pct: Math.min(claimed, historical), verified: reference >= original * 0.9 || historical >= claimed - 3 };
+}
 export function differentialOf(offer: DifferentialInput): Differential {
   const t = plainTitle(offer.title);
-  const categories: string[] = [];
+  const categories: string[] = []; const evidence: Record<string,string> = {};
   for (const [cat, terms] of Object.entries(SIGNAL_TERMS)) {
-    if (terms.some((term) => t.includes(term))) categories.push(cat);
+    const hit = terms.find((term) => hasTerm(t, term));
+    if (hit) { categories.push(cat); evidence[cat] = hit; }
   }
-  const discount = offer.discountPct ?? 0; const sold = offer.sold ?? 0;
-  const comercial = discount >= 40 || (discount >= 30 && sold >= 1000) || (offer.commissionRate ?? 0) >= 10;
-  if (comercial) categories.push('comercial');
-  const comercialForte = discount >= 50 && sold >= 1000;
+  const vd = verifiedDiscount(offer);
+  const sold = offer.sold ?? 0;
+  const coherent = (offer.price ?? 0) > 0 && (offer.originalPrice ?? 0) > (offer.price ?? 0) &&
+    Math.abs((((offer.originalPrice ?? 0) - (offer.price ?? 0)) / (offer.originalPrice ?? 1)) * 100 - (offer.discountPct ?? 0)) <= 3;
+  const comercial = coherent && ((offer.discountPct ?? 0) >= 40 || ((offer.discountPct ?? 0) >= 30 && sold >= 1000));
+  if (comercial) { categories.push('comercial'); evidence.comercial = vd.verified ? `desconto verificado ${Math.round(vd.pct)}%` : 'desconto coerente preço/original'; }
+  const comercialForte = vd.verified && vd.pct >= 50 && sold >= 1000;
   const batido = BATIDO_TERMS.some((term) => t.includes(term));
-  // Bônus só por sinal de título (uau/problema/demonstração/especializado);
-  // comercial sozinho não infla score de commodity/batido.
+  const novelMechanism = NOVEL_MECHANISM_TERMS.some((term) => t.includes(term));
   const points = Math.min(12, categories.filter((c) => c !== 'comercial').length * 3);
-  const penalty = batido ? (categories.length < 3 ? 18 : 6) : 0;
-  return { categories, batido, comercialForte, points, penalty };
+  const penalty = batido ? (categories.length < 3 || !novelMechanism ? 18 : 6) : 0;
+  return { categories, evidence, batido, comercialForte, points, penalty, novelMechanism,
+    verifiedDiscountPct: vd.pct, discountVerified: vd.verified };
 }
-/** Motivo do bloqueio por falta de diferencial, ou null se passa. Manual/validado isentos. */
+/** Motivo do bloqueio por falta de diferencial, ou null se passa.
+ * Manual e outlier fiel isentos; recente fiel e adjacente passam pela
+ * camada (adjacente é candidato comum, sem isenção total). */
 export function differentialReason(offer: DifferentialInput): string | null {
-  if (offer.validated || offer.sourceDetail === 'manual') return null;
+  if (offer.sourceDetail === 'manual') return null;
+  if (offer.validated && offer.validatedTier === 'outlier') return null;
   const d = differentialOf(offer);
-  if (d.batido && d.categories.length < 3) {
-    return `produto batido sem diferencial específico (sinais: ${d.categories.join(', ') || 'nenhum'}; mecanismo batido exige 3)`;
+  if (d.batido && (d.categories.length < 3 || !d.novelMechanism)) {
+    return `produto batido sem mecanismo novo demonstrável (sinais independentes: ${d.categories.join(', ') || 'nenhum'}; exige 3 + mecanismo novo, adjetivo não basta)`;
   }
   if (d.categories.length < 2 && !d.comercialForte) {
-    return `sem diferencial demonstrável (sinais: ${d.categories.join(', ') || 'nenhum'}; exige 2 entre uau/problema/demonstração/especializado/comercial)`;
+    return `sem diferencial demonstrável (sinais independentes: ${d.categories.join(', ') || 'nenhum'}; exige 2 entre uau/problema/demonstração/especializado/comercial verificado)`;
   }
   return null;
 }
@@ -183,34 +233,74 @@ export function impulsePoints(offer: ImpulseInput): number {
 }
 
 export interface ScoreBreakdown {
-  discount: number;
-  commission: number;
-  sold: number;
-  rating: number;
-  impulse: number;
-  commodityPenalty: number;
-  differential: number;
-  batidoPenalty: number;
+  // Componentes separados (ajustes prioritários 2026-12-21): cada
+  // sinal entra uma vez. desejo 35 + prova 25 + comercial 25 +
+  // frescor/risco 15, menos penalidades; aprendizado próprio ±5.
+  desire: number; proof: number; commercial: number; freshnessRisk: number;
+  learning: number;
+  // Compatibilidade/leitura dos sinais originais redistribuídos.
+  discount: number; commission: number; sold: number; rating: number;
+  impulse: number; commodityPenalty: number; differential: number; batidoPenalty: number;
+  verifiedDiscountPct: number; discountVerified: boolean;
   total: number;
 }
 
 export type ScoreInput = Pick<Offer, 'discountPct' | 'commission' | 'sold' | 'rating'> &
-  Partial<Pick<Offer, 'price' | 'commissionRate' | 'title'>>;
+  Partial<Pick<Offer, 'price' | 'originalPrice' | 'commissionRate' | 'title' | 'firstSeenAt' | 'lastCheckedAt' | 'validated' | 'validatedTier'>> &
+  { priceHistory?: number[]; mechanismResult?: MechanismResult; nowIso?: string };
+
+function ticketDesirePoints(price: number): number {
+  if (price >= 25 && price <= 90) return 3;
+  if (price > 90 && price <= 200) return 2;
+  if (price > 200 && price <= 400) return 1;
+  if (price >= 15 && price < 25) return 1;
+  return 0;
+}
+function freshnessPoints(offer: ScoreInput): number {
+  const at = Date.parse(offer.firstSeenAt ?? offer.lastCheckedAt ?? '');
+  const now = offer.nowIso ? Date.parse(offer.nowIso) : Date.now();
+  if (!Number.isFinite(at) || !Number.isFinite(now)) return 15;
+  const ageH = Math.max(0, (now - at) / 3600000);
+  if (ageH <= 24) return 15;
+  if (ageH <= 48) return 11;
+  if (ageH <= 72) return 6;
+  return 0;
+}
+function learningPoints(result?: MechanismResult): number {
+  if (!result || result.posts < 3) return 0;
+  const conversions = (result.sales + result.entries) / result.posts;
+  const clicks = result.clicks / result.posts;
+  if (conversions >= 1 || clicks >= 20) return 5;
+  if (conversions >= 0.3 || clicks >= 8) return 3;
+  if (conversions === 0 && clicks < 2) return -5;
+  return 0;
+}
 
 export function scoreBreakdown(offer: ScoreInput): ScoreBreakdown {
-  const discount = discountPoints(offer.discountPct);
-  const commission = commissionPoints(offer.commission);
-  const sold = soldPoints(offer.sold);
-  const rating = ratingPoints(offer.rating);
-  const impulse = impulsePoints(offer);
-  // Commodity de lojinha: vendas em massa + desconto % alto não fazem
-  // achadinho. Penalidade forte além do bloqueio no filtro.
-  const commodityPenalty = isCommodityTitle(offer.title) ? 25 : 0;
   const diff = differentialOf(offer);
-  const differential = diff.points;
+  const titleCategories = diff.categories.filter((c) => c !== 'comercial').length;
+  const desire = Math.min(35, [0,10,20,28,32][Math.min(4,titleCategories)] + ticketDesirePoints(offer.price ?? 0));
+  const sold = Math.min(15, (Math.log10(Math.max(0, offer.sold) + 1) / Math.log10(10001)) * 15);
+  const rating = offer.rating >= 4 ? Math.min(10, (offer.rating - 4) * 10) : 0;
+  const externalProof = offer.validatedTier === 'outlier' ? 10 : offer.validatedTier === 'recent' ? 5 : 0;
+  const proof = Math.min(25, sold + rating + externalProof);
+  const discount = Math.min(15, (diff.verifiedDiscountPct / 70) * 15);
+  const commission = Math.min(10, Math.log10(Math.max(0, offer.commission) + 1) * 10);
+  const commercial = Math.min(25, discount + commission);
+  const freshnessRisk = freshnessPoints(offer);
+  const learning = learningPoints(offer.mechanismResult);
+  const commodityPenalty = isCommodityTitle(offer.title) ? 25 : 0;
   const batidoPenalty = diff.penalty;
-  const total = Math.round(Math.max(0, Math.min(100, discount + commission + sold + rating + impulse + differential - commodityPenalty - batidoPenalty)));
-  return { discount, commission, sold, rating, impulse, commodityPenalty, differential, batidoPenalty, total };
+  const total = Math.round(Math.max(0, Math.min(100,
+    desire + proof + commercial + freshnessRisk + learning - commodityPenalty - batidoPenalty)));
+  return {
+    desire, proof, commercial, freshnessRisk, learning,
+    discount, commission, sold, rating,
+    impulse: ticketDesirePoints(offer.price ?? 0),
+    commodityPenalty, differential: diff.points, batidoPenalty,
+    verifiedDiscountPct: diff.verifiedDiscountPct, discountVerified: diff.discountVerified,
+    total,
+  };
 }
 
 /** Score 0–100 de uma oferta. Função pura. */

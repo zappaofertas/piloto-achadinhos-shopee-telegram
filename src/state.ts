@@ -6,7 +6,7 @@
 import { mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { broadCategoryOf, mechanismOf } from './dedup.js';
-import type { Offer, PilotState } from './types.js';
+import type { MechanismResult, Offer, PilotState } from './types.js';
 
 export const DEFAULT_STATE_PATH = resolve('data/state.json');
 
@@ -20,6 +20,7 @@ export function emptyState(): PilotState {
     lastRunAt: null,
     priceHistory: {},
     nextPostAfter: null,
+    mechanismResults: {},
   };
 }
 
@@ -40,6 +41,7 @@ export function loadState(statePath: string = DEFAULT_STATE_PATH): PilotState {
       lastRunAt: parsed.lastRunAt ?? null,
       priceHistory: parsed.priceHistory ?? base.priceHistory,
       nextPostAfter: typeof parsed.nextPostAfter === 'string' ? parsed.nextPostAfter : null,
+      mechanismResults: parsed.mechanismResults && typeof parsed.mechanismResults === 'object' ? parsed.mechanismResults : {},
       ...(parsed.channelMembers &&
       typeof parsed.channelMembers.count === 'number' &&
       typeof parsed.channelMembers.checkedAt === 'string'
@@ -125,7 +127,14 @@ export function markPosted(state: PilotState, offer: Offer, at = new Date().toIS
     discountPct: offer.discountPct,
     rating: offer.rating,
     sold: offer.sold,
+    ...(offer.discoveryLane ? { discoveryLane: offer.discoveryLane } : {}),
+    ...(offer.validatedTier ? { validatedTier: offer.validatedTier } : {}),
+    ...(offer.scoreComponents ? { scoreComponents: offer.scoreComponents } : {}),
   };
+  const mech = mechanismOf(offer);
+  const results = state.mechanismResults ?? (state.mechanismResults = {});
+  const current = results[mech] ?? { posts: 0, clicks: 0, entries: 0, sales: 0, commission: 0 };
+  results[mech] = { ...current, posts: current.posts + 1, lastPostedAt: at, updatedAt: at };
   recordPrice(state, offer.itemId, offer.price, at);
   resetDailyCounterIfNeeded(state, new Date(at));
   state.postsToday.count += 1;
@@ -163,4 +172,26 @@ export function lastKnownPrice(state: PilotState, itemId: string): number | null
   if (history && history.length > 0) return history[history.length - 1].price;
   const posted = state.posted[itemId];
   return posted ? posted.price : null;
+}
+
+/** Registra resultado próprio (cliques/entradas/vendas/comissão) por
+ * mecanismo. Fonte externa futura alimenta aqui; nada é estimado. */
+export function recordMechanismResult(
+  state: PilotState,
+  mechanism: string,
+  metrics: Partial<Pick<MechanismResult, 'clicks' | 'entries' | 'sales' | 'commission'>>,
+  at = new Date().toISOString(),
+): MechanismResult {
+  const results = state.mechanismResults ?? (state.mechanismResults = {});
+  const current = results[mechanism] ?? { posts: 0, clicks: 0, entries: 0, sales: 0, commission: 0 };
+  const add = (v: number | undefined) => Number.isFinite(v) && (v as number) > 0 ? v as number : 0;
+  results[mechanism] = {
+    ...current,
+    clicks: current.clicks + add(metrics.clicks),
+    entries: current.entries + add(metrics.entries),
+    sales: current.sales + add(metrics.sales),
+    commission: current.commission + add(metrics.commission),
+    updatedAt: at,
+  };
+  return results[mechanism];
 }

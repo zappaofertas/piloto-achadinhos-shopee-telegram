@@ -80,7 +80,7 @@ adicional ordenada. Rotina completa, nesta ordem:
    nunca das travas de anti-repetição/categoria.
 4. **Anti-repetição/categoria (inalterados)**: dedup item/título,
    fingerprint de mecanismo, tetos 1/dia e 3/7d por mecanismo,
-   categoria ampla 3/dia e 20% das últimas 40, fila 2/mecanismo.
+   categoria ampla 3/dia e 20% das últimas 40, fila 1/mecanismo.
 5. **Fila herdada** é relida pela rotina completa a cada ciclo
    (filtro atual), não removida só pela camada nova isolada.
 6. **Postagem**: janela, teto diário, intervalo e pré-envio
@@ -88,3 +88,47 @@ adicional ordenada. Rotina completa, nesta ordem:
 
 Sem regra inventada de ticket/desconto: preço/desconto só entram nos
 critérios originais e como um sinal comercial entre outros.
+
+
+## Ajustes prioritários agregados (Fábio, 2026-12-21)
+
+Critérios originais preservados como pisos e sinais; a organização do
+score mudou para não contar o mesmo sinal várias vezes:
+
+1. **Score separado**: desejo/demonstração 35 (categorias independentes
+   de diferencial + ticket de impulso), prova social 25 (vendas +
+   avaliação + prova externa validada), comercial 25 (desconto
+   verificável + comissão em reais), frescor/risco 15 (idade da
+   descoberta), aprendizado próprio ±5. Desconto, vendas, comissão,
+   taxa e adjetivo não são somados repetidamente; taxa de comissão não
+   pontua junto com comissão em reais.
+2. **Diferencial com evidência independente**: cada termo pertence a
+   uma categoria. "Automático" não vira uau+demonstração; "magnético" e
+   "ortopédico" não reclassificam travesseiro batido. Mecanismo batido
+   exige 3 categorias + mecanismo funcional novo específico.
+3. **Desconto verificável**: coerência preço/preço original e histórico
+   próprio de preços. Sem histórico, desconto oficial é provisório no
+   score e não conta como vantagem comercial; histórico nunca acima do
+   preço atual derruba a alegação.
+4. **Fila curta**: máximo 1 por mecanismo e 8 por categoria ampla.
+   Taxonomia inclui travesseiro, suporte de celular em qualquer ordem,
+   guarda-chuva, descascador, caneca, tesoura, drone e escova dental
+   separada de escova de limpeza.
+5. **TTL 48–72h**: item com mais de 72h sai da fila e volta para busca;
+   entre 48–72h só posta após revalidar preço/desconto/disponibilidade
+   na API. Item reencontrado na busca atualiza dados sem resetar TTL.
+6. **Cota de descoberta 70/20/10**: 70% demonstrável/provado, 20%
+   validado/outlier de referência, 10% ocasião/emoção/humor/presente,
+   em janela rolante de postados recentes + fila. Keywords de ocasião
+   rotacionam por calendário (mãe, namorados, pai, crianças/sem tela,
+   professora, Natal, fé, pet, gamer, pescaria, aniversário).
+7. **Validado em camadas**: outlier fiel = prioridade máxima, prova
+   externa maior, isento de nota/vendas/desconto/diferencial, fura
+   intervalo; recente fiel = prioridade média, isento só de
+   nota/vendas, desconto e diferencial continuam; adjacente = candidato
+   comum, sem score artificial nem isenções. Limites: 2 caronas/dia e
+   1 por tema amplo/dia, além de anti-repetição/tetos/janela/teto diário.
+8. **Aprendizado próprio**: `mechanismResults` registra posts e, quando
+   houver fonte real, cliques, entradas, vendas e comissão por
+   mecanismo. Com 3+ posts, resultado calibra o score em ±5. Nada é
+   estimado sem fonte.

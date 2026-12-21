@@ -31,7 +31,7 @@ import { startDashboard } from './dashboard.js';
 import { startPolling } from './poll.js';
 import { resolveSender, runCycle } from './run.js';
 import { pause, resetFailures } from './scheduler.js';
-import { loadState, saveState, DEFAULT_STATE_PATH } from './state.js';
+import { loadState, recordMechanismResult, saveState, DEFAULT_STATE_PATH } from './state.js';
 
 /** Aplica no estado a ação devolvida por um comando do bot. */
 export async function applyPollAction(
@@ -61,6 +61,13 @@ export async function applyPollAction(
       `[server] /agora concluído: encontradas=${result.found} enfileiradas=${result.queued} ` +
         `postadas=${result.posted} descartadas=${result.discarded} dryRun=${result.dryRun}.`,
     );
+    return;
+  }
+  if (typeof action === 'object' && action.type === 'recordResult') {
+    const state = loadState(statePath);
+    recordMechanismResult(state, action.mechanism, action.metrics);
+    saveState(state, statePath);
+    log(`[server] Resultado registrado para mecanismo ${action.mechanism}.`);
     return;
   }
   // 'none': nada a aplicar.

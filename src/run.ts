@@ -23,9 +23,9 @@ import { fileURLToPath } from 'node:url';
 import { canPostReally, config as defaultConfig, hasShopeeCredentials, loadKeywords, type PilotConfig } from './config.js';
 import { BLOCKED_ITEM_IDS, broadCategoryOf, dedupReason, mechanismCapReason, mechanismOf, pruneDuplicateQueue, MAX_BROAD_LAST_40, MAX_BROAD_PER_DAY, MAX_MECHANISM_PER_7_DAYS, MAX_MECHANISM_PER_DAY } from './dedup.js';
 import { loadManualOffers } from './manual.js';
-import { dequeueDiverse, enqueue } from './queue.js';
+import { dequeueDiverse, discoveryLaneOf, discoveryQuotaReason, enqueue, isQueueExpired, needsQueueRevalidation, queueAgeHours } from './queue.js';
 import { canPostNow, isRepostEligible, nextPostTime, recordFailure, isWithinWindow } from './scheduler.js';
-import { differentialReason, isCommodityTitle, scoreOffer, wowTermHits } from './scoring.js';
+import { differentialReason, isCommodityTitle, scoreBreakdown, wowTermHits } from './scoring.js';
 import { isTransientShopeeError, ShopeeClient } from './shopee.js';
 import { loadState, markPosted, recordChannelMembers, recordPrice, resetDailyCounterIfNeeded, saveState, todayInSaoPaulo, DEFAULT_STATE_PATH } from './state.js';
 import { createOfferSender, getChatMemberCount, sendText } from './telegram.js';
@@ -44,6 +44,65 @@ export const DEFAULT_MANUAL_LINKS_PATH = resolve('data/manual-links.json');
  */
 export const TARGET_POSTABLE_QUEUE = 6;
 export const MAX_KEYWORD_ATTEMPTS = 8;
+export const MAX_VALIDATED_PER_DAY = 2;
+export const MAX_VALIDATED_PER_THEME_PER_DAY = 1;
+export const OCCASION_KEYWORDS = [
+  'presente criativo personalizado','presente mae personalizado','presente pai criativo',
+  'presente namorados criativo','brinquedo educativo infantil sem tela','presente pet personalizado',
+  'luminaria religiosa fe','presente gamer criativo','presente pescaria acessorio','presente professora personalizado',
+  'presente natal criativo','presente aniversario engracado',
+] as const;
+/** Keywords de ocasião/emoção rotacionadas por calendário (SP). */
+export function occasionKeywordsForDate(now = new Date()): string[] {
+  const month = Number(new Intl.DateTimeFormat('en-US',{timeZone:'America/Sao_Paulo',month:'numeric'}).format(now));
+  const seasonal: Record<number,string[]> = {
+    1:['brinquedo educativo infantil sem tela','presente aniversario engracado'],
+    2:['presente namorados criativo','brinquedo educativo infantil sem tela'],
+    3:['presente mae personalizado','presente criativo personalizado'],
+    4:['presente mae personalizado','presente professora personalizado'],
+    5:['presente namorados criativo','presente mae personalizado'],
+    6:['presente pai criativo','luminaria religiosa fe'],
+    7:['presente pai criativo','presente pescaria acessorio'],
+    8:['presente pai criativo','presente gamer criativo'],
+    9:['brinquedo educativo infantil sem tela','presente professora personalizado'],
+    10:['brinquedo educativo infantil sem tela','presente pet personalizado'],
+    11:['presente natal criativo','presente gamer criativo'],
+    12:['presente natal criativo','presente aniversario engracado'],
+  };
+  return [...(seasonal[month] ?? []), ...OCCASION_KEYWORDS.filter(k=>!(seasonal[month]??[]).includes(k))];
+}
+function priceHistoryFor(state: PilotState, offer: Offer): number[] {
+  return (state.priceHistory[offer.itemId] ?? [])
+    .filter(h => h.at < (offer.lastCheckedAt ?? '') || h.price !== offer.price)
+    .map(h => h.price);
+}
+function enrichOffer(offer: Offer, state: PilotState, now: Date): Offer {
+  const validatedTier = offer.validated && !offer.validatedTier ? 'recent' as const : offer.validatedTier;
+  const withTier = { ...offer, ...(validatedTier ? { validatedTier } : {}) };
+  const discoveryLane = discoveryLaneOf(withTier);
+  const breakdown = scoreBreakdown({ ...withTier, priceHistory: priceHistoryFor(state, withTier),
+    mechanismResult: state.mechanismResults?.[mechanismOf(withTier)], nowIso: now.toISOString() });
+  return { ...withTier, discoveryLane, score: breakdown.total,
+    scoreComponents: { desire: breakdown.desire, proof: breakdown.proof, commercial: breakdown.commercial,
+      freshnessRisk: breakdown.freshnessRisk, learning: breakdown.learning, total: breakdown.total } };
+}
+function minScoreFor(offer: Offer, cfg: PilotConfig): number {
+  if (offer.validatedTier === 'outlier') return 0;
+  if (offer.validatedTier === 'recent') return Math.min(50, cfg.minScore);
+  return cfg.minScore;
+}
+export function validatedLimitReason(offer: Offer, state: PilotState, queue: Offer[], now = new Date()): string | null {
+  if (!offer.validated || offer.validatedTier === 'adjacent') return null;
+  const today = todayInSaoPaulo(now);
+  const postedToday = Object.values(state.posted).filter(p => p.discoveryLane === 'validated' && todayInSaoPaulo(new Date(p.postedAt)) === today);
+  const queued = queue.filter(o => o.itemId !== offer.itemId && discoveryLaneOf(o) === 'validated');
+  if (postedToday.length + queued.length >= MAX_VALIDATED_PER_DAY) return `limite de caronas validadas: ${MAX_VALIDATED_PER_DAY}/dia`;
+  const theme = broadCategoryOf(offer);
+  const sameTheme = postedToday.filter(p => (p.broadCategory ?? broadCategoryOf(p)) === theme).length +
+    queued.filter(o => broadCategoryOf(o) === theme).length;
+  if (sameTheme >= MAX_VALIDATED_PER_THEME_PER_DAY) return `limite de carona validada por tema ${theme}: ${MAX_VALIDATED_PER_THEME_PER_DAY}/dia`;
+  return null;
+}
 
 /**
  * Escolhe a keyword do ciclo por rodízio (dia + hora + nº de posts do dia).
@@ -119,7 +178,7 @@ export function isValidatedTitle(title: string, terms: string[]): boolean {
   });
 }
 
-export function filterReason(offer: Offer, cfg: PilotConfig): string | null {
+export function filterReason(offer: Offer, cfg: PilotConfig, priceHistory: number[] = []): string | null {
   if (BLOCKED_ITEM_IDS.has(offer.itemId)) return 'item retirado por ordem de Fábio (bloqueado)';
   if (offer.price < cfg.minPrice || offer.price > cfg.maxPrice) {
     return `preço R$ ${offer.price.toFixed(2)} fora da faixa R$ ${cfg.minPrice}–R$ ${cfg.maxPrice}`;
@@ -128,11 +187,13 @@ export function filterReason(offer: Offer, cfg: PilotConfig): string | null {
   // deles substitui nota/pontuação e vendas exibidas; desconto entra
   // quando houver, sem inventar. Preço/ticket, link, anti-repetição e
   // segurança continuam valendo.
-  if (!offer.validated && offer.discountPct < cfg.minDiscountPct) {
+  const outlier = offer.validated && offer.validatedTier === 'outlier';
+  const recent = offer.validated && (offer.validatedTier === 'recent' || !offer.validatedTier);
+  if (!outlier && offer.discountPct < cfg.minDiscountPct) {
     return `desconto ${offer.discountPct}% abaixo do mínimo ${cfg.minDiscountPct}%`;
   }
-  if (!offer.validated && offer.rating < cfg.minRating) return `avaliação ${offer.rating} abaixo de ${cfg.minRating}`;
-  if (!offer.validated && offer.sold < cfg.minSold) return `vendas ${offer.sold} abaixo de ${cfg.minSold}`;
+  if (!outlier && !recent && offer.rating < cfg.minRating) return `avaliação ${offer.rating} abaixo de ${cfg.minRating}`;
+  if (!outlier && !recent && offer.sold < cfg.minSold) return `vendas ${offer.sold} abaixo de ${cfg.minSold}`;
   if (!offer.affiliateUrl) return 'sem URL de afiliado';
   // Anti-lojinha (2026-12-14, Fábio): commodity de reposição genérica
   // (saco de lixo, tira-manchas, faixa de cabelo, pasta, tampa...) não
@@ -147,7 +208,7 @@ export function filterReason(offer: Offer, cfg: PilotConfig): string | null {
   // novidade, benefício ou demonstração não entra — exige sinais
   // fortes em 2 categorias (3 em mecanismo batido). Vale também para
   // a fila herdada, relida por este filtro a cada ciclo.
-  const diff = differentialReason(offer);
+  const diff = differentialReason({ ...offer, priceHistory });
   if (diff) return diff;
   return null;
 }
@@ -223,6 +284,16 @@ export async function runCycle(opts: RunCycleOptions = {}): Promise<RunCycleResu
 
   const state = loadState(statePath);
   resetDailyCounterIfNeeded(state, now);
+  {
+    const before = state.queue.length;
+    state.queue = state.queue.filter(o => {
+      if (!isQueueExpired(o, now)) return true;
+      log(`[piloto] TTL da fila: "${o.title.slice(0,50)}" removida (${Math.floor(queueAgeHours(o,now))}h > 72h; achadinho velho volta para busca).`);
+      return false;
+    });
+    if (state.queue.length < before) log(`[piloto] ${before-state.queue.length} item(ns) expirado(s) removido(s) da fila.`);
+    state.queue = state.queue.map(o => enrichOffer(o, state, now));
+  }
   // Fila limpa pela regra anti-repetição enrijecida: nada na fila pode
   // ser similar a post dos últimos 7 dias nem a outro item da fila.
   {
@@ -240,7 +311,7 @@ export async function runCycle(opts: RunCycleOptions = {}): Promise<RunCycleResu
     const before = state.queue.length;
     state.queue = state.queue.filter((o) => {
       if (o.sourceDetail === 'manual' || o.price <= 0) return true; // manual sem preço validado fica (nunca posta assim)
-      const reason = filterReason(o, cfg);
+      const reason = filterReason(o, cfg, priceHistoryFor(state,o));
       if (reason) log(`[piloto] Fila limpa pelo critério atual: "${o.title.slice(0, 50)}" (${reason}).`);
       return !reason;
     });
@@ -275,12 +346,22 @@ export async function runCycle(opts: RunCycleOptions = {}): Promise<RunCycleResu
 
   // Sequência de keywords do abastecimento: começa na do rodízio e gira
   // pela lista. Keyword forçada (dispatch manual/teste) = só ela.
-  const startIdx = Math.max(0, keywords.indexOf(keyword));
-  const keywordSequence = opts.keyword
+  const coreKeywords = keywords.filter(k => !(OCCASION_KEYWORDS as readonly string[]).includes(k));
+  const rotation = coreKeywords.length ? coreKeywords : keywords;
+  const startIdx = Math.max(0, rotation.indexOf(keyword));
+  let keywordSequence = opts.keyword
     ? [keyword]
-    : keywords.length > 0
-      ? [...keywords.slice(startIdx), ...keywords.slice(0, startIdx)]
+    : rotation.length > 0
+      ? [...rotation.slice(startIdx), ...rotation.slice(0, startIdx)]
       : [keyword];
+  const recentPostedLanes = Object.values(state.posted).sort((a,b)=>b.postedAt.localeCompare(a.postedAt)).slice(0,20)
+    .map(p => ({ discoveryLane: p.discoveryLane ?? 'core' as const }));
+  const occasionDeficit = recentPostedLanes.filter(p=>p.discoveryLane==='occasion').length < 2 &&
+    !state.queue.some(o=>discoveryLaneOf(o)==='occasion');
+  if (!opts.keyword && occasionDeficit) {
+    const occasion = occasionKeywordsForDate(now)[now.getHours() % 2];
+    keywordSequence = [...keywordSequence.slice(0,2), occasion, ...keywordSequence.slice(2)];
+  }
   const postableCount = (): number => {
     const { blockedCategories } = diversitySets(state, now);
     return state.queue.filter((o) => !blockedCategories.has(mechanismOf(o)) && !blockedCategories.has(`ampla:${broadCategoryOf(o)}`)).length;
@@ -299,7 +380,7 @@ export async function runCycle(opts: RunCycleOptions = {}): Promise<RunCycleResu
   let transientSearchErrors = 0;
 
   for (let attempt = 0; attempt < Math.min(MAX_KEYWORD_ATTEMPTS, keywordSequence.length); attempt++) {
-    if (attempt > 0 && postableCount() >= TARGET_POSTABLE_QUEUE) break;
+    if (attempt > 0 && postableCount() >= TARGET_POSTABLE_QUEUE && !(occasionDeficit && attempt < 3)) break;
     const kw = keywordSequence[attempt];
     if (attempt > 0) {
       log(`[piloto] Abastecimento: fila postável=${postableCount()} (meta ${TARGET_POSTABLE_QUEUE}) — tentando keyword "${kw}".`);
@@ -373,13 +454,38 @@ export async function runCycle(opts: RunCycleOptions = {}): Promise<RunCycleResu
       : offers;
     let validatedQueued = 0;
     for (const raw of orderedOffers) {
-      if (queuedItemIds.has(raw.itemId)) { result.filtered += 1; continue; }
+      if (queuedItemIds.has(raw.itemId)) {
+        // Revalidação de item já na fila: atualiza preço/desconto/
+        // estoque implícito da API sem resetar o TTL da descoberta.
+        const existing = state.queue.find(o=>o.itemId===raw.itemId);
+        if (existing) {
+          const refreshed = enrichOffer({ ...raw, firstSeenAt: existing.firstSeenAt,
+            validated: existing.validated, validatedTier: existing.validatedTier,
+            validatedPlays: existing.validatedPlays, discoveryLane: existing.discoveryLane }, state, now);
+          if (filterReason(refreshed,cfg,priceHistoryFor(state,refreshed)) || refreshed.score < minScoreFor(refreshed,cfg)) {
+            state.queue = state.queue.filter(o=>o.itemId!==raw.itemId); queuedItemIds.delete(raw.itemId);
+            log(`[piloto] Revalidação removeu da fila: "${existing.title.slice(0,50)}".`);
+          } else {
+            state.queue = state.queue.map(o=>o.itemId===raw.itemId?refreshed:o);
+            if (refreshed.price !== existing.price) recordPrice(state, raw.itemId, refreshed.price, now.toISOString());
+          }
+        }
+        result.filtered += 1; continue;
+      }
       if (cfg.validatedProduct && validatedQueued >= 1) { result.filtered += 1; continue; }
-      const scored: Offer = cfg.validatedProduct
-        ? { ...raw, validated: true, score: Math.max(scoreOffer(raw), 95) }
-        : { ...raw, score: scoreOffer(raw) };
-      if (filterReason(scored, cfg)) { result.filtered += 1; continue; }
-      if (!scored.validated && scored.score < cfg.minScore) { result.filtered += 1; continue; }
+      const tier = cfg.validatedProduct
+        ? (cfg.validatedFidelity === 'adjacent' ? 'adjacent' as const : cfg.validatedTier)
+        : raw.validatedTier;
+      const scored: Offer = enrichOffer(cfg.validatedProduct
+        ? { ...raw, validated: tier !== 'adjacent', validatedTier: tier, validatedPlays: cfg.validatedPlays || undefined }
+        : raw, state, now);
+      if (filterReason(scored, cfg, priceHistoryFor(state,scored))) { result.filtered += 1; continue; }
+      if (scored.score < minScoreFor(scored,cfg)) { result.filtered += 1; continue; }
+      const laneWindow = [...recentPostedLanes, ...state.queue, ...toQueue];
+      const quota = discoveryQuotaReason(scored, laneWindow);
+      if (quota) { log(`[piloto] ${quota}: "${scored.title.slice(0,50)}".`); result.filtered += 1; continue; }
+      const vLimit = validatedLimitReason(scored, state, [...state.queue,...toQueue], now);
+      if (vLimit) { log(`[piloto] ${vLimit}: "${scored.title.slice(0,50)}".`); result.filtered += 1; continue; }
       const repost = isRepostEligible(scored, state, cfg, now);
       // Sem isenção: repost só dispensa próprio item/título; mecanismo,
       // categoria ampla e tetos da fila bloqueiam inclusive validado.
@@ -387,6 +493,7 @@ export async function runCycle(opts: RunCycleOptions = {}): Promise<RunCycleResu
       if (block) { result.filtered += 1; continue; }
       if (repost) log(`[piloto] Repost por queda de preço: "${scored.title.slice(0, 60)}".`);
       toQueue.push(scored);
+      recordPrice(state, scored.itemId, scored.price, now.toISOString());
       if (scored.validated) {
         validatedQueued += 1;
         log(`[piloto] Produto validado enfileirado prioritário: "${scored.title.slice(0, 80)}" | R$ ${scored.price.toFixed(2)} | desconto ${scored.discountPct}% | comissão R$ ${scored.commission.toFixed(2)} | item ${scored.itemId}.`);
@@ -476,6 +583,14 @@ async function tryPostOffer(
   },
 ): Promise<PostOutcome> {
   const { cfg, client, state, log, now } = ctx;
+  if (isQueueExpired(offer, now)) {
+    log(`[piloto] Descartada "${offer.title.slice(0,60)}": TTL da fila vencido (${Math.floor(queueAgeHours(offer,now))}h > 72h).`);
+    return 'discarded';
+  }
+  if (needsQueueRevalidation(offer, now) && !hasShopeeCredentials(cfg)) {
+    log(`[piloto] Descartada "${offer.title.slice(0,60)}": 48–72h na fila sem API para revalidar preço/desconto/estoque.`);
+    return 'discarded';
+  }
 
   // Revalidação segundos antes de postar.
   let fresh: Offer | null = null;
@@ -497,15 +612,24 @@ async function tryPostOffer(
       log(`[piloto] Descartada "${offer.title.slice(0, 60)}": item sumiu da API na revalidação.`);
       return 'discarded';
     }
-    if (fresh.price > offer.price || (!offer.validated && fresh.discountPct < cfg.minDiscountPct)) {
+    if (fresh.price > offer.price || (offer.validatedTier !== 'outlier' && fresh.discountPct < cfg.minDiscountPct)) {
       log(
         `[piloto] Descartada "${offer.title.slice(0, 60)}": preço subiu R$ ${offer.price.toFixed(2)} -> R$ ${fresh.price.toFixed(2)} ou desconto sumiu (${fresh.discountPct}%).`,
       );
       recordPrice(state, offer.itemId, fresh.price, now.toISOString());
       return 'discarded';
     }
-    // Preço caiu desde a coleta: usa o preço fresco.
-    offer = { ...fresh, score: offer.score, firstSeenAt: offer.firstSeenAt, validated: offer.validated };
+    // Preço caiu desde a coleta: usa o preço fresco, preservando
+    // descoberta/camada e recalculando score separado + filtros.
+    offer = enrichOffer({ ...fresh, firstSeenAt: offer.firstSeenAt, validated: offer.validated,
+      validatedTier: offer.validatedTier, validatedPlays: offer.validatedPlays,
+      discoveryLane: offer.discoveryLane }, state, now);
+    const freshReason = filterReason(offer, cfg, priceHistoryFor(state,offer));
+    if (freshReason || offer.score < minScoreFor(offer,cfg)) {
+      log(`[piloto] Descartada "${offer.title.slice(0,60)}" na revalidação: ${freshReason ?? `score ${offer.score}`}.`);
+      recordPrice(state, offer.itemId, offer.price, now.toISOString());
+      return 'discarded';
+    }
   } else if (offer.sourceDetail === 'manual' && offer.price <= 0) {
     // Oferta manual sem preço validado: nunca posta.
     log(`[piloto] Oferta manual ${offer.itemId} sem preço validado — mantida na fila até haver credenciais Shopee.`);

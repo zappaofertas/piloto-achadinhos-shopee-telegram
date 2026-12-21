@@ -23,7 +23,7 @@
  * postados 2x no mesmo dia com item/loja/keyword diferentes):
  * fingerprint de MECANISMO normalizado (sinônimos), tetos mecanismo
  * 1/dia e 3/7d, categoria ampla 3/dia e 20% das últimas 40, fila
- * 2/mecanismo e 8/ampla. Validado fura fila/intervalo, NUNCA
+ * 1/mecanismo e 8/ampla. Validado fura fila/intervalo, NUNCA
  * anti-repetição/teto/cooldown. Repost por preço não tem isenção
  * de mecanismo/categoria.
  */
@@ -183,7 +183,10 @@ export interface MechanismInput { title?: string; category?: string; keyword?: s
 const MECHANISM_RULES: [RegExp, string][] = [
   [/bracos? musculosos?/, 'bracos-musculosos-pet'],
   [/smart ?watch|relogio inteligente/, 'smartwatch'],
-  [/suporte.*(telefone|celular|magnetico)|magnetico.*(telefone|celular)/, 'suporte-celular'],
+  // Taxonomia completa (2026-12-21): escova dental infantil NÃO é
+  // escova de limpeza doméstica; suporte em qualquer ordem colapsa.
+  [/escova (de dente|dental)|escova eletrica infantil|escova sonica infantil/, 'escova-dental'],
+  [/(suporte|base|holder).*(celular|telefone|smartphone)|(celular|telefone|smartphone).*(suporte|magnetico)|suporte magnetico.*(carro|mesa|360)/, 'suporte-celular'],
   [/caixa de som|speaker bluetooth/, 'caixa-de-som'],
   [/fone|earbud|airpod/, 'fone'],
   [/air ?fryer|fritadeira/, 'air-fryer'],
@@ -192,30 +195,34 @@ const MECHANISM_RULES: [RegExp, string][] = [
   [/massageador|massagem eletrica/, 'massageador'],
   [/organizador/, 'organizador'],
   [/aspirador/, 'aspirador'],
+  [/descascador/, 'descascador'],
+  [/guarda[- ]?chuva/, 'guarda-chuva'],
+  [/travesseiro/, 'travesseiro'],
+  [/caneca/, 'caneca'],
+  [/tesoura/, 'tesoura'],
+  [/drone/, 'drone'],
   [/luminaria|abajur/, 'luminaria'],
   [/led/, 'led'],
   [/garrafa termica|copo termico|garrafa.*inox/, 'garrafa-termica'],
   [/power ?bank|carregador/, 'carregador'],
   [/chuveiro/, 'chuveiro'],
   [/torneira/, 'torneira'],
-  [/escova.*limpeza|escova eletrica/, 'escova-limpeza'],
+  [/escova.*limpeza|escova eletrica|escova sonica/, 'escova-limpeza'],
   [/seladora.*vacuo/, 'seladora-vacuo'],
   [/umidificador/, 'umidificador'],
-  [/suporte.*(celular|magnetico)|magnetico.*celular/, 'suporte-celular'],
-  [/jogo de panelas|panelas/, 'panelas'],
+  [/jogo de panelas|panelas|panela|frigideira|chaleira/, 'panelas'],
   [/cortador.*legumes|fatiador/, 'cortador-legumes'],
   [/bebedouro.*(gato|pet)|fonte.*gato/, 'bebedouro-pet'],
   [/bola inteligente.*(cao|gato|pet)|brinquedo.*pet/, 'brinquedo-pet'],
   [/ar condicionado/, 'ar-condicionado-portatil'],
-  [/umidificador/, 'umidificador'],
 ];
 const BROAD: Record<string,string> = {
   'bracos-musculosos-pet':'pet','bebedouro-pet':'pet','brinquedo-pet':'pet',
   smartwatch:'relogios', fone:'audio','caixa-de-som':'audio',
-  'air-fryer':'cozinha',processador:'cozinha',liquidificador:'cozinha',panelas:'cozinha','seladora-vacuo':'cozinha','cortador-legumes':'cozinha',
-  organizador:'casa',aspirador:'casa','escova-limpeza':'casa',umidificador:'casa','ar-condicionado-portatil':'casa',
-  luminaria:'iluminacao',led:'iluminacao',massageador:'bem-estar','garrafa-termica':'utilidades',
-  carregador:'eletronicos','suporte-celular':'eletronicos',chuveiro:'banho',torneira:'banho',
+  'air-fryer':'cozinha',processador:'cozinha',liquidificador:'cozinha',panelas:'cozinha','seladora-vacuo':'cozinha','cortador-legumes':'cozinha',descascador:'cozinha',caneca:'cozinha',tesoura:'utilidades',
+  organizador:'casa',aspirador:'casa','escova-limpeza':'casa',umidificador:'casa','ar-condicionado-portatil':'casa','guarda-chuva':'utilidades',travesseiro:'sono',
+  luminaria:'iluminacao',led:'iluminacao',massageador:'bem-estar','garrafa-termica':'utilidades','escova-dental':'higiene',
+  carregador:'eletronicos','suporte-celular':'eletronicos',drone:'eletronicos',chuveiro:'banho',torneira:'banho',
 };
 const GENERIC_CATEGORY = new Set(['','outros','achadinhos','eletronicos','cozinha','casa','utilidades','fitness','beleza','sono','cabelo','papelaria','decoracao','livros']);
 function plain(s=''): string { return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''); }
@@ -236,7 +243,7 @@ export const MAX_MECHANISM_PER_DAY = 1;
 export const MAX_MECHANISM_PER_7_DAYS = 3;
 export const MAX_BROAD_PER_DAY = 3;
 export const MAX_BROAD_LAST_40 = 8;
-export const MAX_MECHANISM_IN_QUEUE = 2;
+export const MAX_MECHANISM_IN_QUEUE = 1;
 export const MAX_BROAD_IN_QUEUE = 8;
 function spDay(d: Date): string { return new Intl.DateTimeFormat('en-CA',{timeZone:'America/Sao_Paulo',year:'numeric',month:'2-digit',day:'2-digit'}).format(d); }
 /** Teto/cooldown mecanismo+categoria ampla contra postados. */
@@ -313,7 +320,8 @@ export function pruneDuplicateQueue(
   const postedTitles = Object.entries(state.posted)
     .filter(([,p]) => typeof p.title === 'string' && p.title !== '')
     .map(([itemId,p]) => ({ itemId, title: p.title as string, postedAt: p.postedAt }));
-  const sorted = [...queue].sort((a,b)=> Number(!!b.validated)-Number(!!a.validated) || b.score-a.score || b.discountPct-a.discountPct);
+  const tierRank=(o:Offer)=>o.validatedTier==='outlier'?3:o.validatedTier==='recent'?2:o.validated?1:0;
+  const sorted = [...queue].sort((a,b)=> tierRank(b)-tierRank(a) || b.score-a.score || b.discountPct-a.discountPct);
   const kept: Offer[] = []; const removed: Offer[] = []; const seenIds = new Set<string>();
   for (const offer of sorted) {
     if (seenIds.has(offer.itemId)) { removed.push(offer); continue; }

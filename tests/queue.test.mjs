@@ -46,7 +46,7 @@ test('dequeueDiverse nunca devolve categoria bloqueada; sem alternativa, não po
   const q = enqueue([], [a, b]);
   const blocked = dequeueDiverse(q, new Set(['fone de ouvido']), new Set());
   assert.equal(blocked.next, null);
-  assert.deepEqual(blocked.rest.map((o) => o.itemId), ['1', '2']); // fila intacta
+  assert.deepEqual(blocked.rest.map((o) => o.itemId), ['1']); // fila curta: 1/mecanismo
   // Com outra categoria na fila, ela sai mesmo com score menor.
   const c = makeOffer({ itemId: '3', score: 60, category: 'mochila', keyword: 'mochila' });
   const q2 = enqueue([], [a, b, c]);
@@ -55,9 +55,9 @@ test('dequeueDiverse nunca devolve categoria bloqueada; sem alternativa, não po
 
 test('countByCategory conta por categoria (keyword de origem)', () => {
   const q = [
-    makeOffer({ itemId: '1', category: 'fone de ouvido' }),
-    makeOffer({ itemId: '2', category: 'fone de ouvido' }),
-    makeOffer({ itemId: '3', category: 'mochila' }),
+    makeOffer({ itemId: '1', title:'Fone alpha', category: 'fone de ouvido' }),
+    makeOffer({ itemId: '2', title:'Fone beta', category: 'fone de ouvido' }),
+    makeOffer({ itemId: '3', title:'Mochila viagem', category: 'mochila' }),
   ];
   const counts = countByCategory(q);
   assert.equal(counts.get('fone'), 2); // sinônimo normalizado
@@ -65,8 +65,8 @@ test('countByCategory conta por categoria (keyword de origem)', () => {
 });
 
 test('validado fura fila/avoid, nunca teto/cooldown', () => {
-  const top = makeOffer({ itemId: '1', score: 99, category: 'fone', keyword: 'fone' });
-  const validado = makeOffer({ itemId: '2', score: 60, validated: true, category: 'led', keyword: 'led' });
+  const top = makeOffer({ itemId: '1', title:'Fone alpha', score: 99, category: 'fone', keyword: 'fone' });
+  const validado = makeOffer({ itemId: '2', score: 60, validated: true, validatedTier: 'outlier', title:'Fita led rgb sensor', category: 'led', keyword: 'led' });
   const q = enqueue([], [top, validado]);
   assert.equal(q[0].itemId, '2');
   assert.equal(dequeue(q).next.itemId, '2');
@@ -75,12 +75,12 @@ test('validado fura fila/avoid, nunca teto/cooldown', () => {
   assert.equal(dequeueDiverse(q, new Set(['led']), new Set()).next.itemId, '1');
 });
 
-test('enqueue: teto fila 2/mecanismo com sinônimos smartwatch/fone/caixa', () => {
+test('enqueue: teto fila 1/mecanismo com sinônimos smartwatch/fone/caixa', () => {
   const mk=(id,title,category,score)=>makeOffer({itemId:id,title,category,keyword:category,score});
   const q=enqueue([],[
     mk('1','Smartwatch X tela amoled','smartwatch',90),mk('2','Relógio Smartwatch Y pulseira','relógio smartwatch',80),mk('3','Smart Watch Z esportivo','relogio inteligente',70),
     mk('4','Fone ouvido A','fone de ouvido',90),mk('5','Fone bluetooth B','fone bluetooth sem fio',80),mk('6','Earbuds C','fone',70),
     mk('7','Caixa som bluetooth A','caixa de som bluetooth',90),mk('8','Caixa som portátil B','caixa de som portátil',80),mk('9','Speaker bluetooth C','caixa de som',70),
   ]);
-  assert.deepEqual(q.map(o=>o.itemId).sort(),['1','2','4','5','7','8']);
+  assert.deepEqual(q.map(o=>o.itemId).sort(),['1','4','7']);
 });

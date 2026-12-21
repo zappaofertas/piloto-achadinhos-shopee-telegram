@@ -1,0 +1,106 @@
+/** Ajustes prioritários 2026-12-21: prova por dimensão. */
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { differentialOf, differentialReason, scoreBreakdown, verifiedDiscount } from '../dist/scoring.js';
+import { mechanismOf } from '../dist/dedup.js';
+import { discoveryLaneOf, discoveryQuotaReason, enqueue, isQueueExpired, needsQueueRevalidation } from '../dist/queue.js';
+import { occasionKeywordsForDate, validatedLimitReason } from '../dist/run.js';
+import { emptyState, markPosted, recordMechanismResult } from '../dist/state.js';
+import { makeOffer, spDate } from './helpers.mjs';
+
+const NOW = spDate(2026, 12, 21, 14, 0);
+const base = { price: 49.9, originalPrice: 99.9, discountPct: 50, sold: 1200, rating: 4.8, commission: 4.99, commissionRate: 10 };
+
+test('score separado: cada sinal mexe só no seu componente', () => {
+  const a = scoreBreakdown({ ...base, title: 'Descascador elétrico automático legumes' });
+  const moreDiscount = scoreBreakdown({ ...base, title: 'Descascador elétrico automático legumes', price: 29.97, discountPct: 70 });
+  assert.ok(moreDiscount.commercial > a.commercial);
+  assert.equal(moreDiscount.proof, a.proof);
+  const moreSold = scoreBreakdown({ ...base, title: 'Descascador elétrico automático legumes', sold: 9000 });
+  assert.ok(moreSold.proof > a.proof);
+  assert.equal(moreSold.commercial, a.commercial);
+  const moreDesire = scoreBreakdown({ ...base, title: 'Descascador elétrico automático legumes pet presente' });
+  assert.ok(moreDesire.desire > a.desire);
+  assert.equal(moreDesire.proof, a.proof);
+  assert.ok(a.desire <= 35 && a.proof <= 25 && a.commercial <= 25 && a.freshnessRisk <= 15);
+});
+
+test('diferencial: uma palavra não preenche duas categorias; batido por adjetivo fora', () => {
+  const automatico = differentialOf({ title: 'Produto automático', ...base });
+  assert.deepEqual(automatico.categories.filter(c => c !== 'comercial'), ['demonstracao']);
+  for (const title of [
+    'Travesseiro ortopédico magnético alívio coluna',
+    'Escova elétrica infantil recarregável',
+    'Mini aspirador sem fio automotivo usb',
+    'Suporte magnético 360 celular carro',
+    'Fone bluetooth gamer rgb sem fio',
+  ]) assert.match(differentialReason({ title, ...base }), /batido sem mecanismo novo/, title);
+  assert.equal(differentialReason({ title: 'Descascador elétrico automático legumes', ...base }), null);
+});
+
+test('desconto: incoerente não verifica; histórico confirma ou derruba', () => {
+  assert.equal(verifiedDiscount({ price: 50, originalPrice: 50, discountPct: 50 }).pct, 0);
+  assert.equal(verifiedDiscount({ ...base }).verified, false);
+  assert.equal(verifiedDiscount({ ...base, priceHistory: [99.9] }).verified, true);
+  assert.equal(verifiedDiscount({ ...base, priceHistory: [49.9] }).pct, 0);
+});
+
+test('taxonomia completa e fila sem par de mecanismo', () => {
+  assert.equal(mechanismOf({ title: 'Escova de dente elétrica infantil' }), 'escova-dental');
+  assert.equal(mechanismOf({ title: 'Escova elétrica limpeza giratória' }), 'escova-limpeza');
+  assert.equal(mechanismOf({ title: 'Telefone suporte magnético carro' }), 'suporte-celular');
+  assert.equal(mechanismOf({ title: 'Travesseiro ortopédico' }), 'travesseiro');
+  assert.equal(mechanismOf({ title: 'Guarda chuva cápsula' }), 'guarda-chuva');
+  assert.equal(mechanismOf({ title: 'Descascador elétrico' }), 'descascador');
+  assert.equal(mechanismOf({ title: 'Caneca termossensível' }), 'caneca');
+  assert.equal(mechanismOf({ title: 'Tesoura 5 lâminas' }), 'tesoura');
+  assert.equal(mechanismOf({ title: 'Drone câmera dobrável' }), 'drone');
+  const q = enqueue([], [
+    makeOffer({ itemId: '1', title: 'Mini aspirador sem fio A', score: 90 }),
+    makeOffer({ itemId: '2', title: 'Aspirador portátil B', score: 80 }),
+    makeOffer({ itemId: '3', title: 'Suporte celular carro A', score: 85 }),
+    makeOffer({ itemId: '4', title: 'Telefone suporte magnético B', score: 75 }),
+  ]);
+  assert.deepEqual(q.map(o => o.itemId).sort(), ['1', '3']);
+});
+
+test('TTL: 48–72h revalida, acima de 72h expira', () => {
+  const at = (h) => makeOffer({ firstSeenAt: new Date(NOW.getTime() - h * 3600000).toISOString() });
+  assert.equal(needsQueueRevalidation(at(47), NOW), false);
+  assert.equal(needsQueueRevalidation(at(49), NOW), true);
+  assert.equal(isQueueExpired(at(71), NOW), false);
+  assert.equal(isQueueExpired(at(73), NOW), true);
+});
+
+test('cota 70/20/10 e keywords de ocasião por calendário', () => {
+  const occasion = makeOffer({ title: 'Presente aniversário engraçado humor', keyword: 'presente aniversario engracado' });
+  assert.equal(discoveryLaneOf(occasion), 'occasion');
+  assert.equal(discoveryQuotaReason(occasion, []), null);
+  assert.match(discoveryQuotaReason(occasion, [{ discoveryLane: 'occasion' }]), /cota de descoberta occasion/);
+  const validated = makeOffer({ validated: true, validatedTier: 'outlier', title: 'Produto validado' });
+  assert.equal(discoveryLaneOf(validated), 'validated');
+  assert.match(discoveryQuotaReason(validated, [{ discoveryLane: 'validated' }]), /cota de descoberta validated/);
+  assert.ok(occasionKeywordsForDate(spDate(2026, 12, 21, 10, 0))[0].includes('natal'));
+  assert.ok(occasionKeywordsForDate(spDate(2026, 5, 10, 10, 0)).some(k => k.includes('mae') || k.includes('namorados')));
+});
+
+test('validado em camadas: limites dia/tema e adjacente comum', () => {
+  const state = emptyState();
+  state.posted['1'] = { postedAt: NOW.toISOString(), price: 50, title: 'Produto pet', category: 'pet', broadCategory: 'pet', discoveryLane: 'validated', validatedTier: 'outlier' };
+  const sameTheme = makeOffer({ itemId: '2', title: 'Brinquedo pet interativo', validated: true, validatedTier: 'recent' });
+  assert.match(validatedLimitReason(sameTheme, state, [], NOW), /tema pet/);
+  const adjacent = makeOffer({ itemId: '3', title: 'Jogo de panelas', validated: false, validatedTier: 'adjacent' });
+  assert.equal(validatedLimitReason(adjacent, state, [], NOW), null);
+  assert.match(differentialReason(adjacent), /batido/);
+});
+
+test('aprendizado: resultado por mecanismo registrado e calibra score', () => {
+  const state = emptyState();
+  const offer = makeOffer({ itemId: '9', title: 'Descascador elétrico automático legumes', discoveryLane: 'core' });
+  markPosted(state, offer, NOW.toISOString());
+  assert.equal(state.mechanismResults.descascador.posts, 1);
+  recordMechanismResult(state, 'descascador', { clicks: 90, entries: 3, sales: 3, commission: 15 }, NOW.toISOString());
+  state.mechanismResults.descascador.posts = 3;
+  const learned = scoreBreakdown({ ...base, title: offer.title, mechanismResult: state.mechanismResults.descascador });
+  assert.equal(learned.learning, 5);
+});

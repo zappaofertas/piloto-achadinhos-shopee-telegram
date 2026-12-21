@@ -9,6 +9,7 @@
  *   nasce em dry-run e só posta quando o Fábio autorizar explicitamente.
  */
 import { readFileSync } from 'node:fs';
+import type { ValidatedTier } from './types.js';
 
 export interface PilotConfig {
   shopeeAppId: string;
@@ -57,6 +58,9 @@ export interface PilotConfig {
   validatedProduct: boolean;
   /** Termos de fidelidade do título (vírgula) para a carona validada. */
   validatedTerms: string[];
+  validatedTier: ValidatedTier;
+  validatedPlays: number;
+  validatedFidelity: 'faithful' | 'adjacent';
 }
 
 /** "123, 456" -> ["123", "456"]. Lista vazia quando não configurada. */
@@ -134,6 +138,9 @@ export function loadConfig(envObj: Record<string, string | undefined> = process.
     telegramAdminIds: parseAdminIds(get('TELEGRAM_ADMIN_IDS')),
     validatedProduct: getBool('VALIDATED_PRODUCT', false),
     validatedTerms: parseAdminIds(get('VALIDATED_TERMS')),
+    validatedTier: (['outlier','recent','adjacent'].includes(get('VALIDATED_TIER')) ? get('VALIDATED_TIER') : 'recent') as ValidatedTier,
+    validatedPlays: getInt('VALIDATED_PLAYS', 0),
+    validatedFidelity: get('VALIDATED_FIDELITY') === 'adjacent' ? 'adjacent' : 'faithful',
   };
 }
 

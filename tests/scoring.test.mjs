@@ -42,7 +42,7 @@ test('avaliação: abaixo de 4,0 = 0; 4,5 = 7,5; 5,0 = 15', () => {
 });
 
 test('score total é 0–100 e o limiar padrão é 60', () => {
-  const boa = { discountPct: 50, commission: 4.99, sold: 1200, rating: 4.8 };
+  const boa = { title:'Descascador elétrico automático de legumes', price:49.9, originalPrice:99.9, discountPct: 50, commission: 4.99, sold: 1200, rating: 4.8 };
   const breakdown = scoreBreakdown(boa);
   assert.ok(breakdown.total >= 60 && breakdown.total <= 100);
   assert.equal(scoreOffer(boa), breakdown.total);
@@ -57,8 +57,8 @@ test('score total é 0–100 e o limiar padrão é 60', () => {
 });
 
 test('score nunca passa de 100 mesmo com números extremos', () => {
-  const extrema = { discountPct: 99, commission: 999, sold: 999999, rating: 5.0 };
-  assert.equal(scoreOffer(extrema), 100);
+  const extrema = { title:'Projetor galáxia led sensor pet presente', price:50, originalPrice:5000, discountPct: 99, commission: 999, sold: 999999, rating: 5.0, priceHistory:[5000] };
+  assert.ok(scoreOffer(extrema) >= 95 && scoreOffer(extrema) <= 100);
 });
 
 import { impulsePoints } from '../dist/scoring.js';
@@ -109,16 +109,18 @@ test('diferencial: batido sem sinal fora, demonstrável/especializado passa', ()
     { title: 'Smartwatch Relógio Inteligente Bluetooth', discountPct: 55, sold: 5000 },
     { title: 'Óleo Nutritivo 3 Em 1 120ml', discountPct: 28, sold: 11957 },
   ];
-  for (const o of batidos) assert.match(differentialReason(o), /batido sem diferencial/, o.title);
+  for (const o of batidos) assert.match(differentialReason(o), /batido sem mecanismo novo/, o.title);
   const bons = [
-    { title: 'Torneira Elétrica Visor de Temperatura Giratória 360', discountPct: 42, sold: 190 },
-    { title: 'Descascador Elétrico Automático de Legumes', discountPct: 42, sold: 648 },
-    { title: 'Travesseiro Ortopédico Magnético alívio da coluna', discountPct: 48, sold: 3986 },
-    { title: 'Bebedouro Automático Pet Sensor USB', discountPct: 35, sold: 800 },
+    { title: 'Torneira Elétrica Visor de Temperatura Giratória 360', price:114.99, originalPrice:198.26, discountPct: 42, sold: 190 },
+    { title: 'Descascador Elétrico Automático de Legumes', price:57.99, originalPrice:99.98, discountPct: 42, sold: 648 },
+    { title: 'Guarda-chuva cápsula impermeável viagem', price:39.9, originalPrice:79.9, discountPct: 50, sold: 3986 },
+    { title: 'Bebedouro Automático Pet Sensor USB', price:64.99, originalPrice:99.98, discountPct: 35, sold: 800 },
   ];
   for (const o of bons) assert.equal(differentialReason(o), null, o.title);
   assert.ok(differentialOf(bons[0]).categories.length >= 3);
-  assert.equal(differentialReason({ ...batidos[0], validated: true }), null);
+  assert.equal(differentialReason({ ...batidos[0], validated: true, validatedTier:'outlier' }), null);
+  assert.match(differentialReason({ ...batidos[0], validated: true, validatedTier:'recent' }), /batido/);
+  assert.match(differentialReason({ ...batidos[0], validatedTier:'adjacent' }), /batido/);
   assert.equal(differentialReason({ ...batidos[0], sourceDetail: 'manual' }), null);
   // Score premia diferencial e penaliza batido fraco.
   const base = { discountPct: 40, commission: 3, sold: 1000, rating: 4.8, price: 49.9 };

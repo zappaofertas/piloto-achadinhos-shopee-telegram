@@ -18,7 +18,8 @@ import type { PilotConfig } from './config.js';
 import { canPostNow } from './scheduler.js';
 import type { Offer, PilotState } from './types.js';
 
-export type CommandAction = 'pause' | 'resume' | 'postNow' | 'none';
+export type CommandAction = 'pause' | 'resume' | 'postNow' | 'none' |
+  { type: 'recordResult'; mechanism: string; metrics: { clicks?: number; entries?: number; sales?: number; commission?: number } };
 
 export interface CommandContext {
   /** true se quem enviou está em TELEGRAM_ADMIN_IDS. */
@@ -46,6 +47,7 @@ const HELP_TEXT = [
   '/pausar — pausa o piloto (só admin)',
   '/retomar — retoma o piloto (só admin)',
   '/agora — posta a próxima oferta agora (só admin; respeita teto e janela)',
+  '/resultado mecanismo cliques=10 entradas=1 vendas=1 comissao=5 — aprendizado próprio (só admin)',
 ].join('\n');
 
 function formatDateTime(iso: string | null): string {
@@ -91,6 +93,11 @@ function statusReply(ctx: CommandContext): string {
     `• Último ciclo: ${formatDateTime(state.lastRunAt)}`,
     `• Janela de postagem: ${windowStart}:00–${windowEnd}:00 (America/Sao_Paulo)`,
   ];
+  const results = Object.entries(state.mechanismResults ?? {}).sort((a,b)=>(b[1].sales+b[1].entries)-(a[1].sales+a[1].entries)).slice(0,5);
+  if (results.length) {
+    lines.push('', '📈 Resultado por mecanismo:');
+    for (const [mech,r] of results) lines.push(`• ${mech}: ${r.posts} posts, ${r.clicks} cliques, ${r.entries} entradas, ${r.sales} vendas`);
+  }
   return lines.join('\n');
 }
 
@@ -113,7 +120,7 @@ function queueReply(ctx: CommandContext): string {
 }
 
 export function handleCommand(text: string, ctx: CommandContext): CommandResult {
-  const { command } = parseCommand(text);
+  const { command, args } = parseCommand(text);
 
   switch (command) {
     case '/status':
@@ -163,6 +170,25 @@ export function handleCommand(text: string, ctx: CommandContext): CommandResult 
         reply: `🚀 Postando agora a próxima da fila: “${next?.title.slice(0, 60) ?? ''}” — R$ ${next?.price.toFixed(2).replace('.', ',') ?? ''}.`,
         action: 'postNow',
       };
+    }
+
+    case '/resultado': {
+      if (!ctx.isAdmin) return { reply: '⛔ Só o admin pode registrar resultado.', action: 'none' };
+      const mechanism = (args[0] ?? '').toLowerCase();
+      const metrics: { clicks?: number; entries?: number; sales?: number; commission?: number } = {};
+      for (const arg of args.slice(1)) {
+        const m = /^(cliques|entradas|vendas|comissao)=([0-9]+(?:[.,][0-9]+)?)$/.exec(arg.toLowerCase());
+        if (!m) continue;
+        const value = Number(m[2].replace(',', '.'));
+        if (m[1] === 'cliques') metrics.clicks = value;
+        if (m[1] === 'entradas') metrics.entries = value;
+        if (m[1] === 'vendas') metrics.sales = value;
+        if (m[1] === 'comissao') metrics.commission = value;
+      }
+      if (!mechanism || Object.keys(metrics).length === 0) {
+        return { reply: 'Uso: /resultado mecanismo cliques=10 entradas=1 vendas=1 comissao=5', action: 'none' };
+      }
+      return { reply: `📈 Resultado registrado para ${mechanism}: ${JSON.stringify(metrics)}.`, action: { type: 'recordResult', mechanism, metrics } };
     }
 
     case '/start':

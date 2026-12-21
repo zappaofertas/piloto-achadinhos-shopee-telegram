@@ -179,7 +179,7 @@ export async function startPolling(opts: PollerOptions): Promise<void> {
           try {
             await opts.onAction(processed.action);
           } catch (err) {
-            log(`[poll] Falha ao aplicar ação ${processed.action}: ${err instanceof Error ? err.message : String(err)}`);
+            log(`[poll] Falha ao aplicar ação ${JSON.stringify(processed.action)}: ${err instanceof Error ? err.message : String(err)}`);
           }
         }
       }

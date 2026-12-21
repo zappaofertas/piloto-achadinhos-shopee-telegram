@@ -51,6 +51,18 @@ on:
         description: 'Termos de fidelidade do título, separados por vírgula'
         required: false
         type: string
+      validated_tier:
+        description: 'Camada validada: outlier, recent ou adjacent'
+        required: false
+        type: string
+      validated_plays:
+        description: 'Plays externos do produto validado'
+        required: false
+        type: string
+      validated_fidelity:
+        description: 'Fidelidade: faithful ou adjacent'
+        required: false
+        type: string
 
 permissions:
   contents: read
@@ -91,6 +103,9 @@ jobs:
       WINDOW_START_HOUR: ${{ inputs.window_start_hour || '7' }}
       VALIDATED_PRODUCT: ${{ inputs.validated_product || 'false' }}
       VALIDATED_TERMS: ${{ inputs.validated_terms }}
+      VALIDATED_TIER: ${{ inputs.validated_tier || 'recent' }}
+      VALIDATED_PLAYS: ${{ inputs.validated_plays || '0' }}
+      VALIDATED_FIDELITY: ${{ inputs.validated_fidelity || 'faithful' }}
       TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
       TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
       TELEGRAM_ADMIN_IDS: ${{ secrets.TELEGRAM_ADMIN_IDS }}
