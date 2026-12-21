@@ -2554,7 +2554,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-21T23:40:35.365Z"
+        "assessedAt": "2026-12-21T23:55:17.843Z"
       }
     },
     {
@@ -2655,7 +2655,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-21T23:40:35.365Z"
+        "assessedAt": "2026-12-21T23:55:17.843Z"
       }
     },
     {
@@ -2756,7 +2756,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-21T23:40:35.365Z"
+        "assessedAt": "2026-12-21T23:55:17.843Z"
       }
     },
     {
@@ -2864,7 +2864,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-21T23:40:35.365Z"
+        "assessedAt": "2026-12-21T23:55:17.843Z"
       }
     },
     {
@@ -2972,7 +2972,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-21T23:40:35.365Z"
+        "assessedAt": "2026-12-21T23:55:17.843Z"
       }
     },
     {
@@ -3080,7 +3080,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-21T23:40:35.365Z"
+        "assessedAt": "2026-12-21T23:55:17.843Z"
       }
     },
     {
@@ -3181,7 +3181,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-21T23:40:35.365Z"
+        "assessedAt": "2026-12-21T23:55:17.843Z"
       }
     },
     {
@@ -3282,7 +3282,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-21T23:40:35.365Z"
+        "assessedAt": "2026-12-21T23:55:17.843Z"
       }
     },
     {
@@ -3383,7 +3383,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-21T23:40:35.365Z"
+        "assessedAt": "2026-12-21T23:55:17.843Z"
       }
     },
     {
@@ -3484,7 +3484,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-21T23:40:35.365Z"
+        "assessedAt": "2026-12-21T23:55:17.843Z"
       }
     },
     {
@@ -3592,7 +3592,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-21T23:40:35.365Z"
+        "assessedAt": "2026-12-21T23:55:17.843Z"
       }
     },
     {
@@ -3700,7 +3700,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-21T23:40:35.365Z"
+        "assessedAt": "2026-12-21T23:55:17.843Z"
       }
     },
     {
@@ -3801,7 +3801,115 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-21T23:40:35.365Z"
+        "assessedAt": "2026-12-21T23:55:17.843Z"
+      }
+    },
+    {
+      "id": "shopee:22493620066",
+      "source": "shopee",
+      "itemId": "22493620066",
+      "title": "Lavadora de Alta Pressão Pistola Portátil Profissional Sem Fio Recarregável a Bateria Original Carro",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-7r98o-m4g8xopn148xfe",
+      "price": 124.49,
+      "originalPrice": 124.49,
+      "discountPct": 27,
+      "rating": 4.7,
+      "sold": 2558,
+      "commissionRate": 10,
+      "commission": 12.449,
+      "affiliateUrl": "https://s.shopee.com.br/3B9wR4Hi4J",
+      "keyword": "lavadora alta pressao portatil",
+      "category": "lavadora alta pressao portatil",
+      "score": 71,
+      "firstSeenAt": "2026-12-21T23:55:31.668Z",
+      "lastPrice": 124.49,
+      "lastCheckedAt": "2026-12-21T23:55:31.668Z",
+      "sourceDetail": "api",
+      "shopName": "BALD COMEX",
+      "shopId": "1057481903",
+      "sellerCommissionRate": 7.000000000000001,
+      "shopeeCommissionRate": 3,
+      "variantPriceMin": 124.49,
+      "variantPriceMax": 149.99,
+      "offerPeriodStart": "1787713200",
+      "offerPeriodEnd": "32503651199",
+      "discoveryLane": "core",
+      "scoreComponents": {
+        "desire": 22,
+        "proof": 19.78012482057222,
+        "commercial": 14.339285714285715,
+        "freshnessRisk": 15,
+        "learning": 0,
+        "total": 71
+      },
+      "opportunity": {
+        "total": 54.8,
+        "dimensions": {
+          "demand": 18,
+          "discovery": 14.5,
+          "commercial": 13.3,
+          "editorial": 9
+        },
+        "classification": "C",
+        "type": "madura",
+        "types": [
+          "madura"
+        ],
+        "confidence": "baixa",
+        "justification": [
+          "demanda 18/30 (desejo 22/35, prova 20/25)",
+          "descoberta 14.5/25 (sem disseminação medida; mecanismo com 0 post(s) anterior(es))",
+          "comercial 13.3/25; editorial 9/20",
+          "classe C (54.8/100), tipo madura, confiança baixa",
+          "aprovações: comercial monitorar, editorial monitorar, Telegram monitorar, Reel rejeitado"
+        ],
+        "missingEvidence": [
+          "score de fonte",
+          "disseminação/saturação de mercado",
+          "amostra de intenção nos comentários",
+          "comparação de anúncios",
+          "resultado próprio (clique/pedido/comissão)"
+        ],
+        "approvals": {
+          "commercial": {
+            "status": "monitorar",
+            "score": 13.3,
+            "reasons": [
+              "comercial 13.3/25 (desconto oficial provisório 20%, comissão R$ 12.45)",
+              "sem comparação de anúncios"
+            ]
+          },
+          "editorial": {
+            "status": "monitorar",
+            "score": 9,
+            "reasons": [
+              "editorial 9/20; sinais independentes: demonstracao, especializado"
+            ]
+          },
+          "distribution": {
+            "telegram": {
+              "status": "monitorar",
+              "score": 22.3,
+              "reasons": [
+                "classe C; comercial monitorar, editorial monitorar"
+              ]
+            },
+            "reel": {
+              "status": "rejeitado",
+              "score": 9,
+              "reasons": [
+                "demonstração/uau filmável presente; Reel review de uso real é o formato"
+              ]
+            }
+          }
+        },
+        "exploration": {
+          "mode": "confirmar",
+          "targetConfirmPct": 75,
+          "targetExplorePct": 25,
+          "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
+        },
+        "assessedAt": "2026-12-21T23:55:17.843Z"
       }
     },
     {
@@ -3902,7 +4010,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-21T23:40:35.365Z"
+        "assessedAt": "2026-12-21T23:55:17.843Z"
       }
     },
     {
@@ -4010,7 +4118,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-21T23:40:35.365Z"
+        "assessedAt": "2026-12-21T23:55:17.843Z"
       }
     },
     {
@@ -4118,7 +4226,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-21T23:40:35.365Z"
+        "assessedAt": "2026-12-21T23:55:17.843Z"
       }
     }
   ],
@@ -4128,7 +4236,7 @@
     "date": "2026-12-21",
     "count": 20
   },
-  "lastRunAt": "2026-12-21T23:40:35.365Z",
+  "lastRunAt": "2026-12-21T23:55:17.843Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -5358,6 +5466,12 @@
       {
         "price": 68.4,
         "at": "2026-12-21T23:10:21.270Z"
+      }
+    ],
+    "22493620066": [
+      {
+        "price": 124.49,
+        "at": "2026-12-21T23:55:31.668Z"
       }
     ]
   },
@@ -12199,7 +12313,7 @@
   "lastResultImportAt": "2026-12-21T20:24:11.888Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-21T23:40:35.365Z"
+    "checkedAt": "2026-12-21T23:55:17.843Z"
   },
   "channelMembersHistory": [
     {
