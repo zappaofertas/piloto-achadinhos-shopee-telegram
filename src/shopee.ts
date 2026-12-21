@@ -112,7 +112,7 @@ const PRODUCT_OFFER_QUERY = `
 `;
 
 const CONVERSION_REPORT_QUERY = `
-  query ConversionReport($purchaseTimeStart: Int, $purchaseTimeEnd: Int, $orderStatus: String, $scrollId: String, $limit: Int) {
+  query ConversionReport($purchaseTimeStart: Int64, $purchaseTimeEnd: Int64, $orderStatus: DisplayOrderStatus, $scrollId: String, $limit: Int) {
     conversionReport(purchaseTimeStart: $purchaseTimeStart, purchaseTimeEnd: $purchaseTimeEnd, orderStatus: $orderStatus, scrollId: $scrollId, limit: $limit) {
       nodes {
         purchaseTime clickTime conversionId totalCommission estimatedTotalCommission
@@ -127,7 +127,7 @@ const CONVERSION_REPORT_QUERY = `
   }
 `;
 const VALIDATED_REPORT_QUERY = `
-  query ValidatedReport($validationId: Int, $scrollId: String, $limit: Int) {
+  query ValidatedReport($validationId: Int64, $scrollId: String, $limit: Int) {
     validatedReport(validationId: $validationId, scrollId: $scrollId, limit: $limit) {
       nodes {
         conversionId netCommission totalCommission
