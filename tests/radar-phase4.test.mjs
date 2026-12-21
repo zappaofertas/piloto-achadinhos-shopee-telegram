@@ -109,6 +109,8 @@ test('ShopeeClient conversionReport pagina por scrollId e validatedReport traz c
     const conversions = await client.fetchConversionReport(new Date('2026-10-01T00:00:00Z'), new Date('2026-12-21T00:00:00Z'));
     assert.equal(conversions.length, 2);
     assert.equal(calls[1].variables.scrollId, 'next');
+    assert.match(calls[0].query, /Int64/);
+    assert.match(calls[0].query, /DisplayOrderStatus/);
     const validated = await client.fetchValidatedReport(123);
     assert.equal(validated[0].netCommission, 5.5);
     assert.equal(validated[0].validationId, '123');
