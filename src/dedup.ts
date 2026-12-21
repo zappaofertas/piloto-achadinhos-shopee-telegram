@@ -225,6 +225,8 @@ const MECHANISM_RULES: [RegExp, string][] = [
   [/bolhas.*sabao|pistola.*bolhas/, 'bolhas-sabao'],
   [/bolsa.*praia.*(termic|impermeavel)|sacola.*piscina.*termic/, 'bolsa-praia-termica'],
   [/mosquiteiro.*(dobravel|portatil|retravel|retratil)/, 'mosquiteiro-dobravel'],
+  [/stop mofo|anti[- ]?mofo|mata mofo/, 'anti-mofo'],
+  [/rocadeira|aparador.*grama|cortador.*grama.*eletrico/, 'rocadeira-eletrica'],
   [/construcao magnetico|blocos magneticos/, 'brinquedo-construcao-magnetico'],
   [/escova.*pelos.*pet|luva.*escova.*pet/, 'escova-pet'],
   [/tapete gelado.*pet/, 'tapete-pet'],
@@ -285,7 +287,7 @@ const BROAD: Record<string,string> = {
   organizador:'casa',aspirador:'casa','escova-limpeza':'casa',umidificador:'casa','ventilador-climatizador-portatil':'casa','ar-condicionado-portatil':'casa','ventilador-portatil':'casa','guarda-chuva':'utilidades',travesseiro:'sono',
   luminaria:'iluminacao',led:'iluminacao',massageador:'bem-estar','garrafa-termica':'utilidades','escova-dental':'higiene',
   carregador:'eletronicos','suporte-celular':'eletronicos',drone:'eletronicos',chuveiro:'banho',torneira:'banho',
-  'descascador-abacaxi':'cozinha','espremedor-alho-tambor':'cozinha','cortina-pia':'casa','porta-ovos-andares':'cozinha','raquete-mosquito':'casa','varal-dobravel':'casa','capa-celular-impermeavel':'viagem','barraca-praia-automatica':'viagem','bomba-inflar':'viagem','colchao-inflavel':'viagem','escova-vapor-pet':'pet','pipoqueira':'cozinha','acendedor-churrasqueira':'churrasco','saca-rolhas-eletrico':'cozinha','peneira-tapioca':'cozinha','mop-agua-separada':'casa','limpador-cravos':'beleza','camera-seguranca':'seguranca','lixeira-sensor':'casa',lanterna:'utilidades','irrigador-oral':'higiene',depilador:'beleza','escova-secadora':'beleza','modelador-cachos':'beleza','compressor-pneu':'automotivo','lavadora-pressao':'casa','furadeira-parafusadeira':'ferramentas','trena-laser':'ferramentas','casa-inteligente':'eletronicos','fechadura-digital':'seguranca','campainha-video':'seguranca','maquina-algodao-doce':'cozinha',crepeira:'cozinha','grill-eletrico':'cozinha',cafeteira:'cozinha','moedor-cafe':'cozinha','espumador-leite':'cozinha','abridor-eletrico':'cozinha','ralador-giratorio':'cozinha','balanca-cozinha':'cozinha','lousa-magica':'infantil','bolhas-sabao':'infantil','bolsa-praia-termica':'viagem','mosquiteiro-dobravel':'casa','brinquedo-construcao-magnetico':'infantil','escova-pet':'pet','tapete-pet':'pet','cortador-unha-pet':'pet','secador-pet':'pet','aspirador-nasal':'saude','massageador-olhos':'bem-estar','aquecedor-pes':'bem-estar','tenis-led':'infantil','espelho-led':'beleza','globo-levitante':'decoracao','fonte-chocolate':'cozinha','mini-impressora':'papelaria','caneta-3d':'papelaria',
+  'descascador-abacaxi':'cozinha','espremedor-alho-tambor':'cozinha','cortina-pia':'casa','porta-ovos-andares':'cozinha','raquete-mosquito':'casa','varal-dobravel':'casa','capa-celular-impermeavel':'viagem','barraca-praia-automatica':'viagem','bomba-inflar':'viagem','colchao-inflavel':'viagem','escova-vapor-pet':'pet','pipoqueira':'cozinha','acendedor-churrasqueira':'churrasco','saca-rolhas-eletrico':'cozinha','peneira-tapioca':'cozinha','mop-agua-separada':'casa','limpador-cravos':'beleza','camera-seguranca':'seguranca','lixeira-sensor':'casa',lanterna:'utilidades','irrigador-oral':'higiene',depilador:'beleza','escova-secadora':'beleza','modelador-cachos':'beleza','compressor-pneu':'automotivo','lavadora-pressao':'casa','furadeira-parafusadeira':'ferramentas','trena-laser':'ferramentas','casa-inteligente':'eletronicos','fechadura-digital':'seguranca','campainha-video':'seguranca','maquina-algodao-doce':'cozinha',crepeira:'cozinha','grill-eletrico':'cozinha',cafeteira:'cozinha','moedor-cafe':'cozinha','espumador-leite':'cozinha','abridor-eletrico':'cozinha','ralador-giratorio':'cozinha','balanca-cozinha':'cozinha','lousa-magica':'infantil','bolhas-sabao':'infantil','bolsa-praia-termica':'viagem','mosquiteiro-dobravel':'casa','anti-mofo':'casa','rocadeira-eletrica':'jardim','brinquedo-construcao-magnetico':'infantil','escova-pet':'pet','tapete-pet':'pet','cortador-unha-pet':'pet','secador-pet':'pet','aspirador-nasal':'saude','massageador-olhos':'bem-estar','aquecedor-pes':'bem-estar','tenis-led':'infantil','espelho-led':'beleza','globo-levitante':'decoracao','fonte-chocolate':'cozinha','mini-impressora':'papelaria','caneta-3d':'papelaria',
 };
 const GENERIC_CATEGORY = new Set(['','outros','achadinhos','eletronicos','cozinha','casa','utilidades','fitness','beleza','sono','cabelo','papelaria','decoracao','livros']);
 function plain(s=''): string { return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''); }
@@ -296,9 +298,14 @@ export function mechanismOf(input: MechanismInput): string {
   // Keyword/categoria só classificam quando o título não casa regra.
   const title = plain(input.title ?? '');
   for (const [re, mech] of MECHANISM_RULES) if (re.test(title)) return mech;
-  const text = plain(`${input.category ?? ''} ${input.keyword ?? ''}`);
+  // Rótulo de feed amplo nunca é mecanismo do produto (fila real
+  // 2026-12-21: 'feed-top-performance-vendid' rotulou bolsa e anti-mofo).
+  const source = [input.category, input.keyword]
+    .filter((v): v is string => typeof v === 'string' && !plain(v).startsWith('feed '))
+    .join(' ');
+  const text = plain(source);
   for (const [re, mech] of MECHANISM_RULES) if (re.test(text)) return mech;
-  const cat = plain(input.category ?? input.keyword ?? '').trim();
+  const cat = plain(source || input.title || '').trim();
   if (GENERIC_CATEGORY.has(cat)) return 'outros';
   const toks = normalizeTitle(cat).filter(t=>!['mini','portatil','eletrico','eletrica','automatico','automatica','usb','recarregavel','bluetooth','sem','fio','magnetico','dobravel','em'].includes(t)).map(stem);
   return toks.length ? toks.join('-') : 'outros';
