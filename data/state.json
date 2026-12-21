@@ -2001,14 +2001,239 @@
       }
     }
   },
-  "queue": [],
+  "queue": [
+    {
+      "id": "shopee:22795170957",
+      "source": "shopee",
+      "itemId": "22795170957",
+      "title": "Bolsa De Praia Verão Com Compartimento Térmico Embutido Sacola De Piscina Impermeável Grande Multifuncional",
+      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-8258e-mr963io4muiu0f",
+      "price": 18.99,
+      "originalPrice": 18.99,
+      "discountPct": 35,
+      "rating": 4.9,
+      "sold": 8485,
+      "commissionRate": 3,
+      "commission": 0.5697,
+      "affiliateUrl": "https://s.shopee.com.br/2qX5iuKKgU",
+      "keyword": "feed top performance relevancia",
+      "category": "feed top performance relevancia",
+      "score": 79,
+      "firstSeenAt": "2026-12-21T19:10:52.556Z",
+      "lastPrice": 18.99,
+      "lastCheckedAt": "2026-12-21T19:12:03.021Z",
+      "sourceDetail": "api",
+      "shopName": "perfeita loja",
+      "discoveryLane": "core",
+      "scoreComponents": {
+        "desire": 33,
+        "proof": 23.732476405031814,
+        "commercial": 7.583166582728721,
+        "freshnessRisk": 15,
+        "learning": 0,
+        "total": 79
+      }
+    },
+    {
+      "id": "shopee:50564138135",
+      "source": "shopee",
+      "itemId": "50564138135",
+      "title": "Cama Pet Para Cachorro Suspensa Elevada Lavável Impermeável Grande GG Ortopédica Até 50kg 105x61cm",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820lm-mqw2zmcimb5xf4",
+      "price": 149.99,
+      "originalPrice": 149.99,
+      "discountPct": 63,
+      "rating": 4.9,
+      "sold": 208,
+      "commissionRate": 10,
+      "commission": 14.999,
+      "affiliateUrl": "https://s.shopee.com.br/2gDfWse16C",
+      "keyword": "cama pet ortopedica",
+      "category": "cama pet ortopedica",
+      "score": 75,
+      "firstSeenAt": "2026-12-21T19:14:56.989Z",
+      "lastPrice": 149.99,
+      "lastCheckedAt": "2026-12-21T19:14:56.989Z",
+      "sourceDetail": "api",
+      "shopName": "MAAT BRAND.",
+      "discoveryLane": "core",
+      "scoreComponents": {
+        "desire": 22,
+        "proof": 17.70045411365905,
+        "commercial": 20.125,
+        "freshnessRisk": 15,
+        "learning": 0,
+        "total": 75
+      }
+    },
+    {
+      "id": "shopee:58271788751",
+      "source": "shopee",
+      "itemId": "58271788751",
+      "title": "Mini Chapinha Sem Fio Recarregável USB Portátil 2 em 1 Alisadora e Modeladora com Visor Digital para Viagem",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820md-mtfab5s6ikubfb",
+      "price": 36.9,
+      "originalPrice": 36.9,
+      "discountPct": 59,
+      "rating": 4.6,
+      "sold": 152,
+      "commissionRate": 3,
+      "commission": 1.107,
+      "affiliateUrl": "https://s.shopee.com.br/6q3EUba9Mb",
+      "keyword": "chapinha portatil usb",
+      "category": "chapinha portatil usb",
+      "score": 73,
+      "firstSeenAt": "2026-12-21T19:15:55.187Z",
+      "lastPrice": 36.9,
+      "lastCheckedAt": "2026-12-21T19:15:55.187Z",
+      "sourceDetail": "api",
+      "shopName": "Dona Felicidade",
+      "discoveryLane": "core",
+      "scoreComponents": {
+        "desire": 31,
+        "proof": 14.192503921031998,
+        "commercial": 12.71878821322386,
+        "freshnessRisk": 15,
+        "learning": 0,
+        "total": 73
+      }
+    },
+    {
+      "id": "shopee:19198318460",
+      "source": "shopee",
+      "itemId": "19198318460",
+      "title": "Mosquiteiro Portátil Dobrável Retrátil para Cama Viagem Camping Proteção contra Insetos",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-81z1k-mfcqcgyii51jba",
+      "price": 69.99,
+      "originalPrice": 69.99,
+      "discountPct": 46,
+      "rating": 4.7,
+      "sold": 263,
+      "commissionRate": 15,
+      "commission": 10.4985,
+      "affiliateUrl": "https://s.shopee.com.br/8fUsfnkslu",
+      "keyword": "rede camping dobravel",
+      "category": "rede camping dobravel",
+      "score": 71,
+      "firstSeenAt": "2026-12-21T19:13:24.387Z",
+      "lastPrice": 69.99,
+      "lastCheckedAt": "2026-12-21T19:13:24.387Z",
+      "sourceDetail": "api",
+      "shopName": "Bueno-SHOP",
+      "discoveryLane": "core",
+      "scoreComponents": {
+        "desire": 23,
+        "proof": 16.08091613589707,
+        "commercial": 17.392857142857142,
+        "freshnessRisk": 15,
+        "learning": 0,
+        "total": 71
+      }
+    },
+    {
+      "id": "shopee:22594222138",
+      "source": "shopee",
+      "itemId": "22594222138",
+      "title": "Bolsa de viagem à prova d'água com grande capacidade",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-7r98o-mc33saq1qu93e7",
+      "price": 35.9,
+      "originalPrice": 35.9,
+      "discountPct": 40,
+      "rating": 4.9,
+      "sold": 1346,
+      "commissionRate": 8,
+      "commission": 2.872,
+      "affiliateUrl": "https://s.shopee.com.br/6VQO5wGhYq",
+      "keyword": "mala viagem dobravel",
+      "category": "mala viagem dobravel",
+      "score": 71,
+      "firstSeenAt": "2026-12-21T19:15:08.652Z",
+      "lastPrice": 35.9,
+      "lastCheckedAt": "2026-12-21T19:15:08.652Z",
+      "sourceDetail": "api",
+      "shopName": "Novelty Department Store",
+      "discoveryLane": "core",
+      "scoreComponents": {
+        "desire": 23,
+        "proof": 20.735001079175987,
+        "commercial": 12.30792491493499,
+        "freshnessRisk": 15,
+        "learning": 0,
+        "total": 71
+      }
+    },
+    {
+      "id": "shopee:21697752855",
+      "source": "shopee",
+      "itemId": "21697752855",
+      "title": "Brinquedo pistola lança bolha de sabão automática ASAS com led ou Máquina De Bolhas de Sabão Gear",
+      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-820oo-mnolmrx7lhq892",
+      "price": 20.99,
+      "originalPrice": 20.99,
+      "discountPct": 57,
+      "rating": 4.9,
+      "sold": 4843,
+      "commissionRate": 3,
+      "commission": 0.6297,
+      "affiliateUrl": "https://s.shopee.com.br/9KkZStcdfQ",
+      "keyword": "maquina bolhas sabao",
+      "category": "maquina bolhas sabao",
+      "score": 70,
+      "firstSeenAt": "2026-12-21T19:11:30.265Z",
+      "lastPrice": 20.99,
+      "lastCheckedAt": "2026-12-21T19:11:30.265Z",
+      "sourceDetail": "api",
+      "shopName": "Tom - Toys e Acessorios",
+      "discoveryLane": "core",
+      "scoreComponents": {
+        "desire": 21,
+        "proof": 22.819365469913727,
+        "commercial": 11.281790941190875,
+        "freshnessRisk": 15,
+        "learning": 0,
+        "total": 70
+      }
+    },
+    {
+      "id": "shopee:58210259588",
+      "source": "shopee",
+      "itemId": "58210259588",
+      "title": "Difusor de Aroma Sem Fio de Parede | Umidificador e Desodorizador de Ambientes",
+      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-820nm-mny3khec3g1u51",
+      "price": 24.99,
+      "originalPrice": 24.99,
+      "discountPct": 75,
+      "rating": 4.7,
+      "sold": 5650,
+      "commissionRate": 4,
+      "commission": 0.9996,
+      "affiliateUrl": "https://s.shopee.com.br/6VQO4pvhjF",
+      "keyword": "feed top performance relevancia",
+      "category": "feed top performance relevancia",
+      "score": 67,
+      "firstSeenAt": "2026-12-21T19:10:51.486Z",
+      "lastPrice": 24.99,
+      "lastCheckedAt": "2026-12-21T19:12:01.956Z",
+      "sourceDetail": "api",
+      "shopName": "EletroTop Store",
+      "discoveryLane": "core",
+      "scoreComponents": {
+        "desire": 21,
+        "proof": 21.070317143477588,
+        "commercial": 15.063002709376955,
+        "freshnessRisk": 15,
+        "learning": -5,
+        "total": 67
+      }
+    }
+  ],
   "failures": 0,
   "paused": false,
   "postsToday": {
     "date": "2026-12-21",
     "count": 14
   },
-  "lastRunAt": "2026-12-21T19:05:28.922Z",
+  "lastRunAt": "2026-12-21T19:10:00.554Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -3077,6 +3302,48 @@
         "price": 25.89,
         "at": "2026-12-21T18:35:23.595Z"
       }
+    ],
+    "22795170957": [
+      {
+        "price": 18.99,
+        "at": "2026-12-21T19:10:52.556Z"
+      }
+    ],
+    "58210259588": [
+      {
+        "price": 24.99,
+        "at": "2026-12-21T19:10:51.486Z"
+      }
+    ],
+    "21697752855": [
+      {
+        "price": 20.99,
+        "at": "2026-12-21T19:11:30.265Z"
+      }
+    ],
+    "19198318460": [
+      {
+        "price": 69.99,
+        "at": "2026-12-21T19:13:24.387Z"
+      }
+    ],
+    "50564138135": [
+      {
+        "price": 149.99,
+        "at": "2026-12-21T19:14:56.989Z"
+      }
+    ],
+    "22594222138": [
+      {
+        "price": 35.9,
+        "at": "2026-12-21T19:15:08.652Z"
+      }
+    ],
+    "58271788751": [
+      {
+        "price": 36.9,
+        "at": "2026-12-21T19:15:55.187Z"
+      }
     ]
   },
   "nextPostAfter": "2026-12-21T19:23:28.494Z",
@@ -3440,11 +3707,92 @@
       "commission": 0,
       "lastPostedAt": "2026-12-21T18:32:20.515Z",
       "updatedAt": "2026-12-21T18:32:20.515Z"
+    },
+    "pipoqueira": {
+      "posts": 1,
+      "clicks": 0,
+      "entries": 0,
+      "sales": 0,
+      "commission": 0,
+      "lastPostedAt": "2026-12-11T12:40:04.071Z",
+      "updatedAt": "2026-12-11T12:40:04.071Z"
+    },
+    "lixeira-sensor": {
+      "posts": 2,
+      "clicks": 0,
+      "entries": 0,
+      "sales": 0,
+      "commission": 0,
+      "lastPostedAt": "2026-12-18T12:40:04.092Z",
+      "updatedAt": "2026-12-18T12:40:04.092Z"
+    },
+    "porta-ovos-andares": {
+      "posts": 1,
+      "clicks": 0,
+      "entries": 0,
+      "sales": 0,
+      "commission": 0,
+      "lastPostedAt": "2026-12-14T23:24:58.858Z",
+      "updatedAt": "2026-12-14T23:24:58.858Z"
+    },
+    "depilador": {
+      "posts": 1,
+      "clicks": 0,
+      "entries": 0,
+      "sales": 0,
+      "commission": 0,
+      "lastPostedAt": "2026-12-14T23:54:59.737Z",
+      "updatedAt": "2026-12-14T23:54:59.737Z"
+    },
+    "varal-dobravel": {
+      "posts": 2,
+      "clicks": 0,
+      "entries": 0,
+      "sales": 0,
+      "commission": 0,
+      "lastPostedAt": "2026-12-17T18:40:03.528Z",
+      "updatedAt": "2026-12-17T18:40:03.528Z"
+    },
+    "lanterna": {
+      "posts": 3,
+      "clicks": 0,
+      "entries": 0,
+      "sales": 0,
+      "commission": 0,
+      "lastPostedAt": "2026-12-18T12:55:13.580Z",
+      "updatedAt": "2026-12-18T12:55:13.580Z"
+    },
+    "compressor-pneu": {
+      "posts": 1,
+      "clicks": 0,
+      "entries": 0,
+      "sales": 0,
+      "commission": 0,
+      "lastPostedAt": "2026-12-15T12:39:58.374Z",
+      "updatedAt": "2026-12-15T12:39:58.374Z"
+    },
+    "furadeira-parafusadeira": {
+      "posts": 1,
+      "clicks": 0,
+      "entries": 0,
+      "sales": 0,
+      "commission": 0,
+      "lastPostedAt": "2026-12-17T16:40:25.857Z",
+      "updatedAt": "2026-12-17T16:40:25.857Z"
+    },
+    "churrasqueira-eletrica": {
+      "posts": 1,
+      "clicks": 0,
+      "entries": 0,
+      "sales": 0,
+      "commission": 0,
+      "lastPostedAt": "2026-12-21T19:05:28.494Z",
+      "updatedAt": "2026-12-21T19:05:28.494Z"
     }
   },
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-21T18:55:51.298Z"
+    "checkedAt": "2026-12-21T19:10:00.554Z"
   },
   "channelMembersHistory": [
     {
