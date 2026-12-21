@@ -1,7 +1,7 @@
 /** Ajustes prioritários 2026-12-21: prova por dimensão. */
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { differentialOf, differentialReason, scoreBreakdown, verifiedDiscount } from '../dist/scoring.js';
+import { differentialOf, differentialReason, marginalQualityReason, scoreBreakdown, verifiedDiscount } from '../dist/scoring.js';
 import { mechanismOf } from '../dist/dedup.js';
 import { discoveryLaneOf, discoveryQuotaReason, enqueue, isQueueExpired, needsQueueRevalidation } from '../dist/queue.js';
 import { occasionKeywordsForDate, validatedLimitReason } from '../dist/run.js';
@@ -39,7 +39,7 @@ test('diferencial: uma palavra não preenche duas categorias; batido por adjetiv
 });
 
 test('desconto: incoerente não verifica; histórico confirma ou derruba', () => {
-  assert.equal(verifiedDiscount({ price: 50, originalPrice: 50, discountPct: 50 }).pct, 0);
+  assert.equal(verifiedDiscount({ price: 50, originalPrice: 50, discountPct: 50 }).pct, 37.5); // taxa oficial provisória, sem original verificado
   assert.equal(verifiedDiscount({ ...base }).verified, false);
   assert.equal(verifiedDiscount({ ...base, priceHistory: [99.9] }).verified, true);
   assert.equal(verifiedDiscount({ ...base, priceHistory: [49.9] }).pct, 0);
@@ -80,8 +80,8 @@ test('cota 70/20/10 e keywords de ocasião por calendário', () => {
   const validated = makeOffer({ validated: true, validatedTier: 'outlier', title: 'Produto validado' });
   assert.equal(discoveryLaneOf(validated), 'validated');
   assert.match(discoveryQuotaReason(validated, [{ discoveryLane: 'validated' }]), /cota de descoberta validated/);
-  assert.ok(occasionKeywordsForDate(spDate(2026, 12, 21, 10, 0))[0].includes('natal'));
-  assert.ok(occasionKeywordsForDate(spDate(2026, 5, 10, 10, 0)).some(k => k.includes('mae') || k.includes('namorados')));
+  assert.ok(occasionKeywordsForDate(spDate(2026, 12, 21, 10, 0))[0].includes('ceia'));
+  assert.ok(occasionKeywordsForDate(spDate(2026, 5, 10, 10, 0)).some(k => k.includes('caneca') || k.includes('projetor')));
 });
 
 test('validado em camadas: limites dia/tema e adjacente comum', () => {
@@ -198,4 +198,31 @@ test('recência/velocidade/impulso: recente acelerando sobe, velho sem impulso c
   assert.equal(classifyValidatedTier(video({ VALIDATED_PLAYS:'16000', VALIDATED_COMMENTS:'40' })), 'outlier');
   assert.equal(classifyValidatedTier(video({ VALIDATED_PLAYS:'16000', VALIDATED_COMMENTS:'40',
     VALIDATED_PUBLISHED_AT:'2026-12-05T14:00:00-03:00' })), 'adjacent');
+});
+
+
+test('fila fraca 21/12: envelope, papa-bolinhas e comedouro não passam no portão de qualidade', () => {
+  const weak = [
+    { title:'Envelope de Dinheiro Foldable Natalino com Cartão e Envelope Vermelho – Presente Criativo de Natal', price:35, originalPrice:35, discountPct:71, rating:5, sold:759, commission:1.05 },
+    { title:'Papa Bolinhas Eletrico Tira Pelos de Roupas Removedor Aparador Sem Fio Recarregável', price:21.5, originalPrice:21.5, discountPct:23, rating:4.9, sold:7903, commission:0.645 },
+    { title:'Alimentador Comedouro Automático Cães e Gatos 4 Litros Dispenser Ração Pet Digital Programável', price:159, originalPrice:159, discountPct:20, rating:4.8, sold:175, commission:4.77 },
+  ];
+  for (const o of weak) assert.match(marginalQualityReason(o), /candidato marginal/, o.title);
+  assert.equal(marginalQualityReason({ title:'Descascador elétrico automático de legumes', price:49.9, originalPrice:49.9, discountPct:50, rating:4.8, sold:1200, commission:4.99 }), null);
+});
+
+test('ventilador/climatizador/mini ar: mesmo mecanismo, cooldown bloqueia repetido', async () => {
+  const { mechanismOf, mechanismCapReason, BLOCKED_ITEM_IDS } = await import('../dist/dedup.js');
+  const titles = [
+    'MINI Refrigerador De Ar Ventilador Umidificador Dupla Giratório Climatizador',
+    'Mini Ventilador Climatizador Ar Condicionado Umidificador Portátil USB Led',
+    'Mini Ar Condicionado Climatizador Umidificador Ventilador Água Com LED Portátil',
+    'Mini Ar Condicionado Portátil Umidificador De Ventilador De Mesa USB',
+    'Mini ventilador portátil para desktop mesa recarregável',
+  ];
+  for (const title of titles) assert.equal(mechanismOf({ title, category:'mini ar condicionado portátil usb' }), 'ventilador-climatizador-portatil', title);
+  const state = emptyState();
+  titles.slice(0,4).forEach((title,i)=>{ state.posted[String(i)]={ postedAt:new Date(NOW.getTime()-(i+1)*86400000).toISOString(), title, category:'mini ar condicionado portátil' }; });
+  assert.match(mechanismCapReason({ title:titles[4], category:'mini ar condicionado portátil usb' }, state, NOW), /cooldown mecanismo ventilador-climatizador-portatil/);
+  assert.ok(BLOCKED_ITEM_IDS.has('58203875940'));
 });

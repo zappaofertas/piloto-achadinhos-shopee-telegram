@@ -244,3 +244,23 @@ Classificação no robô (`validated_source=shopee-videos`):
 - Anti-cópia: aproveitar mecanismo, dor e ocasião; nunca copiar vídeo,
   roteiro, hook, capa, legenda ou criador. Reel Zappa é review próprio
   de uso real.
+
+## Correção fila fraca + ventilador repetido (Fábio, 2026-12-21)
+
+Fábio questionou envelope natalino (66), papa-bolinhas (64) e comedouro
+(62): passavam porque frescor dava 15 pontos só pela descoberta e a
+busca de ocasião era genérica. Correção sem apagar critérios originais:
+portão de qualidade sem frescor (desejo>=20 e núcleo desejo/prova/
+comercial>=53, ou desejo>=28 e núcleo>=45; manual/carona fiel isentos),
+ocasião só com produto/mecanismo específico, keywords de referência/
+demonstração na frente, 24 tentativas de keyword e variantes API por
+página. `priceMax` deixou de virar `originalPrice`: é faixa de variantes,
+não preço de lista; desconto oficial sem histórico é provisório.
+
+Ventilador portátil repetido em 21/12 foi apagado do Telegram
+(message_id 184), removido de state/vitrine/pacotes e bloqueado por item.
+Causa: taxonomia separava ventilador de climatizador/mini ar e títulos
+com umidificador/LED caíam em umidificador/iluminação. Agora
+ventilador/climatizador/ar condicionado/mini ar colapsam em
+`ventilador-climatizador-portatil` antes de umidificador/luminária;
+os 4 posts de 15–18/12 já estouravam o cooldown de 3 em 7 dias.

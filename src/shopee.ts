@@ -256,10 +256,12 @@ export class ShopeeClient {
     const title = str(node.productName ?? node.name ?? node.title);
     if (!itemId || !title) return null;
 
-    // Preço documentado: priceMin (menor preço) / priceMax (maior preço).
-    // Fallbacks para os nomes antigos (price/originalPrice/minPrice/maxPrice).
+    // Preço documentado: priceMin/priceMax são a FAIXA das variantes,
+    // não preço atual/preço de lista. priceMax nunca vira originalPrice
+    // (criava "de/por" e coerência de desconto falsos). Só campo
+    // explícito de preço original é aceito; sem ele, original = preço.
     const rawPrice = num(node.priceMin ?? node.price ?? node.minPrice);
-    const rawOriginal = num(node.priceMax ?? node.originalPrice ?? node.maxPrice ?? node.price ?? node.minPrice);
+    const rawOriginal = num(node.originalPrice ?? node.price ?? node.minPrice);
     const { price, originalPrice } = toBRL(rawPrice, rawOriginal);
     const original = originalPrice > price ? originalPrice : price;
     const rate = toPercent(num(node.priceDiscountRate ?? node.discount));

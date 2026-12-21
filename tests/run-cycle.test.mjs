@@ -292,7 +292,7 @@ test('pickKeyword roda por hora: mesma keyword travada era o bug de 2026-12-10',
 test('dedup no MESMO lote: dois títulos idênticos na mesma busca — só 1 entra na fila', async () => {
   const dir = makeTempDir();
   const paths = setupPaths(dir);
-  const titulo = 'Faixa De Luz De Grade LED Ultrafina 60W Neblina Branca';
+  const titulo = 'Luminária LED sensor presença recarregável jardim solar';
   const a = makeOffer({ itemId: '41', title: titulo });
   const b = makeOffer({ itemId: '42', title: titulo });
   const c = makeOffer({ itemId: '43', title: 'Descascador elétrico automático de legumes' });

@@ -97,7 +97,7 @@ function buildPool() {
   ];
   const pool = [];
   for (let i = 0; i < 40; i++) {
-    const price = 50 + Math.floor(rand() * 250);
+    const price = 35 + Math.floor(rand() * 55);
     const rate = 10 + Math.floor(rand() * 6);
     const originalPrice = Math.round(price / (1 - (0.4 + rand() * 0.2)));
     const categoria = CATEGORIAS[i % CATEGORIAS.length];
@@ -170,12 +170,12 @@ test('simulação do dia inteiro: 07h–22h, 1 ciclo a cada 15 min (cron), mock 
   const ids = posts.map((p) => p.itemId);
   assert.equal(new Set(ids).size, ids.length, 'item postado 2 vezes!');
 
-  // 2. Teto de 20/dia respeitado. O número exato varia (18–20) porque o
+  // 2. Teto de 20/dia respeitado. O número exato varia (16–20) porque o portão de qualidade e o
   // intervalo sorteado (25–45 min) é quantizado nos ticks de 15 min do
   // cron: gaps reais de 30 ou 45 min (média 41,25 min) em 900 min de
   // janela. O teto é provado separadamente (ver run-cycle.test.mjs:
   // com 20 posts no dia, o ciclo não posta).
-  assert.ok(posts.length >= 18 && posts.length <= 20, `posts no dia: ${posts.length}`);
+  assert.ok(posts.length >= 16 && posts.length <= 20, `posts no dia: ${posts.length}`);
   assert.equal(totals.posted, posts.length);
   assert.equal(state.postsToday.count, posts.length);
   assert.equal(state.postsToday.date, '2026-12-10');

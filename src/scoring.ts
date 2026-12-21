@@ -148,15 +148,21 @@ export interface Differential {
 export function verifiedDiscount(offer: DifferentialInput): { pct:number; verified:boolean } {
   const price = offer.price ?? 0; const original = offer.originalPrice ?? 0;
   const claimed = Math.max(0, offer.discountPct ?? 0);
-  if (price <= 0 || original <= price || claimed <= 0) return { pct: 0, verified: false };
+  if (price <= 0 || claimed <= 0) return { pct: 0, verified: false };
+  const history = (offer.priceHistory ?? []).filter((v) => Number.isFinite(v) && v > 0);
+  if (history.length > 0) {
+    const reference = Math.max(...history);
+    if (reference <= price) return { pct: 0, verified: false };
+    const historical = ((reference - price) / reference) * 100;
+    return { pct: Math.min(claimed, historical), verified: historical >= claimed - 3 };
+  }
+  // A API de afiliados expõe priceMin/priceMax (faixa de variantes), não
+  // preço de lista. Sem original explícito/histórico, a taxa oficial entra
+  // provisória e descontada no score; nunca como "de/por" verificado.
+  if (original <= price) return { pct: claimed * 0.75, verified: false };
   const implied = ((original - price) / original) * 100;
   if (Math.abs(implied - claimed) > 3) return { pct: Math.min(claimed, implied), verified: false };
-  const history = (offer.priceHistory ?? []).filter((v) => Number.isFinite(v) && v > 0);
-  if (history.length === 0) return { pct: claimed * 0.9, verified: false };
-  const reference = Math.max(...history);
-  if (reference <= price) return { pct: 0, verified: false };
-  const historical = ((reference - price) / reference) * 100;
-  return { pct: Math.min(claimed, historical), verified: reference >= original * 0.9 || historical >= claimed - 3 };
+  return { pct: claimed * 0.9, verified: false };
 }
 export function differentialOf(offer: DifferentialInput): Differential {
   const t = plainTitle(offer.title);
@@ -167,10 +173,11 @@ export function differentialOf(offer: DifferentialInput): Differential {
   }
   const vd = verifiedDiscount(offer);
   const sold = offer.sold ?? 0;
-  const coherent = (offer.price ?? 0) > 0 && (offer.originalPrice ?? 0) > (offer.price ?? 0) &&
-    Math.abs((((offer.originalPrice ?? 0) - (offer.price ?? 0)) / (offer.originalPrice ?? 1)) * 100 - (offer.discountPct ?? 0)) <= 3;
-  const comercial = coherent && ((offer.discountPct ?? 0) >= 40 || ((offer.discountPct ?? 0) >= 30 && sold >= 1000));
-  if (comercial) { categories.push('comercial'); evidence.comercial = vd.verified ? `desconto verificado ${Math.round(vd.pct)}%` : 'desconto coerente preço/original'; }
+  // priceMax da API é faixa de variantes, não preço de lista: coerência
+  // com originalPrice não é exigível. A taxa oficial conta como sinal
+  // comercial provisório; verificado só com histórico próprio.
+  const comercial = (offer.discountPct ?? 0) >= 40 || ((offer.discountPct ?? 0) >= 30 && sold >= 1000);
+  if (comercial) { categories.push('comercial'); evidence.comercial = vd.verified ? `desconto verificado ${Math.round(vd.pct)}%` : 'desconto oficial provisório'; }
   const comercialForte = vd.verified && vd.pct >= 50 && sold >= 1000;
   const batido = BATIDO_TERMS.some((term) => t.includes(term));
   const novelMechanism = NOVEL_MECHANISM_TERMS.some((term) => t.includes(term));
@@ -196,6 +203,23 @@ export function differentialReason(offer: DifferentialInput): string | null {
     return `sem diferencial demonstrável (sinais independentes: ${d.categories.join(', ') || 'nenhum'}; exige 2 entre uau/problema/demonstração/especializado/comercial verificado)`;
   }
   return null;
+}
+
+/**
+ * Portão de qualidade da fila (Fábio, 21/12: envelope/papa-bolinhas/
+ * comedouro não passam). Score 60 continua piso original, mas frescor
+ * (15 pts só por ter sido descoberto agora) não pode carregar produto
+ * fraco para a fila. Sem frescor, candidato comum precisa de desejo
+ * real + núcleo desejo/prova/comercial forte; 3 categorias de desejo
+ * compensam núcleo menor. Manual e carona fiel isentos.
+ */
+export function marginalQualityReason(offer: DifferentialInput & ScoreInput): string | null {
+  if (offer.sourceDetail === 'manual') return null;
+  if (offer.validated && (offer.validatedTier === 'outlier' || offer.validatedTier === 'recent')) return null;
+  const b = scoreBreakdown(offer);
+  const core = b.desire + b.proof + b.commercial;
+  if ((b.desire >= 20 && core >= 53) || (b.desire >= 28 && core >= 45)) return null;
+  return `candidato marginal sem desejo/prova suficientes (desejo ${Math.round(b.desire)}/35, núcleo sem frescor ${Math.round(core)}/85; exige desejo>=20 e núcleo>=53 ou desejo>=28 e núcleo>=45)`;
 }
 
 export type ImpulseInput = Pick<Offer, 'discountPct' | 'sold'> &

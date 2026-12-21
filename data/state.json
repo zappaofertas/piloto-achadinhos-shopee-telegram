@@ -1934,137 +1934,16 @@
         "learning": 0,
         "total": 69
       }
-    },
-    "58203875940": {
-      "postedAt": "2026-12-21T17:50:09.553Z",
-      "price": 21.49,
-      "title": "Mini ventilador portátil para desktop, casa, escritório, mesa recarregável",
-      "category": "mini ar condicionado portátil usb",
-      "mechanism": "ventilador-portatil",
-      "broadCategory": "casa",
-      "shopName": "PANORA VARIEDADES",
-      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820lh-mvz2g15c1oua71",
-      "affiliateUrl": "https://s.shopee.com.br/6q3ENhJqsv",
-      "originalPrice": 82.99,
-      "discountPct": 59,
-      "rating": 4.6,
-      "sold": 161,
-      "discoveryLane": "core",
-      "scoreComponents": {
-        "desire": 21,
-        "proof": 14.285591349367486,
-        "commercial": 16.62972067793907,
-        "freshnessRisk": 15,
-        "learning": 0,
-        "total": 67
-      }
     }
   },
-  "queue": [
-    {
-      "id": "shopee:49519324714",
-      "source": "shopee",
-      "itemId": "49519324714",
-      "title": "Envelope de Dinheiro Foldable Natalino com Cartão e Envelope Vermelho – Presente Criativo de Natal",
-      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-8259k-mud0w7hiejgic2",
-      "price": 35,
-      "originalPrice": 119,
-      "discountPct": 71,
-      "rating": 5,
-      "sold": 759,
-      "commissionRate": 3,
-      "commission": 1.05,
-      "affiliateUrl": "https://s.shopee.com.br/Lpkce64Qs",
-      "keyword": "presente natal criativo",
-      "category": "presente natal criativo",
-      "score": 66,
-      "firstSeenAt": "2026-12-21T17:19:13.856Z",
-      "lastPrice": 35,
-      "lastCheckedAt": "2026-12-21T17:19:13.856Z",
-      "sourceDetail": "api",
-      "shopName": "CasaViva01",
-      "discoveryLane": "occasion",
-      "scoreComponents": {
-        "desire": 13,
-        "proof": 20.802933685554947,
-        "commercial": 16.810395753414685,
-        "freshnessRisk": 15,
-        "learning": 0,
-        "total": 66
-      }
-    },
-    {
-      "id": "shopee:23194664250",
-      "source": "shopee",
-      "itemId": "23194664250",
-      "title": "Papa Bolinhas Eletrico Tira Pelos de Roupas Removedor Aparador Sem Fio Recarregável MARISA",
-      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-821fu-mgpih2ejj9562a",
-      "price": 21.5,
-      "originalPrice": 23.99,
-      "discountPct": 23,
-      "rating": 4.9,
-      "sold": 7903,
-      "commissionRate": 3,
-      "commission": 0.645,
-      "affiliateUrl": "https://s.shopee.com.br/4LLtOeVT5g",
-      "keyword": "removedor de pelos elétrico roupa",
-      "category": "removedor de pelos elétrico roupa",
-      "score": 64,
-      "firstSeenAt": "2026-12-21T17:28:46.306Z",
-      "lastPrice": 21.5,
-      "lastCheckedAt": "2026-12-21T17:28:46.306Z",
-      "sourceDetail": "api",
-      "shopName": "TOP LOJA ELETRONICO",
-      "discoveryLane": "core",
-      "scoreComponents": {
-        "desire": 21,
-        "proof": 23.616767301823284,
-        "commercial": 4.3858000339955225,
-        "freshnessRisk": 15,
-        "learning": 0,
-        "total": 64
-      }
-    },
-    {
-      "id": "shopee:58221803208",
-      "source": "shopee",
-      "itemId": "58221803208",
-      "title": "Alimentador Comedouro Automático Cães e Gatos 4 Litros Dispenser Ração Pet Digital Programável 6 Refeições",
-      "imageUrl": "https://cf.shopee.com.br/file/br-11134201-820l4-muwg89ttc4qq52",
-      "price": 159,
-      "originalPrice": 169,
-      "discountPct": 20,
-      "rating": 4.8,
-      "sold": 175,
-      "commissionRate": 3,
-      "commission": 4.77,
-      "affiliateUrl": "https://s.shopee.com.br/60U7OBmwya",
-      "keyword": "comedouro automático pet programável",
-      "category": "comedouro automático pet programável",
-      "score": 62,
-      "firstSeenAt": "2026-12-21T17:35:40.867Z",
-      "lastPrice": 159,
-      "lastCheckedAt": "2026-12-21T17:54:48.460Z",
-      "sourceDetail": "api",
-      "shopName": "CasaFlex Loja Oficial",
-      "discoveryLane": "core",
-      "scoreComponents": {
-        "desire": 22,
-        "proof": 16.420581083576543,
-        "commercial": 8.87972093798166,
-        "freshnessRisk": 15,
-        "learning": 0,
-        "total": 62
-      }
-    }
-  ],
+  "queue": [],
   "failures": 0,
   "paused": false,
   "postsToday": {
     "date": "2026-12-21",
-    "count": 12
+    "count": 11
   },
-  "lastRunAt": "2026-12-21T17:58:10.319Z",
+  "lastRunAt": "2026-12-21T18:06:30.632Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -3096,16 +2975,6 @@
         "at": "2026-12-21T17:27:40.849Z"
       }
     ],
-    "58203875940": [
-      {
-        "price": 21.49,
-        "at": "2026-12-21T17:35:20.205Z"
-      },
-      {
-        "price": 21.49,
-        "at": "2026-12-21T17:50:09.553Z"
-      }
-    ],
     "58221803208": [
       {
         "price": 159,
@@ -3448,14 +3317,14 @@
       "lastPostedAt": "2026-12-21T16:25:26.616Z",
       "updatedAt": "2026-12-21T16:25:26.616Z"
     },
-    "ventilador-portatil": {
-      "posts": 1,
+    "ventilador-climatizador-portatil": {
+      "posts": 5,
       "clicks": 0,
       "entries": 0,
       "sales": 0,
       "commission": 0,
-      "lastPostedAt": "2026-12-21T17:50:09.553Z",
-      "updatedAt": "2026-12-21T17:50:09.553Z"
+      "lastPostedAt": "2026-12-18T16:55:29.067Z",
+      "updatedAt": "2026-12-18T16:55:29.067Z"
     }
   },
   "channelMembers": {

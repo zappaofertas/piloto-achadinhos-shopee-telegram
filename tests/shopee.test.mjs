@@ -95,7 +95,7 @@ test('mapNode mapeia os campos documentados priceMin/priceMax e taxas em fraçã
   }, 'fone', 'fone');
   assert.ok(offer);
   assert.equal(offer.price, 50);
-  assert.equal(offer.originalPrice, 100);
+  assert.equal(offer.originalPrice, 50); // priceMax é faixa de variantes, não preço de lista
   assert.equal(offer.discountPct, 50);
   assert.equal(offer.commissionRate, 8.5);
   assert.equal(offer.commission, 4.25);

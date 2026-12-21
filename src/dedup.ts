@@ -32,7 +32,7 @@ import type { Offer, PilotState } from './types.js';
 /** Itens retirados por ordem de Fábio em 21/12: nunca reentrar nem exibir.
  * Correção 21/12: Fábio nunca mandou bloquear por ticket/desconto;
  * jogo de panelas e air fryer restaurados à fila. Não inventar regra. */
-export const BLOCKED_ITEM_IDS = new Set(['51517909358', '19897976088', '23798745371']);
+export const BLOCKED_ITEM_IDS = new Set(['51517909358', '19897976088', '23798745371', '58203875940']);
 
 const STOPWORDS = new Set([
   'de', 'do', 'da', 'dos', 'das', 'em', 'com', 'para', 'por', 'e', 'o', 'a',
@@ -201,6 +201,11 @@ const MECHANISM_RULES: [RegExp, string][] = [
   [/caneca/, 'caneca'],
   [/tesoura/, 'tesoura'],
   [/drone/, 'drone'],
+  // Ventilador/climatizador/mini ar são o MESMO mecanismo de resfriamento
+  // portátil. A ordem importa: títulos com umidificador/LED/luminária
+  // caíam em umidificador/iluminação e furaram o cooldown em 21/12
+  // (4 posts em 15–18/12 + ventilador repetido em 21/12, apagado).
+  [/ventilador|climatizador|ar condicionado|mini ar\b/, 'ventilador-climatizador-portatil'],
   [/luminaria|abajur/, 'luminaria'],
   [/led/, 'led'],
   [/garrafa termica|copo termico|garrafa.*inox/, 'garrafa-termica'],
@@ -214,14 +219,12 @@ const MECHANISM_RULES: [RegExp, string][] = [
   [/cortador.*legumes|fatiador/, 'cortador-legumes'],
   [/bebedouro.*(gato|pet)|fonte.*gato/, 'bebedouro-pet'],
   [/bola inteligente.*(cao|gato|pet)|brinquedo.*pet/, 'brinquedo-pet'],
-  [/ventilador/, 'ventilador-portatil'],
-  [/ar condicionado/, 'ar-condicionado-portatil'],
 ];
 const BROAD: Record<string,string> = {
   'bracos-musculosos-pet':'pet','bebedouro-pet':'pet','brinquedo-pet':'pet',
   smartwatch:'relogios', fone:'audio','caixa-de-som':'audio',
   'air-fryer':'cozinha',processador:'cozinha',liquidificador:'cozinha',panelas:'cozinha','seladora-vacuo':'cozinha','cortador-legumes':'cozinha',descascador:'cozinha',caneca:'cozinha',tesoura:'utilidades',
-  organizador:'casa',aspirador:'casa','escova-limpeza':'casa',umidificador:'casa','ar-condicionado-portatil':'casa','ventilador-portatil':'casa','guarda-chuva':'utilidades',travesseiro:'sono',
+  organizador:'casa',aspirador:'casa','escova-limpeza':'casa',umidificador:'casa','ventilador-climatizador-portatil':'casa','ar-condicionado-portatil':'casa','ventilador-portatil':'casa','guarda-chuva':'utilidades',travesseiro:'sono',
   luminaria:'iluminacao',led:'iluminacao',massageador:'bem-estar','garrafa-termica':'utilidades','escova-dental':'higiene',
   carregador:'eletronicos','suporte-celular':'eletronicos',drone:'eletronicos',chuveiro:'banho',torneira:'banho',
 };

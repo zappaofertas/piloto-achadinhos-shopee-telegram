@@ -25,7 +25,7 @@ import { BLOCKED_ITEM_IDS, broadCategoryOf, dedupReason, mechanismCapReason, mec
 import { loadManualOffers } from './manual.js';
 import { dequeueDiverse, discoveryLaneOf, discoveryQuotaReason, enqueue, isQueueExpired, needsQueueRevalidation, queueAgeHours } from './queue.js';
 import { canPostNow, isRepostEligible, nextPostTime, recordFailure, isWithinWindow } from './scheduler.js';
-import { differentialReason, isCommodityTitle, scoreBreakdown, wowTermHits } from './scoring.js';
+import { differentialReason, isCommodityTitle, marginalQualityReason, scoreBreakdown, wowTermHits } from './scoring.js';
 import { isTransientShopeeError, ShopeeClient } from './shopee.js';
 import { loadState, markPosted, recordChannelMembers, recordPrice, resetDailyCounterIfNeeded, saveState, todayInSaoPaulo, DEFAULT_STATE_PATH } from './state.js';
 import { createOfferSender, getChatMemberCount, sendText } from './telegram.js';
@@ -54,31 +54,33 @@ const SEARCH_VARIANTS = [
 export function searchVariantForAttempt(attempt: number, slot = 0) {
   return SEARCH_VARIANTS[Math.abs(attempt + slot) % SEARCH_VARIANTS.length];
 }
-export const MAX_KEYWORD_ATTEMPTS = 12;
+export const MAX_KEYWORD_ATTEMPTS = 24;
 export const MAX_VALIDATED_PER_DAY = 2;
 export const MAX_VALIDATED_PER_THEME_PER_DAY = 1;
+// Ocasião é produto/mecanismo específico, nunca busca genérica de
+// "presente criativo" (foi o que trouxe envelope natalino fraco).
 export const OCCASION_KEYWORDS = [
-  'presente criativo personalizado','presente mae personalizado','presente pai criativo',
-  'presente namorados criativo','brinquedo educativo infantil sem tela','presente pet personalizado',
-  'luminaria religiosa fe','presente gamer criativo','presente pescaria acessorio','presente professora personalizado',
-  'presente natal criativo','presente aniversario engracado',
+  'caneca termossensivel muda de cor','kit gel infantil sem tela','luminaria cruz fe',
+  'tesoura 5 laminas ceia','brinquedo pet interativo natal','presente amigo secreto engracado',
+  'album prensa flores viagem','kit laser tag familia','patinhos pelucia cachorro presente',
+  'projetor galaxia presente','bola inteligente pet presente','caneta varias cores presente',
 ] as const;
 /** Keywords de ocasião/emoção rotacionadas por calendário (SP). */
 export function occasionKeywordsForDate(now = new Date()): string[] {
   const month = Number(new Intl.DateTimeFormat('en-US',{timeZone:'America/Sao_Paulo',month:'numeric'}).format(now));
   const seasonal: Record<number,string[]> = {
-    1:['brinquedo educativo infantil sem tela','presente aniversario engracado'],
-    2:['presente namorados criativo','brinquedo educativo infantil sem tela'],
-    3:['presente mae personalizado','presente criativo personalizado'],
-    4:['presente mae personalizado','presente professora personalizado'],
-    5:['presente namorados criativo','presente mae personalizado'],
-    6:['presente pai criativo','luminaria religiosa fe'],
-    7:['presente pai criativo','presente pescaria acessorio'],
-    8:['presente pai criativo','presente gamer criativo'],
-    9:['brinquedo educativo infantil sem tela','presente professora personalizado'],
-    10:['brinquedo educativo infantil sem tela','presente pet personalizado'],
-    11:['presente natal criativo','presente gamer criativo'],
-    12:['presente natal criativo','presente aniversario engracado'],
+    1:['kit gel infantil sem tela','album prensa flores viagem'],
+    2:['caneca termossensivel muda de cor','projetor galaxia presente'],
+    3:['caneca termossensivel muda de cor','album prensa flores viagem'],
+    4:['album prensa flores viagem','caneca termossensivel muda de cor'],
+    5:['projetor galaxia presente','caneca termossensivel muda de cor'],
+    6:['luminaria cruz fe','kit laser tag familia'],
+    7:['kit laser tag familia','bola inteligente pet presente'],
+    8:['bola inteligente pet presente','projetor galaxia presente'],
+    9:['kit gel infantil sem tela','caneta varias cores presente'],
+    10:['kit gel infantil sem tela','patinhos pelucia cachorro presente'],
+    11:['tesoura 5 laminas ceia','caneca termossensivel muda de cor'],
+    12:['tesoura 5 laminas ceia','patinhos pelucia cachorro presente'],
   };
   return [...(seasonal[month] ?? []), ...OCCASION_KEYWORDS.filter(k=>!(seasonal[month]??[]).includes(k))];
 }
@@ -355,6 +357,8 @@ export function filterReason(offer: Offer, cfg: PilotConfig, priceHistory: numbe
   // a fila herdada, relida por este filtro a cada ciclo.
   const diff = differentialReason({ ...offer, priceHistory });
   if (diff) return diff;
+  const marginal = marginalQualityReason({ ...offer, priceHistory });
+  if (marginal) return marginal;
   return null;
 }
 
@@ -544,7 +548,7 @@ export async function runCycle(opts: RunCycleOptions = {}): Promise<RunCycleResu
       const seenIds = new Set<string>();
       for (let page = 1; page <= pages; page++) {
         try {
-          const variant = searchVariantForAttempt(attempt, Math.floor(now.getTime() / 900000));
+          const variant = searchVariantForAttempt(attempt + page - 1, Math.floor(now.getTime() / 900000));
           const pageOffers = await client.searchOffers(kw, page, 50, variant.listType, variant.sortType);
           if (page === 1 && state.failures > 0) state.failures = 0;
           log(`[piloto] Shopee: ${pageOffers.length} ofertas para "${kw}" (página ${page}/${pages}, listType=${variant.listType}, sortType=${variant.sortType}).`);
