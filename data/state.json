@@ -1781,6 +1781,18 @@
       "discountPct": 73,
       "rating": 4.7,
       "sold": 1318
+    },
+    "18999264697": {
+      "postedAt": "2026-12-21T13:24:46.746Z",
+      "price": 16.99,
+      "title": "Luminárias Lâmpada Led Sem fio com Sensor Presença recarregável LUZ FRIO/LUZ QUENTE",
+      "category": "led recarregável",
+      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-7rd6u-lvuhbxsvuksye5",
+      "affiliateUrl": "https://s.shopee.com.br/2gDf8q4Hcx",
+      "originalPrice": 48.99,
+      "discountPct": 65,
+      "rating": 4.7,
+      "sold": 3771
     }
   },
   "queue": [
@@ -1806,6 +1818,29 @@
       "lastCheckedAt": "2026-12-21T00:10:17.299Z",
       "sourceDetail": "api",
       "shopName": "LUNANA Shop"
+    },
+    {
+      "id": "shopee:22998840922",
+      "source": "shopee",
+      "itemId": "22998840922",
+      "title": "Lâmpada Recarregável Para Barraca De Acampamento E Pesca Luz Portátil Usb de Pendurar",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-81z1k-mdup1149u6822f",
+      "price": 18.96,
+      "originalPrice": 48.96,
+      "discountPct": 69,
+      "rating": 4.8,
+      "sold": 1697,
+      "commissionRate": 7.000000000000001,
+      "commission": 1.3272,
+      "affiliateUrl": "https://s.shopee.com.br/1W1hkh8iza",
+      "keyword": "led recarregável",
+      "category": "led recarregável",
+      "score": 89,
+      "firstSeenAt": "2026-12-21T13:24:51.810Z",
+      "lastPrice": 18.96,
+      "lastCheckedAt": "2026-12-21T13:24:51.810Z",
+      "sourceDetail": "api",
+      "shopName": "Fuxi Store"
     },
     {
       "id": "shopee:58254432544",
@@ -2824,9 +2859,9 @@
   "paused": false,
   "postsToday": {
     "date": "2026-12-21",
-    "count": 0
+    "count": 1
   },
-  "lastRunAt": "2026-12-21T05:27:12.443Z",
+  "lastRunAt": "2026-12-21T13:24:46.746Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -3775,12 +3810,18 @@
         "price": 39.9,
         "at": "2026-12-21T00:10:12.569Z"
       }
+    ],
+    "18999264697": [
+      {
+        "price": 16.99,
+        "at": "2026-12-21T13:24:46.746Z"
+      }
     ]
   },
-  "nextPostAfter": "2026-12-21T00:25:12.569Z",
+  "nextPostAfter": "2026-12-21T13:43:46.746Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-21T05:27:12.443Z"
+    "checkedAt": "2026-12-21T13:24:46.746Z"
   },
   "channelMembersHistory": [
     {
