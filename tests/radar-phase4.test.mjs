@@ -111,6 +111,7 @@ test('ShopeeClient conversionReport pagina por scrollId e validatedReport traz c
     assert.equal(calls[1].variables.scrollId, 'next');
     assert.match(calls[0].query, /Int64/);
     assert.match(calls[0].query, /DisplayOrderStatus/);
+    assert.equal(typeof calls[0].variables.purchaseTimeStart, 'string');
     const validated = await client.fetchValidatedReport(123);
     assert.equal(validated[0].netCommission, 5.5);
     assert.equal(validated[0].validationId, '123');

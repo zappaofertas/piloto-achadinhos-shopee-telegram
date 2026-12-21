@@ -483,8 +483,8 @@ export class ShopeeClient {
       const data = await this.graphql<{ conversionReport?: { nodes?: RawConversion[]; pageInfo?: { hasNextPage?: boolean; scrollId?: string } } }>(
         CONVERSION_REPORT_QUERY,
         {
-          purchaseTimeStart: Math.floor(start.getTime() / 1000),
-          purchaseTimeEnd: Math.floor(end.getTime() / 1000),
+          purchaseTimeStart: String(Math.floor(start.getTime() / 1000)),
+          purchaseTimeEnd: String(Math.floor(end.getTime() / 1000)),
           ...(orderStatus ? { orderStatus } : {}),
           ...(scrollId ? { scrollId } : {}),
           limit: 500,
@@ -506,7 +506,7 @@ export class ShopeeClient {
     for (let page = 0; page < 100; page++) {
       const data = await this.graphql<{ validatedReport?: { nodes?: RawConversion[]; pageInfo?: { hasNextPage?: boolean; scrollId?: string } } }>(
         VALIDATED_REPORT_QUERY,
-        { validationId, ...(scrollId ? { scrollId } : {}), limit: 500 },
+        { validationId: String(validationId), ...(scrollId ? { scrollId } : {}), limit: 500 },
       );
       out.push(...(data.validatedReport?.nodes ?? []).map((n) => ({ ...n, validationId: String(validationId) })));
       if (!data.validatedReport?.pageInfo?.hasNextPage) break;
