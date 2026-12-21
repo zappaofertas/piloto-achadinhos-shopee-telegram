@@ -1895,32 +1895,24 @@
       "discountPct": 62,
       "rating": 4.8,
       "sold": 665
-    }
-  },
-  "queue": [
-    {
-      "id": "shopee:57607207232",
-      "source": "shopee",
-      "itemId": "57607207232",
-      "title": "Descascador Elétrico Automático De Frutas E Legumes MultiUso",
-      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820m9-mpjt3e31t9tsdf",
+    },
+    "57607207232": {
+      "postedAt": "2026-12-21T17:10:37.767Z",
       "price": 74.9,
+      "title": "Descascador Elétrico Automático De Frutas E Legumes MultiUso",
+      "category": "cortador elétrico legumes",
+      "mechanism": "cortador-legumes",
+      "broadCategory": "cozinha",
+      "shopName": "MADO STORE",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820m9-mpjt3e31t9tsdf",
+      "affiliateUrl": "https://s.shopee.com.br/50baAdY33k",
       "originalPrice": 74.9,
       "discountPct": 42,
       "rating": 4.8,
-      "sold": 648,
-      "commissionRate": 3,
-      "commission": 2.247,
-      "affiliateUrl": "https://s.shopee.com.br/7fcBewRSAh",
-      "keyword": "cortador elétrico legumes",
-      "category": "cortador elétrico legumes",
-      "score": 81,
-      "firstSeenAt": "2026-12-15T15:25:06.873Z",
-      "lastPrice": 74.9,
-      "lastCheckedAt": "2026-12-15T15:25:06.873Z",
-      "sourceDetail": "api",
-      "shopName": "MADO STORE"
-    },
+      "sold": 734
+    }
+  },
+  "queue": [
     {
       "id": "shopee:22498860007",
       "source": "shopee",
@@ -2087,9 +2079,9 @@
   "paused": false,
   "postsToday": {
     "date": "2026-12-21",
-    "count": 9
+    "count": 10
   },
-  "lastRunAt": "2026-12-21T17:04:19.917Z",
+  "lastRunAt": "2026-12-21T17:10:37.767Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -3092,12 +3084,18 @@
         "price": 16.99,
         "at": "2026-12-21T16:55:20.860Z"
       }
+    ],
+    "57607207232": [
+      {
+        "price": 74.9,
+        "at": "2026-12-21T17:10:37.767Z"
+      }
     ]
   },
-  "nextPostAfter": "2026-12-21T17:10:20.860Z",
+  "nextPostAfter": "2026-12-21T17:28:37.767Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-21T16:55:20.860Z"
+    "checkedAt": "2026-12-21T17:10:37.767Z"
   },
   "channelMembersHistory": [
     {
