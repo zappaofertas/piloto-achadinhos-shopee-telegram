@@ -81,6 +81,9 @@ export interface PilotConfig {
   videoDemonstrated: boolean;
   videoSales: number;
   videoCreators: number;
+  validatedCommentSamples: string[];
+  validatedObservationsJson: string;
+  validatedProductKey: string;
 }
 
 /** "123, 456" -> ["123", "456"]. Lista vazia quando não configurada. */
@@ -178,6 +181,9 @@ export function loadConfig(envObj: Record<string, string | undefined> = process.
     videoDemonstrated: getBool('VIDEO_DEMONSTRATED', false),
     videoSales: getInt('VIDEO_SALES', 0),
     videoCreators: getInt('VIDEO_CREATORS', 0),
+    validatedCommentSamples: get('VALIDATED_COMMENT_SAMPLES').split('|').map(x=>x.trim()).filter(Boolean),
+    validatedObservationsJson: get('VALIDATED_OBSERVATIONS_JSON'),
+    validatedProductKey: get('VALIDATED_PRODUCT_KEY'),
   };
 }
 

@@ -20,7 +20,7 @@ export function emptyState(): PilotState {
     lastRunAt: null,
     priceHistory: {},
     nextPostAfter: null,
-    mechanismResults: {},
+    mechanismResults: {}, radarObservations: {},
   };
 }
 
@@ -42,6 +42,7 @@ export function loadState(statePath: string = DEFAULT_STATE_PATH): PilotState {
       priceHistory: parsed.priceHistory ?? base.priceHistory,
       nextPostAfter: typeof parsed.nextPostAfter === 'string' ? parsed.nextPostAfter : null,
       mechanismResults: parsed.mechanismResults && typeof parsed.mechanismResults === 'object' ? parsed.mechanismResults : {},
+      radarObservations: parsed.radarObservations && typeof parsed.radarObservations === 'object' ? parsed.radarObservations : {},
       ...(parsed.channelMembers &&
       typeof parsed.channelMembers.count === 'number' &&
       typeof parsed.channelMembers.checkedAt === 'string'
@@ -140,6 +141,11 @@ export function markPosted(state: PilotState, offer: Offer, at = new Date().toIS
     ...(offer.validatedCommentsPerHour !== undefined ? { validatedCommentsPerHour: offer.validatedCommentsPerHour } : {}),
     ...(offer.validatedImpulseRatio !== undefined ? { validatedImpulseRatio: offer.validatedImpulseRatio } : {}),
     ...(offer.validatedMomentumScore !== undefined ? { validatedMomentumScore: offer.validatedMomentumScore } : {}),
+    ...(offer.radarSourceScore !== undefined ? { radarSourceScore: offer.radarSourceScore } : {}),
+    ...(offer.radarSourceRole ? { radarSourceRole: offer.radarSourceRole } : {}),
+    ...(offer.radarCommentIntentScore !== undefined ? { radarCommentIntentScore: offer.radarCommentIntentScore } : {}),
+    ...(offer.radarPurchaseIntentRate !== undefined ? { radarPurchaseIntentRate: offer.radarPurchaseIntentRate } : {}),
+    ...(offer.radarDissemination ? { radarDissemination: offer.radarDissemination } : {}),
     ...(offer.discoverySource ? { discoverySource: offer.discoverySource } : {}),
     ...(offer.scoreComponents ? { scoreComponents: offer.scoreComponents } : {}),
   };

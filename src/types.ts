@@ -8,6 +8,7 @@ export type DiscoveryLane = 'core' | 'validated' | 'occasion';
 export type ValidatedTier = 'outlier' | 'recent' | 'adjacent';
 export type DiscoverySource = 'shopee-api' | 'reference-profile' | 'shopee-videos' | 'manual';
 export interface ScoreComponents { desire:number; proof:number; commercial:number; freshnessRisk:number; learning:number; total:number }
+import type { DisseminationAnalysis, RadarObservation } from './radar.js';
 export interface MechanismResult { posts:number; clicks:number; entries:number; sales:number; commission:number; lastPostedAt?:string; updatedAt?:string }
 
 /** Uma oferta de produto Shopee pronta para entrar na fila. */
@@ -69,6 +70,11 @@ export interface Offer {
   /** >1 acelera, <1 esfria (velocidade do intervalo / velocidade anterior). */
   validatedImpulseRatio?: number;
   validatedMomentumScore?: number;
+  radarSourceScore?: number;
+  radarSourceRole?: string;
+  radarCommentIntentScore?: number;
+  radarPurchaseIntentRate?: number;
+  radarDissemination?: DisseminationAnalysis;
   referenceProfile?: string;
   referencePostUrl?: string;
   fidelity?: { form: boolean; mechanism: boolean; imageDescription: boolean };
@@ -120,6 +126,11 @@ export interface PostedRecord {
   validatedCommentsPerHour?: number;
   validatedImpulseRatio?: number;
   validatedMomentumScore?: number;
+  radarSourceScore?: number;
+  radarSourceRole?: string;
+  radarCommentIntentScore?: number;
+  radarPurchaseIntentRate?: number;
+  radarDissemination?: DisseminationAnalysis;
   discoverySource?: DiscoverySource;
   scoreComponents?: ScoreComponents;
   shopName?: string;
@@ -176,6 +187,8 @@ export interface PilotState {
   channelMembersHistory?: { count: number; checkedAt: string; delta: number }[];
   /** Resultado próprio agregado por mecanismo para aprendizado. */
   mechanismResults?: Record<string, MechanismResult>;
+  /** Radar fase 1: observações sociais por productKey/mecanismo. */
+  radarObservations?: Record<string, RadarObservation[]>;
 }
 
 /**

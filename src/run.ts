@@ -28,6 +28,7 @@ import { canPostNow, isRepostEligible, nextPostTime, recordFailure, isWithinWind
 import { differentialReason, isCommodityTitle, marginalQualityReason, scoreBreakdown, wowTermHits } from './scoring.js';
 import { isTransientShopeeError, ShopeeClient } from './shopee.js';
 import { loadState, markPosted, recordChannelMembers, recordPrice, resetDailyCounterIfNeeded, saveState, todayInSaoPaulo, DEFAULT_STATE_PATH } from './state.js';
+import { analyzeDissemination, parseRadarObservations, sourceByHandle, sourceScore, summarizeCommentIntent } from './radar.js';
 import { createOfferSender, getChatMemberCount, sendText } from './telegram.js';
 import type { Offer, OfferSender, PilotState, RunCycleOptions, RunCycleResult } from './types.js';
 
@@ -312,6 +313,14 @@ export function classifyValidatedTier(cfg: PilotConfig, now = new Date()): 'outl
     if (tier === 'recent' && !(plays > 0 || comments > 0 || cfg.videoSales > 0) &&
         m.ageHours > T.freshHours) tier = 'adjacent';
   }
+  // Radar fase 1: intenção de compra nos comentários é evidência mais
+  // forte que volume de risada; saturação alta sem velocidade reduz
+  // espaço competitivo. Não altera fidelidade nem pisos originais.
+  const intent = summarizeCommentIntent(cfg.validatedCommentSamples);
+  const observations = parseRadarObservations(cfg.validatedObservationsJson);
+  const dissemination = cfg.validatedProductKey ? analyzeDissemination(cfg.validatedProductKey, observations, now) : null;
+  if (tier === 'adjacent' && intent.sample >= 5 && intent.purchaseIntentRate >= 0.35 && intent.negativeRate <= 0.15 && curated) tier = 'recent';
+  if (tier === 'outlier' && dissemination?.saturation === 'alta' && velocity < T.recentPlaysPerHour && !accelerating) tier = 'recent';
   return tier;
 }
 
@@ -699,7 +708,7 @@ export async function runCycle(opts: RunCycleOptions = {}): Promise<RunCycleResu
             validatedMomentumScore: existing.validatedMomentumScore,
             fidelity: existing.fidelity, discoverySource: existing.discoverySource,
             videoDemonstrated: existing.videoDemonstrated, videoSales: existing.videoSales,
-            videoCreators: existing.videoCreators, discoveryLane: existing.discoveryLane }, state, now);
+            videoCreators: existing.videoCreators, discoveryLane: existing.discoveryLane, radarSourceScore: existing.radarSourceScore, radarSourceRole: existing.radarSourceRole, radarCommentIntentScore: existing.radarCommentIntentScore, radarPurchaseIntentRate: existing.radarPurchaseIntentRate, radarDissemination: existing.radarDissemination }, state, now);
           if (filterReason(refreshed,cfg,priceHistoryFor(state,refreshed)) || refreshed.score < minScoreFor(refreshed,cfg)) {
             state.queue = state.queue.filter(o=>o.itemId!==raw.itemId); queuedItemIds.delete(raw.itemId);
             log(`[piloto] Revalidação removeu da fila: "${existing.title.slice(0,50)}".`);
@@ -731,6 +740,11 @@ export async function runCycle(opts: RunCycleOptions = {}): Promise<RunCycleResu
             validatedIntervalCommentsPerHour: momentum?.intervalCommentsPerHour,
             validatedImpulseRatio: momentum?.impulseRatio,
             validatedMomentumScore: momentum?.momentumScore,
+            radarSourceScore: sourceByHandle(cfg.referenceProfile) ? sourceScore(sourceByHandle(cfg.referenceProfile)!, { commentIntent: summarizeCommentIntent(cfg.validatedCommentSamples).sample ? summarizeCommentIntent(cfg.validatedCommentSamples).score / 100 : undefined }).total : undefined,
+            radarSourceRole: sourceByHandle(cfg.referenceProfile)?.role,
+            radarCommentIntentScore: summarizeCommentIntent(cfg.validatedCommentSamples).sample ? summarizeCommentIntent(cfg.validatedCommentSamples).score : undefined,
+            radarPurchaseIntentRate: summarizeCommentIntent(cfg.validatedCommentSamples).sample ? summarizeCommentIntent(cfg.validatedCommentSamples).purchaseIntentRate : undefined,
+            radarDissemination: cfg.validatedProductKey ? analyzeDissemination(cfg.validatedProductKey, parseRadarObservations(cfg.validatedObservationsJson), now) ?? undefined : undefined,
             discoverySource: cfg.validatedSource, videoDemonstrated: cfg.videoDemonstrated,
             videoSales: cfg.videoSales || undefined, videoCreators: cfg.videoCreators || undefined }
         : raw, state, now);
@@ -751,6 +765,15 @@ export async function runCycle(opts: RunCycleOptions = {}): Promise<RunCycleResu
       recordPrice(state, scored.itemId, scored.price, scored.lastCheckedAt || now.toISOString());
       if (scored.validated) {
         validatedQueued += 1;
+        const observations = parseRadarObservations(cfg.validatedObservationsJson);
+        if (observations.length) {
+          state.radarObservations ??= {};
+          for (const obs of observations) {
+            const list = state.radarObservations[obs.productKey] ?? [];
+            if (!list.some(x => x.source === obs.source && x.postUrl === obs.postUrl && x.snapshotAt === obs.snapshotAt)) list.push(obs);
+            state.radarObservations[obs.productKey] = list.slice(-100);
+          }
+        }
         log(`[piloto] Produto validado enfileirado prioritário: "${scored.title.slice(0, 80)}" | R$ ${scored.price.toFixed(2)} | desconto ${scored.discountPct}% | comissão R$ ${scored.commission.toFixed(2)} | item ${scored.itemId}.`);
       }
       queuedItemIds.add(scored.itemId);
@@ -894,7 +917,7 @@ async function tryPostOffer(
       validatedImpulseRatio: offer.validatedImpulseRatio, validatedMomentumScore: offer.validatedMomentumScore,
       fidelity: offer.fidelity, discoverySource: offer.discoverySource,
       videoDemonstrated: offer.videoDemonstrated, videoSales: offer.videoSales,
-      videoCreators: offer.videoCreators, discoveryLane: offer.discoveryLane }, state, now);
+      videoCreators: offer.videoCreators, discoveryLane: offer.discoveryLane, radarSourceScore: offer.radarSourceScore, radarSourceRole: offer.radarSourceRole, radarCommentIntentScore: offer.radarCommentIntentScore, radarPurchaseIntentRate: offer.radarPurchaseIntentRate, radarDissemination: offer.radarDissemination }, state, now);
     const freshReason = filterReason(offer, cfg, priceHistoryFor(state,offer));
     if (freshReason || offer.score < minScoreFor(offer,cfg)) {
       log(`[piloto] Descartada "${offer.title.slice(0,60)}" na revalidação: ${freshReason ?? `score ${offer.score}`}.`);

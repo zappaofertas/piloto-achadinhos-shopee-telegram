@@ -2092,22 +2092,22 @@
       "originalPrice": 38,
       "discountPct": 38,
       "rating": 4.8,
-      "sold": 3400,
+      "sold": 3214,
       "commissionRate": 21,
       "commission": 7.98,
       "affiliateUrl": "https://s.shopee.com.br/6AnXgDwYoD",
-      "keyword": "feed top performance relevancia",
-      "category": "feed top performance relevancia",
+      "keyword": "feed top performance vendidos",
+      "category": "feed top performance vendidos",
       "score": 75,
       "firstSeenAt": "2026-12-21T19:17:15.055Z",
       "lastPrice": 38,
-      "lastCheckedAt": "2026-12-21T19:55:22.898Z",
+      "lastCheckedAt": "2026-12-21T19:23:46.964Z",
       "sourceDetail": "api",
       "shopName": "Lá vida cosméticos",
       "discoveryLane": "core",
       "scoreComponents": {
         "desire": 23,
-        "proof": 21.243381088753424,
+        "proof": 21.151785878164258,
         "commercial": 15.639906223815899,
         "freshnessRisk": 15,
         "learning": 0,
@@ -2159,13 +2159,13 @@
       "sold": 977,
       "commissionRate": 13,
       "commission": 20.787,
-      "affiliateUrl": "https://s.shopee.com.br/3qPcwlMkMl",
+      "affiliateUrl": "https://s.shopee.com.br/AAJgSqbotF",
       "keyword": "feed recomendados vendidos",
       "category": "feed recomendados vendidos",
       "score": 73,
       "firstSeenAt": "2026-12-21T19:17:37.221Z",
       "lastPrice": 159.9,
-      "lastCheckedAt": "2026-12-21T19:40:15.504Z",
+      "lastCheckedAt": "2026-12-21T19:17:37.221Z",
       "sourceDetail": "api",
       "shopName": "BMB OFICIAL",
       "discoveryLane": "core",
@@ -2188,22 +2188,22 @@
       "originalPrice": 27.99,
       "discountPct": 20,
       "rating": 4.9,
-      "sold": 386,
+      "sold": 323,
       "commissionRate": 8,
       "commission": 2.2392,
       "affiliateUrl": "https://s.shopee.com.br/1W1i7eEKGz",
-      "keyword": "feed top performance relevancia",
-      "category": "feed top performance relevancia",
+      "keyword": "feed top performance vendidos",
+      "category": "feed top performance vendidos",
       "score": 73,
       "firstSeenAt": "2026-12-21T19:23:46.964Z",
       "lastPrice": 27.99,
-      "lastCheckedAt": "2026-12-21T19:55:22.898Z",
+      "lastCheckedAt": "2026-12-21T19:23:46.964Z",
       "sourceDetail": "api",
       "shopName": "NEST&NOOK",
       "discoveryLane": "core",
       "scoreComponents": {
         "desire": 31,
-        "proof": 18.70381076630173,
+        "proof": 18.41444157738458,
         "commercial": 8.318663351889283,
         "freshnessRisk": 15,
         "learning": 0,
@@ -2448,12 +2448,12 @@
       "commissionRate": 4,
       "commission": 0.9996,
       "affiliateUrl": "https://s.shopee.com.br/6VQO4pvhjF",
-      "keyword": "feed top performance relevancia",
-      "category": "feed top performance relevancia",
+      "keyword": "feed top performance vendidos",
+      "category": "feed top performance vendidos",
       "score": 67,
       "firstSeenAt": "2026-12-21T19:10:51.486Z",
       "lastPrice": 24.99,
-      "lastCheckedAt": "2026-12-21T19:55:23.740Z",
+      "lastCheckedAt": "2026-12-21T19:23:47.725Z",
       "sourceDetail": "api",
       "shopName": "EletroTop Store",
       "discoveryLane": "core",
@@ -2473,7 +2473,7 @@
     "date": "2026-12-21",
     "count": 16
   },
-  "lastRunAt": "2026-12-21T19:55:20.455Z",
+  "lastRunAt": "2026-12-21T20:00:28.253Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -3514,11 +3514,11 @@
     "58255712113": [
       {
         "price": 78.89,
-        "at": "2026-12-21T18:08:58.886Z"
+        "at": "2026-12-21T18:07:33.639Z"
       },
       {
         "price": 78.89,
-        "at": "2026-12-21T18:07:33.639Z"
+        "at": "2026-12-21T18:08:58.886Z"
       }
     ],
     "20099569830": [
@@ -3530,11 +3530,11 @@
     "18398320228": [
       {
         "price": 15.88,
-        "at": "2026-12-21T18:32:25.228Z"
+        "at": "2026-12-21T18:32:20.515Z"
       },
       {
         "price": 15.88,
-        "at": "2026-12-21T18:32:20.515Z"
+        "at": "2026-12-21T18:32:25.228Z"
       }
     ],
     "58206817126": [
@@ -4106,7 +4106,7 @@
   },
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-21T19:55:20.455Z"
+    "checkedAt": "2026-12-21T19:23:44.887Z"
   },
   "channelMembersHistory": [
     {
@@ -4114,5 +4114,251 @@
       "checkedAt": "2026-12-14T12:59:04.863Z",
       "delta": 0
     }
-  ]
+  ],
+  "radarObservations": {
+    "gatinho-rabugento-dedo-do-meio": [
+      {
+        "productKey": "gatinho-rabugento-dedo-do-meio",
+        "mechanism": "gatinho rabugento dedo do meio",
+        "source": "achadinhos_imperr",
+        "postUrl": "https://www.instagram.com/reel/DhHDaButkAd/",
+        "publishedAt": "2026-12-18T16:35:31-03:00",
+        "snapshotAt": "2026-12-21T16:57:51-03:00",
+        "plays": 969760,
+        "comments": 3641
+      },
+      {
+        "productKey": "gatinho-rabugento-dedo-do-meio",
+        "mechanism": "gatinho rabugento dedo do meio",
+        "source": "shopirados",
+        "postUrl": "https://www.instagram.com/reel/DhJUVebAsLh/",
+        "publishedAt": "2026-12-19T13:42:22-03:00",
+        "snapshotAt": "2026-12-21T16:57:51-03:00",
+        "plays": 82594,
+        "comments": 307
+      },
+      {
+        "productKey": "gatinho-rabugento-dedo-do-meio",
+        "mechanism": "gatinho rabugento dedo do meio",
+        "source": "samuraidosachadinhos",
+        "postUrl": "https://www.instagram.com/reel/DhJmF7ghhKd/",
+        "publishedAt": "2026-12-19T16:17:19-03:00",
+        "snapshotAt": "2026-12-21T16:57:51-03:00",
+        "plays": 36732,
+        "comments": 222
+      }
+    ],
+    "mini-ar-termoventilador-de-parede-que-seca-roupa": [
+      {
+        "productKey": "mini-ar-termoventilador-de-parede-que-seca-roupa",
+        "mechanism": "mini ar/termoventilador de parede que seca roupa",
+        "source": "shopirados",
+        "postUrl": "https://www.instagram.com/p/DhInJ0YH3EC/",
+        "publishedAt": "2026-12-19T07:06:45-03:00",
+        "snapshotAt": "2026-12-21T16:57:51-03:00",
+        "comments": 2242,
+        "likes": 1747
+      },
+      {
+        "productKey": "mini-ar-termoventilador-de-parede-que-seca-roupa",
+        "mechanism": "mini ar/termoventilador de parede que seca roupa",
+        "source": "achadinhos_imperr",
+        "postUrl": "https://www.instagram.com/reel/DhIqqcVtHxO/",
+        "publishedAt": "2026-12-19T07:39:30-03:00",
+        "snapshotAt": "2026-12-21T16:57:51-03:00",
+        "plays": 183621,
+        "comments": 2887
+      },
+      {
+        "productKey": "mini-ar-termoventilador-de-parede-que-seca-roupa",
+        "mechanism": "mini ar/termoventilador de parede que seca roupa",
+        "source": "achadinhoschef",
+        "postUrl": "https://www.instagram.com/p/DhJt3qcDcuv/",
+        "publishedAt": "2026-12-19T17:24:41-03:00",
+        "snapshotAt": "2026-12-21T16:57:51-03:00",
+        "comments": 2266
+      },
+      {
+        "productKey": "mini-ar-termoventilador-de-parede-que-seca-roupa",
+        "mechanism": "mini ar/termoventilador de parede que seca roupa",
+        "source": "achadinhodeverdade",
+        "postUrl": "https://www.instagram.com/p/DhK2t9um38r/",
+        "publishedAt": "2026-12-20T04:01:14-03:00",
+        "snapshotAt": "2026-12-21T16:57:51-03:00",
+        "comments": 1759
+      },
+      {
+        "productKey": "mini-ar-termoventilador-de-parede-que-seca-roupa",
+        "mechanism": "mini ar/termoventilador de parede que seca roupa",
+        "source": "achadinhodeverdade",
+        "postUrl": "https://www.instagram.com/p/DhNiNE-mxjf/",
+        "publishedAt": "2026-12-21T04:59:43-03:00",
+        "snapshotAt": "2026-12-21T16:57:51-03:00",
+        "comments": 356
+      },
+      {
+        "productKey": "mini-ar-termoventilador-de-parede-que-seca-roupa",
+        "mechanism": "mini ar/termoventilador de parede que seca roupa",
+        "source": "achadinhos_imperr",
+        "postUrl": "https://www.instagram.com/reel/DhNu6brhORX/",
+        "publishedAt": "2026-12-21T06:51:33-03:00",
+        "snapshotAt": "2026-12-21T16:57:51-03:00",
+        "plays": 42149,
+        "comments": 1173
+      }
+    ],
+    "tesoura-5-laminas": [
+      {
+        "productKey": "tesoura-5-laminas",
+        "mechanism": "tesoura 5 laminas",
+        "source": "shopirados",
+        "postUrl": "https://www.instagram.com/p/DhLdpqBGNLG/",
+        "publishedAt": "2026-12-20T09:41:26-03:00",
+        "snapshotAt": "2026-12-21T16:57:51-03:00",
+        "comments": 250,
+        "likes": 573
+      },
+      {
+        "productKey": "tesoura-5-laminas",
+        "mechanism": "tesoura 5 laminas",
+        "source": "achadinhos_imperr",
+        "postUrl": "https://www.instagram.com/reel/DhLtJCDhtmT/",
+        "publishedAt": "2026-12-20T11:57:19-03:00",
+        "snapshotAt": "2026-12-21T16:57:51-03:00",
+        "plays": 150013,
+        "comments": 1483
+      },
+      {
+        "productKey": "tesoura-5-laminas",
+        "mechanism": "tesoura 5 laminas",
+        "source": "promosdocelo (collab na grade do shopirados)",
+        "postUrl": "https://www.instagram.com/p/DhNqNuvI-5F/",
+        "publishedAt": "2026-12-21T06:09:42-03:00",
+        "snapshotAt": "2026-12-21T16:57:51-03:00",
+        "comments": 397,
+        "likes": 572
+      }
+    ],
+    "carrinho-de-bebe-compacto-dobravel-viagem-aeroporto": [
+      {
+        "productKey": "carrinho-de-bebe-compacto-dobravel-viagem-aeroporto",
+        "mechanism": "carrinho de bebe compacto dobravel viagem/aeroporto",
+        "source": "achadinhoschef",
+        "postUrl": "https://www.instagram.com/p/DhJiX1zkXB6/",
+        "publishedAt": "2026-12-19T15:44:13-03:00",
+        "snapshotAt": "2026-12-21T16:57:51-03:00",
+        "comments": 469
+      },
+      {
+        "productKey": "carrinho-de-bebe-compacto-dobravel-viagem-aeroporto",
+        "mechanism": "carrinho de bebe compacto dobravel viagem/aeroporto",
+        "source": "achadinhosdoespiao (collab shopirados)",
+        "postUrl": "https://www.instagram.com/p/DhJnWiHFVTv/",
+        "publishedAt": "2026-12-19T16:27:44-03:00",
+        "snapshotAt": "2026-12-21T16:57:51-03:00",
+        "comments": 134
+      },
+      {
+        "productKey": "carrinho-de-bebe-compacto-dobravel-viagem-aeroporto",
+        "mechanism": "carrinho de bebe compacto dobravel viagem/aeroporto",
+        "source": "achadinhodeverdade",
+        "postUrl": "https://www.instagram.com/p/DhNiNE-mxjf/",
+        "publishedAt": "2026-12-21T04:59:43-03:00",
+        "snapshotAt": "2026-12-21T16:57:51-03:00",
+        "comments": 356
+      }
+    ],
+    "flores-prensadas-mini-prensa-album": [
+      {
+        "productKey": "flores-prensadas-mini-prensa-album",
+        "mechanism": "flores prensadas (mini prensa / album)",
+        "source": "promosdocelo (collab shopirados)",
+        "postUrl": "https://www.instagram.com/p/DhK9hubkdtm/",
+        "publishedAt": "2026-12-20T05:00:44-03:00",
+        "snapshotAt": "2026-12-21T16:57:51-03:00",
+        "comments": 34
+      },
+      {
+        "productKey": "flores-prensadas-mini-prensa-album",
+        "mechanism": "flores prensadas (mini prensa / album)",
+        "source": "samuraidosachadinhos",
+        "postUrl": "https://www.instagram.com/reel/DhL_ND2AzWl/",
+        "publishedAt": "2026-12-20T14:35:26-03:00",
+        "snapshotAt": "2026-12-21T16:57:51-03:00",
+        "plays": 27545,
+        "comments": 112
+      }
+    ],
+    "videogame-console-portatil-retro": [
+      {
+        "productKey": "videogame-console-portatil-retro",
+        "mechanism": "videogame/console portatil retro",
+        "source": "samuraidosachadinhos",
+        "postUrl": "https://www.instagram.com/reel/DhIzDmwP6Ip/",
+        "publishedAt": "2026-12-19T08:51:22-03:00",
+        "snapshotAt": "2026-12-21T16:57:51-03:00",
+        "plays": 12237,
+        "comments": 78
+      },
+      {
+        "productKey": "videogame-console-portatil-retro",
+        "mechanism": "videogame/console portatil retro",
+        "source": "achadinhodeverdade",
+        "postUrl": "https://www.instagram.com/p/DhK2t9um38r/",
+        "publishedAt": "2026-12-20T04:01:14-03:00",
+        "snapshotAt": "2026-12-21T16:57:51-03:00",
+        "comments": 1759
+      }
+    ],
+    "projetor-interativo-fitness-volei-de-chao": [
+      {
+        "productKey": "projetor-interativo-fitness-volei-de-chao",
+        "mechanism": "projetor interativo fitness/volei de chao",
+        "source": "achadinhos_imperr",
+        "postUrl": "https://www.instagram.com/reel/DhGk2_KThIk/",
+        "publishedAt": "2026-12-18T12:08:37-03:00",
+        "snapshotAt": "2026-12-21T16:57:51-03:00",
+        "plays": 874725,
+        "comments": 6825
+      },
+      {
+        "productKey": "projetor-interativo-fitness-volei-de-chao",
+        "mechanism": "projetor interativo fitness/volei de chao",
+        "source": "achadinhoschef",
+        "postUrl": "https://www.instagram.com/p/DhJt3qcDcuv/",
+        "publishedAt": "2026-12-19T17:24:41-03:00",
+        "snapshotAt": "2026-12-21T16:57:51-03:00",
+        "comments": 2266
+      },
+      {
+        "productKey": "projetor-interativo-fitness-volei-de-chao",
+        "mechanism": "projetor interativo fitness/volei de chao",
+        "source": "becodosachadinhos",
+        "postUrl": "https://www.instagram.com/p/DhIr7NxIKwV/",
+        "publishedAt": "2026-12-19T07:48:27-03:00",
+        "snapshotAt": "2026-12-21T16:57:51-03:00",
+        "comments": 1737
+      }
+    ],
+    "led-roda-de-carro": [
+      {
+        "productKey": "led-roda-de-carro",
+        "mechanism": "LED roda de carro",
+        "source": "achadinhodeverdade",
+        "postUrl": "https://www.instagram.com/p/DhK2t9um38r/",
+        "publishedAt": "2026-12-20T04:01:14-03:00",
+        "snapshotAt": "2026-12-21T16:57:51-03:00",
+        "comments": 1759
+      },
+      {
+        "productKey": "led-roda-de-carro",
+        "mechanism": "LED roda de carro",
+        "source": "achadinhoschef",
+        "postUrl": "https://www.instagram.com/p/DhLftCmkVb4/",
+        "publishedAt": "2026-12-20T09:59:23-03:00",
+        "snapshotAt": "2026-12-21T16:57:51-03:00",
+        "comments": 2249
+      }
+    ]
+  }
 }

@@ -314,3 +314,8 @@ o abastecimento. Correção só na descoberta, sem baixar qualidade:
   push perder a corrida, `scripts/merge-state.mjs` une postado/fila
   dos dois lados — rebase puro já perdeu dedup de post real
   (run 50874706871, churrasqueira msg 187 registrada manualmente).
+
+## Radar Shopee fase 1 — evidência e fontes (2026-12-21)
+Agregado aos critérios originais, sem apagar pisos/diferencial/fidelidade/anti-repetição. Cadastro dos 12 perfis em `src/radar.ts` com papel (descobridora/especialista/demonstradora/amplificadora/distribuidora/observadora), categorias, atividade, seguidores/posts e priors transparentes. Score da fonte: antecedência 25, desempenho relativo 20, intenção nos comentários 15, originalidade 15, diversidade/qualidade 10, consistência 10, comunidades 5; prior é confiança baixa-média até observação acumulada substituir.
+Comentários são classificados por intenção (pedido de link, intenção/relato de compra, interesse, curiosidade, dúvida funcionamento/qualidade, reclamação, experiência). Intenção forte em perfil curado pode sustentar recente fiel; nunca substitui fidelidade forma+mecanismo+imagem/descrição.
+Observações registram productKey, fonte/rede, publicação, snapshot, plays/comentários, amostras e snapshot anterior. Análise calcula primeira ocorrência observada, fontes independentes (replicação da mesma rede conta uma), span, velocidade, impulso e saturação baixa/média/alta. Saturação alta sem velocidade rebaixa outlier para recente por espaço competitivo. Dispatch aceita `VALIDATED_COMMENT_SAMPLES` (amostras separadas por `|`), `VALIDATED_PRODUCT_KEY` e `VALIDATED_OBSERVATIONS_JSON`; observações persistem em `state.radarObservations` e sobrevivem ao merge de estado.

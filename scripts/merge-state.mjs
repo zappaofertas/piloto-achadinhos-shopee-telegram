@@ -12,7 +12,8 @@
  * - nextPostAfter/lastRunAt: o mais recente;
  * - paused: true se qualquer lado pausou (segurança);
  * - priceHistory: união sem duplicar (at+price);
- * - mechanismResults: por mecanismo, o de mais posts.
+ * - mechanismResults: por mecanismo, o de mais posts;
+ * - radarObservations: união por produto sem duplicar snapshot.
  *
  * Uso CLI: node scripts/merge-state.mjs <local.json> <remoto.json> <saida.json>
  */
@@ -64,6 +65,13 @@ export function mergeStates(local, remote) {
     if (!existing || (rec.posts ?? 0) >= (existing.posts ?? 0)) merged.mechanismResults[mech] = rec;
   }
 
+  merged.radarObservations = { ...(remote.radarObservations ?? {}) };
+  for (const [key, entries] of Object.entries(local.radarObservations ?? {})) {
+    const seen = new Set((merged.radarObservations[key] ?? []).map((e) => `${e.source}|${e.postUrl ?? ''}|${e.snapshotAt}`));
+    const union = [...(merged.radarObservations[key] ?? [])];
+    for (const e of entries ?? []) if (!seen.has(`${e.source}|${e.postUrl ?? ''}|${e.snapshotAt}`)) union.push(e);
+    merged.radarObservations[key] = union.slice(-100);
+  }
   return merged;
 }
 
