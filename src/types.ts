@@ -68,6 +68,9 @@ export interface PostedRecord {
   price: number;
   title?: string;
   category?: string;
+  mechanism?: string;
+  broadCategory?: string;
+  shopName?: string;
   /**
    * Snapshot da oferta no momento do post (desde 2026-12-11), para a
    * página de pacotes do WhatsApp mostrar as ofertas JÁ postadas no

@@ -48,3 +48,7 @@ Correção sem baixar piso — pelo contrário:
   (mini aspirador, massageador elétrico, luminária LED, seladora
   a vácuo, escova elétrica de limpeza etc.).
 - Fila herdada é limpa pelo critério atual a cada ciclo.
+
+## Tetos/cooldown por categoria normalizada (Fábio, 2026-12-21)
+
+Mecanismo normalizado (sinônimos/título, não keyword literal): máximo 1 postagem/dia e 3 em 7 dias. Categoria ampla: máximo 3/dia e 20% das últimas 40 postagens. Fila viva: máximo 2 por mecanismo e 8 por categoria ampla, excedente limpo a cada ciclo mantendo maior score/fidelidade. Pré-envio revalida contra posted+fila. Produto validado fura fila/intervalo, nunca teto/cooldown/anti-repetição: fica primeiro elegível do próximo slot permitido. Auditoria em `workspace/goals/automated-affiliate-offers-system/hidden_files/auditoria-categoria-robo-2026-12-21.md`. Implementado em 2026-12-21 após liberação de Fábio: fingerprint de mecanismo com sinônimos, dedup equivalente contra posted+fila inclusive validated/outro item/loja/título, repost sem isenção, pré-envio revalidando posted+fila e fila limpa a cada ciclo. Caso braços musculosos pet: 2 posts em 21/12 com itens/keywords diferentes; o segundo passa a ser bloqueado pelo teto de mecanismo 1/dia.

@@ -5,6 +5,7 @@
  */
 import { mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
+import { broadCategoryOf, mechanismOf } from './dedup.js';
 import type { Offer, PilotState } from './types.js';
 
 export const DEFAULT_STATE_PATH = resolve('data/state.json');
@@ -114,6 +115,9 @@ export function markPosted(state: PilotState, offer: Offer, at = new Date().toIS
     price: offer.price,
     title: offer.title,
     category: offer.category ?? offer.keyword ?? '',
+    mechanism: mechanismOf(offer),
+    broadCategory: broadCategoryOf(offer),
+    ...(offer.shopName ? { shopName: offer.shopName } : {}),
     // Snapshot para a página de pacotes do WhatsApp (ofertas postadas).
     imageUrl: offer.imageUrl,
     affiliateUrl: offer.affiliateUrl,

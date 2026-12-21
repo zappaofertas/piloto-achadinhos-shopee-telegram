@@ -13,25 +13,23 @@
  * Categoria = offer.category (na prática, a keyword que originou a
  * oferta) ou offer.keyword; vazio vira 'outros'.
  *
- * REGRA (Fábio, 2026-12-17): produto validado em concorrente
- * (validated=true) FURA A FILA — é a próxima postagem, na frente de
- * qualquer score e das regras de diversidade (bloqueio/avoid de
- * categoria). Entre validados, o mais recente primeiro.
+ * REGRA (Fábio, 2026-12-17/21): validado FURA A FILA/intervalo/avoid,
+ * nunca anti-repetição, teto ou cooldown de mecanismo/categoria.
  */
-import { isSimilarTitle } from './dedup.js';
+import { broadCategoryOf, isSimilarTitle, mechanismOf, queueCapReason } from './dedup.js';
 import type { Offer } from './types.js';
 
 /** Máximo de ofertas da mesma categoria na fila viva. */
 export const MAX_PER_CATEGORY = 2;
 
 /** Máximo de posts da mesma categoria por dia. */
-export const MAX_PER_CATEGORY_PER_DAY = 2;
+export const MAX_PER_CATEGORY_PER_DAY = 1; // mecanismo/dia (2026-12-21)
 
 /** Categoria de uma oferta para a regra de diversidade. */
-export function categoryOf(offer: Pick<Offer, 'category' | 'keyword'>): string {
-  const raw = (offer.category ?? offer.keyword ?? '').trim();
-  return raw === '' ? 'outros' : raw;
+export function categoryOf(offer: Pick<Offer, 'category' | 'keyword'> & { title?: string }): string {
+  return mechanismOf(offer);
 }
+export { broadCategoryOf, mechanismOf };
 
 /** Conta quantas ofertas há por categoria numa lista. */
 export function countByCategory(offers: Pick<Offer, 'category' | 'keyword'>[]): Map<string, number> {
@@ -61,6 +59,7 @@ export function enqueue(queue: Offer[], offers: Offer[]): Offer[] {
   const kept: Offer[] = [];
   for (const offer of merged) {
     if (kept.some((k) => isSimilarTitle(offer.title, k.title))) continue;
+    if (queueCapReason(offer, kept)) continue; // 2/mecanismo, 8/ampla
     kept.push(offer);
   }
   return kept;
@@ -97,15 +96,14 @@ export function dequeueDiverse(
   avoidCategories: Set<string> = new Set(),
 ): { next: Offer | null; rest: Offer[] } {
   if (queue.length === 0) return { next: null, rest: [] };
+  const norm = (set:Set<string>)=>new Set([...set].map(c=>c.startsWith('ampla:')?c:mechanismOf({category:c})));
+  const blocked = norm(blockedCategories); const avoid = norm(avoidCategories);
   const sorted = [...queue].sort(compareQueue);
-  // Validado de concorrente fura a fila: sai mesmo se a categoria
-  // estiver bloqueada/evitada pela diversidade (Fábio, 2026-12-17).
-  if (sorted[0]?.validated) {
-    return { next: sorted[0], rest: sorted.slice(1) };
-  }
-  const allowed = sorted.filter((o) => !blockedCategories.has(categoryOf(o)));
+  // Validado fura fila/avoid, NUNCA teto/cooldown/anti-repetição:
+  // bloqueado fica segurado e outra categoria elegível pode sair.
+  const allowed = sorted.filter((o) => !blocked.has(mechanismOf(o)) && !blocked.has(`ampla:${broadCategoryOf(o)}`));
   if (allowed.length === 0) return { next: null, rest: queue };
-  const preferred = allowed.find((o) => !avoidCategories.has(categoryOf(o))) ?? allowed[0];
+  const preferred = allowed.find((o) => o.validated || !avoid.has(mechanismOf(o))) ?? allowed[0];
   return { next: preferred, rest: sorted.filter((o) => o !== preferred) };
 }
 

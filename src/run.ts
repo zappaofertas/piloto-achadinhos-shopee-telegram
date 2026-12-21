@@ -21,9 +21,9 @@
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { canPostReally, config as defaultConfig, hasShopeeCredentials, loadKeywords, type PilotConfig } from './config.js';
-import { dedupReason, pruneDuplicateQueue } from './dedup.js';
+import { broadCategoryOf, dedupReason, mechanismCapReason, mechanismOf, pruneDuplicateQueue, MAX_BROAD_LAST_40, MAX_BROAD_PER_DAY, MAX_MECHANISM_PER_7_DAYS, MAX_MECHANISM_PER_DAY } from './dedup.js';
 import { loadManualOffers } from './manual.js';
-import { categoryOf, countByCategory, dequeueDiverse, enqueue, MAX_PER_CATEGORY, MAX_PER_CATEGORY_PER_DAY } from './queue.js';
+import { dequeueDiverse, enqueue } from './queue.js';
 import { canPostNow, isRepostEligible, nextPostTime, recordFailure, isWithinWindow } from './scheduler.js';
 import { isCommodityTitle, scoreOffer, wowTermHits } from './scoring.js';
 import { isTransientShopeeError, ShopeeClient } from './shopee.js';
@@ -64,7 +64,7 @@ export function pickKeyword(keywords: string[], statePostsToday: number, now = n
 
 /**
  * Conjuntos da regra de diversidade para a seleção do post deste ciclo.
- * - blockedCategories: categorias com MAX_PER_CATEGORY_PER_DAY posts
+ * - blockedCategories: mecanismos/categorias amplas nos tetos
  *   hoje (data de America/Sao_Paulo) — não postam mais hoje.
  * - avoidCategories: categoria do post mais recente — evitada quando há
  *   alternativa na fila (o canal nunca repete o tipo do post anterior).
@@ -75,30 +75,22 @@ export function diversitySets(
   now = new Date(),
 ): { blockedCategories: Set<string>; avoidCategories: Set<string> } {
   const today = todayInSaoPaulo(now);
-  const perCategory = new Map<string, number>();
-  let lastCategory = '';
-  let lastAt = 0;
-  for (const entry of Object.values(state.posted)) {
-    if (!entry.category) continue;
-    const at = new Date(entry.postedAt).getTime();
-    if (Number.isNaN(at)) continue;
-    if (at > lastAt) {
-      lastAt = at;
-      lastCategory = entry.category;
-    }
-    if (todayInSaoPaulo(new Date(entry.postedAt)) === today) {
-      perCategory.set(entry.category, (perCategory.get(entry.category) ?? 0) + 1);
-    }
+  const entries = Object.values(state.posted).map(entry=>({entry,at:new Date(entry.postedAt).getTime(),mech:mechanismOf(entry),broad:broadCategoryOf(entry)})).filter(x=>!Number.isNaN(x.at)).sort((a,b)=>b.at-a.at);
+  const blocked = new Set<string>();
+  for (const mech of new Set(entries.map(x=>x.mech))) {
+    if (mech==='outros') continue;
+    const todayN=entries.filter(x=>x.mech===mech&&todayInSaoPaulo(new Date(x.at))===today).length;
+    const weekN=entries.filter(x=>x.mech===mech&&now.getTime()-x.at<7*86400000&&x.at<=now.getTime()).length;
+    if (todayN>=MAX_MECHANISM_PER_DAY||weekN>=MAX_MECHANISM_PER_7_DAYS) blocked.add(mech);
   }
-  const blockedCategories = new Set(
-    [...perCategory.entries()]
-      .filter(([, n]) => n >= MAX_PER_CATEGORY_PER_DAY)
-      .map(([c]) => c),
-  );
-  return {
-    blockedCategories,
-    avoidCategories: lastCategory ? new Set([lastCategory]) : new Set(),
-  };
+  for (const broad of new Set(entries.map(x=>x.broad))) {
+    if (broad==='outros') continue;
+    const todayN=entries.filter(x=>x.broad===broad&&todayInSaoPaulo(new Date(x.at))===today).length;
+    const last40=entries.slice(0,40).filter(x=>x.broad===broad).length;
+    if (todayN>=MAX_BROAD_PER_DAY||last40>=MAX_BROAD_LAST_40) blocked.add(`ampla:${broad}`);
+  }
+  const last = entries[0];
+  return { blockedCategories: blocked, avoidCategories: last&&last.mech!=='outros'?new Set([last.mech]):new Set() };
 }
 
 /** Filtros de qualidade do piloto (config). Devolve o motivo do descarte ou null. */
@@ -270,19 +262,18 @@ export async function runCycle(opts: RunCycleOptions = {}): Promise<RunCycleResu
       : [keyword];
   const postableCount = (): number => {
     const { blockedCategories } = diversitySets(state, now);
-    return state.queue.filter((o) => !blockedCategories.has(categoryOf(o))).length;
+    return state.queue.filter((o) => !blockedCategories.has(mechanismOf(o)) && !blockedCategories.has(`ampla:${broadCategoryOf(o)}`)).length;
   };
 
   // Dedup/diversidade acumulam entre as keywords do mesmo ciclo.
-  const postedTitles = Object.values(state.posted)
-    .filter((p) => typeof p.title === 'string' && p.title !== '')
-    .map((p) => ({ title: p.title as string, postedAt: p.postedAt }));
+  const postedTitles = Object.entries(state.posted)
+    .filter(([,p]) => typeof p.title === 'string' && p.title !== '')
+    .map(([itemId,p]) => ({ itemId, title: p.title as string, postedAt: p.postedAt }));
   // Fila entra no dedup com postedAt=agora: item na fila NUNCA expira
   // da janela (antes usava lastCheckedAt e um item velho na fila podia
   // deixar passar um similar novo — regra enrijecida 2026-12-14).
-  const queuedTitles = state.queue.map((o) => ({ title: o.title, postedAt: now.toISOString() }));
+  const queuedTitles = state.queue.map((o) => ({ itemId:o.itemId, title: o.title, postedAt: now.toISOString() }));
   const batchTitles = [...postedTitles, ...queuedTitles];
-  const categoryCounts = countByCategory(state.queue);
   const queuedItemIds = new Set(state.queue.map((o) => o.itemId));
   let transientSearchErrors = 0;
 
@@ -369,10 +360,10 @@ export async function runCycle(opts: RunCycleOptions = {}): Promise<RunCycleResu
       if (filterReason(scored, cfg)) { result.filtered += 1; continue; }
       if (!scored.validated && scored.score < cfg.minScore) { result.filtered += 1; continue; }
       const repost = isRepostEligible(scored, state, cfg, now);
-      const block = repost ? null : dedupReason(scored, state, batchTitles, cfg.dedupDays, now);
+      // Sem isenção: repost só dispensa próprio item/título; mecanismo,
+      // categoria ampla e tetos da fila bloqueiam inclusive validado.
+      const block = dedupReason(scored, state, batchTitles, cfg.dedupDays, now, { allowRepostSameItem: repost, queue: [...state.queue, ...toQueue] });
       if (block) { result.filtered += 1; continue; }
-      const cat = categoryOf(scored);
-      if (!repost && (categoryCounts.get(cat) ?? 0) >= MAX_PER_CATEGORY) { result.filtered += 1; continue; }
       if (repost) log(`[piloto] Repost por queda de preço: "${scored.title.slice(0, 60)}".`);
       toQueue.push(scored);
       if (scored.validated) {
@@ -380,8 +371,7 @@ export async function runCycle(opts: RunCycleOptions = {}): Promise<RunCycleResu
         log(`[piloto] Produto validado enfileirado prioritário: "${scored.title.slice(0, 80)}" | R$ ${scored.price.toFixed(2)} | desconto ${scored.discountPct}% | comissão R$ ${scored.commission.toFixed(2)} | item ${scored.itemId}.`);
       }
       queuedItemIds.add(scored.itemId);
-      batchTitles.push({ title: scored.title, postedAt: now.toISOString() });
-      categoryCounts.set(cat, (categoryCounts.get(cat) ?? 0) + 1);
+      batchTitles.push({ itemId: scored.itemId, title: scored.title, postedAt: now.toISOString() });
     }
 
     state.queue = enqueue(state.queue, toQueue);
@@ -530,20 +520,24 @@ async function tryPostOffer(
   // relê o estado do disco imediatamente antes de enviar e funde os
   // `posted` — se outro ciclo (concorrente) já postou este itemId ou
   // título similar, descarta em vez de duplicar no canal.
+  let freshQueue: Offer[] = [];
   try {
     const freshState = loadState(ctx.statePath);
     for (const [id, entry] of Object.entries(freshState.posted)) {
       if (!state.posted[id]) state.posted[id] = entry;
     }
+    freshQueue = freshState.queue ?? [];
   } catch { /* estado ilegível: segue com o estado em memória */ }
-  if (!isRepostEligible(offer, state, cfg, now)) {
-    const postedTitles = Object.values(state.posted)
-      .filter((p) => typeof p.title === 'string' && p.title !== '')
-      .map((p) => ({ title: p.title as string, postedAt: p.postedAt }));
-    const dup = dedupReason(offer, state, postedTitles, cfg.dedupDays, now);
+  {
+    const postedTitles = Object.entries(state.posted)
+      .filter(([,p]) => typeof p.title === 'string' && p.title !== '')
+      .map(([itemId,p]) => ({ itemId, title: p.title as string, postedAt: p.postedAt }));
+    const queueOthers = [...new Map([...state.queue, ...freshQueue].map(o=>[o.itemId,o])).values()].filter(o=>o.itemId!==offer.itemId);
+    const dup = dedupReason(offer, state, postedTitles, cfg.dedupDays, now, { allowRepostSameItem: isRepostEligible(offer,state,cfg,now), queue: queueOthers });
     if (dup) {
-      log(`[piloto] Duplicata barrada antes do envio: "${offer.title.slice(0, 60)}" (${dup}).`);
-      return 'discarded';
+      log(`[piloto] Anti-repetição pré-envio: "${offer.title.slice(0, 60)}" (${dup}).`);
+      // Teto/cooldown segura (validado fica primeiro elegível); duplicata descarta.
+      return /^(teto|cooldown|fila:)/.test(dup) ? 'skipped' : 'discarded';
     }
   }
 

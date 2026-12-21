@@ -308,7 +308,7 @@ test('diversidade: categoria com 2 posts hoje não posta mais hoje; outra catego
   const umaHoraAtras = new Date(NOW.getTime() - 60 * 60 * 1000).toISOString();
   state.posted['61'] = { postedAt: umaHoraAtras, price: 50, title: 'Fone A', category: 'fone de ouvido' };
   state.posted['62'] = { postedAt: umaHoraAtras, price: 40, title: 'Fone B', category: 'fone de ouvido' };
-  const fone = makeOffer({ itemId: '63', title: 'Fone C bluetooth', category: 'fone de ouvido', keyword: 'fone de ouvido', score: 90 });
+  const fone = makeOffer({ itemId: '63', title: 'Fone C bluetooth', category: 'fone de ouvido', keyword: 'fone de ouvido', score: 90, validated: true }); // validado em teto fica segurado
   const mochila = makeOffer({ itemId: '64', title: 'Mochila impermeável viagem', category: 'mochila', keyword: 'mochila', score: 70 });
   state.queue = [fone, mochila];
   saveState(state, paths.statePath);
@@ -324,7 +324,7 @@ test('diversidade: categoria com 2 posts hoje não posta mais hoje; outra catego
   assert.deepEqual(loadState(paths.statePath).queue.map((o) => o.itemId), ['63']);
 });
 
-test('diversitySets: bloqueia categoria com 2 posts hoje; evita a do último post', () => {
+test('diversitySets: bloqueia mecanismo com 1 post hoje; evita a do último post', () => {
   const state = emptyState();
   const umaHoraAtras = new Date(NOW.getTime() - 60 * 60 * 1000).toISOString();
   const ontem = new Date(NOW.getTime() - 26 * 60 * 60 * 1000).toISOString();
@@ -332,8 +332,8 @@ test('diversitySets: bloqueia categoria com 2 posts hoje; evita a do último pos
   state.posted['72'] = { postedAt: umaHoraAtras, price: 40, title: 'Fone B', category: 'fone de ouvido' };
   state.posted['73'] = { postedAt: ontem, price: 30, title: 'Mochila X', category: 'mochila' };
   const { blockedCategories, avoidCategories } = diversitySets(state, NOW);
-  assert.deepEqual([...blockedCategories], ['fone de ouvido']);
-  assert.deepEqual([...avoidCategories], ['fone de ouvido']);
+  assert.deepEqual([...blockedCategories], ['fone']);
+  assert.deepEqual([...avoidCategories], ['fone']);
 });
 
 

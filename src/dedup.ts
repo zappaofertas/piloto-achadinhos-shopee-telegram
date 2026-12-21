@@ -18,6 +18,14 @@
  *
  * Vale na seleção (contra postados + fila + lote do ciclo), na fila
  * (enqueue/pruneDuplicateQueue) e na trava pré-envio do run.ts.
+ *
+ * ANTI-REPETIÇÃO TOTAL (Fábio, 2026-12-21 — braços musculosos pet
+ * postados 2x no mesmo dia com item/loja/keyword diferentes):
+ * fingerprint de MECANISMO normalizado (sinônimos), tetos mecanismo
+ * 1/dia e 3/7d, categoria ampla 3/dia e 20% das últimas 40, fila
+ * 2/mecanismo e 8/ampla. Validado fura fila/intervalo, NUNCA
+ * anti-repetição/teto/cooldown. Repost por preço não tem isenção
+ * de mecanismo/categoria.
  */
 import type { Offer, PilotState } from './types.js';
 
@@ -165,56 +173,153 @@ export function isDuplicateByTitle(
   return false;
 }
 
+
+export interface MechanismInput { title?: string; category?: string; keyword?: string }
+const MECHANISM_RULES: [RegExp, string][] = [
+  [/bracos? musculosos?/, 'bracos-musculosos-pet'],
+  [/smart ?watch|relogio inteligente/, 'smartwatch'],
+  [/suporte.*(telefone|celular|magnetico)|magnetico.*(telefone|celular)/, 'suporte-celular'],
+  [/caixa de som|speaker bluetooth/, 'caixa-de-som'],
+  [/fone|earbud|airpod/, 'fone'],
+  [/air ?fryer|fritadeira/, 'air-fryer'],
+  [/mini processador|processador (eletrico|de alimentos)|triturador eletrico/, 'processador'],
+  [/liquidificador|mixer/, 'liquidificador'],
+  [/massageador|massagem eletrica/, 'massageador'],
+  [/organizador/, 'organizador'],
+  [/aspirador/, 'aspirador'],
+  [/luminaria|abajur/, 'luminaria'],
+  [/led/, 'led'],
+  [/garrafa termica|copo termico|garrafa.*inox/, 'garrafa-termica'],
+  [/power ?bank|carregador/, 'carregador'],
+  [/chuveiro/, 'chuveiro'],
+  [/torneira/, 'torneira'],
+  [/escova.*limpeza|escova eletrica/, 'escova-limpeza'],
+  [/seladora.*vacuo/, 'seladora-vacuo'],
+  [/umidificador/, 'umidificador'],
+  [/suporte.*(celular|magnetico)|magnetico.*celular/, 'suporte-celular'],
+  [/jogo de panelas|panelas/, 'panelas'],
+  [/cortador.*legumes|fatiador/, 'cortador-legumes'],
+  [/bebedouro.*(gato|pet)|fonte.*gato/, 'bebedouro-pet'],
+  [/bola inteligente.*(cao|gato|pet)|brinquedo.*pet/, 'brinquedo-pet'],
+  [/ar condicionado/, 'ar-condicionado-portatil'],
+  [/umidificador/, 'umidificador'],
+];
+const BROAD: Record<string,string> = {
+  'bracos-musculosos-pet':'pet','bebedouro-pet':'pet','brinquedo-pet':'pet',
+  smartwatch:'relogios', fone:'audio','caixa-de-som':'audio',
+  'air-fryer':'cozinha',processador:'cozinha',liquidificador:'cozinha',panelas:'cozinha','seladora-vacuo':'cozinha','cortador-legumes':'cozinha',
+  organizador:'casa',aspirador:'casa','escova-limpeza':'casa',umidificador:'casa','ar-condicionado-portatil':'casa',
+  luminaria:'iluminacao',led:'iluminacao',massageador:'bem-estar','garrafa-termica':'utilidades',
+  carregador:'eletronicos','suporte-celular':'eletronicos',chuveiro:'banho',torneira:'banho',
+};
+const GENERIC_CATEGORY = new Set(['','outros','achadinhos','eletronicos','cozinha','casa','utilidades','fitness','beleza','sono','cabelo','papelaria','decoracao','livros']);
+function plain(s=''): string { return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''); }
+/** Fingerprint do mecanismo: sinônimos/keyword literal colapsam num só. */
+export function mechanismOf(input: MechanismInput): string {
+  const text = plain(`${input.title ?? ''} ${input.category ?? ''} ${input.keyword ?? ''}`);
+  for (const [re, mech] of MECHANISM_RULES) if (re.test(text)) return mech;
+  const cat = plain(input.category ?? input.keyword ?? '').trim();
+  if (GENERIC_CATEGORY.has(cat)) return 'outros';
+  const toks = normalizeTitle(cat).filter(t=>!['mini','portatil','eletrico','eletrica','automatico','automatica','usb','recarregavel','bluetooth','sem','fio','magnetico','dobravel','em'].includes(t)).map(stem);
+  return toks.length ? toks.join('-') : 'outros';
+}
+export function broadCategoryOf(input: MechanismInput): string {
+  const mech = mechanismOf(input);
+  return BROAD[mech] ?? mech;
+}
+export const MAX_MECHANISM_PER_DAY = 1;
+export const MAX_MECHANISM_PER_7_DAYS = 3;
+export const MAX_BROAD_PER_DAY = 3;
+export const MAX_BROAD_LAST_40 = 8;
+export const MAX_MECHANISM_IN_QUEUE = 2;
+export const MAX_BROAD_IN_QUEUE = 8;
+function spDay(d: Date): string { return new Intl.DateTimeFormat('en-CA',{timeZone:'America/Sao_Paulo',year:'numeric',month:'2-digit',day:'2-digit'}).format(d); }
+/** Teto/cooldown mecanismo+categoria ampla contra postados. */
+export function mechanismCapReason(offer: MechanismInput, state: PilotState, now = new Date()): string | null {
+  const mech = mechanismOf(offer); if (mech === 'outros') return null;
+  const broad = broadCategoryOf(offer); const today = spDay(now);
+  const entries = Object.values(state.posted).map(p=>({p,at:new Date(p.postedAt).getTime(),mech:mechanismOf(p),broad:broadCategoryOf(p)})).filter(x=>!Number.isNaN(x.at)).sort((a,b)=>b.at-a.at);
+  const mechToday = entries.filter(x=>x.mech===mech && spDay(new Date(x.at))===today).length;
+  if (mechToday >= MAX_MECHANISM_PER_DAY) return `teto mecanismo ${mech}: ${mechToday} post(s) hoje (máx ${MAX_MECHANISM_PER_DAY}/dia)`;
+  const mech7 = entries.filter(x=>x.mech===mech && now.getTime()-x.at < 7*86400000 && x.at<=now.getTime()).length;
+  if (mech7 >= MAX_MECHANISM_PER_7_DAYS) return `cooldown mecanismo ${mech}: ${mech7} posts em 7 dias (máx ${MAX_MECHANISM_PER_7_DAYS})`;
+  const broadToday = entries.filter(x=>x.broad===broad && spDay(new Date(x.at))===today).length;
+  if (broadToday >= MAX_BROAD_PER_DAY) return `teto categoria ampla ${broad}: ${broadToday} posts hoje (máx ${MAX_BROAD_PER_DAY}/dia)`;
+  const broad40 = entries.slice(0,40).filter(x=>x.broad===broad).length;
+  if (broad40 >= MAX_BROAD_LAST_40) return `teto categoria ampla ${broad}: ${broad40}/40 últimas postagens (máx 20%)`;
+  return null;
+}
+/** Tetos da fila viva contra ofertas já mantidas/enfileiradas. */
+export function queueCapReason(offer: MechanismInput & {itemId?:string}, queue: Offer[]): string | null {
+  const mech = mechanismOf(offer); if (mech === 'outros') return null;
+  const broad = broadCategoryOf(offer);
+  const others = queue.filter(o=>o.itemId !== offer.itemId);
+  if (others.filter(o=>mechanismOf(o)===mech).length >= MAX_MECHANISM_IN_QUEUE) return `fila: mecanismo ${mech} já tem ${MAX_MECHANISM_IN_QUEUE} ofertas`;
+  if (others.filter(o=>broadCategoryOf(o)===broad).length >= MAX_BROAD_IN_QUEUE) return `fila: categoria ampla ${broad} já tem ${MAX_BROAD_IN_QUEUE} ofertas`;
+  return null;
+}
+
 /** Motivo do bloqueio, ou null se a oferta pode entrar na fila. */
 export function dedupReason(
   offer: Offer,
   state: PilotState,
-  postedTitles: { title: string; postedAt: string }[],
+  postedTitles: { title: string; postedAt: string; itemId?: string }[],
   dedupDays = DEFAULT_DEDUP_DAYS,
   now = new Date(),
+  opts: { allowRepostSameItem?: boolean; queue?: Offer[] } = {},
 ): string | null {
-  if (isDuplicateById(offer.itemId, state, dedupDays, now)) {
+  if (!opts.allowRepostSameItem && isDuplicateById(offer.itemId, state, dedupDays, now)) {
     return `itemId ${offer.itemId} já postado nos últimos ${dedupDays} dias`;
   }
-  if (isDuplicateByTitle(offer.title, postedTitles, dedupDays, TITLE_SIMILARITY_THRESHOLD, now)) {
+  // Repost legítimo só dispensa o próprio item/título; mecanismo,
+  // categoria e fila continuam bloqueando (sem isenção).
+  const titles = opts.allowRepostSameItem
+    ? postedTitles.filter((p) => p.itemId !== offer.itemId)
+    : postedTitles;
+  if (isDuplicateByTitle(offer.title, titles, dedupDays, TITLE_SIMILARITY_THRESHOLD, now)) {
     return `título similar (tokens centrais >= ${TITLE_SIMILARITY_THRESHOLD}) a um post dos últimos ${dedupDays} dias ou à fila`;
   }
+  if (opts.allowRepostSameItem) {
+    // Outro anúncio equivalente (título similar de outro item) bloqueia:
+    // os títulos da fila entram em postedTitles com postedAt=agora.
+    const queueTitles = (opts.queue ?? []).filter(o=>o.itemId!==offer.itemId);
+    if (queueTitles.some(o=>isSimilarTitle(offer.title,o.title))) return 'título similar a outra oferta da fila (repost sem isenção)';
+  }
+  const cap = mechanismCapReason(offer, state, now);
+  if (cap) return cap;
+  if (opts.queue) { const qc = queueCapReason(offer, opts.queue); if (qc) return qc; }
   return null;
 }
 
 /**
- * Limpa a fila viva: remove oferta duplicada contra postados dos
- * últimos `dedupDays` dias e contra outra oferta já mantida na fila
- * (fica a primeira, a fila já vem ordenada por score). `isExempt`
- * protege o repost legítimo por queda de preço.
+ * Limpa a fila viva a cada ciclo: duplicata equivalente contra
+ * postados/fila, tetos de mecanismo/categoria e excesso da fila.
+ * Mantém maior score/fidelidade (validado primeiro entre elegíveis;
+ * validado em cooldown fica segurado, não removido por teto).
+ * `isRepost` só dispensa o próprio item/título — nunca mecanismo.
  */
 export function pruneDuplicateQueue(
   queue: Offer[],
   state: PilotState,
   dedupDays = DEFAULT_DEDUP_DAYS,
   now = new Date(),
-  isExempt: (offer: Offer) => boolean = () => false,
+  isRepost: (offer: Offer) => boolean = () => false,
 ): { queue: Offer[]; removed: Offer[] } {
-  const postedTitles = Object.values(state.posted)
-    .filter((p) => typeof p.title === 'string' && p.title !== '')
-    .map((p) => ({ title: p.title as string, postedAt: p.postedAt }));
-  const kept: Offer[] = [];
-  const removed: Offer[] = [];
-  const seenIds = new Set<string>();
-  for (const offer of queue) {
-    if (seenIds.has(offer.itemId)) {
-      removed.push(offer);
-      continue;
-    }
+  const postedTitles = Object.entries(state.posted)
+    .filter(([,p]) => typeof p.title === 'string' && p.title !== '')
+    .map(([itemId,p]) => ({ itemId, title: p.title as string, postedAt: p.postedAt }));
+  const sorted = [...queue].sort((a,b)=> Number(!!b.validated)-Number(!!a.validated) || b.score-a.score || b.discountPct-a.discountPct);
+  const kept: Offer[] = []; const removed: Offer[] = []; const seenIds = new Set<string>();
+  for (const offer of sorted) {
+    if (seenIds.has(offer.itemId)) { removed.push(offer); continue; }
     seenIds.add(offer.itemId);
-    if (!isExempt(offer)) {
-      const againstPosted = dedupReason(offer, state, postedTitles, dedupDays, now);
-      const againstQueue = kept.some((k) => isSimilarTitle(offer.title, k.title));
-      if (againstPosted || againstQueue) {
-        removed.push(offer);
-        continue;
-      }
-    }
+    const repost = isRepost(offer);
+    const dup = dedupReason(offer, state, postedTitles, dedupDays, now, { allowRepostSameItem: repost, queue: kept });
+    const similarKept = kept.some((k) => isSimilarTitle(offer.title, k.title));
+    // Validado em teto/cooldown: segura na fila (primeiro elegível do
+    // próximo slot), mas duplicata equivalente/fila cheia remove.
+    const capOnly = !!dup && /^(teto|cooldown)/.test(dup);
+    if (similarKept || (dup && !(offer.validated && capOnly))) { removed.push(offer); continue; }
     kept.push(offer);
   }
   return { queue: kept, removed };

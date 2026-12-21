@@ -14,6 +14,7 @@ import {
   jaccardSimilarity,
   normalizeTitle,
   pruneDuplicateQueue,
+  mechanismOf,
   titleSimilarity,
 } from '../dist/dedup.js';
 import { enqueue } from '../dist/queue.js';
@@ -121,4 +122,30 @@ test('dedupReason: bloqueia por itemId primeiro, depois por título; null quando
   assert.match(dedupReason(mesmoId, state, postedTitles, 5, NOW), /já postado/);
   assert.match(dedupReason(tituloParecido, state, postedTitles, 5, NOW), /similar/);
   assert.equal(dedupReason(livre, state, postedTitles, 5, NOW), null);
+});
+
+test('CASO REAL 2026-12-21: braços musculosos pet repetido mesmo dia bloqueia outro item/loja/título', () => {
+  const state=emptyState();
+  state.posted['22298876929']={postedAt:NOW.toISOString(),price:30,title:'Acessório Braço Musculoso para Gatos - Dedo do Meio - Fantasia Halloween',category:'fantasia cachorro bracos musculosos'};
+  const repetido=makeOffer({itemId:'23798745371',title:'Braços Musculosos para Gato ou Cachorro – Acessório Engraçado',category:'acessorio braco musculoso cachorro',keyword:'outra loja',validated:true});
+  assert.equal(mechanismOf(repetido),'bracos-musculosos-pet');
+  assert.match(dedupReason(repetido,state,[{itemId:'22298876929',title:state.posted['22298876929'].title,postedAt:NOW.toISOString()}],7,NOW),/teto mecanismo|similar/);
+});
+test('sinônimos colapsam: smartwatch, fone e caixa de som', () => {
+  assert.equal(mechanismOf({category:'relógio smartwatch'}),'smartwatch');
+  assert.equal(mechanismOf({category:'fone bluetooth sem fio'}),'fone');
+  assert.equal(mechanismOf({category:'caixa de som portátil'}),'caixa-de-som');
+});
+test('validado repetido e categoria relógios: teto 1/dia bloqueia', () => {
+  const state=emptyState(); state.posted['1']={postedAt:NOW.toISOString(),price:50,title:'Smartwatch A',category:'smartwatch'};
+  const v=makeOffer({itemId:'2',title:'Relógio inteligente B diferente',category:'relógio smartwatch',validated:true});
+  assert.match(dedupReason(v,state,[],7,NOW),/teto mecanismo smartwatch/);
+});
+test('prune: limpa excesso fila mantendo maior score; validado em cooldown fica', () => {
+  const state=emptyState(); state.posted['9']={postedAt:NOW.toISOString(),price:50,title:'Smartwatch postado',category:'smartwatch'};
+  const offers=[1,2,3].map(i=>makeOffer({itemId:String(i),title:['Fone alpha esportivo','Fone beta gamer rgb','Fone gama estudio pro'][i-1],category:i%2?'fone de ouvido':'fone bluetooth sem fio',score:100-i}));
+  const validado=makeOffer({itemId:'8',title:'Relógio inteligente validado',category:'relógio smartwatch',validated:true,score:95});
+  const {queue,removed}=pruneDuplicateQueue([...offers,validado],state,7,NOW);
+  assert.deepEqual(queue.map(o=>o.itemId).sort(),['1','2','8']);
+  assert.deepEqual(removed.map(o=>o.itemId),['3']);
 });
