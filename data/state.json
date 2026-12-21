@@ -2242,6 +2242,108 @@
         "learning": 0,
         "total": 73
       }
+    },
+    "58266513910": {
+      "postedAt": "2026-12-21T21:10:12.740Z",
+      "price": 33.75,
+      "title": "Repelente Eletrônico Ultrassônico de Tomada – Opções de 1, 2, 3 ou 4 Unidades",
+      "category": "feed top performance relevancia",
+      "mechanism": "repelente-eletronic-ultrassonic-tomad-opcoe-ou-unidade",
+      "broadCategory": "repelente-eletronic-ultrassonic-tomad-opcoe-ou-unidade",
+      "shopName": "Casa Melhor",
+      "shopId": "1861408425",
+      "channel": "telegram",
+      "subIds": [
+        "zappa",
+        "telegram",
+        "repelente-eletronic-ultrassonic-tomad-op",
+        "core"
+      ],
+      "shortUrl": "https://s.shopee.com.br/W9AvwsV0c",
+      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-825ax-ms32k5mzj4e8bc",
+      "affiliateUrl": "https://s.shopee.com.br/W9AvwsV0c",
+      "originalPrice": 33.75,
+      "discountPct": 65,
+      "rating": 4.7,
+      "sold": 2476,
+      "discoveryLane": "core",
+      "opportunity": {
+        "total": 59,
+        "dimensions": {
+          "demand": 18.4,
+          "discovery": 14.5,
+          "commercial": 15.6,
+          "editorial": 10.5
+        },
+        "classification": "C",
+        "type": "madura",
+        "types": [
+          "madura"
+        ],
+        "confidence": "baixa",
+        "justification": [
+          "demanda 18.4/30 (desejo 23/35, prova 20/25)",
+          "descoberta 14.5/25 (sem disseminação medida; mecanismo com 0 post(s) anterior(es))",
+          "comercial 15.6/25; editorial 10.5/20",
+          "classe C (59/100), tipo madura, confiança baixa",
+          "aprovações: comercial aprovado, editorial monitorar, Telegram monitorar, Reel monitorar"
+        ],
+        "missingEvidence": [
+          "score de fonte",
+          "disseminação/saturação de mercado",
+          "amostra de intenção nos comentários",
+          "comparação de anúncios",
+          "resultado próprio (clique/pedido/comissão)"
+        ],
+        "approvals": {
+          "commercial": {
+            "status": "aprovado",
+            "score": 15.6,
+            "reasons": [
+              "comercial 15.6/25 (desconto oficial provisório 49%, comissão R$ 4.39)",
+              "sem comparação de anúncios"
+            ]
+          },
+          "editorial": {
+            "status": "monitorar",
+            "score": 10.5,
+            "reasons": [
+              "editorial 10.5/20; sinais independentes: problema, demonstracao, comercial"
+            ]
+          },
+          "distribution": {
+            "telegram": {
+              "status": "monitorar",
+              "score": 26.1,
+              "reasons": [
+                "classe C; comercial aprovado, editorial monitorar"
+              ]
+            },
+            "reel": {
+              "status": "monitorar",
+              "score": 10.5,
+              "reasons": [
+                "demonstração/uau filmável presente; Reel review de uso real é o formato"
+              ]
+            }
+          }
+        },
+        "exploration": {
+          "mode": "confirmar",
+          "targetConfirmPct": 75,
+          "targetExplorePct": 25,
+          "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
+        },
+        "assessedAt": "2026-12-21T21:10:12.740Z"
+      },
+      "scoreComponents": {
+        "desire": 23,
+        "proof": 19.72708434904297,
+        "commercial": 17.76030140311645,
+        "freshnessRisk": 15,
+        "learning": 0,
+        "total": 75
+      }
     }
   },
   "queue": [
@@ -2343,7 +2445,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-21T20:45:33.357Z"
+        "assessedAt": "2026-12-21T21:10:12.740Z"
       }
     },
     {
@@ -2444,7 +2546,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-21T20:45:33.357Z"
+        "assessedAt": "2026-12-21T21:10:12.740Z"
       }
     },
     {
@@ -2461,12 +2563,12 @@
       "commissionRate": 8,
       "commission": 2.2392,
       "affiliateUrl": "https://s.shopee.com.br/1W1i7eEKGz",
-      "keyword": "feed top performance vendidos",
-      "category": "feed top performance vendidos",
+      "keyword": "feed top performance relevancia",
+      "category": "feed top performance relevancia",
       "score": 73,
       "firstSeenAt": "2026-12-21T19:23:46.964Z",
       "lastPrice": 27.99,
-      "lastCheckedAt": "2026-12-21T20:40:16.771Z",
+      "lastCheckedAt": "2026-12-21T21:10:15.672Z",
       "sourceDetail": "api",
       "shopName": "NEST&NOOK",
       "shopId": "1388228431",
@@ -2552,7 +2654,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-21T20:45:33.357Z"
+        "assessedAt": "2026-12-21T21:10:12.740Z"
       }
     },
     {
@@ -2660,7 +2762,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-21T20:45:33.357Z"
+        "assessedAt": "2026-12-21T21:10:12.740Z"
       }
     },
     {
@@ -2677,12 +2779,12 @@
       "commissionRate": 21,
       "commission": 7.98,
       "affiliateUrl": "https://s.shopee.com.br/6AnXgDwYoD",
-      "keyword": "feed top performance vendidos",
-      "category": "feed top performance vendidos",
+      "keyword": "feed top performance relevancia",
+      "category": "feed top performance relevancia",
       "score": 75,
       "firstSeenAt": "2026-12-21T19:17:15.055Z",
       "lastPrice": 38,
-      "lastCheckedAt": "2026-12-21T20:40:16.772Z",
+      "lastCheckedAt": "2026-12-21T21:10:15.672Z",
       "sourceDetail": "api",
       "shopName": "Lá vida cosméticos",
       "shopId": "315246297",
@@ -2768,7 +2870,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-21T20:45:33.357Z"
+        "assessedAt": "2026-12-21T21:10:12.740Z"
       }
     },
     {
@@ -2869,7 +2971,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-21T20:45:33.357Z"
+        "assessedAt": "2026-12-21T21:10:12.740Z"
       }
     },
     {
@@ -2970,7 +3072,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-21T20:45:33.357Z"
+        "assessedAt": "2026-12-21T21:10:12.740Z"
       }
     },
     {
@@ -3071,7 +3173,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-21T20:45:33.357Z"
+        "assessedAt": "2026-12-21T21:10:12.740Z"
       }
     },
     {
@@ -3172,7 +3274,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-21T20:45:33.357Z"
+        "assessedAt": "2026-12-21T21:10:12.740Z"
       }
     },
     {
@@ -3189,12 +3291,12 @@
       "commissionRate": 4,
       "commission": 0.9996,
       "affiliateUrl": "https://s.shopee.com.br/6VQO4pvhjF",
-      "keyword": "feed top performance vendidos",
-      "category": "feed top performance vendidos",
+      "keyword": "feed top performance relevancia",
+      "category": "feed top performance relevancia",
       "score": 72,
       "firstSeenAt": "2026-12-21T19:10:51.486Z",
       "lastPrice": 24.99,
-      "lastCheckedAt": "2026-12-21T20:40:17.217Z",
+      "lastCheckedAt": "2026-12-21T21:10:15.994Z",
       "sourceDetail": "api",
       "shopName": "EletroTop Store",
       "shopId": "1553736756",
@@ -3280,7 +3382,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-21T20:45:33.357Z"
+        "assessedAt": "2026-12-21T21:10:12.740Z"
       }
     },
     {
@@ -3381,7 +3483,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-21T20:45:33.357Z"
+        "assessedAt": "2026-12-21T21:10:12.740Z"
       }
     },
     {
@@ -3482,7 +3584,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-21T20:45:33.357Z"
+        "assessedAt": "2026-12-21T21:10:12.740Z"
       }
     }
   ],
@@ -3490,9 +3592,9 @@
   "paused": false,
   "postsToday": {
     "date": "2026-12-21",
-    "count": 18
+    "count": 19
   },
-  "lastRunAt": "2026-12-21T20:45:33.357Z",
+  "lastRunAt": "2026-12-21T21:10:12.740Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -4673,9 +4775,19 @@
         "price": 27.99,
         "at": "2026-12-21T20:45:41.903Z"
       }
+    ],
+    "58266513910": [
+      {
+        "price": 33.75,
+        "at": "2026-12-21T21:10:15.375Z"
+      },
+      {
+        "price": 33.75,
+        "at": "2026-12-21T21:10:12.740Z"
+      }
     ]
   },
-  "nextPostAfter": "2026-12-21T20:57:13.864Z",
+  "nextPostAfter": "2026-12-21T21:29:12.740Z",
   "mechanismResults": {
     "fone": {
       "posts": 10,
@@ -5621,6 +5733,15 @@
       "commission": 0,
       "lastPostedAt": "2026-12-21T20:40:13.864Z",
       "updatedAt": "2026-12-21T20:40:13.864Z"
+    },
+    "repelente-eletronic-ultrassonic-tomad-opcoe-ou-unidade": {
+      "posts": 1,
+      "clicks": 0,
+      "entries": 0,
+      "sales": 0,
+      "commission": 0,
+      "lastPostedAt": "2026-12-21T21:10:12.740Z",
+      "updatedAt": "2026-12-21T21:10:12.740Z"
     }
   },
   "radarObservations": {
@@ -11495,7 +11616,7 @@
   "lastResultImportAt": "2026-12-21T20:24:11.888Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-21T20:45:33.357Z"
+    "checkedAt": "2026-12-21T21:10:12.740Z"
   },
   "channelMembersHistory": [
     {
