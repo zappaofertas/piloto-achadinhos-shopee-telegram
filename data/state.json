@@ -1974,13 +1974,13 @@
       "sold": 355,
       "commissionRate": 3,
       "commission": 2.397,
-      "affiliateUrl": "https://s.shopee.com.br/4LLtRSNG3W",
+      "affiliateUrl": "https://s.shopee.com.br/5VXqpm12KS",
       "keyword": "bebedouro automático pet",
       "category": "bebedouro automático pet",
       "score": 70,
       "firstSeenAt": "2026-12-21T18:09:36.105Z",
       "lastPrice": 79.9,
-      "lastCheckedAt": "2026-12-21T18:09:36.105Z",
+      "lastCheckedAt": "2026-12-21T18:12:07.200Z",
       "sourceDetail": "api",
       "shopName": "Mega_Ecommerce",
       "discoveryLane": "core",
@@ -2000,7 +2000,7 @@
     "date": "2026-12-21",
     "count": 12
   },
-  "lastRunAt": "2026-12-21T18:07:33.639Z",
+  "lastRunAt": "2026-12-21T18:10:23.934Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -3411,7 +3411,7 @@
   },
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-21T18:07:33.639Z"
+    "checkedAt": "2026-12-21T18:10:23.934Z"
   },
   "channelMembersHistory": [
     {
