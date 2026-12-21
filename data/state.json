@@ -1853,6 +1853,18 @@
       "discountPct": 0,
       "rating": 0,
       "sold": 0
+    },
+    "52821309468": {
+      "postedAt": "2026-12-21T15:07:48.757Z",
+      "price": 34.3,
+      "title": "Tesoura De Ervas Multicamadas 3 5 Lâminas De Aço De Alto Carbono Em Forma De V Cortador De Cebolinha Cozinha",
+      "category": "tesoura 5 laminas cozinha ervas",
+      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-8258y-mvb3aqsob0ne1b",
+      "affiliateUrl": "https://s.shopee.com.br/5VXqd7f1SY",
+      "originalPrice": 35.5,
+      "discountPct": 60,
+      "rating": 0,
+      "sold": 0
     }
   },
   "queue": [
@@ -2919,9 +2931,9 @@
   "paused": false,
   "postsToday": {
     "date": "2026-12-21",
-    "count": 6
+    "count": 7
   },
-  "lastRunAt": "2026-12-21T15:06:52.357Z",
+  "lastRunAt": "2026-12-21T15:07:48.757Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -3906,12 +3918,18 @@
         "price": 29.9,
         "at": "2026-12-21T15:06:52.357Z"
       }
+    ],
+    "52821309468": [
+      {
+        "price": 34.3,
+        "at": "2026-12-21T15:07:48.757Z"
+      }
     ]
   },
-  "nextPostAfter": "2026-12-21T15:21:52.357Z",
+  "nextPostAfter": "2026-12-21T15:27:48.757Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-21T15:06:52.357Z"
+    "checkedAt": "2026-12-21T15:07:48.757Z"
   },
   "channelMembersHistory": [
     {
