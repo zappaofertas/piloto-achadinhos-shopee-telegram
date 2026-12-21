@@ -1938,6 +1938,38 @@
   },
   "queue": [
     {
+      "id": "shopee:58203875940",
+      "source": "shopee",
+      "itemId": "58203875940",
+      "title": "Mini ventilador portátil para desktop, casa, escritório, mesa recarregável",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820lh-mvz2g15c1oua71",
+      "price": 21.49,
+      "originalPrice": 82.99,
+      "discountPct": 59,
+      "rating": 4.6,
+      "sold": 161,
+      "commissionRate": 7.000000000000001,
+      "commission": 1.5043,
+      "affiliateUrl": "https://s.shopee.com.br/6q3ENhJqsv",
+      "keyword": "mini ar condicionado portátil usb",
+      "category": "mini ar condicionado portátil usb",
+      "score": 67,
+      "firstSeenAt": "2026-12-21T17:35:20.205Z",
+      "lastPrice": 21.49,
+      "lastCheckedAt": "2026-12-21T17:35:20.205Z",
+      "sourceDetail": "api",
+      "shopName": "PANORA VARIEDADES",
+      "discoveryLane": "core",
+      "scoreComponents": {
+        "desire": 21,
+        "proof": 14.285591349367486,
+        "commercial": 16.62972067793907,
+        "freshnessRisk": 15,
+        "learning": 0,
+        "total": 67
+      }
+    },
+    {
       "id": "shopee:49519324714",
       "source": "shopee",
       "itemId": "49519324714",
@@ -2000,6 +2032,38 @@
         "learning": 0,
         "total": 64
       }
+    },
+    {
+      "id": "shopee:58221803208",
+      "source": "shopee",
+      "itemId": "58221803208",
+      "title": "Alimentador Comedouro Automático Cães e Gatos 4 Litros Dispenser Ração Pet Digital Programável 6 Refeições",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134201-820l4-muwg89ttc4qq52",
+      "price": 159,
+      "originalPrice": 169,
+      "discountPct": 20,
+      "rating": 4.8,
+      "sold": 175,
+      "commissionRate": 3,
+      "commission": 4.77,
+      "affiliateUrl": "https://s.shopee.com.br/60U7OBmwya",
+      "keyword": "comedouro automático pet programável",
+      "category": "comedouro automático pet programável",
+      "score": 62,
+      "firstSeenAt": "2026-12-21T17:35:40.867Z",
+      "lastPrice": 159,
+      "lastCheckedAt": "2026-12-21T17:35:40.867Z",
+      "sourceDetail": "api",
+      "shopName": "CasaFlex Loja Oficial",
+      "discoveryLane": "core",
+      "scoreComponents": {
+        "desire": 22,
+        "proof": 16.420581083576543,
+        "commercial": 8.87972093798166,
+        "freshnessRisk": 15,
+        "learning": 0,
+        "total": 62
+      }
     }
   ],
   "failures": 0,
@@ -2008,7 +2072,7 @@
     "date": "2026-12-21",
     "count": 11
   },
-  "lastRunAt": "2026-12-21T17:33:47.742Z",
+  "lastRunAt": "2026-12-21T17:34:59.675Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -3039,23 +3103,359 @@
         "price": 21.5,
         "at": "2026-12-21T17:27:40.849Z"
       }
+    ],
+    "58203875940": [
+      {
+        "price": 21.49,
+        "at": "2026-12-21T17:35:20.205Z"
+      }
+    ],
+    "58221803208": [
+      {
+        "price": 159,
+        "at": "2026-12-21T17:35:40.867Z"
+      }
     ]
   },
   "nextPostAfter": "2026-12-21T17:48:26.319Z",
   "mechanismResults": {
     "guarda-chuva": {
-      "posts": 1,
+      "posts": 2,
       "clicks": 0,
       "entries": 0,
       "sales": 0,
       "commission": 0,
       "lastPostedAt": "2026-12-21T17:30:26.319Z",
       "updatedAt": "2026-12-21T17:30:26.319Z"
+    },
+    "fone": {
+      "posts": 10,
+      "clicks": 0,
+      "entries": 0,
+      "sales": 0,
+      "commission": 0,
+      "lastPostedAt": "2026-12-19T12:57:04.598Z",
+      "updatedAt": "2026-12-19T12:57:04.598Z"
+    },
+    "garrafa-termica": {
+      "posts": 4,
+      "clicks": 0,
+      "entries": 0,
+      "sales": 0,
+      "commission": 0,
+      "lastPostedAt": "2026-12-16T10:36:04.974Z",
+      "updatedAt": "2026-12-16T10:36:04.974Z"
+    },
+    "led": {
+      "posts": 12,
+      "clicks": 0,
+      "entries": 0,
+      "sales": 0,
+      "commission": 0,
+      "lastPostedAt": "2026-12-21T15:40:13.484Z",
+      "updatedAt": "2026-12-21T15:40:13.484Z"
+    },
+    "outros": {
+      "posts": 27,
+      "clicks": 0,
+      "entries": 0,
+      "sales": 0,
+      "commission": 0,
+      "lastPostedAt": "2026-12-20T17:56:09.347Z",
+      "updatedAt": "2026-12-20T17:56:09.347Z"
+    },
+    "smartwatch": {
+      "posts": 10,
+      "clicks": 0,
+      "entries": 0,
+      "sales": 0,
+      "commission": 0,
+      "lastPostedAt": "2026-12-21T14:54:11.352Z",
+      "updatedAt": "2026-12-21T14:54:11.352Z"
+    },
+    "jogo-lencol": {
+      "posts": 2,
+      "clicks": 0,
+      "entries": 0,
+      "sales": 0,
+      "commission": 0,
+      "lastPostedAt": "2026-12-10T16:39:59.688Z",
+      "updatedAt": "2026-12-10T16:39:59.688Z"
+    },
+    "bolsa-feminin": {
+      "posts": 1,
+      "clicks": 0,
+      "entries": 0,
+      "sales": 0,
+      "commission": 0,
+      "lastPostedAt": "2026-12-10T16:05:51.855Z",
+      "updatedAt": "2026-12-10T16:05:51.855Z"
+    },
+    "caixa-de-som": {
+      "posts": 11,
+      "clicks": 0,
+      "entries": 0,
+      "sales": 0,
+      "commission": 0,
+      "lastPostedAt": "2026-12-18T15:40:06.390Z",
+      "updatedAt": "2026-12-18T15:40:06.390Z"
+    },
+    "liquidificador": {
+      "posts": 8,
+      "clicks": 0,
+      "entries": 0,
+      "sales": 0,
+      "commission": 0,
+      "lastPostedAt": "2026-12-20T13:39:05.640Z",
+      "updatedAt": "2026-12-20T13:39:05.640Z"
+    },
+    "panelas": {
+      "posts": 3,
+      "clicks": 0,
+      "entries": 0,
+      "sales": 0,
+      "commission": 0,
+      "lastPostedAt": "2026-12-11T12:40:04.071Z",
+      "updatedAt": "2026-12-11T12:40:04.071Z"
+    },
+    "capinh-celular": {
+      "posts": 2,
+      "clicks": 0,
+      "entries": 0,
+      "sales": 0,
+      "commission": 0,
+      "lastPostedAt": "2026-12-11T11:38:58.443Z",
+      "updatedAt": "2026-12-11T11:38:58.443Z"
+    },
+    "organizador": {
+      "posts": 14,
+      "clicks": 0,
+      "entries": 0,
+      "sales": 0,
+      "commission": 0,
+      "lastPostedAt": "2026-12-19T17:27:09.697Z",
+      "updatedAt": "2026-12-19T17:27:09.697Z"
+    },
+    "teni": {
+      "posts": 1,
+      "clicks": 0,
+      "entries": 0,
+      "sales": 0,
+      "commission": 0,
+      "lastPostedAt": "2026-12-11T12:10:08.520Z",
+      "updatedAt": "2026-12-11T12:10:08.520Z"
+    },
+    "torneira": {
+      "posts": 2,
+      "clicks": 0,
+      "entries": 0,
+      "sales": 0,
+      "commission": 0,
+      "lastPostedAt": "2026-12-21T16:55:20.860Z",
+      "updatedAt": "2026-12-21T16:55:20.860Z"
+    },
+    "mascar-dormir": {
+      "posts": 2,
+      "clicks": 0,
+      "entries": 0,
+      "sales": 0,
+      "commission": 0,
+      "lastPostedAt": "2026-12-11T20:09:59.244Z",
+      "updatedAt": "2026-12-11T20:09:59.244Z"
+    },
+    "air-fryer": {
+      "posts": 3,
+      "clicks": 0,
+      "entries": 0,
+      "sales": 0,
+      "commission": 0,
+      "lastPostedAt": "2026-12-17T13:55:08.131Z",
+      "updatedAt": "2026-12-17T13:55:08.131Z"
+    },
+    "faixa-elastic": {
+      "posts": 2,
+      "clicks": 0,
+      "entries": 0,
+      "sales": 0,
+      "commission": 0,
+      "lastPostedAt": "2026-12-14T20:25:14.256Z",
+      "updatedAt": "2026-12-14T20:25:14.256Z"
+    },
+    "travesseiro": {
+      "posts": 1,
+      "clicks": 0,
+      "entries": 0,
+      "sales": 0,
+      "commission": 0,
+      "lastPostedAt": "2026-12-14T20:09:58.947Z",
+      "updatedAt": "2026-12-14T20:09:58.947Z"
+    },
+    "massageador": {
+      "posts": 8,
+      "clicks": 0,
+      "entries": 0,
+      "sales": 0,
+      "commission": 0,
+      "lastPostedAt": "2026-12-20T20:57:44.466Z",
+      "updatedAt": "2026-12-20T20:57:44.466Z"
+    },
+    "seladora-vacuo": {
+      "posts": 3,
+      "clicks": 0,
+      "entries": 0,
+      "sales": 0,
+      "commission": 0,
+      "lastPostedAt": "2026-12-18T13:55:21.349Z",
+      "updatedAt": "2026-12-18T13:55:21.349Z"
+    },
+    "luminaria": {
+      "posts": 6,
+      "clicks": 0,
+      "entries": 0,
+      "sales": 0,
+      "commission": 0,
+      "lastPostedAt": "2026-12-21T13:24:46.746Z",
+      "updatedAt": "2026-12-21T13:24:46.746Z"
+    },
+    "carregador": {
+      "posts": 6,
+      "clicks": 0,
+      "entries": 0,
+      "sales": 0,
+      "commission": 0,
+      "lastPostedAt": "2026-12-18T11:14:17.999Z",
+      "updatedAt": "2026-12-18T11:14:17.999Z"
+    },
+    "escova-limpeza": {
+      "posts": 1,
+      "clicks": 0,
+      "entries": 0,
+      "sales": 0,
+      "commission": 0,
+      "lastPostedAt": "2026-12-15T13:10:03.212Z",
+      "updatedAt": "2026-12-15T13:10:03.212Z"
+    },
+    "bebedouro-pet": {
+      "posts": 1,
+      "clicks": 0,
+      "entries": 0,
+      "sales": 0,
+      "commission": 0,
+      "lastPostedAt": "2026-12-19T23:14:45.089Z",
+      "updatedAt": "2026-12-19T23:14:45.089Z"
+    },
+    "cortador-legumes": {
+      "posts": 2,
+      "clicks": 0,
+      "entries": 0,
+      "sales": 0,
+      "commission": 0,
+      "lastPostedAt": "2026-12-21T17:10:37.767Z",
+      "updatedAt": "2026-12-21T17:10:37.767Z"
+    },
+    "umidificador": {
+      "posts": 3,
+      "clicks": 0,
+      "entries": 0,
+      "sales": 0,
+      "commission": 0,
+      "lastPostedAt": "2026-12-18T16:55:29.067Z",
+      "updatedAt": "2026-12-18T16:55:29.067Z"
+    },
+    "processador": {
+      "posts": 4,
+      "clicks": 0,
+      "entries": 0,
+      "sales": 0,
+      "commission": 0,
+      "lastPostedAt": "2026-12-18T14:23:58.547Z",
+      "updatedAt": "2026-12-18T14:23:58.547Z"
+    },
+    "magic-water-elf": {
+      "posts": 1,
+      "clicks": 0,
+      "entries": 0,
+      "sales": 0,
+      "commission": 0,
+      "lastPostedAt": "2026-12-16T14:22:41.557Z",
+      "updatedAt": "2026-12-16T14:22:41.557Z"
+    },
+    "chuveiro": {
+      "posts": 3,
+      "clicks": 0,
+      "entries": 0,
+      "sales": 0,
+      "commission": 0,
+      "lastPostedAt": "2026-12-18T16:10:13.525Z",
+      "updatedAt": "2026-12-18T16:10:13.525Z"
+    },
+    "drone": {
+      "posts": 1,
+      "clicks": 0,
+      "entries": 0,
+      "sales": 0,
+      "commission": 0,
+      "lastPostedAt": "2026-12-18T10:55:20.291Z",
+      "updatedAt": "2026-12-18T10:55:20.291Z"
+    },
+    "brinqued-pegadinh-controle-remot": {
+      "posts": 1,
+      "clicks": 0,
+      "entries": 0,
+      "sales": 0,
+      "commission": 0,
+      "lastPostedAt": "2026-12-18T12:13:41.989Z",
+      "updatedAt": "2026-12-18T12:13:41.989Z"
+    },
+    "gato-dedo-meio": {
+      "posts": 1,
+      "clicks": 0,
+      "entries": 0,
+      "sales": 0,
+      "commission": 0,
+      "lastPostedAt": "2026-12-21T14:56:57.740Z",
+      "updatedAt": "2026-12-21T14:56:57.740Z"
+    },
+    "caneca": {
+      "posts": 1,
+      "clicks": 0,
+      "entries": 0,
+      "sales": 0,
+      "commission": 0,
+      "lastPostedAt": "2026-12-21T15:03:57.551Z",
+      "updatedAt": "2026-12-21T15:03:57.551Z"
+    },
+    "bracos-musculosos-pet": {
+      "posts": 1,
+      "clicks": 0,
+      "entries": 0,
+      "sales": 0,
+      "commission": 0,
+      "lastPostedAt": "2026-12-21T15:05:43.899Z",
+      "updatedAt": "2026-12-21T15:05:43.899Z"
+    },
+    "tesoura": {
+      "posts": 1,
+      "clicks": 0,
+      "entries": 0,
+      "sales": 0,
+      "commission": 0,
+      "lastPostedAt": "2026-12-21T15:07:48.757Z",
+      "updatedAt": "2026-12-21T15:07:48.757Z"
+    },
+    "brinquedo-pet": {
+      "posts": 1,
+      "clicks": 0,
+      "entries": 0,
+      "sales": 0,
+      "commission": 0,
+      "lastPostedAt": "2026-12-21T16:25:26.616Z",
+      "updatedAt": "2026-12-21T16:25:26.616Z"
     }
   },
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-21T17:33:47.742Z"
+    "checkedAt": "2026-12-21T17:34:59.675Z"
   },
   "channelMembersHistory": [
     {
