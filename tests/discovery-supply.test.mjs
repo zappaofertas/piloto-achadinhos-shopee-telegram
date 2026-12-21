@@ -30,6 +30,9 @@ test('taxonomia nova: título manda, keyword adjacente não rotula mecanismo', (
   assert.equal(mechanismOf({ title:'Raquete Mosquito Dobrável UV', keyword:'ventilador' }), 'raquete-mosquito');
   assert.equal(mechanismOf({ title:'Câmera Wifi Giratória 360 Segurança', keyword:'led valvula pneu' }), 'camera-seguranca');
   assert.equal(mechanismOf({ title:'Pipoqueira Elétrica Ar Quente Sem Óleo', keyword:'air fryer' }), 'pipoqueira');
+  // fila real de 2026-12-21: feed não pode virar mecanismo do produto
+  assert.equal(mechanismOf({ title:'Bolsa De Praia Verão Com Compartimento Térmico Embutido', keyword:'feed top performance relevancia' }), 'bolsa-praia-termica');
+  assert.equal(mechanismOf({ title:'Mosquiteiro Portátil Dobrável Retrátil para Cama', keyword:'rede camping dobravel' }), 'mosquiteiro-dobravel');
 });
 
 test('mecanismos demonstráveis novos têm diferencial independente', () => {
