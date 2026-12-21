@@ -1958,6 +1958,30 @@
         "learning": 0,
         "total": 81
       }
+    },
+    "18398320228": {
+      "postedAt": "2026-12-21T18:32:20.515Z",
+      "price": 15.88,
+      "title": "Removedor De Cutículas E Lixa Eletrônica Portátil Lixadeira Unha Elétrica Profissional",
+      "category": "removedor cutículas elétrico portátil",
+      "mechanism": "removedor-cuticul",
+      "broadCategory": "removedor-cuticul",
+      "shopName": "DAGUAN",
+      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-8259f-meu64agtp62u68",
+      "affiliateUrl": "https://s.shopee.com.br/2qX5gGcBNH",
+      "originalPrice": 15.88,
+      "discountPct": 47,
+      "rating": 4.7,
+      "sold": 1193,
+      "discoveryLane": "core",
+      "scoreComponents": {
+        "desire": 29,
+        "proof": 18.538640952536248,
+        "commercial": 9.245611793807624,
+        "freshnessRisk": 15,
+        "learning": 0,
+        "total": 72
+      }
     }
   },
   "queue": [],
@@ -1965,9 +1989,9 @@
   "paused": false,
   "postsToday": {
     "date": "2026-12-21",
-    "count": 12
+    "count": 13
   },
-  "lastRunAt": "2026-12-21T18:31:07.014Z",
+  "lastRunAt": "2026-12-21T18:32:20.515Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -3020,9 +3044,19 @@
         "price": 79.9,
         "at": "2026-12-21T18:09:36.105Z"
       }
+    ],
+    "18398320228": [
+      {
+        "price": 15.88,
+        "at": "2026-12-21T18:32:25.228Z"
+      },
+      {
+        "price": 15.88,
+        "at": "2026-12-21T18:32:20.515Z"
+      }
     ]
   },
-  "nextPostAfter": "2026-12-21T18:25:33.639Z",
+  "nextPostAfter": "2026-12-21T18:48:20.515Z",
   "mechanismResults": {
     "guarda-chuva": {
       "posts": 2,
@@ -3374,11 +3408,20 @@
       "commission": 0,
       "lastPostedAt": "2026-12-21T18:07:33.639Z",
       "updatedAt": "2026-12-21T18:07:33.639Z"
+    },
+    "removedor-cuticul": {
+      "posts": 1,
+      "clicks": 0,
+      "entries": 0,
+      "sales": 0,
+      "commission": 0,
+      "lastPostedAt": "2026-12-21T18:32:20.515Z",
+      "updatedAt": "2026-12-21T18:32:20.515Z"
     }
   },
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-21T18:31:07.014Z"
+    "checkedAt": "2026-12-21T18:32:20.515Z"
   },
   "channelMembersHistory": [
     {
