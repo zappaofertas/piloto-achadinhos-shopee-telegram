@@ -82,6 +82,15 @@ export function mergeStates(local, remote) {
       if (!existing || recAt >= existingAt) merged[field][key] = rec;
     }
   }
+  merged.expansionSourcePerformance = { ...(remote.expansionSourcePerformance ?? {}) };
+  for (const [key, rec] of Object.entries(local.expansionSourcePerformance ?? {})) {
+    const existing = merged.expansionSourcePerformance[key];
+    if (!existing || (rec.observations ?? 0) > (existing.observations ?? 0) ||
+        ((rec.observations ?? 0) === (existing.observations ?? 0) &&
+         String(rec.updatedAt ?? '') >= String(existing.updatedAt ?? ''))) {
+      merged.expansionSourcePerformance[key] = rec;
+    }
+  }
   merged.lastResultImportAt = String(local.lastResultImportAt ?? '') >= String(remote.lastResultImportAt ?? '')
     ? local.lastResultImportAt : remote.lastResultImportAt;
   merged.resultAggregates = String(local.lastResultImportAt ?? '') >= String(remote.lastResultImportAt ?? '')

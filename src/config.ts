@@ -92,6 +92,11 @@ export interface PilotConfig {
   validatedReferenceImageDescription: string;
   validatedDistinctiveFeatures: string[];
   validatedCandidateEvidenceJson: string;
+  /** Radar fase 5: fonte candidata, status, necessidade e tipo de evidência. */
+  validatedExpansionSourceId: string;
+  validatedExpansionSourceStatus: string;
+  validatedExpansionNeed: string;
+  validatedEvidenceKind: string;
 }
 
 /** "123, 456" -> ["123", "456"]. Lista vazia quando não configurada. */
@@ -282,7 +287,7 @@ export function loadConfig(envObj: Record<string, string | undefined> = process.
       || pString('previousSnapshotAt', 'validatedPreviousSnapshotAt', 'validated_previous_snapshot_at'),
     referenceProfile: get('REFERENCE_PROFILE') || pString('referenceProfile', 'reference_profile', 'profile'),
     referencePostUrl: get('REFERENCE_POST_URL') || pString('referencePostUrl', 'reference_post_url', 'postUrl', 'post_url'),
-    validatedSource: (['reference-profile','shopee-videos'].includes(get('VALIDATED_SOURCE') || pString('source', 'validatedSource', 'validated_source'))
+    validatedSource: (['reference-profile','shopee-videos','tiktok','telegram-public','google-trends','pinterest','tiktok-creative-center'].includes(get('VALIDATED_SOURCE') || pString('source', 'validatedSource', 'validated_source'))
       ? (get('VALIDATED_SOURCE') || pString('source', 'validatedSource', 'validated_source'))
       : 'reference-profile') as DiscoverySource,
     videoDemonstrated: envObj['VIDEO_DEMONSTRATED']
@@ -316,6 +321,14 @@ export function loadConfig(envObj: Record<string, string | undefined> = process.
       : payloadList(payload, '|', 'distinctiveFeatures', 'validatedDistinctiveFeatures', 'validated_distinctive_features'),
     validatedCandidateEvidenceJson: get('VALIDATED_CANDIDATE_EVIDENCE_JSON')
       || payloadJson(payload, 'candidateEvidence', 'candidateEvidenceJson', 'validatedCandidateEvidence', 'validatedCandidateEvidenceJson', 'validated_candidate_evidence_json'),
+    validatedExpansionSourceId: get('VALIDATED_EXPANSION_SOURCE_ID')
+      || pString('expansionSourceId', 'sourceId', 'validatedExpansionSourceId', 'validated_expansion_source_id'),
+    validatedExpansionSourceStatus: get('VALIDATED_EXPANSION_SOURCE_STATUS')
+      || pString('expansionSourceStatus', 'sourceStatus', 'validatedExpansionSourceStatus', 'validated_expansion_source_status'),
+    validatedExpansionNeed: get('VALIDATED_EXPANSION_NEED')
+      || pString('expansionNeed', 'need', 'trendNeed', 'validatedExpansionNeed', 'validated_expansion_need'),
+    validatedEvidenceKind: get('VALIDATED_EVIDENCE_KIND')
+      || pString('evidenceKind', 'validatedEvidenceKind', 'validated_evidence_kind'),
   };
 }
 

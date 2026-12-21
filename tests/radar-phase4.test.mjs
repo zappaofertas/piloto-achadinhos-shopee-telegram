@@ -107,7 +107,7 @@ test('ShopeeClient conversionReport pagina por scrollId e validatedReport traz c
     } }), { status: 200, headers: { 'content-type': 'application/json' } });
   };
   try {
-    const conversions = await client.fetchConversionReport(new Date('2026-10-01T00:00:00Z'), new Date('2026-12-21T00:00:00Z'));
+    const conversions = await client.fetchConversionReport(new Date('2026-10-01T00:00:00Z'), new Date('2026-12-21T00:00:00Z'), 'COMPLETED');
     assert.equal(conversions.length, 2);
     assert.equal(calls[1].variables.scrollId, 'next');
     assert.match(calls[0].query, /Int64/);

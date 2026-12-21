@@ -6,11 +6,12 @@
 
 export type DiscoveryLane = 'core' | 'validated' | 'occasion';
 export type ValidatedTier = 'outlier' | 'recent' | 'adjacent';
-export type DiscoverySource = 'shopee-api' | 'reference-profile' | 'shopee-videos' | 'manual';
+export type DiscoverySource = 'shopee-api' | 'reference-profile' | 'shopee-videos' | 'manual' | 'tiktok' | 'telegram-public' | 'google-trends' | 'pinterest' | 'tiktok-creative-center';
 export interface ScoreComponents { desire:number; proof:number; commercial:number; freshnessRisk:number; learning:number; total:number }
 import type { DisseminationAnalysis, RadarObservation } from './radar.js';
 import type { IdentificationAssessment, ListingComparison } from './identification.js';
 import type { OpportunityAssessment } from './opportunity.js';
+import type { ExpansionPlatform, ExpansionSignalAssessment, ExpansionSourcePerformance, ExpansionSourceStatus } from './expansion.js';
 export interface MechanismResult { posts:number; clicks:number; entries:number; sales:number; commission:number; orders?:number; completedOrders?:number; pendingOrders?:number; cancelledOrders?:number; unpaidOrders?:number; estimatedCommission?:number; approvedCommission?:number; refundAmount?:number; calibration?:number; lastPostedAt?:string; updatedAt?:string }
 export type ResultAttribution='direct-item'|'subid-chain'|'aggregate-only';
 export interface ConversionResultRecord { key:string; conversionHash?:string; orderHash?:string; source:string; attribution:ResultAttribution; status:string; purchaseAt?:string; clickAt?:string; itemId?:string; itemName?:string; shopId?:string; shopName?:string; mechanism?:string; category?:string; sourceProfile?:string; channel?:string; subIds:string[]; qty:number; itemPrice?:number; estimatedCommission?:number; approvedCommission?:number; refundAmount?:number; attributionType?:string; validationId?:string; importedAt:string; updatedAt:string }
@@ -90,6 +91,11 @@ export interface Offer {
   referencePostUrl?: string;
   fidelity?: { form: boolean; mechanism: boolean; imageDescription: boolean };
   discoverySource?: DiscoverySource;
+  expansionSourceId?: string;
+  expansionPlatform?: ExpansionPlatform;
+  expansionSourceStatus?: ExpansionSourceStatus;
+  expansionNeed?: string;
+  expansionSignal?: ExpansionSignalAssessment;
   /** Shopee Vídeos: só quando visível/verificável na coleta. */
   videoDemonstrated?: boolean;
   videoSales?: number;
@@ -164,6 +170,11 @@ export interface PostedRecord {
   listingComparison?: ListingComparison;
   opportunity?: OpportunityAssessment;
   discoverySource?: DiscoverySource;
+  expansionSourceId?: string;
+  expansionPlatform?: ExpansionPlatform;
+  expansionSourceStatus?: ExpansionSourceStatus;
+  expansionNeed?: string;
+  expansionSignal?: ExpansionSignalAssessment;
   scoreComponents?: ScoreComponents;
   shopName?: string;
   shopId?: string;
@@ -231,6 +242,8 @@ export interface PilotState {
   resultImports?: Record<string, ResultImportRecord>;
   resultAggregates?: { mechanism:Record<string,ResultAggregate>; category:Record<string,ResultAggregate>; source:Record<string,ResultAggregate>; channel:Record<string,ResultAggregate>; product:Record<string,ResultAggregate>; listing:Record<string,ResultAggregate> };
   lastResultImportAt?: string;
+  /** Radar fase 5: desempenho observado das fontes candidatas. */
+  expansionSourcePerformance?: Record<string, ExpansionSourcePerformance>;
 }
 
 /**

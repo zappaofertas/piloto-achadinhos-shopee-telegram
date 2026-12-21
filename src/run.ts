@@ -32,6 +32,7 @@ import { analyzeDissemination, parseRadarObservations, sourceByHandle, sourceSco
 import { assessIdentification, compareListings, parseCandidateEvidence, type IdentificationAssessment } from './identification.js';
 import { assessOpportunity, explorationQuotaReason } from './opportunity.js';
 import { resultCalibrationForOffer } from './results.js';
+import { assessExpansionSignal, classifyTrendNeed, expansionQuotaReason, expansionSourceByHandle, expansionSourceById, expansionSourceScore, isExpansionPlatform, type ExpansionEvidenceKind, type ExpansionPlatform, type ExpansionSourceStatus } from './expansion.js';
 import { createOfferSender, getChatMemberCount, sendText } from './telegram.js';
 import type { Offer, OfferSender, PilotState, RunCycleOptions, RunCycleResult } from './types.js';
 
@@ -190,6 +191,13 @@ function minScoreFor(offer: Offer, cfg: PilotConfig): number {
   return cfg.minScore;
 }
 export function validatedLimitReason(offer: Offer, state: PilotState, queue: Offer[], now = new Date()): string | null {
+  const todayForExpansion = todayInSaoPaulo(now);
+  const expansionWindow = [
+    ...Object.values(state.posted).filter(p => todayInSaoPaulo(new Date(p.postedAt)) === todayForExpansion),
+    ...queue.filter(o => o.itemId !== offer.itemId),
+  ];
+  const expansionReason = expansionQuotaReason(offer, expansionWindow, todayForExpansion);
+  if (expansionReason) return expansionReason;
   if (!offer.validated || offer.validatedTier === 'adjacent') return null;
   const today = todayInSaoPaulo(now);
   const postedToday = Object.values(state.posted).filter(p => p.discoveryLane === 'validated' && todayInSaoPaulo(new Date(p.postedAt)) === today);
@@ -229,7 +237,7 @@ export const CURATED_REFERENCE_PROFILES = [
   'shopirados', 'achadinhos', 'becodosachadinhos', 'especialistautilitario',
 ];
 export function isCuratedReference(cfg: PilotConfig): boolean {
-  if (cfg.validatedSource === 'shopee-videos') return false;
+  if (cfg.validatedSource !== 'reference-profile') return false;
   if (cfg.validatedCuratedProfile) return true;
   const handle = cfg.referenceProfile.trim().toLowerCase().replace(/^@/, '');
   return CURATED_REFERENCE_PROFILES.includes(handle);
@@ -319,6 +327,46 @@ export function assessValidatedCandidate(cfg: PilotConfig, offer: Offer): Identi
     },
   });
 }
+export function expansionSourceForConfig(cfg: PilotConfig) {
+  if (!isExpansionPlatform(cfg.validatedSource)) return undefined;
+  return expansionSourceById(cfg.validatedExpansionSourceId) ??
+    expansionSourceByHandle(cfg.validatedSource, cfg.referenceProfile);
+}
+export function expansionStatusForConfig(cfg: PilotConfig, state?: PilotState): ExpansionSourceStatus {
+  const source = expansionSourceForConfig(cfg);
+  const persisted = source ? state?.expansionSourcePerformance?.[source.id]?.status : undefined;
+  const raw = persisted ?? cfg.validatedExpansionSourceStatus;
+  return ['candidate','probation','trusted','paused'].includes(raw)
+    ? raw as ExpansionSourceStatus
+    : source?.status ?? 'candidate';
+}
+export function expansionAssessmentForConfig(cfg: PilotConfig, now = new Date(), identification?: IdentificationAssessment, state?: PilotState) {
+  const platform = (isExpansionPlatform(cfg.validatedSource) ? cfg.validatedSource : 'tiktok') as ExpansionPlatform;
+  const intent = summarizeCommentIntent(cfg.validatedCommentSamples);
+  const observations = parseRadarObservations(cfg.validatedObservationsJson);
+  const dissemination = cfg.validatedProductKey ? analyzeDissemination(cfg.validatedProductKey, observations, now) : null;
+  const momentum = validatedMomentum(cfg, now);
+  const evidenceKind = (['demonstrated-product','dissemination','price-signal','trend-need','search-demand','creative-format'].includes(cfg.validatedEvidenceKind)
+    ? cfg.validatedEvidenceKind
+    : platform === 'telegram-public' ? 'dissemination'
+    : ['google-trends','pinterest','tiktok-creative-center'].includes(platform) ? 'trend-need'
+    : 'demonstrated-product') as ExpansionEvidenceKind;
+  return assessExpansionSignal({
+    platform,
+    sourceStatus: expansionStatusForConfig(cfg, state),
+    evidenceKind,
+    demonstrated: cfg.videoDemonstrated,
+    identificationEligible: identification?.eligibleForValidatedPriority ??
+      (cfg.validatedForm && cfg.validatedMechanism && cfg.validatedImageDescription),
+    plays: cfg.validatedPlays || undefined,
+    comments: cfg.validatedComments || undefined,
+    purchaseIntentRate: intent.sample ? intent.purchaseIntentRate : undefined,
+    negativeRate: intent.sample ? intent.negativeRate : undefined,
+    saturation: dissemination?.saturation,
+    velocityPlaysPerHour: momentum.intervalPlaysPerHour ?? momentum.playsPerHour,
+    ageHours: momentum.ageHours,
+  });
+}
 /**
  * Classificação da referência (Fábio, 2026-12-21): tamanho/curadoria do
  * perfil grande abre a porta e é sinal prévio; a PERFORMANCE do post
@@ -375,6 +423,11 @@ export function classifyValidatedTier(cfg: PilotConfig, now = new Date(), identi
   const dissemination = cfg.validatedProductKey ? analyzeDissemination(cfg.validatedProductKey, observations, now) : null;
   if (tier === 'adjacent' && intent.sample >= 5 && intent.purchaseIntentRate >= 0.35 && intent.negativeRate <= 0.15 && curated) tier = 'recent';
   if (tier === 'outlier' && dissemination?.saturation === 'alta' && velocity < T.recentPlaysPerHour && !accelerating) tier = 'recent';
+  if (isExpansionPlatform(cfg.validatedSource)) {
+    const expansion = expansionAssessmentForConfig(cfg, now, identification);
+    const rank = { adjacent: 0, recent: 1, outlier: 2 } as const;
+    if (rank[tier] > rank[expansion.tierCap]) tier = expansion.tierCap;
+  }
   return tier;
 }
 
@@ -787,7 +840,7 @@ export async function runCycle(opts: RunCycleOptions = {}): Promise<RunCycleResu
             validatedMomentumScore: existing.validatedMomentumScore,
             fidelity: existing.fidelity, discoverySource: existing.discoverySource,
             videoDemonstrated: existing.videoDemonstrated, videoSales: existing.videoSales,
-            videoCreators: existing.videoCreators, discoveryLane: existing.discoveryLane, radarSourceScore: existing.radarSourceScore, radarSourceRole: existing.radarSourceRole, radarCommentIntentScore: existing.radarCommentIntentScore, radarPurchaseIntentRate: existing.radarPurchaseIntentRate, radarDissemination: existing.radarDissemination, identification: existing.identification, listingComparison: existing.listingComparison }, state, now);
+            videoCreators: existing.videoCreators, expansionSourceId: existing.expansionSourceId, expansionPlatform: existing.expansionPlatform, expansionSourceStatus: existing.expansionSourceStatus, expansionNeed: existing.expansionNeed, expansionSignal: existing.expansionSignal, discoveryLane: existing.discoveryLane, radarSourceScore: existing.radarSourceScore, radarSourceRole: existing.radarSourceRole, radarCommentIntentScore: existing.radarCommentIntentScore, radarPurchaseIntentRate: existing.radarPurchaseIntentRate, radarDissemination: existing.radarDissemination, identification: existing.identification, listingComparison: existing.listingComparison }, state, now);
           if (filterReason(refreshed,cfg,priceHistoryFor(state,refreshed)) || refreshed.score < minScoreFor(refreshed,cfg)) {
             state.queue = state.queue.filter(o=>o.itemId!==raw.itemId); queuedItemIds.delete(raw.itemId);
             log(`[piloto] Revalidação removeu da fila: "${existing.title.slice(0,50)}".`);
@@ -802,6 +855,13 @@ export async function runCycle(opts: RunCycleOptions = {}): Promise<RunCycleResu
       const identification = cfg.validatedProduct ? validatedAssessments.get(raw.itemId) : undefined;
       const tier = cfg.validatedProduct ? classifyValidatedTier(cfg, now, identification) : raw.validatedTier;
       const momentum = cfg.validatedProduct ? validatedMomentum(cfg, now) : undefined;
+      const expansionSource = cfg.validatedProduct ? expansionSourceForConfig(cfg) : undefined;
+      const expansionStatus = cfg.validatedProduct && isExpansionPlatform(cfg.validatedSource)
+        ? expansionStatusForConfig(cfg, state) : undefined;
+      const expansionSignal = cfg.validatedProduct && isExpansionPlatform(cfg.validatedSource)
+        ? expansionAssessmentForConfig(cfg, now, identification, state) : undefined;
+      const expansionNeed = cfg.validatedExpansionNeed ||
+        classifyTrendNeed(`${cfg.validatedReferenceTitle} ${raw.title} ${cfg.referenceProfile}`)?.id;
       const scored: Offer = enrichOffer(cfg.validatedProduct
         ? { ...raw, validated: tier !== 'adjacent', validatedTier: tier, validatedPlays: cfg.validatedPlays || undefined,
             validatedComments: cfg.validatedComments || undefined,
@@ -821,13 +881,20 @@ export async function runCycle(opts: RunCycleOptions = {}): Promise<RunCycleResu
             validatedIntervalCommentsPerHour: momentum?.intervalCommentsPerHour,
             validatedImpulseRatio: momentum?.impulseRatio,
             validatedMomentumScore: momentum?.momentumScore,
-            radarSourceScore: sourceByHandle(cfg.referenceProfile) ? sourceScore(sourceByHandle(cfg.referenceProfile)!, { commentIntent: summarizeCommentIntent(cfg.validatedCommentSamples).sample ? summarizeCommentIntent(cfg.validatedCommentSamples).score / 100 : undefined }).total : undefined,
-            radarSourceRole: sourceByHandle(cfg.referenceProfile)?.role,
+            radarSourceScore: expansionSource
+              ? expansionSourceScore(expansionSource, { commentIntent: summarizeCommentIntent(cfg.validatedCommentSamples).sample ? summarizeCommentIntent(cfg.validatedCommentSamples).score / 100 : undefined }, expansionStatus).total
+              : sourceByHandle(cfg.referenceProfile) ? sourceScore(sourceByHandle(cfg.referenceProfile)!, { commentIntent: summarizeCommentIntent(cfg.validatedCommentSamples).sample ? summarizeCommentIntent(cfg.validatedCommentSamples).score / 100 : undefined }).total : undefined,
+            radarSourceRole: expansionSource?.role ?? sourceByHandle(cfg.referenceProfile)?.role,
             radarCommentIntentScore: summarizeCommentIntent(cfg.validatedCommentSamples).sample ? summarizeCommentIntent(cfg.validatedCommentSamples).score : undefined,
             radarPurchaseIntentRate: summarizeCommentIntent(cfg.validatedCommentSamples).sample ? summarizeCommentIntent(cfg.validatedCommentSamples).purchaseIntentRate : undefined,
             radarDissemination: cfg.validatedProductKey ? analyzeDissemination(cfg.validatedProductKey, parseRadarObservations(cfg.validatedObservationsJson), now) ?? undefined : undefined,
             discoverySource: cfg.validatedSource, videoDemonstrated: cfg.videoDemonstrated,
-            videoSales: cfg.videoSales || undefined, videoCreators: cfg.videoCreators || undefined }
+            videoSales: cfg.videoSales || undefined, videoCreators: cfg.videoCreators || undefined,
+            expansionSourceId: expansionSource?.id ?? (cfg.validatedExpansionSourceId || undefined),
+            expansionPlatform: isExpansionPlatform(cfg.validatedSource) ? cfg.validatedSource : undefined,
+            expansionSourceStatus: expansionStatus,
+            expansionNeed: expansionNeed || undefined,
+            expansionSignal }
         : raw, state, now);
       const fReason = filterReason(scored, cfg, priceHistoryFor(state,scored)); if (fReason) { reject(fReason.replace(/^(preço|ticket) R\$ [0-9.]+.*/, '$1 fora/sem diferencial').replace(/^(vendas|avaliação|desconto) [0-9.]+%?.*/, '$1 abaixo do piso').split(' (')[0].split(':')[0]); result.filtered += 1; continue; }
       if (scored.score < minScoreFor(scored,cfg)) { reject(`score abaixo de ${minScoreFor(scored,cfg)}`); result.filtered += 1; continue; }
@@ -851,6 +918,25 @@ export async function runCycle(opts: RunCycleOptions = {}): Promise<RunCycleResu
       if (block) { reject(block.replace(/^itemId \d+.*/, 'item já postado').split(':')[0]); result.filtered += 1; continue; }
       if (repost) log(`[piloto] Repost por queda de preço: "${scored.title.slice(0, 60)}".`);
       toQueue.push(scored);
+      if (scored.expansionSourceId) {
+        state.expansionSourcePerformance ??= {};
+        const perf = state.expansionSourcePerformance[scored.expansionSourceId] ?? {
+          observations: 0, faithfulCandidates: 0, fidelityFailures: 0, strongSignals: 0,
+        };
+        const intent = summarizeCommentIntent(cfg.validatedCommentSamples);
+        state.expansionSourcePerformance[scored.expansionSourceId] = {
+          ...perf,
+          observations: perf.observations + 1,
+          faithfulCandidates: perf.faithfulCandidates + (scored.identification?.eligibleForValidatedPriority ? 1 : 0),
+          fidelityFailures: perf.fidelityFailures + (scored.identification && !scored.identification.eligibleForValidatedPriority ? 1 : 0),
+          strongSignals: perf.strongSignals + (scored.validatedTier === 'outlier' ? 1 : 0),
+          ...(intent.sample ? { purchaseIntentRate: intent.purchaseIntentRate, negativeRate: intent.negativeRate } : {}),
+          status: scored.expansionSourceStatus,
+          lastObservedAt: now.toISOString(),
+          updatedAt: now.toISOString(),
+        };
+        log(`[piloto] Radar fase 5: fonte ${scored.expansionPlatform}/${scored.expansionSourceId} status ${scored.expansionSourceStatus} necessidade ${scored.expansionNeed ?? 'sem'} teto ${scored.expansionSignal?.tierCap ?? 'sem'} (${(scored.expansionSignal?.reasons ?? []).join('; ')}).`);
+      }
       recordPrice(state, scored.itemId, scored.price, scored.lastCheckedAt || now.toISOString());
       if (scored.validated) {
         validatedQueued += 1;
@@ -1006,7 +1092,7 @@ async function tryPostOffer(
       validatedImpulseRatio: offer.validatedImpulseRatio, validatedMomentumScore: offer.validatedMomentumScore,
       fidelity: offer.fidelity, discoverySource: offer.discoverySource,
       videoDemonstrated: offer.videoDemonstrated, videoSales: offer.videoSales,
-      videoCreators: offer.videoCreators, discoveryLane: offer.discoveryLane, radarSourceScore: offer.radarSourceScore, radarSourceRole: offer.radarSourceRole, radarCommentIntentScore: offer.radarCommentIntentScore, radarPurchaseIntentRate: offer.radarPurchaseIntentRate, radarDissemination: offer.radarDissemination, identification: offer.identification, listingComparison: offer.listingComparison }, state, now);
+      videoCreators: offer.videoCreators, expansionSourceId: offer.expansionSourceId, expansionPlatform: offer.expansionPlatform, expansionSourceStatus: offer.expansionSourceStatus, expansionNeed: offer.expansionNeed, expansionSignal: offer.expansionSignal, discoveryLane: offer.discoveryLane, radarSourceScore: offer.radarSourceScore, radarSourceRole: offer.radarSourceRole, radarCommentIntentScore: offer.radarCommentIntentScore, radarPurchaseIntentRate: offer.radarPurchaseIntentRate, radarDissemination: offer.radarDissemination, identification: offer.identification, listingComparison: offer.listingComparison }, state, now);
     const freshReason = filterReason(offer, cfg, priceHistoryFor(state,offer));
     if (freshReason || offer.score < minScoreFor(offer,cfg)) {
       log(`[piloto] Descartada "${offer.title.slice(0,60)}" na revalidação: ${freshReason ?? `score ${offer.score}`}.`);

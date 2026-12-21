@@ -199,6 +199,8 @@ export function assessOpportunity(offer: Offer, context: OpportunityContext = {}
   if (diff.batido && !diff.novelMechanism && !faithfulRide) classification = capClass(classification, 'D');
   if (breakdown.desire < 20 && !faithfulRide) classification = capClass(classification, 'D');
   if (offer.validatedTier === 'adjacent') classification = capClass(classification, 'C');
+  // Radar fase 5: fonte candidata nunca vira classe A sem prova acumulada.
+  if (offer.expansionSourceStatus === 'candidate') classification = capClass(classification, 'B');
 
   // --- Tipo da oportunidade (primário + tags aplicáveis).
   const types: OpportunityType[] = [];
@@ -275,6 +277,10 @@ export function assessOpportunity(offer: Offer, context: OpportunityContext = {}
   let explorationReason = 'confirmar/aprofundar: prova comercial ou carona fiel já presente';
   if (lane === 'occasion') { mode = 'explorar'; explorationReason = 'explorar ocasião/emoção/identidade dentro da cota de 10%'; }
   else if (offer.validatedTier === 'adjacent') { mode = 'explorar'; explorationReason = 'explorar adjacente como candidato comum, sem prioridade herdada'; }
+  else if (offer.expansionPlatform && offer.expansionSourceStatus !== 'trusted') {
+    mode = 'explorar';
+    explorationReason = `explorar fonte expansão ${offer.expansionPlatform}/${offer.expansionSourceStatus ?? 'candidate'} dentro da cota pequena`;
+  }
   else if (offer.discoverySource === 'shopee-videos' && !faithfulRide) { mode = 'explorar'; explorationReason = 'explorar fonte Shopee Vídeos sem carona fiel confirmada'; }
   else if (offer.radarSourceRole === 'descobridora' && (dissemination?.independentSources ?? 1) <= 1) {
     mode = 'explorar'; explorationReason = 'explorar descoberta antecipada de fonte descobridora';
@@ -283,7 +289,7 @@ export function assessOpportunity(offer: Offer, context: OpportunityContext = {}
   // demanda já provada no marketplace; exploração 25% é esforço em
   // ocasião, fonte nova/descobridora, Shopee Vídeos e adjacente — não
   // todo core sem post anterior, senão a trava estrangula o suprimento.
-  if (superiorListing || faithfulRide) {
+  if (superiorListing || (faithfulRide && (!offer.expansionPlatform || offer.expansionSourceStatus === 'trusted'))) {
     mode = 'confirmar';
     explorationReason = superiorListing
       ? 'confirmar/aprofundar: anúncio superior entre fiéis comparados'

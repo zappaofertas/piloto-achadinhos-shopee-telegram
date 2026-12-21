@@ -145,7 +145,8 @@ test('Shopee Vídeos: demonstração obrigatória, evidência visível classific
   const cfg = (o) => loadConfig({ VALIDATED_PRODUCT:'true', VALIDATED_SOURCE:'shopee-videos', VALIDATED_TIER:'outlier',
     VALIDATED_PLAYS:'150000', VALIDATED_COMMENTS:'600', VALIDATED_FORM:'true', VALIDATED_MECHANISM:'true',
     VALIDATED_IMAGE_DESCRIPTION:'true', VIDEO_DEMONSTRATED:'true', ...o });
-  assert.equal(classifyValidatedTier(cfg({})), 'outlier');
+  assert.equal(classifyValidatedTier(cfg({})), 'recent'); // fase 5: Shopee Vídeos candidate tem teto recente
+  assert.equal(classifyValidatedTier(cfg({ VALIDATED_EXPANSION_SOURCE_STATUS:'probation' })), 'outlier');
   assert.equal(classifyValidatedTier(cfg({ VIDEO_DEMONSTRATED:'false' })), 'adjacent');
   assert.equal(classifyValidatedTier(cfg({ VALIDATED_PLAYS:'20000', VALIDATED_COMMENTS:'20', VIDEO_SALES:'150' })), 'recent');
 });
@@ -197,7 +198,8 @@ test('recência/velocidade/impulso: recente acelerando sobe, velho sem impulso c
     VALIDATED_FORM:'true', VALIDATED_MECHANISM:'true', VALIDATED_IMAGE_DESCRIPTION:'true',
     VIDEO_DEMONSTRATED:'true', VALIDATED_PUBLISHED_AT:'2026-12-21T10:00:00-03:00',
     VALIDATED_SNAPSHOT_AT:'2026-12-21T14:00:00-03:00', ...o });
-  assert.equal(classifyValidatedTier(video({ VALIDATED_PLAYS:'16000', VALIDATED_COMMENTS:'40' })), 'outlier');
+  assert.equal(classifyValidatedTier(video({ VALIDATED_PLAYS:'16000', VALIDATED_COMMENTS:'40' })), 'recent'); // candidate
+  assert.equal(classifyValidatedTier(video({ VALIDATED_PLAYS:'16000', VALIDATED_COMMENTS:'40', VALIDATED_EXPANSION_SOURCE_STATUS:'probation' })), 'outlier');
   assert.equal(classifyValidatedTier(video({ VALIDATED_PLAYS:'16000', VALIDATED_COMMENTS:'40',
     VALIDATED_PUBLISHED_AT:'2026-12-05T14:00:00-03:00' })), 'adjacent');
 });

@@ -20,7 +20,7 @@ export function emptyState(): PilotState {
     lastRunAt: null,
     priceHistory: {},
     nextPostAfter: null,
-    mechanismResults: {}, radarObservations: {}, conversionResults: {}, clickResults: {}, resultImports: {}, resultAggregates: { mechanism:{}, category:{}, source:{}, channel:{}, product:{}, listing:{} },
+    mechanismResults: {}, radarObservations: {}, conversionResults: {}, clickResults: {}, resultImports: {}, resultAggregates: { mechanism:{}, category:{}, source:{}, channel:{}, product:{}, listing:{} }, expansionSourcePerformance: {},
   };
 }
 
@@ -47,6 +47,7 @@ export function loadState(statePath: string = DEFAULT_STATE_PATH): PilotState {
       clickResults: parsed.clickResults && typeof parsed.clickResults === 'object' ? parsed.clickResults : {},
       resultImports: parsed.resultImports && typeof parsed.resultImports === 'object' ? parsed.resultImports : {},
       resultAggregates: parsed.resultAggregates && typeof parsed.resultAggregates === 'object' ? parsed.resultAggregates : base.resultAggregates,
+      expansionSourcePerformance: parsed.expansionSourcePerformance && typeof parsed.expansionSourcePerformance === 'object' ? parsed.expansionSourcePerformance : {},
       ...(typeof parsed.lastResultImportAt === 'string' ? { lastResultImportAt: parsed.lastResultImportAt } : {}),
       ...(parsed.channelMembers &&
       typeof parsed.channelMembers.count === 'number' &&
@@ -159,6 +160,11 @@ export function markPosted(state: PilotState, offer: Offer, at = new Date().toIS
     ...(offer.listingComparison ? { listingComparison: offer.listingComparison } : {}),
     ...(offer.opportunity ? { opportunity: offer.opportunity } : {}),
     ...(offer.discoverySource ? { discoverySource: offer.discoverySource } : {}),
+    ...(offer.expansionSourceId ? { expansionSourceId: offer.expansionSourceId } : {}),
+    ...(offer.expansionPlatform ? { expansionPlatform: offer.expansionPlatform } : {}),
+    ...(offer.expansionSourceStatus ? { expansionSourceStatus: offer.expansionSourceStatus } : {}),
+    ...(offer.expansionNeed ? { expansionNeed: offer.expansionNeed } : {}),
+    ...(offer.expansionSignal ? { expansionSignal: offer.expansionSignal } : {}),
     ...(offer.scoreComponents ? { scoreComponents: offer.scoreComponents } : {}),
   };
   const mech = mechanismOf(offer);
