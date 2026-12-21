@@ -32,7 +32,7 @@ export function loadState(statePath: string = DEFAULT_STATE_PATH): PilotState {
     const raw = readFileSync(statePath, 'utf-8');
     const parsed = JSON.parse(raw) as Partial<PilotState>;
     const base = emptyState();
-    return {
+    const loaded: PilotState = {
       posted: parsed.posted ?? base.posted,
       queue: Array.isArray(parsed.queue) ? parsed.queue : base.queue,
       failures: typeof parsed.failures === 'number' ? parsed.failures : 0,
@@ -59,6 +59,8 @@ export function loadState(statePath: string = DEFAULT_STATE_PATH): PilotState {
           }
         : {}),
     };
+    backfillMechanismPosts(loaded);
+    return loaded;
   } catch {
     return emptyState();
   }
