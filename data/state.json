@@ -1999,31 +1999,21 @@
         "learning": 0,
         "total": 76
       }
-    }
-  },
-  "queue": [
-    {
-      "id": "shopee:22795170957",
-      "source": "shopee",
-      "itemId": "22795170957",
-      "title": "Bolsa De Praia Verão Com Compartimento Térmico Embutido Sacola De Piscina Impermeável Grande Multifuncional",
-      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-8258e-mr963io4muiu0f",
+    },
+    "22795170957": {
+      "postedAt": "2026-12-21T19:23:44.887Z",
       "price": 18.99,
+      "title": "Bolsa De Praia Verão Com Compartimento Térmico Embutido Sacola De Piscina Impermeável Grande Multifuncional",
+      "category": "feed top performance vendidos",
+      "mechanism": "bolsa-praia-termica",
+      "broadCategory": "viagem",
+      "shopName": "perfeita loja",
+      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-8258e-mr963io4muiu0f",
+      "affiliateUrl": "https://s.shopee.com.br/2qX5iuKKgU",
       "originalPrice": 18.99,
       "discountPct": 35,
       "rating": 4.9,
       "sold": 8485,
-      "commissionRate": 3,
-      "commission": 0.5697,
-      "affiliateUrl": "https://s.shopee.com.br/2qX5iuKKgU",
-      "keyword": "feed top performance vendidos",
-      "category": "feed top performance vendidos",
-      "score": 79,
-      "firstSeenAt": "2026-12-21T19:10:52.556Z",
-      "lastPrice": 18.99,
-      "lastCheckedAt": "2026-12-21T19:17:16.544Z",
-      "sourceDetail": "api",
-      "shopName": "perfeita loja",
       "discoveryLane": "core",
       "scoreComponents": {
         "desire": 33,
@@ -2032,6 +2022,40 @@
         "freshnessRisk": 15,
         "learning": 0,
         "total": 79
+      }
+    }
+  },
+  "queue": [
+    {
+      "id": "shopee:58218214334",
+      "source": "shopee",
+      "itemId": "58218214334",
+      "title": "Tênis Masculino e Feminino Corrida Caminhada Academia Esportivo Antiderrapante Leve",
+      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-8258m-mt6qburb4hdt77",
+      "price": 39.9,
+      "originalPrice": 39.9,
+      "discountPct": 60,
+      "rating": 4.9,
+      "sold": 1362,
+      "commissionRate": 13,
+      "commission": 5.187,
+      "affiliateUrl": "https://s.shopee.com.br/1LiHx2U5PC",
+      "keyword": "feed top performance vendidos",
+      "category": "feed top performance vendidos",
+      "score": 76,
+      "firstSeenAt": "2026-12-21T19:23:48.081Z",
+      "lastPrice": 39.9,
+      "lastCheckedAt": "2026-12-21T19:23:48.081Z",
+      "sourceDetail": "api",
+      "shopName": "O2X_OFICIAL",
+      "discoveryLane": "core",
+      "scoreComponents": {
+        "desire": 23,
+        "proof": 20.754231845809862,
+        "commercial": 17.557658303057153,
+        "freshnessRisk": 15,
+        "learning": 0,
+        "total": 76
       }
     },
     {
@@ -2085,7 +2109,7 @@
       "score": 75,
       "firstSeenAt": "2026-12-21T19:17:15.055Z",
       "lastPrice": 38,
-      "lastCheckedAt": "2026-12-21T19:17:15.055Z",
+      "lastCheckedAt": "2026-12-21T19:23:46.964Z",
       "sourceDetail": "api",
       "shopName": "Lá vida cosméticos",
       "discoveryLane": "core",
@@ -2157,6 +2181,38 @@
         "desire": 22,
         "proof": 18.21364896089399,
         "commercial": 17.875,
+        "freshnessRisk": 15,
+        "learning": 0,
+        "total": 73
+      }
+    },
+    {
+      "id": "shopee:58261446368",
+      "source": "shopee",
+      "itemId": "58261446368",
+      "title": "Para-Sol Automotivo Dobrável com Proteção UV",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820mb-moq2iccgqpkz1e",
+      "price": 27.99,
+      "originalPrice": 27.99,
+      "discountPct": 20,
+      "rating": 4.9,
+      "sold": 323,
+      "commissionRate": 8,
+      "commission": 2.2392,
+      "affiliateUrl": "https://s.shopee.com.br/1W1i7eEKGz",
+      "keyword": "feed top performance vendidos",
+      "category": "feed top performance vendidos",
+      "score": 73,
+      "firstSeenAt": "2026-12-21T19:23:46.964Z",
+      "lastPrice": 27.99,
+      "lastCheckedAt": "2026-12-21T19:23:46.964Z",
+      "sourceDetail": "api",
+      "shopName": "NEST&NOOK",
+      "discoveryLane": "core",
+      "scoreComponents": {
+        "desire": 31,
+        "proof": 18.41444157738458,
+        "commercial": 8.318663351889283,
         "freshnessRisk": 15,
         "learning": 0,
         "total": 73
@@ -2300,7 +2356,7 @@
       "originalPrice": 24.99,
       "discountPct": 75,
       "rating": 4.7,
-      "sold": 5650,
+      "sold": 5519,
       "commissionRate": 4,
       "commission": 0.9996,
       "affiliateUrl": "https://s.shopee.com.br/6VQO4pvhjF",
@@ -2309,13 +2365,13 @@
       "score": 67,
       "firstSeenAt": "2026-12-21T19:10:51.486Z",
       "lastPrice": 24.99,
-      "lastCheckedAt": "2026-12-21T19:17:15.406Z",
+      "lastCheckedAt": "2026-12-21T19:23:47.725Z",
       "sourceDetail": "api",
       "shopName": "EletroTop Store",
       "discoveryLane": "core",
       "scoreComponents": {
         "desire": 21,
-        "proof": 21.070317143477588,
+        "proof": 21.03211919730316,
         "commercial": 15.063002709376955,
         "freshnessRisk": 15,
         "learning": -5,
@@ -2327,9 +2383,9 @@
   "paused": false,
   "postsToday": {
     "date": "2026-12-21",
-    "count": 14
+    "count": 15
   },
-  "lastRunAt": "2026-12-21T19:17:12.941Z",
+  "lastRunAt": "2026-12-21T19:23:44.887Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -3403,6 +3459,10 @@
       {
         "price": 18.99,
         "at": "2026-12-21T19:10:52.556Z"
+      },
+      {
+        "price": 18.99,
+        "at": "2026-12-21T19:23:44.887Z"
       }
     ],
     "58210259588": [
@@ -3458,9 +3518,21 @@
         "price": 33.5,
         "at": "2026-12-21T19:17:49.400Z"
       }
+    ],
+    "58218214334": [
+      {
+        "price": 39.9,
+        "at": "2026-12-21T19:23:48.081Z"
+      }
+    ],
+    "58261446368": [
+      {
+        "price": 27.99,
+        "at": "2026-12-21T19:23:46.964Z"
+      }
     ]
   },
-  "nextPostAfter": "2026-12-21T19:23:28.494Z",
+  "nextPostAfter": "2026-12-21T19:38:44.887Z",
   "mechanismResults": {
     "guarda-chuva": {
       "posts": 2,
@@ -3902,11 +3974,20 @@
       "commission": 0,
       "lastPostedAt": "2026-12-21T19:05:28.494Z",
       "updatedAt": "2026-12-21T19:05:28.494Z"
+    },
+    "bolsa-praia-termica": {
+      "posts": 1,
+      "clicks": 0,
+      "entries": 0,
+      "sales": 0,
+      "commission": 0,
+      "lastPostedAt": "2026-12-21T19:23:44.887Z",
+      "updatedAt": "2026-12-21T19:23:44.887Z"
     }
   },
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-21T19:17:12.941Z"
+    "checkedAt": "2026-12-21T19:23:44.887Z"
   },
   "channelMembersHistory": [
     {
