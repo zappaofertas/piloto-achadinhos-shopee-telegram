@@ -41,6 +41,7 @@ test('conversionReport: atribuição direta, hash sem ID bruto e status atualiza
   assert.equal(Object.keys(state.conversionResults).length, 1);
   assert.equal(state.resultAggregates.mechanism.descascador.cancelledOrders, 1);
   assert.equal(state.resultAggregates.mechanism.descascador.approvedCommission, 0);
+  assert.equal(Object.values(state.conversionResults)[0].estimatedCommission, 0);
 });
 
 test('compra indireta só credita fonte/canal com Sub ID explícito; sem cadeia é agregado', () => {
@@ -142,4 +143,16 @@ test('workflow de importação respeita limite de inputs e agenda diária', () =
   assert.ok((inputs.match(/^\s{6}[a-z_]+:/gm) ?? []).length <= 25);
   assert.match(workflow, /40 11 \* \* \*/);
   assert.match(workflow, /conversionReport|import-results\.js --api/);
+});
+
+
+test('escala monetária API BR e comissão aprovada só validada', () => {
+  const state = postedState();
+  const raw = conversion('COMPLETED', 1291395);
+  raw.orders[0].items[0].itemPrice = 12299;
+  importConversions(state, [raw], 'shopee-api-conversion', NOW);
+  const rec = Object.values(state.conversionResults)[0];
+  assert.equal(rec.itemPrice, 122.99);
+  assert.equal(rec.estimatedCommission, 12.91);
+  assert.equal(rec.approvedCommission, undefined);
 });

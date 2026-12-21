@@ -208,8 +208,14 @@ export function importConversions(
           (mechanism ? broadCategoryOf({ title: item.itemName ?? mechanism, category: mechanism, keyword: mechanism }) : undefined);
         const status = normalizeOrderStatus(order.orderStatus);
         const validated = source === 'shopee-api-validated';
-        const estimatedCommission = finite(item.itemTotalCommission) ??
+        const api = source.startsWith('shopee-api');
+        // API BR devolve preço em centavos e comissão em 1/100000 de real
+        // (caso real 21/12: itemPrice 12299 = R$ 122,99; comissão
+        // 1291395 = R$ 12,91395). CSV oficial já vem em reais.
+        const money = (value: number | undefined) => value === undefined ? undefined : api ? value / 100000 : value;
+        const rawEstimated = finite(item.itemTotalCommission) ??
           (items.length === 1 ? finite(conv.estimatedTotalCommission ?? conv.totalCommission ?? conv.grossCommission) : undefined);
+        const estimatedCommission = money(rawEstimated);
         const record: ConversionResultRecord = {
           key,
           conversionHash: conv.conversionId ? hashResultId(String(conv.conversionId)) : undefined,
@@ -227,11 +233,13 @@ export function importConversions(
           channel: subChain.channel ?? directChain?.channel,
           subIds,
           qty: Math.max(0, finite(item.qty) ?? 1),
-          itemPrice: finite(item.itemPrice),
+          itemPrice: finite(item.itemPrice) !== undefined ? round2(api ? finite(item.itemPrice)! / 100 : finite(item.itemPrice)!) : undefined,
           estimatedCommission: estimatedCommission !== undefined ? round2(estimatedCommission) : undefined,
-          approvedCommission: validated || status === 'COMPLETED'
-            ? round2(finite(conv.netCommission) ?? estimatedCommission ?? 0) : undefined,
-          refundAmount: finite(item.refundAmount) !== undefined ? round2(finite(item.refundAmount)!) : undefined,
+          // COMPLETED no conversionReport ainda não é comissão validada;
+          // aprovada só no validatedReport.
+          approvedCommission: validated
+            ? round2(money(finite(conv.netCommission)) ?? estimatedCommission ?? 0) : undefined,
+          refundAmount: finite(item.refundAmount) !== undefined ? round2(money(finite(item.refundAmount))!) : undefined,
           ...(item.attributionType ? { attributionType: item.attributionType } : {}),
           ...(conv.validationId ? { validationId: String(conv.validationId) } : {}),
           importedAt,
@@ -360,7 +368,8 @@ export function calibrationFor(
   if (!sampleOk) return 0;
   const posts = Math.max(1, agg.posts);
   const clicksPerPost = agg.clicks / posts;
-  const approvedPerPost = agg.approvedCommission / posts;
+  const effectiveCommission = agg.approvedCommission > 0 ? agg.approvedCommission : agg.orders > 0 ? agg.estimatedCommission * (agg.completedOrders / agg.orders) : 0;
+  const approvedPerPost = effectiveCommission / posts;
   const conversion = agg.clicks > 0 ? agg.completedOrders / agg.clicks : 0;
   const cancelRate = agg.orders > 0 ? agg.cancelledOrders / agg.orders : 0;
   let raw = 0;
