@@ -181,6 +181,62 @@ export function isDuplicateByTitle(
 
 export interface MechanismInput { title?: string; category?: string; keyword?: string }
 const MECHANISM_RULES: [RegExp, string][] = [
+  [/descascador.*abacaxi|abacaxi.*espiral/, 'descascador-abacaxi'],
+  [/espremedor.*alho.*tambor|tambor.*alho/, 'espremedor-alho-tambor'],
+  [/cortina.*pia.*antimofo|cortina.*pia/, 'cortina-pia'],
+  [/porta[- ]?ovos.*(andar|rolante|geladeira)/, 'porta-ovos-andares'],
+  [/raquete.*(mosquito|inseto).*dobravel|raquete.*uv/, 'raquete-mosquito'],
+  [/varal.*(chao|dobravel|3 andares)/, 'varal-dobravel'],
+  [/capa.*celular.*impermeavel|bolsa.*celular.*agua/, 'capa-celular-impermeavel'],
+  [/barraca.*praia.*automatica|tenda.*praia.*automatica/, 'barraca-praia-automatica'],
+  [/bomba.*inflar|inflador.*eletrico/, 'bomba-inflar'],
+  [/colchao inflavel/, 'colchao-inflavel'],
+  [/escova.*vapor.*pet|escova.*pet.*vapor/, 'escova-vapor-pet'],
+  [/pipoqueira|maquina.*pipoca/, 'pipoqueira'],
+  [/acendedor.*churrasqueira|acendedor.*carvao/, 'acendedor-churrasqueira'],
+  [/saca[- ]?rolhas.*eletrico|abridor.*vinho.*eletrico/, 'saca-rolhas-eletrico'],
+  [/peneira.*tapioca/, 'peneira-tapioca'],
+  [/mop.*agua separada|mop.*separa.*agua/, 'mop-agua-separada'],
+  [/limpador.*cravos|removedor.*cravos/, 'limpador-cravos'],
+  [/camera.*(wifi|seguranca|giratoria|360)|camera ip/, 'camera-seguranca'],
+  [/lixeira.*sensor|lixeira.*automatica/, 'lixeira-sensor'],
+  [/lanterna/, 'lanterna'],
+  [/irrigador oral/, 'irrigador-oral'],
+  [/depilador/, 'depilador'],
+  [/escova secadora|secadora.*cabelo/, 'escova-secadora'],
+  [/modelador.*cachos|cacheador automatico/, 'modelador-cachos'],
+  [/compressor.*(pneu|ar portatil)|calibrador.*pneu/, 'compressor-pneu'],
+  [/lavadora.*alta pressao|lavadora.*pressao portatil/, 'lavadora-pressao'],
+  [/furadeira|parafusadeira/, 'furadeira-parafusadeira'],
+  [/trena laser|medidor.*laser/, 'trena-laser'],
+  [/tomada inteligente|interruptor inteligente/, 'casa-inteligente'],
+  [/fechadura digital/, 'fechadura-digital'],
+  [/campainha.*(video|wifi)/, 'campainha-video'],
+  [/maquina.*algodao doce/, 'maquina-algodao-doce'],
+  [/crepeira/, 'crepeira'],
+  [/grill eletrico|churrasqueira eletrica/, 'grill-eletrico'],
+  [/cafeteira/, 'cafeteira'],
+  [/moedor.*cafe/, 'moedor-cafe'],
+  [/espumador.*leite/, 'espumador-leite'],
+  [/abridor.*lata.*eletrico/, 'abridor-eletrico'],
+  [/ralador giratorio/, 'ralador-giratorio'],
+  [/balanca.*cozinha/, 'balanca-cozinha'],
+  [/lousa magica|tablet.*desenho.*lcd/, 'lousa-magica'],
+  [/bolhas.*sabao|pistola.*bolhas/, 'bolhas-sabao'],
+  [/construcao magnetico|blocos magneticos/, 'brinquedo-construcao-magnetico'],
+  [/escova.*pelos.*pet|luva.*escova.*pet/, 'escova-pet'],
+  [/tapete gelado.*pet/, 'tapete-pet'],
+  [/cortador.*unha.*pet/, 'cortador-unha-pet'],
+  [/secador.*pet/, 'secador-pet'],
+  [/aspirador nasal/, 'aspirador-nasal'],
+  [/massageador.*olhos/, 'massageador-olhos'],
+  [/aquecedor.*pes|palmilha aquecida/, 'aquecedor-pes'],
+  [/tenis.*led/, 'tenis-led'],
+  [/espelho.*led/, 'espelho-led'],
+  [/globo levitante/, 'globo-levitante'],
+  [/fonte.*chocolate/, 'fonte-chocolate'],
+  [/mini impressora|impressora termica/, 'mini-impressora'],
+  [/caneta 3d/, 'caneta-3d'],
   [/bracos? musculosos?/, 'bracos-musculosos-pet'],
   [/smart ?watch|relogio inteligente/, 'smartwatch'],
   // Taxonomia completa (2026-12-21): escova dental infantil NÃO é
@@ -227,12 +283,18 @@ const BROAD: Record<string,string> = {
   organizador:'casa',aspirador:'casa','escova-limpeza':'casa',umidificador:'casa','ventilador-climatizador-portatil':'casa','ar-condicionado-portatil':'casa','ventilador-portatil':'casa','guarda-chuva':'utilidades',travesseiro:'sono',
   luminaria:'iluminacao',led:'iluminacao',massageador:'bem-estar','garrafa-termica':'utilidades','escova-dental':'higiene',
   carregador:'eletronicos','suporte-celular':'eletronicos',drone:'eletronicos',chuveiro:'banho',torneira:'banho',
+  'descascador-abacaxi':'cozinha','espremedor-alho-tambor':'cozinha','cortina-pia':'casa','porta-ovos-andares':'cozinha','raquete-mosquito':'casa','varal-dobravel':'casa','capa-celular-impermeavel':'viagem','barraca-praia-automatica':'viagem','bomba-inflar':'viagem','colchao-inflavel':'viagem','escova-vapor-pet':'pet','pipoqueira':'cozinha','acendedor-churrasqueira':'churrasco','saca-rolhas-eletrico':'cozinha','peneira-tapioca':'cozinha','mop-agua-separada':'casa','limpador-cravos':'beleza','camera-seguranca':'seguranca','lixeira-sensor':'casa',lanterna:'utilidades','irrigador-oral':'higiene',depilador:'beleza','escova-secadora':'beleza','modelador-cachos':'beleza','compressor-pneu':'automotivo','lavadora-pressao':'casa','furadeira-parafusadeira':'ferramentas','trena-laser':'ferramentas','casa-inteligente':'eletronicos','fechadura-digital':'seguranca','campainha-video':'seguranca','maquina-algodao-doce':'cozinha',crepeira:'cozinha','grill-eletrico':'cozinha',cafeteira:'cozinha','moedor-cafe':'cozinha','espumador-leite':'cozinha','abridor-eletrico':'cozinha','ralador-giratorio':'cozinha','balanca-cozinha':'cozinha','lousa-magica':'infantil','bolhas-sabao':'infantil','brinquedo-construcao-magnetico':'infantil','escova-pet':'pet','tapete-pet':'pet','cortador-unha-pet':'pet','secador-pet':'pet','aspirador-nasal':'saude','massageador-olhos':'bem-estar','aquecedor-pes':'bem-estar','tenis-led':'infantil','espelho-led':'beleza','globo-levitante':'decoracao','fonte-chocolate':'cozinha','mini-impressora':'papelaria','caneta-3d':'papelaria',
 };
 const GENERIC_CATEGORY = new Set(['','outros','achadinhos','eletronicos','cozinha','casa','utilidades','fitness','beleza','sono','cabelo','papelaria','decoracao','livros']);
 function plain(s=''): string { return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''); }
 /** Fingerprint do mecanismo: sinônimos/keyword literal colapsam num só. */
 export function mechanismOf(input: MechanismInput): string {
-  const text = plain(`${input.title ?? ''} ${input.category ?? ''} ${input.keyword ?? ''}`);
+  // Título manda: busca ampla/feed devolve adjacentes; keyword não pode
+  // rotular produto diferente nem disparar cooldown do mecanismo buscado.
+  // Keyword/categoria só classificam quando o título não casa regra.
+  const title = plain(input.title ?? '');
+  for (const [re, mech] of MECHANISM_RULES) if (re.test(title)) return mech;
+  const text = plain(`${input.category ?? ''} ${input.keyword ?? ''}`);
   for (const [re, mech] of MECHANISM_RULES) if (re.test(text)) return mech;
   const cat = plain(input.category ?? input.keyword ?? '').trim();
   if (GENERIC_CATEGORY.has(cat)) return 'outros';

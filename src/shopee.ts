@@ -327,17 +327,17 @@ export class ShopeeClient {
    * Fábio: muitas vendas/compra por impulso primeiro; antes relevância). Lança
    * ShopeeCredentialsError sem credenciais; nunca devolve dados falsos.
    */
-  async searchOffers(keyword: string, page = 1, limit = 50, listType = 0, sortType = 2): Promise<Offer[]> {
+  async searchOffers(keyword: string, page = 1, limit = 50, listType = 0, sortType = 2, label = keyword): Promise<Offer[]> {
     this.requireCredentials();
     const data = await this.graphql<{ productOfferV2?: { nodes?: RawNode[] } }>(
       PRODUCT_OFFER_QUERY,
       { keyword, listType, sortType, page, limit },
     );
     const nodes = data.productOfferV2?.nodes ?? [];
-    console.log(`[piloto] Shopee bruto: keyword="${keyword}" nodes=${nodes.length}`);
+    console.log(`[piloto] Shopee bruto: keyword="${label}" nodes=${nodes.length}`);
     const offers: Offer[] = [];
     for (const node of nodes) {
-      const offer = this.mapNode(node, keyword, keyword);
+      const offer = this.mapNode(node, label, label);
       if (offer) offers.push(offer);
     }
     console.log(`[piloto] Shopee mapeadas: ${offers.length} de ${nodes.length} nós`);

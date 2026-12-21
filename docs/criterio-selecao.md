@@ -273,3 +273,32 @@ com umidificador/LED caíam em umidificador/iluminação. Agora
 ventilador/climatizador/ar condicionado/mini ar colapsam em
 `ventilador-climatizador-portatil` antes de umidificador/luminária;
 os 4 posts de 15–18/12 já estouravam o cooldown de 3 em 7 dias.
+
+## Gargalo de suprimento — descoberta expandida (21/12/2026)
+
+Auditoria dos ciclos com fila vazia: keywords longas/específicas e
+variantes por comissão/relevância traziam sobretudo nota, vendas ou
+desconto abaixo dos pisos originais; página 2 mudava a variante em vez
+de paginar a mesma busca; 3 erros transitórios intermitentes encerravam
+o abastecimento. Correção só na descoberta, sem baixar qualidade:
+
+- Feeds amplos `productOfferV2` com keyword vazia intercalados a cada
+  6 tentativas: top performance/vendidos, recomendados/vendidos,
+  maior comissão/vendidos e top performance/relevância. Não é Shopee
+  Vídeos e não inventa views/divulgadores; mesmos pisos/diferencial/
+  anti-repetição para todo candidato.
+- Keywords curtas de mecanismos demonstráveis/ocasião/referência
+  (descascador de abacaxi espiral, espremedor de alho tambor, cortina
+  de pia antimofo, porta-ovos em andares, raquete mosquito dobrável,
+  varal de chão dobrável, capa celular impermeável, barraca praia
+  automática, escova vapor pet, pipoqueira a ar, acendedor de
+  churrasqueira, saca-rolhas elétrico, peneira de tapioca etc.),
+  além de cozinha/casa/beleza/pet/infantil/auto/viagem.
+- Variantes priorizam vendidos; páginas paginam a mesma variante.
+  Sucesso zera a sequência de erros transitórios; só 6 consecutivos
+  interrompem. Meta de fila postável 10, até 36 tentativas/ciclo.
+- Taxonomia/sinais reconhecem os mecanismos novos e o título manda
+  na classificação: keyword/feed adjacente não rotula outro produto
+  nem dispara cooldown errado. Anti-repetição continua dura.
+- Ritmo: teto continua 20/dia e intervalo da janela; fila forte é
+  meta operacional, nunca promessa pública de quota.

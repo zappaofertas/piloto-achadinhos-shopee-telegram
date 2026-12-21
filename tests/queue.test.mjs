@@ -29,8 +29,8 @@ test('removeFromQueue tira só o itemId pedido', () => {
 });
 
 test('dequeueDiverse evita a categoria do post anterior quando há alternativa', () => {
-  const foneTop = makeOffer({ itemId: '1', score: 90, category: 'fone de ouvido', keyword: 'fone de ouvido' });
-  const garrafa = makeOffer({ itemId: '2', score: 70, category: 'garrafa térmica', keyword: 'garrafa térmica' });
+  const foneTop = makeOffer({ itemId: '1', title: 'Fone de ouvido bluetooth alpha', score: 90, category: 'fone de ouvido', keyword: 'fone de ouvido' });
+  const garrafa = makeOffer({ itemId: '2', title: 'Garrafa térmica inox beta', score: 70, category: 'garrafa térmica', keyword: 'garrafa térmica' });
   const q = enqueue([], [foneTop, garrafa]);
   // Último post foi fone: mesmo com score menor, a garrafa sai primeiro.
   const { next, rest } = dequeueDiverse(q, new Set(), new Set(['fone de ouvido']));
@@ -41,14 +41,14 @@ test('dequeueDiverse evita a categoria do post anterior quando há alternativa',
 });
 
 test('dequeueDiverse nunca devolve categoria bloqueada; sem alternativa, não posta', () => {
-  const a = makeOffer({ itemId: '1', score: 90, category: 'fone de ouvido', keyword: 'fone de ouvido' });
-  const b = makeOffer({ itemId: '2', score: 80, category: 'fone de ouvido', keyword: 'fone de ouvido' });
+  const a = makeOffer({ itemId: '1', title: 'Fone de ouvido bluetooth alpha', score: 90, category: 'fone de ouvido', keyword: 'fone de ouvido' });
+  const b = makeOffer({ itemId: '2', title: 'Fone de ouvido bluetooth beta', score: 80, category: 'fone de ouvido', keyword: 'fone de ouvido' });
   const q = enqueue([], [a, b]);
   const blocked = dequeueDiverse(q, new Set(['fone de ouvido']), new Set());
   assert.equal(blocked.next, null);
   assert.deepEqual(blocked.rest.map((o) => o.itemId), ['1']); // fila curta: 1/mecanismo
   // Com outra categoria na fila, ela sai mesmo com score menor.
-  const c = makeOffer({ itemId: '3', score: 60, category: 'mochila', keyword: 'mochila' });
+  const c = makeOffer({ itemId: '3', title: 'Mochila viagem antifurto', score: 60, category: 'mochila', keyword: 'mochila' });
   const q2 = enqueue([], [a, b, c]);
   assert.equal(dequeueDiverse(q2, new Set(['fone de ouvido']), new Set()).next.itemId, '3');
 });

@@ -42,19 +42,32 @@ export const DEFAULT_MANUAL_LINKS_PATH = resolve('data/manual-links.json');
  * postáveis, no máximo MAX_KEYWORD_ATTEMPTS keywords. Filtros/score/
  * dedup/diversidade NÃO mudam — muda a largura da busca.
  */
-export const TARGET_POSTABLE_QUEUE = 6;
+export const TARGET_POSTABLE_QUEUE = 10;
 const SEARCH_VARIANTS = [
-  { listType: 0, sortType: 2 }, // recomendados / vendidos
   { listType: 2, sortType: 2 }, // top performance / vendidos
+  { listType: 0, sortType: 2 }, // recomendados / vendidos
+  { listType: 1, sortType: 2 }, // maior comissão / vendidos
+  { listType: 2, sortType: 1 }, // top performance / relevância
   { listType: 0, sortType: 1 }, // recomendados / relevância
   { listType: 1, sortType: 5 }, // maior comissão / comissão
-  { listType: 2, sortType: 1 },
-  { listType: 0, sortType: 5 },
 ] as const;
+/**
+ * Feeds amplos da API (keyword vazia): descoberta além das keywords,
+ * equivalente automatizável de tendência/top performance. Não é
+ * Shopee Vídeos nem inventa views/divulgadores; candidatos passam
+ * pelos mesmos pisos, diferencial e anti-repetição.
+ */
+export const DISCOVERY_FEEDS = [
+  { label: 'feed top performance vendidos', listType: 2, sortType: 2 },
+  { label: 'feed recomendados vendidos', listType: 0, sortType: 2 },
+  { label: 'feed maior comissao vendidos', listType: 1, sortType: 2 },
+  { label: 'feed top performance relevancia', listType: 2, sortType: 1 },
+] as const;
+const feedToken = (i: number) => `__feed__:${i % DISCOVERY_FEEDS.length}`;
 export function searchVariantForAttempt(attempt: number, slot = 0) {
   return SEARCH_VARIANTS[Math.abs(attempt + slot) % SEARCH_VARIANTS.length];
 }
-export const MAX_KEYWORD_ATTEMPTS = 24;
+export const MAX_KEYWORD_ATTEMPTS = 36;
 export const MAX_VALIDATED_PER_DAY = 2;
 export const MAX_VALIDATED_PER_THEME_PER_DAY = 1;
 // Ocasião é produto/mecanismo específico, nunca busca genérica de
@@ -517,6 +530,14 @@ export async function runCycle(opts: RunCycleOptions = {}): Promise<RunCycleResu
     const occasion = occasionKeywordsForDate(now)[now.getHours() % 2];
     keywordSequence = [...keywordSequence.slice(0,2), occasion, ...keywordSequence.slice(2)];
   }
+  if (!opts.keyword && !cfg.validatedProduct) {
+    const interleaved: string[] = [];
+    keywordSequence.forEach((kw, i) => {
+      if (i % 6 === 0) interleaved.push(feedToken(Math.floor(i / 6) + Math.floor(now.getTime() / 900000)));
+      interleaved.push(kw);
+    });
+    keywordSequence = interleaved;
+  }
   const postableCount = (): number => {
     const { blockedCategories } = diversitySets(state, now);
     return state.queue.filter((o) => !blockedCategories.has(mechanismOf(o)) && !blockedCategories.has(`ampla:${broadCategoryOf(o)}`)).length;
@@ -536,7 +557,8 @@ export async function runCycle(opts: RunCycleOptions = {}): Promise<RunCycleResu
 
   for (let attempt = 0; attempt < Math.min(MAX_KEYWORD_ATTEMPTS, keywordSequence.length); attempt++) {
     if (attempt > 0 && postableCount() >= TARGET_POSTABLE_QUEUE && !(occasionDeficit && attempt < 3)) break;
-    const kw = keywordSequence[attempt];
+    const rawKw = keywordSequence[attempt];
+    const kw = rawKw.startsWith('__feed__:') ? DISCOVERY_FEEDS[Number(rawKw.split(':')[1]) % DISCOVERY_FEEDS.length].label : rawKw;
     if (attempt > 0) {
       log(`[piloto] Abastecimento: fila postável=${postableCount()} (meta ${TARGET_POSTABLE_QUEUE}) — tentando keyword "${kw}".`);
     }
@@ -545,19 +567,24 @@ export async function runCycle(opts: RunCycleOptions = {}): Promise<RunCycleResu
     // 1. Coleta via Open API (ou modo manual se não houver credenciais).
     if (hasShopeeCredentials(cfg)) {
       const pages = Math.max(postableCount() < 2 ? 2 : 1, Math.min(5, cfg.shopeeSearchPages || 1));
+      const feed = rawKw.startsWith('__feed__:') ? DISCOVERY_FEEDS[Number(rawKw.split(':')[1]) % DISCOVERY_FEEDS.length] : null;
+      const searchKeyword = feed ? '' : kw;
+      const searchLabel = feed ? feed.label : kw;
       const seenIds = new Set<string>();
       for (let page = 1; page <= pages; page++) {
         try {
-          const variant = searchVariantForAttempt(attempt + page - 1, Math.floor(now.getTime() / 900000));
-          const pageOffers = await client.searchOffers(kw, page, 50, variant.listType, variant.sortType);
+          const variant = feed ?? searchVariantForAttempt(attempt, Math.floor(now.getTime() / 900000));
+          const pageOffers = await client.searchOffers(searchKeyword, page, 50, variant.listType, variant.sortType, searchLabel);
+          transientSearchErrors = 0; // sucesso quebra a sequência: erro intermitente não encerra abastecimento
           if (page === 1 && state.failures > 0) state.failures = 0;
-          log(`[piloto] Shopee: ${pageOffers.length} ofertas para "${kw}" (página ${page}/${pages}, listType=${variant.listType}, sortType=${variant.sortType}).`);
+          log(`[piloto] Shopee: ${pageOffers.length} ofertas para "${searchLabel}" (página ${page}/${pages}, listType=${variant.listType}, sortType=${variant.sortType}).`);
           for (const o of pageOffers) {
             if (!seenIds.has(o.itemId)) {
               seenIds.add(o.itemId);
               offers.push(o);
             }
           }
+          if (pageOffers.length < 50) break;
         } catch (err) {
           const msg = err instanceof Error ? err.message : String(err);
           if (page === 1) {
@@ -607,7 +634,10 @@ export async function runCycle(opts: RunCycleOptions = {}): Promise<RunCycleResu
       ? [...offers]
           .filter((o) => isValidatedTitle(o.title, cfg.validatedTerms))
           .sort((a, b) => b.discountPct - a.discountPct || b.commission - a.commission || a.price - b.price)
-      : offers;
+      : [...offers].sort((a,b) =>
+          Number(b.rating>=cfg.minRating && b.sold>=cfg.minSold && b.discountPct>=cfg.minDiscountPct) -
+          Number(a.rating>=cfg.minRating && a.sold>=cfg.minSold && a.discountPct>=cfg.minDiscountPct) ||
+          Math.log10(b.sold+1)-Math.log10(a.sold+1) || b.discountPct-a.discountPct || b.rating-a.rating || b.commission-a.commission);
     let validatedQueued = 0;
     const rejection = new Map<string, number>();
     const reject = (reason: string) => rejection.set(reason, (rejection.get(reason) ?? 0) + 1);
@@ -697,8 +727,8 @@ export async function runCycle(opts: RunCycleOptions = {}): Promise<RunCycleResu
     log(`[piloto] Fila: ${state.queue.length} oferta(s) (${postableCount()} postável(is)); ${toQueue.length} nova(s) de "${kw}".`);
 
     if (opts.keyword) break;
-    if (transientSearchErrors >= 3) {
-      log('[piloto] Abastecimento interrompido: API Shopee instável (3 erros transitórios).');
+    if (transientSearchErrors >= 6) {
+      log('[piloto] Abastecimento interrompido: API Shopee instável (6 erros transitórios consecutivos).');
       break;
     }
   }
