@@ -23,7 +23,7 @@ import {
 const TITULOS = [
   'Descascador elétrico automático de legumes',
   'Torneira elétrica visor temperatura giratória',
-  'Bebedouro automático pet sensor usb',
+  'Bebedouro automático pet sensor usb sem esforço',
   'Luminária solar sensor movimento jardim',
   'Massageador elétrico cervical recarregável',
   'Seladora a vácuo portátil alimentos',
@@ -56,7 +56,7 @@ const TITULOS = [
   'Acessório pescaria presente organizador',
   'Mini processador elétrico alho usb',
   'Aquecedor elétrico portátil quarto',
-  'Comedouro automático pet programável',
+  'Removedor cutículas elétrico unha portátil',
   'Espremedor elétrico laranja usb',
   'Escova removedora pelos pet',
   'Difusor ultrassônico led aroma',

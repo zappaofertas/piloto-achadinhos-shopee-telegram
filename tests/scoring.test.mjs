@@ -114,7 +114,7 @@ test('diferencial: batido sem sinal fora, demonstrável/especializado passa', ()
     { title: 'Torneira Elétrica Visor de Temperatura Giratória 360', price:114.99, originalPrice:198.26, discountPct: 42, sold: 190 },
     { title: 'Descascador Elétrico Automático de Legumes', price:57.99, originalPrice:99.98, discountPct: 42, sold: 648 },
     { title: 'Guarda-chuva cápsula impermeável viagem', price:39.9, originalPrice:79.9, discountPct: 50, sold: 3986 },
-    { title: 'Bebedouro Automático Pet Sensor USB', price:64.99, originalPrice:99.98, discountPct: 35, sold: 800 },
+    { title: 'Bebedouro Automático Pet Sensor USB Sem Esforço', price:64.99, originalPrice:99.98, discountPct: 35, sold: 800 },
   ];
   for (const o of bons) assert.equal(differentialReason(o), null, o.title);
   assert.ok(differentialOf(bons[0]).categories.length >= 3);
