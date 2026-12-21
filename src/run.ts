@@ -116,9 +116,22 @@ export function validatedLimitReason(offer: Offer, state: PilotState, queue: Off
  */
 export function pickKeyword(keywords: string[], statePostsToday: number, now = new Date()): string {
   if (keywords.length === 0) return 'achadinhos';
-  const dayNumber = Math.floor(now.getTime() / (24 * 60 * 60 * 1000));
-  const hour = now.getHours();
-  return keywords[(dayNumber * 24 + hour + statePostsToday) % keywords.length];
+  const slot15 = Math.floor(now.getTime() / (15 * 60 * 1000));
+  return keywords[(slot15 + statePostsToday) % keywords.length];
+}
+/**
+ * Classificação da referência: evidência + fidelidade decidem a camada.
+ * Outlier/recente exigem forma + mecanismo + imagem/descrição conferidos;
+ * sem os três, vira adjacente comum. Plays/comentários fracos rebaixam.
+ */
+export function classifyValidatedTier(cfg: PilotConfig): 'outlier' | 'recent' | 'adjacent' {
+  if (cfg.validatedFidelity === 'adjacent' || !cfg.validatedForm || !cfg.validatedMechanism || !cfg.validatedImageDescription) return 'adjacent';
+  const plays = cfg.validatedPlays; const comments = cfg.validatedComments; const median = cfg.validatedProfileMedianPlays;
+  const outlierEvidence = plays >= 100000 || (median > 0 && plays >= median * 3 && comments >= 300);
+  const recentEvidence = plays >= 10000 || comments >= 100 || (median > 0 && plays >= median * 1.5);
+  if (cfg.validatedTier === 'outlier') return outlierEvidence || plays === 0 ? 'outlier' : recentEvidence ? 'recent' : 'adjacent';
+  if (cfg.validatedTier === 'recent') return recentEvidence || plays === 0 ? 'recent' : 'adjacent';
+  return 'adjacent';
 }
 
 /**
@@ -358,6 +371,11 @@ export async function runCycle(opts: RunCycleOptions = {}): Promise<RunCycleResu
     .map(p => ({ discoveryLane: p.discoveryLane ?? 'core' as const }));
   const occasionDeficit = recentPostedLanes.filter(p=>p.discoveryLane==='occasion').length < 2 &&
     !state.queue.some(o=>discoveryLaneOf(o)==='occasion');
+  if (!opts.keyword) {
+    // Não gastar tentativa em mecanismo/categoria já no teto.
+    const uncapped = keywordSequence.filter(kw => !mechanismCapReason({ keyword: kw, category: kw, title: kw }, state, now));
+    if (uncapped.length >= 4) keywordSequence = uncapped;
+  }
   if (!opts.keyword && occasionDeficit) {
     const occasion = occasionKeywordsForDate(now)[now.getHours() % 2];
     keywordSequence = [...keywordSequence.slice(0,2), occasion, ...keywordSequence.slice(2)];
@@ -389,7 +407,7 @@ export async function runCycle(opts: RunCycleOptions = {}): Promise<RunCycleResu
 
     // 1. Coleta via Open API (ou modo manual se não houver credenciais).
     if (hasShopeeCredentials(cfg)) {
-      const pages = Math.max(1, Math.min(5, cfg.shopeeSearchPages || 1));
+      const pages = Math.max(postableCount() < 2 ? 2 : 1, Math.min(5, cfg.shopeeSearchPages || 1));
       const seenIds = new Set<string>();
       for (let page = 1; page <= pages; page++) {
         try {
@@ -475,13 +493,14 @@ export async function runCycle(opts: RunCycleOptions = {}): Promise<RunCycleResu
         reject('já na fila/revalidado'); result.filtered += 1; continue;
       }
       if (cfg.validatedProduct && validatedQueued >= 1) { reject('validado já enfileirado no ciclo'); result.filtered += 1; continue; }
-      const tier = cfg.validatedProduct
-        ? (cfg.validatedFidelity === 'adjacent' ? 'adjacent' as const : cfg.validatedTier)
-        : raw.validatedTier;
+      const tier = cfg.validatedProduct ? classifyValidatedTier(cfg) : raw.validatedTier;
       const scored: Offer = enrichOffer(cfg.validatedProduct
-        ? { ...raw, validated: tier !== 'adjacent', validatedTier: tier, validatedPlays: cfg.validatedPlays || undefined }
+        ? { ...raw, validated: tier !== 'adjacent', validatedTier: tier, validatedPlays: cfg.validatedPlays || undefined,
+            validatedComments: cfg.validatedComments || undefined, referenceProfile: cfg.referenceProfile || undefined,
+            referencePostUrl: cfg.referencePostUrl || undefined,
+            fidelity: { form: cfg.validatedForm, mechanism: cfg.validatedMechanism, imageDescription: cfg.validatedImageDescription } }
         : raw, state, now);
-      const fReason = filterReason(scored, cfg, priceHistoryFor(state,scored)); if (fReason) { reject(fReason.split(' (')[0].split(':')[0]); result.filtered += 1; continue; }
+      const fReason = filterReason(scored, cfg, priceHistoryFor(state,scored)); if (fReason) { reject(fReason.replace(/^(preço|ticket) R\$ [0-9.]+.*/, '$1 fora/sem diferencial').replace(/^(vendas|avaliação|desconto) [0-9.]+%?.*/, '$1 abaixo do piso').split(' (')[0].split(':')[0]); result.filtered += 1; continue; }
       if (scored.score < minScoreFor(scored,cfg)) { reject(`score abaixo de ${minScoreFor(scored,cfg)}`); result.filtered += 1; continue; }
       const laneWindow = [...recentPostedLanes, ...state.queue, ...toQueue];
       const quota = discoveryQuotaReason(scored, laneWindow);
@@ -492,7 +511,7 @@ export async function runCycle(opts: RunCycleOptions = {}): Promise<RunCycleResu
       // Sem isenção: repost só dispensa próprio item/título; mecanismo,
       // categoria ampla e tetos da fila bloqueiam inclusive validado.
       const block = dedupReason(scored, state, batchTitles, cfg.dedupDays, now, { allowRepostSameItem: repost, queue: [...state.queue, ...toQueue] });
-      if (block) { reject(block.split(':')[0]); result.filtered += 1; continue; }
+      if (block) { reject(block.replace(/^itemId \d+.*/, 'item já postado').split(':')[0]); result.filtered += 1; continue; }
       if (repost) log(`[piloto] Repost por queda de preço: "${scored.title.slice(0, 60)}".`);
       toQueue.push(scored);
       recordPrice(state, scored.itemId, scored.price, now.toISOString());

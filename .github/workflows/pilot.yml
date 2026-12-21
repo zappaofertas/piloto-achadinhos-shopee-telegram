@@ -63,6 +63,34 @@ on:
         description: 'Fidelidade: faithful ou adjacent'
         required: false
         type: string
+      validated_comments:
+        description: 'Comentários do post de referência'
+        required: false
+        type: string
+      validated_profile_median_plays:
+        description: 'Mediana de plays do perfil de referência'
+        required: false
+        type: string
+      validated_form:
+        description: 'Forma conferida imagem/descrição (true/false)'
+        required: false
+        type: string
+      validated_mechanism:
+        description: 'Mecanismo conferido imagem/descrição (true/false)'
+        required: false
+        type: string
+      validated_image_description:
+        description: 'Imagem/descrição do anúncio conferidas (true/false)'
+        required: false
+        type: string
+      reference_profile:
+        description: 'Perfil de referência (@...)'
+        required: false
+        type: string
+      reference_post_url:
+        description: 'URL do post de referência'
+        required: false
+        type: string
 
 permissions:
   contents: read
@@ -106,6 +134,13 @@ jobs:
       VALIDATED_TIER: ${{ inputs.validated_tier || 'recent' }}
       VALIDATED_PLAYS: ${{ inputs.validated_plays || '0' }}
       VALIDATED_FIDELITY: ${{ inputs.validated_fidelity || 'faithful' }}
+      VALIDATED_COMMENTS: ${{ inputs.validated_comments || '0' }}
+      VALIDATED_PROFILE_MEDIAN_PLAYS: ${{ inputs.validated_profile_median_plays || '0' }}
+      VALIDATED_FORM: ${{ inputs.validated_form || 'false' }}
+      VALIDATED_MECHANISM: ${{ inputs.validated_mechanism || 'false' }}
+      VALIDATED_IMAGE_DESCRIPTION: ${{ inputs.validated_image_description || 'false' }}
+      REFERENCE_PROFILE: ${{ inputs.reference_profile }}
+      REFERENCE_POST_URL: ${{ inputs.reference_post_url }}
       TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
       TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
       TELEGRAM_ADMIN_IDS: ${{ secrets.TELEGRAM_ADMIN_IDS }}

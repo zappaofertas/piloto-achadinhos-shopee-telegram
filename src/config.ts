@@ -61,6 +61,13 @@ export interface PilotConfig {
   validatedTier: ValidatedTier;
   validatedPlays: number;
   validatedFidelity: 'faithful' | 'adjacent';
+  validatedComments: number;
+  validatedProfileMedianPlays: number;
+  validatedForm: boolean;
+  validatedMechanism: boolean;
+  validatedImageDescription: boolean;
+  referenceProfile: string;
+  referencePostUrl: string;
 }
 
 /** "123, 456" -> ["123", "456"]. Lista vazia quando não configurada. */
@@ -141,6 +148,13 @@ export function loadConfig(envObj: Record<string, string | undefined> = process.
     validatedTier: (['outlier','recent','adjacent'].includes(get('VALIDATED_TIER')) ? get('VALIDATED_TIER') : 'recent') as ValidatedTier,
     validatedPlays: getInt('VALIDATED_PLAYS', 0),
     validatedFidelity: get('VALIDATED_FIDELITY') === 'adjacent' ? 'adjacent' : 'faithful',
+    validatedComments: getInt('VALIDATED_COMMENTS', 0),
+    validatedProfileMedianPlays: getInt('VALIDATED_PROFILE_MEDIAN_PLAYS', 0),
+    validatedForm: getBool('VALIDATED_FORM', false),
+    validatedMechanism: getBool('VALIDATED_MECHANISM', false),
+    validatedImageDescription: getBool('VALIDATED_IMAGE_DESCRIPTION', false),
+    referenceProfile: get('REFERENCE_PROFILE'),
+    referencePostUrl: get('REFERENCE_POST_URL'),
   };
 }
 

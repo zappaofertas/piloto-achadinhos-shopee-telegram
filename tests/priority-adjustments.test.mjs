@@ -104,3 +104,13 @@ test('aprendizado: resultado por mecanismo registrado e calibra score', () => {
   const learned = scoreBreakdown({ ...base, title: offer.title, mechanismResult: state.mechanismResults.descascador });
   assert.equal(learned.learning, 5);
 });
+
+import { classifyValidatedTier } from '../dist/run.js';
+import { loadConfig } from '../dist/config.js';
+test('referência: fidelidade forma+mecanismo+imagem/descrição e evidência decidem camada', () => {
+  const cfg = (o) => loadConfig({ VALIDATED_PRODUCT:'true', VALIDATED_TIER:'outlier', VALIDATED_PLAYS:'958866', VALIDATED_COMMENTS:'3619', VALIDATED_FORM:'true', VALIDATED_MECHANISM:'true', VALIDATED_IMAGE_DESCRIPTION:'true', ...o });
+  assert.equal(classifyValidatedTier(cfg({})), 'outlier');
+  assert.equal(classifyValidatedTier(cfg({ VALIDATED_MECHANISM:'false' })), 'adjacent');
+  assert.equal(classifyValidatedTier(cfg({ VALIDATED_PLAYS:'36000', VALIDATED_COMMENTS:'95' })), 'recent');
+  assert.equal(classifyValidatedTier(cfg({ VALIDATED_PLAYS:'1000', VALIDATED_COMMENTS:'2' })), 'adjacent');
+});

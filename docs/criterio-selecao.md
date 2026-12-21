@@ -132,3 +132,47 @@ score mudou para não contar o mesmo sinal várias vezes:
    houver fonte real, cliques, entradas, vendas e comissão por
    mecanismo. Com 3+ posts, resultado calibra o score em ±5. Nada é
    estimado sem fonte.
+
+
+## Referências: como entram na lógica (fluxo completo)
+
+1. **Monitoramento diário ~09:10 SP** dos 4 perfis
+   (@achadinhos_imperr, @samuraidosachadinhos, @elegancia_economica_,
+   @topsdosachadoss), antes da rotina Instagram 09:30. Lê posts novos,
+   plays/comentários/curtidas, formato/hook/CTA e mudança de funil.
+   Nunca copia anúncio, texto, hook, capa ou criativo.
+2. **Classificação da evidência**: outlier = plays ≥100 mil ou ≥3× a
+   mediana do perfil com ≥300 comentários; recente fiel = post novo com
+   plays ≥10 mil, ≥100 comentários ou ≥1,5× a mediana. Evidência fraca
+   rebaixa a camada no robô (`classifyValidatedTier`).
+3. **Busca profunda no mesmo dia** (nunca pendente, nunca busca rasa):
+   muitas keywords PT/EN, sinônimos, mecanismo, categoria, uso/ocasião,
+   Shopee web além da API. Descarte só com evidência registrada.
+4. **Portão de fidelidade**: forma + mecanismo + imagem/descrição do
+   anúncio conferidos contra o produto da referência. Sem os três, o
+   robô rebaixa para **adjacente comum**: sem score artificial, sem
+   isenção de nota/vendas/desconto/diferencial, sem furar fila/intervalo.
+   Termo de título precisa ser frase distintiva; palavra solta não valida.
+5. **Camadas e prioridade**: outlier fiel fura fila e intervalo, prova
+   externa maior no score, isento de nota/vendas/desconto/diferencial;
+   recente fiel fura fila, isento só de nota/vendas, desconto e
+   diferencial continuam. Nenhuma camada fura anti-repetição, teto de
+   mecanismo/categoria, janela ou teto diário.
+6. **Cota e limites**: validado ocupa a cota de descoberta de **20%**
+   (70% demonstrável/provado, 20% referência, 10% ocasião/emoção),
+   máximo **2 caronas/dia** e **1 por tema amplo/dia**. Adjacente entra
+   na cota comum e compete pelo score separado.
+7. **Fila → post**: 1 por mecanismo, TTL 48–72h, pré-envio revalida
+   preço/desconto/repetição contra postados+fila. Fonte da referência
+   (perfil, URL do post, plays/comentários, fidelidade) fica gravada na
+   oferta e no registro do post.
+8. **Post → resultado → aprendizado**: `mechanismResults` agrega posts
+   e, com fonte real via `/resultado mecanismo cliques= entradas=
+   vendas= comissao=`, cliques/entradas/vendas/comissão por mecanismo;
+   com 3+ posts calibra o score em ±5 e aparece em /status e painel.
+9. **Keywords de ocasião derivadas dos outliers**: presente/amigo
+   secreto engraçado (gatinho 958 mil), presente jogador/esporte
+   interativo (projetor vôlei 863 mil), caneca que muda de cor
+   (204 mil), kit gel sem tela (218 mil), presente pet (73 mil),
+   luminária/fé, presente professora, tesoura de ceia (120 mil),
+   além do calendário mãe/namorados/pai/Natal/aniversário.

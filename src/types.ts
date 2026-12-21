@@ -51,6 +51,10 @@ export interface Offer {
   validatedTier?: ValidatedTier;
   /** Plays externos informados na carona (prova, nunca inventado). */
   validatedPlays?: number;
+  validatedComments?: number;
+  referenceProfile?: string;
+  referencePostUrl?: string;
+  fidelity?: { form: boolean; mechanism: boolean; imageDescription: boolean };
   /** Cota de descoberta 70/20/10. */
   discoveryLane?: DiscoveryLane;
   /** Score separado desejo/prova/comercial/frescor-risco. */
@@ -85,6 +89,8 @@ export interface PostedRecord {
   broadCategory?: string;
   discoveryLane?: DiscoveryLane;
   validatedTier?: ValidatedTier;
+  referenceProfile?: string;
+  referencePostUrl?: string;
   scoreComponents?: ScoreComponents;
   shopName?: string;
   /**
