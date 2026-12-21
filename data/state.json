@@ -1910,31 +1910,21 @@
       "discountPct": 42,
       "rating": 4.8,
       "sold": 734
-    }
-  },
-  "queue": [
-    {
-      "id": "shopee:22498860007",
-      "source": "shopee",
-      "itemId": "22498860007",
-      "title": "Mini Guarda-Chuva Portátil Dobravel UPF50+ Cápsula Ultra Leve com Estojo – Proteção UV",
-      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-824g4-mdyoqtw0scub39",
+    },
+    "22498860007": {
+      "postedAt": "2026-12-21T17:30:26.319Z",
       "price": 23.88,
+      "title": "Mini Guarda-Chuva Portátil Dobravel UPF50+ Cápsula Ultra Leve com Estojo – Proteção UV",
+      "category": "guarda chuva cápsula dobrável",
+      "mechanism": "guarda-chuva",
+      "broadCategory": "utilidades",
+      "shopName": "SUPERTOFU SHOP",
+      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-824g4-mdyoqtw0scub39",
+      "affiliateUrl": "https://s.shopee.com.br/8Ks29weCLD",
       "originalPrice": 78.88,
       "discountPct": 31,
       "rating": 4.8,
       "sold": 4593,
-      "commissionRate": 8,
-      "commission": 1.9104,
-      "affiliateUrl": "https://s.shopee.com.br/8Ks29weCLD",
-      "keyword": "guarda chuva cápsula dobrável",
-      "category": "guarda chuva cápsula dobrável",
-      "score": 69,
-      "firstSeenAt": "2026-12-21T17:27:55.351Z",
-      "lastPrice": 23.88,
-      "lastCheckedAt": "2026-12-21T17:27:55.351Z",
-      "sourceDetail": "api",
-      "shopName": "SUPERTOFU SHOP",
       "discoveryLane": "core",
       "scoreComponents": {
         "desire": 21,
@@ -1943,6 +1933,40 @@
         "freshnessRisk": 15,
         "learning": 0,
         "total": 69
+      }
+    }
+  },
+  "queue": [
+    {
+      "id": "shopee:49519324714",
+      "source": "shopee",
+      "itemId": "49519324714",
+      "title": "Envelope de Dinheiro Foldable Natalino com Cartão e Envelope Vermelho – Presente Criativo de Natal",
+      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-8259k-mud0w7hiejgic2",
+      "price": 35,
+      "originalPrice": 119,
+      "discountPct": 71,
+      "rating": 5,
+      "sold": 759,
+      "commissionRate": 3,
+      "commission": 1.05,
+      "affiliateUrl": "https://s.shopee.com.br/Lpkce64Qs",
+      "keyword": "presente natal criativo",
+      "category": "presente natal criativo",
+      "score": 66,
+      "firstSeenAt": "2026-12-21T17:19:13.856Z",
+      "lastPrice": 35,
+      "lastCheckedAt": "2026-12-21T17:19:13.856Z",
+      "sourceDetail": "api",
+      "shopName": "CasaViva01",
+      "discoveryLane": "occasion",
+      "scoreComponents": {
+        "desire": 13,
+        "proof": 20.802933685554947,
+        "commercial": 16.810395753414685,
+        "freshnessRisk": 15,
+        "learning": 0,
+        "total": 66
       }
     },
     {
@@ -1976,47 +2000,15 @@
         "learning": 0,
         "total": 64
       }
-    },
-    {
-      "id": "shopee:49519324714",
-      "source": "shopee",
-      "itemId": "49519324714",
-      "title": "Envelope de Dinheiro Foldable Natalino com Cartão e Envelope Vermelho – Presente Criativo de Natal",
-      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-8259k-mud0w7hiejgic2",
-      "price": 35,
-      "originalPrice": 119,
-      "discountPct": 71,
-      "rating": 5,
-      "sold": 759,
-      "commissionRate": 3,
-      "commission": 1.05,
-      "affiliateUrl": "https://s.shopee.com.br/Lpkce64Qs",
-      "keyword": "presente natal criativo",
-      "category": "presente natal criativo",
-      "score": 52,
-      "firstSeenAt": "2026-12-21T17:19:13.856Z",
-      "lastPrice": 35,
-      "lastCheckedAt": "2026-12-21T17:19:13.856Z",
-      "sourceDetail": "api",
-      "shopName": "CasaViva01",
-      "discoveryLane": "occasion",
-      "scoreComponents": {
-        "desire": 13,
-        "proof": 20.802933685554947,
-        "commercial": 3.1175386105575424,
-        "freshnessRisk": 15,
-        "learning": 0,
-        "total": 52
-      }
     }
   ],
   "failures": 0,
   "paused": false,
   "postsToday": {
     "date": "2026-12-21",
-    "count": 10
+    "count": 11
   },
-  "lastRunAt": "2026-12-21T17:27:40.849Z",
+  "lastRunAt": "2026-12-21T17:30:26.319Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -3036,6 +3028,10 @@
       {
         "price": 23.88,
         "at": "2026-12-21T17:27:40.849Z"
+      },
+      {
+        "price": 23.88,
+        "at": "2026-12-21T17:30:26.319Z"
       }
     ],
     "23194664250": [
@@ -3045,11 +3041,21 @@
       }
     ]
   },
-  "nextPostAfter": "2026-12-21T17:28:37.767Z",
-  "mechanismResults": {},
+  "nextPostAfter": "2026-12-21T17:48:26.319Z",
+  "mechanismResults": {
+    "guarda-chuva": {
+      "posts": 1,
+      "clicks": 0,
+      "entries": 0,
+      "sales": 0,
+      "commission": 0,
+      "lastPostedAt": "2026-12-21T17:30:26.319Z",
+      "updatedAt": "2026-12-21T17:30:26.319Z"
+    }
+  },
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-21T17:27:40.849Z"
+    "checkedAt": "2026-12-21T17:30:26.319Z"
   },
   "channelMembersHistory": [
     {
