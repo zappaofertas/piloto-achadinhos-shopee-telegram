@@ -2023,31 +2023,21 @@
         "learning": 0,
         "total": 79
       }
-    }
-  },
-  "queue": [
-    {
-      "id": "shopee:58218214334",
-      "source": "shopee",
-      "itemId": "58218214334",
-      "title": "Tênis Masculino e Feminino Corrida Caminhada Academia Esportivo Antiderrapante Leve",
-      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-8258m-mt6qburb4hdt77",
+    },
+    "58218214334": {
+      "postedAt": "2026-12-21T19:40:11.729Z",
       "price": 39.9,
+      "title": "Tênis Masculino e Feminino Corrida Caminhada Academia Esportivo Antiderrapante Leve",
+      "category": "feed top performance vendidos",
+      "mechanism": "teni-masculin-feminin-corrid-caminhad-academi-esportiv-antiderrapante-leve",
+      "broadCategory": "teni-masculin-feminin-corrid-caminhad-academi-esportiv-antiderrapante-leve",
+      "shopName": "O2X_OFICIAL",
+      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-8258m-mt6qburb4hdt77",
+      "affiliateUrl": "https://s.shopee.com.br/1LiHx2U5PC",
       "originalPrice": 39.9,
       "discountPct": 60,
       "rating": 4.9,
       "sold": 1362,
-      "commissionRate": 13,
-      "commission": 5.187,
-      "affiliateUrl": "https://s.shopee.com.br/1LiHx2U5PC",
-      "keyword": "feed top performance vendidos",
-      "category": "feed top performance vendidos",
-      "score": 76,
-      "firstSeenAt": "2026-12-21T19:23:48.081Z",
-      "lastPrice": 39.9,
-      "lastCheckedAt": "2026-12-21T19:23:48.081Z",
-      "sourceDetail": "api",
-      "shopName": "O2X_OFICIAL",
       "discoveryLane": "core",
       "scoreComponents": {
         "desire": 23,
@@ -2057,7 +2047,9 @@
         "learning": 0,
         "total": 76
       }
-    },
+    }
+  },
+  "queue": [
     {
       "id": "shopee:50564138135",
       "source": "shopee",
@@ -2167,13 +2159,13 @@
       "sold": 977,
       "commissionRate": 13,
       "commission": 20.787,
-      "affiliateUrl": "https://s.shopee.com.br/AAJgSqbotF",
+      "affiliateUrl": "https://s.shopee.com.br/3qPcwlMkMl",
       "keyword": "feed recomendados vendidos",
       "category": "feed recomendados vendidos",
       "score": 73,
       "firstSeenAt": "2026-12-21T19:17:37.221Z",
       "lastPrice": 159.9,
-      "lastCheckedAt": "2026-12-21T19:17:37.221Z",
+      "lastCheckedAt": "2026-12-21T19:40:15.504Z",
       "sourceDetail": "api",
       "shopName": "BMB OFICIAL",
       "discoveryLane": "core",
@@ -2219,6 +2211,38 @@
       }
     },
     {
+      "id": "shopee:50816385464",
+      "source": "shopee",
+      "itemId": "50816385464",
+      "title": "Aquecedor e Secador de Sapatos Elétrico Portátil – Design Dobrável, Remove Umidade e Chulé",
+      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-8258w-ms57wglwpvk29e",
+      "price": 72.98,
+      "originalPrice": 72.98,
+      "discountPct": 51,
+      "rating": 4.8,
+      "sold": 138,
+      "commissionRate": 9,
+      "commission": 6.5682,
+      "affiliateUrl": "https://s.shopee.com.br/AKd6giFbJg",
+      "keyword": "secador sapatos eletrico",
+      "category": "secador sapatos eletrico",
+      "score": 71,
+      "firstSeenAt": "2026-12-21T19:40:19.626Z",
+      "lastPrice": 72.98,
+      "lastCheckedAt": "2026-12-21T19:40:19.626Z",
+      "sourceDetail": "api",
+      "shopName": "MAIS LEGAL SHOP",
+      "discoveryLane": "core",
+      "scoreComponents": {
+        "desire": 23,
+        "proof": 16.036218253184103,
+        "commercial": 16.98635457511843,
+        "freshnessRisk": 15,
+        "learning": 0,
+        "total": 71
+      }
+    },
+    {
       "id": "shopee:19198318460",
       "source": "shopee",
       "itemId": "19198318460",
@@ -2245,6 +2269,38 @@
         "desire": 23,
         "proof": 16.08091613589707,
         "commercial": 17.392857142857142,
+        "freshnessRisk": 15,
+        "learning": 0,
+        "total": 71
+      }
+    },
+    {
+      "id": "shopee:58259832566",
+      "source": "shopee",
+      "itemId": "58259832566",
+      "title": "Barbeador Elétrico 4 Em 1 Para Mulheres Remoção De Pelos Corporais feminino/aparador de pelos do nariz e sobrancelhas",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820lw-mujrqqgsfhtt5f",
+      "price": 35.55,
+      "originalPrice": 35.55,
+      "discountPct": 41,
+      "rating": 4.8,
+      "sold": 3717,
+      "commissionRate": 7.000000000000001,
+      "commission": 2.4885,
+      "affiliateUrl": "https://s.shopee.com.br/3LTMLrXOCV",
+      "keyword": "aparador pelos nariz",
+      "category": "aparador pelos nariz",
+      "score": 71,
+      "firstSeenAt": "2026-12-21T19:40:31.359Z",
+      "lastPrice": 35.55,
+      "lastCheckedAt": "2026-12-21T19:40:31.359Z",
+      "sourceDetail": "api",
+      "shopName": "X.X.X",
+      "discoveryLane": "core",
+      "scoreComponents": {
+        "desire": 23,
+        "proof": 21.38851483869938,
+        "commercial": 12.015672987437341,
         "freshnessRisk": 15,
         "learning": 0,
         "total": 71
@@ -2383,9 +2439,9 @@
   "paused": false,
   "postsToday": {
     "date": "2026-12-21",
-    "count": 15
+    "count": 16
   },
-  "lastRunAt": "2026-12-21T19:23:44.887Z",
+  "lastRunAt": "2026-12-21T19:40:11.729Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -3523,6 +3579,10 @@
       {
         "price": 39.9,
         "at": "2026-12-21T19:23:48.081Z"
+      },
+      {
+        "price": 39.9,
+        "at": "2026-12-21T19:40:11.729Z"
       }
     ],
     "58261446368": [
@@ -3530,9 +3590,21 @@
         "price": 27.99,
         "at": "2026-12-21T19:23:46.964Z"
       }
+    ],
+    "50816385464": [
+      {
+        "price": 72.98,
+        "at": "2026-12-21T19:40:19.626Z"
+      }
+    ],
+    "58259832566": [
+      {
+        "price": 35.55,
+        "at": "2026-12-21T19:40:31.359Z"
+      }
     ]
   },
-  "nextPostAfter": "2026-12-21T19:38:44.887Z",
+  "nextPostAfter": "2026-12-21T19:57:11.729Z",
   "mechanismResults": {
     "guarda-chuva": {
       "posts": 2,
@@ -3983,11 +4055,20 @@
       "commission": 0,
       "lastPostedAt": "2026-12-21T19:23:44.887Z",
       "updatedAt": "2026-12-21T19:23:44.887Z"
+    },
+    "teni-masculin-feminin-corrid-caminhad-academi-esportiv-antiderrapante-leve": {
+      "posts": 1,
+      "clicks": 0,
+      "entries": 0,
+      "sales": 0,
+      "commission": 0,
+      "lastPostedAt": "2026-12-21T19:40:11.729Z",
+      "updatedAt": "2026-12-21T19:40:11.729Z"
     }
   },
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-21T19:23:44.887Z"
+    "checkedAt": "2026-12-21T19:40:11.729Z"
   },
   "channelMembersHistory": [
     {
