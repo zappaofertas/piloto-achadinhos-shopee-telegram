@@ -111,9 +111,14 @@ const PRODUCT_OFFER_QUERY = `
   }
 `;
 
-const CONVERSION_REPORT_QUERY = `
-  query ConversionReport($purchaseTimeStart: Int64, $purchaseTimeEnd: Int64, $orderStatus: DisplayOrderStatus, $scrollId: String, $limit: Int) {
-    conversionReport(purchaseTimeStart: $purchaseTimeStart, purchaseTimeEnd: $purchaseTimeEnd, orderStatus: $orderStatus, scrollId: $scrollId, limit: $limit) {
+function conversionReportQuery(orderStatus?: string, scrollId?: string): string {
+  const vars = ['$purchaseTimeStart: Int64!', '$purchaseTimeEnd: Int64!', '$limit: Int'];
+  const args = ['purchaseTimeStart: $purchaseTimeStart', 'purchaseTimeEnd: $purchaseTimeEnd', 'limit: $limit'];
+  if (orderStatus) { vars.push('$orderStatus: DisplayOrderStatus'); args.push('orderStatus: $orderStatus'); }
+  if (scrollId) { vars.push('$scrollId: String'); args.push('scrollId: $scrollId'); }
+  return `
+  query ConversionReport(${vars.join(', ')}) {
+    conversionReport(${args.join(', ')}) {
       nodes {
         purchaseTime clickTime conversionId totalCommission estimatedTotalCommission
         grossCommission sellerCommission shopeeCommissionCapped cappedCommission
@@ -122,23 +127,27 @@ const CONVERSION_REPORT_QUERY = `
           itemId itemName shopName itemPrice qty itemTotalCommission attributionType
         } }
       }
-      pageInfo { limit hasNextPage scrollId }
+      pageInfo { hasNextPage scrollId }
     }
-  }
-`;
-const VALIDATED_REPORT_QUERY = `
-  query ValidatedReport($validationId: Int64, $scrollId: String, $limit: Int) {
-    validatedReport(validationId: $validationId, scrollId: $scrollId, limit: $limit) {
+  }`;
+}
+function validatedReportQuery(scrollId?: string): string {
+  const vars = ['$validationId: Int64!', '$limit: Int'];
+  const args = ['validationId: $validationId', 'limit: $limit'];
+  if (scrollId) { vars.push('$scrollId: String'); args.push('scrollId: $scrollId'); }
+  return `
+  query ValidatedReport(${vars.join(', ')}) {
+    validatedReport(${args.join(', ')}) {
       nodes {
         conversionId netCommission totalCommission
         orders { orderId orderStatus items {
           itemId itemName shopName itemPrice qty itemTotalCommission refundAmount attributionType
         } }
       }
-      pageInfo { limit hasNextPage scrollId }
+      pageInfo { hasNextPage scrollId }
     }
-  }
-`;
+  }`;
+}
 const SHORT_LINK_MUTATION = `
   mutation GenerateShortLink($originUrl: String!, $subIds: [String]) {
     generateShortLink(input: { originUrl: $originUrl, subIds: $subIds }) {
@@ -481,7 +490,7 @@ export class ShopeeClient {
     let scrollId = '';
     for (let page = 0; page < 100; page++) {
       const data = await this.graphql<{ conversionReport?: { nodes?: RawConversion[]; pageInfo?: { hasNextPage?: boolean; scrollId?: string } } }>(
-        CONVERSION_REPORT_QUERY,
+        conversionReportQuery(orderStatus, scrollId),
         {
           purchaseTimeStart: String(Math.floor(start.getTime() / 1000)),
           purchaseTimeEnd: String(Math.floor(end.getTime() / 1000)),
@@ -505,7 +514,7 @@ export class ShopeeClient {
     let scrollId = '';
     for (let page = 0; page < 100; page++) {
       const data = await this.graphql<{ validatedReport?: { nodes?: RawConversion[]; pageInfo?: { hasNextPage?: boolean; scrollId?: string } } }>(
-        VALIDATED_REPORT_QUERY,
+        validatedReportQuery(scrollId),
         { validationId: String(validationId), ...(scrollId ? { scrollId } : {}), limit: 500 },
       );
       out.push(...(data.validatedReport?.nodes ?? []).map((n) => ({ ...n, validationId: String(validationId) })));
