@@ -2446,47 +2446,31 @@
         "learning": 0,
         "total": 78
       }
-    }
-  },
-  "queue": [
-    {
-      "id": "shopee:22098699572",
-      "source": "shopee",
-      "itemId": "22098699572",
-      "title": "Maquina De Barbear e Aparador Pelos Elétrico 3 Em 1 Kemei 6558",
-      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820lu-mwvkty6nocg13d",
+    },
+    "22098699572": {
+      "postedAt": "2026-12-22T10:10:09.057Z",
       "price": 49.49,
+      "title": "Maquina De Barbear e Aparador Pelos Elétrico 3 Em 1 Kemei 6558",
+      "category": "feed top performance relevancia",
+      "mechanism": "maquin-barbear-aparador-pelo-kemei-6558",
+      "broadCategory": "maquin-barbear-aparador-pelo-kemei-6558",
+      "shopName": "Nova Link",
+      "shopId": "1541994310",
+      "channel": "telegram",
+      "subIds": [
+        "zappa",
+        "telegram",
+        "maquin-barbear-aparador-pelo-kemei-6558",
+        "core"
+      ],
+      "shortUrl": "https://s.shopee.com.br/1BOrj2FwGN",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820lu-mwvkty6nocg13d",
+      "affiliateUrl": "https://s.shopee.com.br/1BOrj2FwGN",
       "originalPrice": 49.49,
       "discountPct": 67,
       "rating": 4.7,
       "sold": 7384,
-      "commissionRate": 3,
-      "commission": 1.4847,
-      "affiliateUrl": "https://s.shopee.com.br/1BOrj2FwGN",
-      "keyword": "feed top performance relevancia",
-      "category": "feed top performance relevancia",
-      "score": 82,
-      "firstSeenAt": "2026-12-22T00:25:18.889Z",
-      "lastPrice": 49.49,
-      "lastCheckedAt": "2026-12-22T09:40:10.221Z",
-      "sourceDetail": "api",
-      "shopName": "Nova Link",
-      "shopId": "1541994310",
-      "sellerCommissionRate": 0,
-      "shopeeCommissionRate": 3,
-      "variantPriceMin": 49.49,
-      "variantPriceMax": 49.49,
-      "offerPeriodStart": "1787713200",
-      "offerPeriodEnd": "32503651199",
       "discoveryLane": "core",
-      "scoreComponents": {
-        "desire": 31,
-        "proof": 21.506156882957093,
-        "commercial": 14.720596742726944,
-        "freshnessRisk": 15,
-        "learning": 0,
-        "total": 82
-      },
       "opportunity": {
         "total": 65.3,
         "dimensions": {
@@ -2554,9 +2538,19 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T09:55:02.887Z"
+        "assessedAt": "2026-12-22T10:10:09.057Z"
+      },
+      "scoreComponents": {
+        "desire": 31,
+        "proof": 21.506156882957093,
+        "commercial": 14.720596742726944,
+        "freshnessRisk": 15,
+        "learning": 0,
+        "total": 82
       }
-    },
+    }
+  },
+  "queue": [
     {
       "id": "shopee:58264779681",
       "source": "shopee",
@@ -2662,7 +2656,7 @@
           "targetExplorePct": 25,
           "reason": "explorar ocasião/emoção/identidade dentro da cota de 10%"
         },
-        "assessedAt": "2026-12-22T09:55:02.887Z"
+        "assessedAt": "2026-12-22T10:10:09.057Z"
       }
     },
     {
@@ -2770,7 +2764,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T09:55:02.887Z"
+        "assessedAt": "2026-12-22T10:10:09.057Z"
       }
     },
     {
@@ -2878,7 +2872,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T09:55:02.887Z"
+        "assessedAt": "2026-12-22T10:10:09.057Z"
       }
     },
     {
@@ -2986,7 +2980,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T09:55:02.887Z"
+        "assessedAt": "2026-12-22T10:10:09.057Z"
       }
     },
     {
@@ -3094,7 +3088,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T09:55:02.887Z"
+        "assessedAt": "2026-12-22T10:10:09.057Z"
       }
     },
     {
@@ -3202,7 +3196,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T09:55:02.887Z"
+        "assessedAt": "2026-12-22T10:10:09.057Z"
       }
     },
     {
@@ -3303,7 +3297,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T09:55:02.887Z"
+        "assessedAt": "2026-12-22T10:10:09.057Z"
       }
     },
     {
@@ -3411,7 +3405,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T09:55:02.887Z"
+        "assessedAt": "2026-12-22T10:10:09.057Z"
       }
     },
     {
@@ -3519,7 +3513,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T09:55:02.887Z"
+        "assessedAt": "2026-12-22T10:10:09.057Z"
       }
     },
     {
@@ -3627,7 +3621,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T09:55:02.887Z"
+        "assessedAt": "2026-12-22T10:10:09.057Z"
       }
     },
     {
@@ -3735,7 +3729,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T09:55:02.887Z"
+        "assessedAt": "2026-12-22T10:10:09.057Z"
       }
     },
     {
@@ -3843,7 +3837,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T09:55:02.887Z"
+        "assessedAt": "2026-12-22T10:10:09.057Z"
       }
     },
     {
@@ -3951,7 +3945,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T09:55:02.887Z"
+        "assessedAt": "2026-12-22T10:10:09.057Z"
       }
     },
     {
@@ -4059,7 +4053,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T09:55:02.887Z"
+        "assessedAt": "2026-12-22T10:10:09.057Z"
       }
     },
     {
@@ -4167,7 +4161,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T09:55:02.887Z"
+        "assessedAt": "2026-12-22T10:10:09.057Z"
       }
     },
     {
@@ -4275,7 +4269,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T09:55:02.887Z"
+        "assessedAt": "2026-12-22T10:10:09.057Z"
       }
     },
     {
@@ -4376,7 +4370,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T09:55:02.887Z"
+        "assessedAt": "2026-12-22T10:10:09.057Z"
       }
     },
     {
@@ -4477,7 +4471,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T09:55:02.887Z"
+        "assessedAt": "2026-12-22T10:10:09.057Z"
       }
     },
     {
@@ -4585,7 +4579,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T09:55:02.887Z"
+        "assessedAt": "2026-12-22T10:10:09.057Z"
       }
     },
     {
@@ -4693,7 +4687,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T09:55:02.887Z"
+        "assessedAt": "2026-12-22T10:10:09.057Z"
       }
     },
     {
@@ -4801,7 +4795,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T09:55:02.887Z"
+        "assessedAt": "2026-12-22T10:10:09.057Z"
       }
     },
     {
@@ -4909,7 +4903,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T09:55:02.887Z"
+        "assessedAt": "2026-12-22T10:10:09.057Z"
       }
     },
     {
@@ -5017,7 +5011,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T09:55:02.887Z"
+        "assessedAt": "2026-12-22T10:10:09.057Z"
       }
     },
     {
@@ -5118,7 +5112,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T09:55:02.887Z"
+        "assessedAt": "2026-12-22T10:10:09.057Z"
       }
     },
     {
@@ -5226,7 +5220,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T09:55:02.887Z"
+        "assessedAt": "2026-12-22T10:10:09.057Z"
       }
     },
     {
@@ -5334,7 +5328,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T09:55:02.887Z"
+        "assessedAt": "2026-12-22T10:10:09.057Z"
       }
     },
     {
@@ -5442,7 +5436,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T09:55:02.887Z"
+        "assessedAt": "2026-12-22T10:10:09.057Z"
       }
     }
   ],
@@ -5450,9 +5444,9 @@
   "paused": false,
   "postsToday": {
     "date": "2026-12-22",
-    "count": 0
+    "count": 1
   },
-  "lastRunAt": "2026-12-22T09:55:02.887Z",
+  "lastRunAt": "2026-12-22T10:10:09.057Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -6700,6 +6694,10 @@
       {
         "price": 49.49,
         "at": "2026-12-22T00:25:18.889Z"
+      },
+      {
+        "price": 49.49,
+        "at": "2026-12-22T10:10:09.057Z"
       }
     ],
     "58251055265": [
@@ -6757,7 +6755,7 @@
       }
     ]
   },
-  "nextPostAfter": "2026-12-21T21:58:38.125Z",
+  "nextPostAfter": "2026-12-22T10:29:09.057Z",
   "mechanismResults": {
     "fone": {
       "posts": 10,
@@ -7721,6 +7719,15 @@
       "commission": 0,
       "lastPostedAt": "2026-12-21T21:40:38.125Z",
       "updatedAt": "2026-12-21T21:40:38.125Z"
+    },
+    "maquin-barbear-aparador-pelo-kemei-6558": {
+      "posts": 1,
+      "clicks": 0,
+      "entries": 0,
+      "sales": 0,
+      "commission": 0,
+      "lastPostedAt": "2026-12-22T10:10:09.057Z",
+      "updatedAt": "2026-12-22T10:10:09.057Z"
     }
   },
   "radarObservations": {
@@ -13595,7 +13602,7 @@
   "lastResultImportAt": "2026-12-21T20:24:11.888Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-22T09:55:02.887Z"
+    "checkedAt": "2026-12-22T10:10:09.057Z"
   },
   "channelMembersHistory": [
     {
