@@ -3722,40 +3722,31 @@
         "learning": 0,
         "total": 71
       }
-    }
-  },
-  "queue": [
-    {
-      "id": "shopee:50564138135",
-      "source": "shopee",
-      "itemId": "50564138135",
-      "title": "Cama Pet Para Cachorro Suspensa Elevada Lavável Impermeável Grande GG Ortopédica Até 50kg 105x61cm",
-      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820lm-mqw2zmcimb5xf4",
+    },
+    "50564138135": {
+      "postedAt": "2026-12-22T15:40:10.343Z",
       "price": 149.99,
+      "title": "Cama Pet Para Cachorro Suspensa Elevada Lavável Impermeável Grande GG Ortopédica Até 50kg 105x61cm",
+      "category": "cama pet ortopedica",
+      "mechanism": "cama-pet-ortopedic",
+      "broadCategory": "cama-pet-ortopedic",
+      "shopName": "MAAT BRAND.",
+      "shopId": "1826777278",
+      "channel": "telegram",
+      "subIds": [
+        "zappa",
+        "telegram",
+        "cama-pet-ortopedic",
+        "core"
+      ],
+      "shortUrl": "https://s.shopee.com.br/2gDfWse16C",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820lm-mqw2zmcimb5xf4",
+      "affiliateUrl": "https://s.shopee.com.br/2gDfWse16C",
       "originalPrice": 149.99,
       "discountPct": 63,
       "rating": 4.9,
-      "sold": 208,
-      "commissionRate": 10,
-      "commission": 14.999,
-      "affiliateUrl": "https://s.shopee.com.br/2gDfWse16C",
-      "keyword": "cama pet ortopedica",
-      "category": "cama pet ortopedica",
-      "score": 75,
-      "firstSeenAt": "2026-12-21T19:14:56.989Z",
-      "lastPrice": 149.99,
-      "lastCheckedAt": "2026-12-21T19:14:56.989Z",
-      "sourceDetail": "api",
-      "shopName": "MAAT BRAND.",
+      "sold": 200,
       "discoveryLane": "core",
-      "scoreComponents": {
-        "desire": 22,
-        "proof": 17.70045411365905,
-        "commercial": 20.125,
-        "freshnessRisk": 15,
-        "learning": 0,
-        "total": 75
-      },
       "opportunity": {
         "total": 57.3,
         "dimensions": {
@@ -3823,9 +3814,19 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T15:25:12.266Z"
+        "assessedAt": "2026-12-22T15:40:10.343Z"
+      },
+      "scoreComponents": {
+        "desire": 22,
+        "proof": 17.636891446157822,
+        "commercial": 20.125,
+        "freshnessRisk": 15,
+        "learning": 0,
+        "total": 75
       }
-    },
+    }
+  },
+  "queue": [
     {
       "id": "shopee:58267389495",
       "source": "shopee",
@@ -3931,7 +3932,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T15:25:12.266Z"
+        "assessedAt": "2026-12-22T15:40:10.343Z"
       }
     },
     {
@@ -4039,7 +4040,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T15:25:12.266Z"
+        "assessedAt": "2026-12-22T15:40:10.343Z"
       }
     },
     {
@@ -4147,7 +4148,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T15:25:12.266Z"
+        "assessedAt": "2026-12-22T15:40:10.343Z"
       }
     },
     {
@@ -4255,7 +4256,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T15:25:12.266Z"
+        "assessedAt": "2026-12-22T15:40:10.343Z"
       }
     },
     {
@@ -4363,7 +4364,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T15:25:12.266Z"
+        "assessedAt": "2026-12-22T15:40:10.343Z"
       }
     },
     {
@@ -4471,7 +4472,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T15:25:12.266Z"
+        "assessedAt": "2026-12-22T15:40:10.343Z"
       }
     },
     {
@@ -4579,7 +4580,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T15:25:12.266Z"
+        "assessedAt": "2026-12-22T15:40:10.343Z"
       }
     },
     {
@@ -4680,7 +4681,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T15:25:12.266Z"
+        "assessedAt": "2026-12-22T15:40:10.343Z"
       }
     },
     {
@@ -4788,7 +4789,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T15:25:12.266Z"
+        "assessedAt": "2026-12-22T15:40:10.343Z"
       }
     },
     {
@@ -4896,7 +4897,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T15:25:12.266Z"
+        "assessedAt": "2026-12-22T15:40:10.343Z"
       }
     },
     {
@@ -4997,7 +4998,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T15:25:12.266Z"
+        "assessedAt": "2026-12-22T15:40:10.343Z"
       }
     },
     {
@@ -5105,7 +5106,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T15:25:12.266Z"
+        "assessedAt": "2026-12-22T15:40:10.343Z"
       }
     },
     {
@@ -5213,7 +5214,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T15:25:12.266Z"
+        "assessedAt": "2026-12-22T15:40:10.343Z"
       }
     },
     {
@@ -5321,7 +5322,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T15:25:12.266Z"
+        "assessedAt": "2026-12-22T15:40:10.343Z"
       }
     },
     {
@@ -5429,7 +5430,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T15:25:12.266Z"
+        "assessedAt": "2026-12-22T15:40:10.343Z"
       }
     },
     {
@@ -5537,7 +5538,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T15:25:12.266Z"
+        "assessedAt": "2026-12-22T15:40:10.343Z"
       }
     },
     {
@@ -5638,7 +5639,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T15:25:12.266Z"
+        "assessedAt": "2026-12-22T15:40:10.343Z"
       }
     },
     {
@@ -5746,7 +5747,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T15:25:12.266Z"
+        "assessedAt": "2026-12-22T15:40:10.343Z"
       }
     },
     {
@@ -5854,7 +5855,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T15:25:12.266Z"
+        "assessedAt": "2026-12-22T15:40:10.343Z"
       }
     },
     {
@@ -5962,7 +5963,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T15:25:12.266Z"
+        "assessedAt": "2026-12-22T15:40:10.343Z"
       }
     }
   ],
@@ -5970,9 +5971,9 @@
   "paused": false,
   "postsToday": {
     "date": "2026-12-22",
-    "count": 12
+    "count": 13
   },
-  "lastRunAt": "2026-12-22T15:25:12.266Z",
+  "lastRunAt": "2026-12-22T15:40:10.343Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -7074,6 +7075,10 @@
       {
         "price": 149.99,
         "at": "2026-12-21T19:14:56.989Z"
+      },
+      {
+        "price": 149.99,
+        "at": "2026-12-22T15:40:10.343Z"
       }
     ],
     "22594222138": [
@@ -7379,7 +7384,7 @@
       }
     ]
   },
-  "nextPostAfter": "2026-12-22T15:28:15.312Z",
+  "nextPostAfter": "2026-12-22T15:58:10.343Z",
   "mechanismResults": {
     "fone": {
       "posts": 10,
@@ -8442,6 +8447,15 @@
       "commission": 0,
       "lastPostedAt": "2026-12-22T15:10:15.312Z",
       "updatedAt": "2026-12-22T15:10:15.312Z"
+    },
+    "cama-pet-ortopedic": {
+      "posts": 1,
+      "clicks": 0,
+      "entries": 0,
+      "sales": 0,
+      "commission": 0,
+      "lastPostedAt": "2026-12-22T15:40:10.343Z",
+      "updatedAt": "2026-12-22T15:40:10.343Z"
     }
   },
   "radarObservations": {
@@ -14316,7 +14330,7 @@
   "lastResultImportAt": "2026-12-21T20:24:11.888Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-22T15:25:12.266Z"
+    "checkedAt": "2026-12-22T15:40:10.343Z"
   },
   "channelMembersHistory": [
     {
