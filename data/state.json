@@ -2758,7 +2758,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T10:40:44.762Z"
+        "assessedAt": "2026-12-22T10:55:10.001Z"
       }
     },
     {
@@ -2866,7 +2866,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T10:40:44.762Z"
+        "assessedAt": "2026-12-22T10:55:10.001Z"
       }
     },
     {
@@ -2974,53 +2974,53 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T10:40:44.762Z"
+        "assessedAt": "2026-12-22T10:55:10.001Z"
       }
     },
     {
-      "id": "shopee:45614259743",
+      "id": "shopee:22897977202",
       "source": "shopee",
-      "itemId": "45614259743",
-      "title": "Cafeteira Expresso Portátil Elétrica – Compatível com Cápsulas e Café",
-      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820l4-mqt73ew3b7yb42",
-      "price": 159,
-      "originalPrice": 159,
-      "discountPct": 60,
+      "itemId": "22897977202",
+      "title": "Bomba 2000 L/H ou Bomba 3000 L/H Aquário Lago Fonte Bombinha de Água Aquário Pequeno Submersa Sump",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820la-mum3ha6jzls186",
+      "price": 61.69,
+      "originalPrice": 61.69,
+      "discountPct": 69,
       "rating": 4.9,
-      "sold": 466,
-      "commissionRate": 9,
-      "commission": 14.31,
-      "affiliateUrl": "https://s.shopee.com.br/1BOsaM4nsk",
-      "keyword": "cafeteira eletrica portatil",
-      "category": "cafeteira eletrica portatil",
+      "sold": 425,
+      "commissionRate": 8,
+      "commission": 4.9352,
+      "affiliateUrl": "https://s.shopee.com.br/9V40i1yAgb",
+      "keyword": "bomba aquario",
+      "category": "bomba aquario",
       "score": 76,
-      "firstSeenAt": "2026-12-22T07:55:30.877Z",
-      "lastPrice": 159,
-      "lastCheckedAt": "2026-12-22T07:55:30.877Z",
+      "firstSeenAt": "2026-12-22T10:55:30.220Z",
+      "lastPrice": 61.69,
+      "lastCheckedAt": "2026-12-22T10:55:30.220Z",
       "sourceDetail": "api",
-      "shopName": "MERKADO_FORTE",
-      "shopId": "1226223644",
-      "sellerCommissionRate": 6,
+      "shopName": "AQUALOVE",
+      "shopId": "715138578",
+      "sellerCommissionRate": 5,
       "shopeeCommissionRate": 3,
-      "variantPriceMin": 159,
-      "variantPriceMax": 159,
+      "variantPriceMin": 61.69,
+      "variantPriceMax": 119.9,
       "offerPeriodStart": "1787713200",
       "offerPeriodEnd": "32503651199",
       "discoveryLane": "core",
       "scoreComponents": {
-        "desire": 22,
-        "proof": 19.009829627212284,
-        "commercial": 19.642857142857146,
+        "desire": 23,
+        "proof": 18.860178946454944,
+        "commercial": 18.82363929501475,
         "freshnessRisk": 15,
         "learning": 0,
         "total": 76
       },
       "opportunity": {
-        "total": 59.1,
+        "total": 58.9,
         "dimensions": {
-          "demand": 17.7,
+          "demand": 18.1,
           "discovery": 14.5,
-          "commercial": 16.9,
+          "commercial": 16.3,
           "editorial": 10
         },
         "classification": "C",
@@ -3030,10 +3030,10 @@
         ],
         "confidence": "baixa",
         "justification": [
-          "demanda 17.7/30 (desejo 22/35, prova 19/25)",
+          "demanda 18.1/30 (desejo 23/35, prova 19/25)",
           "descoberta 14.5/25 (sem disseminação medida; mecanismo com 0 post(s) anterior(es))",
-          "comercial 16.9/25; editorial 10/20",
-          "classe C (59.1/100), tipo madura, confiança baixa",
+          "comercial 16.3/25; editorial 10/20",
+          "classe C (58.9/100), tipo madura, confiança baixa",
           "aprovações: comercial aprovado, editorial monitorar, Telegram monitorar, Reel monitorar"
         ],
         "missingEvidence": [
@@ -3046,9 +3046,9 @@
         "approvals": {
           "commercial": {
             "status": "aprovado",
-            "score": 16.9,
+            "score": 16.3,
             "reasons": [
-              "comercial 16.9/25 (desconto oficial provisório 45%, comissão R$ 14.31)",
+              "comercial 16.3/25 (desconto oficial provisório 52%, comissão R$ 4.94)",
               "sem comparação de anúncios"
             ]
           },
@@ -3062,7 +3062,7 @@
           "distribution": {
             "telegram": {
               "status": "monitorar",
-              "score": 26.9,
+              "score": 26.3,
               "reasons": [
                 "classe C; comercial aprovado, editorial monitorar"
               ]
@@ -3082,7 +3082,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T10:40:44.762Z"
+        "assessedAt": "2026-12-22T10:55:10.001Z"
       }
     },
     {
@@ -3190,7 +3190,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T10:40:44.762Z"
+        "assessedAt": "2026-12-22T10:55:10.001Z"
       }
     },
     {
@@ -3291,7 +3291,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T10:40:44.762Z"
+        "assessedAt": "2026-12-22T10:55:10.001Z"
       }
     },
     {
@@ -3308,12 +3308,12 @@
       "commissionRate": 9,
       "commission": 3.5991,
       "affiliateUrl": "https://s.shopee.com.br/AAJgRZhKgr",
-      "keyword": "feed top performance vendidos",
-      "category": "feed top performance vendidos",
+      "keyword": "feed top performance relevancia",
+      "category": "feed top performance relevancia",
       "score": 77,
       "firstSeenAt": "2026-12-22T02:10:13.973Z",
       "lastPrice": 39.99,
-      "lastCheckedAt": "2026-12-22T10:25:36.691Z",
+      "lastCheckedAt": "2026-12-22T10:55:12.154Z",
       "sourceDetail": "api",
       "shopName": "FROOG-8",
       "shopId": "1789740063",
@@ -3399,7 +3399,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T10:40:44.762Z"
+        "assessedAt": "2026-12-22T10:55:10.001Z"
       }
     },
     {
@@ -3507,115 +3507,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T10:40:44.762Z"
-      }
-    },
-    {
-      "id": "shopee:21597675448",
-      "source": "shopee",
-      "itemId": "21597675448",
-      "title": "(110V) Pipoqueira Elétrica Ar Quente Máquina Fazer Pipoca Sem Óleo Minijoy - (110v) TOP",
-      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-7rd5v-luz7g0s3pj96b9",
-      "price": 67.99,
-      "originalPrice": 67.99,
-      "discountPct": 55,
-      "rating": 4.8,
-      "sold": 2245,
-      "commissionRate": 3,
-      "commission": 2.0397,
-      "affiliateUrl": "https://s.shopee.com.br/4VfKSHtJAb",
-      "keyword": "maquina pipoca eletrica",
-      "category": "maquina pipoca eletrica",
-      "score": 72,
-      "firstSeenAt": "2026-12-22T06:25:19.286Z",
-      "lastPrice": 67.99,
-      "lastCheckedAt": "2026-12-22T06:25:19.286Z",
-      "sourceDetail": "api",
-      "shopName": "TOP ELETRONICO STORE",
-      "shopId": "909400500",
-      "sellerCommissionRate": 0,
-      "shopeeCommissionRate": 3,
-      "variantPriceMin": 67.99,
-      "variantPriceMax": 67.99,
-      "offerPeriodStart": "1787713200",
-      "offerPeriodEnd": "32503651199",
-      "discoveryLane": "core",
-      "scoreComponents": {
-        "desire": 23,
-        "proof": 20.56765012501502,
-        "commercial": 13.667592949143991,
-        "freshnessRisk": 15,
-        "learning": 0,
-        "total": 72
-      },
-      "opportunity": {
-        "total": 57,
-        "dimensions": {
-          "demand": 18.7,
-          "discovery": 13,
-          "commercial": 12.8,
-          "editorial": 12.5
-        },
-        "classification": "C",
-        "type": "madura",
-        "types": [
-          "madura"
-        ],
-        "confidence": "baixa",
-        "justification": [
-          "demanda 18.7/30 (desejo 23/35, prova 21/25)",
-          "descoberta 13/25 (sem disseminação medida; mecanismo com 1 post(s) anterior(es))",
-          "comercial 12.8/25; editorial 12.5/20",
-          "classe C (57/100), tipo madura, confiança baixa",
-          "aprovações: comercial monitorar, editorial aprovado, Telegram monitorar, Reel monitorar"
-        ],
-        "missingEvidence": [
-          "score de fonte",
-          "disseminação/saturação de mercado",
-          "amostra de intenção nos comentários",
-          "comparação de anúncios",
-          "resultado próprio (clique/pedido/comissão)"
-        ],
-        "approvals": {
-          "commercial": {
-            "status": "monitorar",
-            "score": 12.8,
-            "reasons": [
-              "comercial 12.8/25 (desconto oficial provisório 41%, comissão R$ 2.04)",
-              "sem comparação de anúncios"
-            ]
-          },
-          "editorial": {
-            "status": "aprovado",
-            "score": 12.5,
-            "reasons": [
-              "editorial 12.5/20; sinais independentes: problema, demonstracao, comercial"
-            ]
-          },
-          "distribution": {
-            "telegram": {
-              "status": "monitorar",
-              "score": 25.3,
-              "reasons": [
-                "classe C; comercial monitorar, editorial aprovado"
-              ]
-            },
-            "reel": {
-              "status": "monitorar",
-              "score": 12.5,
-              "reasons": [
-                "demonstração/uau filmável presente; Reel review de uso real é o formato"
-              ]
-            }
-          }
-        },
-        "exploration": {
-          "mode": "confirmar",
-          "targetConfirmPct": 75,
-          "targetExplorePct": 25,
-          "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
-        },
-        "assessedAt": "2026-12-22T10:40:44.762Z"
+        "assessedAt": "2026-12-22T10:55:10.001Z"
       }
     },
     {
@@ -3632,12 +3524,12 @@
       "commissionRate": 8,
       "commission": 2.2392,
       "affiliateUrl": "https://s.shopee.com.br/1W1i7eEKGz",
-      "keyword": "feed top performance vendidos",
-      "category": "feed top performance vendidos",
+      "keyword": "feed top performance relevancia",
+      "category": "feed top performance relevancia",
       "score": 73,
       "firstSeenAt": "2026-12-21T19:23:46.964Z",
       "lastPrice": 27.99,
-      "lastCheckedAt": "2026-12-22T10:25:36.691Z",
+      "lastCheckedAt": "2026-12-22T10:55:12.154Z",
       "sourceDetail": "api",
       "shopName": "NEST&NOOK",
       "shopId": "1388228431",
@@ -3723,7 +3615,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T10:40:44.762Z"
+        "assessedAt": "2026-12-22T10:55:10.001Z"
       }
     },
     {
@@ -3831,7 +3723,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T10:40:44.762Z"
+        "assessedAt": "2026-12-22T10:55:10.001Z"
       }
     },
     {
@@ -3939,7 +3831,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T10:40:44.762Z"
+        "assessedAt": "2026-12-22T10:55:10.001Z"
       }
     },
     {
@@ -4047,7 +3939,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T10:40:44.762Z"
+        "assessedAt": "2026-12-22T10:55:10.001Z"
       }
     },
     {
@@ -4155,7 +4047,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T10:40:44.762Z"
+        "assessedAt": "2026-12-22T10:55:10.001Z"
       }
     },
     {
@@ -4263,7 +4155,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T10:40:44.762Z"
+        "assessedAt": "2026-12-22T10:55:10.001Z"
       }
     },
     {
@@ -4364,7 +4256,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T10:40:44.762Z"
+        "assessedAt": "2026-12-22T10:55:10.001Z"
       }
     },
     {
@@ -4465,7 +4357,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T10:40:44.762Z"
+        "assessedAt": "2026-12-22T10:55:10.001Z"
       }
     },
     {
@@ -4573,7 +4465,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T10:40:44.762Z"
+        "assessedAt": "2026-12-22T10:55:10.001Z"
       }
     },
     {
@@ -4681,7 +4573,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T10:40:44.762Z"
+        "assessedAt": "2026-12-22T10:55:10.001Z"
       }
     },
     {
@@ -4698,12 +4590,12 @@
       "commissionRate": 4,
       "commission": 0.9996,
       "affiliateUrl": "https://s.shopee.com.br/6VQO4pvhjF",
-      "keyword": "feed top performance vendidos",
-      "category": "feed top performance vendidos",
+      "keyword": "feed top performance relevancia",
+      "category": "feed top performance relevancia",
       "score": 72,
       "firstSeenAt": "2026-12-21T19:10:51.486Z",
       "lastPrice": 24.99,
-      "lastCheckedAt": "2026-12-22T10:25:37.211Z",
+      "lastCheckedAt": "2026-12-22T10:55:12.793Z",
       "sourceDetail": "api",
       "shopName": "EletroTop Store",
       "shopId": "1553736756",
@@ -4789,7 +4681,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T10:40:44.762Z"
+        "assessedAt": "2026-12-22T10:55:10.001Z"
       }
     },
     {
@@ -4897,7 +4789,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T10:40:44.762Z"
+        "assessedAt": "2026-12-22T10:55:10.001Z"
       }
     },
     {
@@ -5005,7 +4897,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T10:40:44.762Z"
+        "assessedAt": "2026-12-22T10:55:10.001Z"
       }
     },
     {
@@ -5106,7 +4998,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T10:40:44.762Z"
+        "assessedAt": "2026-12-22T10:55:10.001Z"
       }
     },
     {
@@ -5123,12 +5015,12 @@
       "commissionRate": 3,
       "commission": 2.052,
       "affiliateUrl": "https://s.shopee.com.br/8Ks2zHLcXe",
-      "keyword": "feed top performance vendidos",
-      "category": "feed top performance vendidos",
+      "keyword": "feed top performance relevancia",
+      "category": "feed top performance relevancia",
       "score": 75,
       "firstSeenAt": "2026-12-21T23:10:21.270Z",
       "lastPrice": 68.4,
-      "lastCheckedAt": "2026-12-22T10:25:37.741Z",
+      "lastCheckedAt": "2026-12-22T10:55:12.793Z",
       "sourceDetail": "api",
       "shopName": "Loja Oficial N&M 2",
       "shopId": "1860453834",
@@ -5214,7 +5106,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T10:40:44.762Z"
+        "assessedAt": "2026-12-22T10:55:10.001Z"
       }
     },
     {
@@ -5322,7 +5214,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T10:40:44.762Z"
+        "assessedAt": "2026-12-22T10:55:10.001Z"
       }
     },
     {
@@ -5430,7 +5322,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T10:40:44.762Z"
+        "assessedAt": "2026-12-22T10:55:10.001Z"
       }
     }
   ],
@@ -5440,7 +5332,7 @@
     "date": "2026-12-22",
     "count": 2
   },
-  "lastRunAt": "2026-12-22T10:40:44.762Z",
+  "lastRunAt": "2026-12-22T10:55:10.001Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -6750,6 +6642,12 @@
       {
         "price": 38.88,
         "at": "2026-12-22T10:40:44.762Z"
+      }
+    ],
+    "22897977202": [
+      {
+        "price": 61.69,
+        "at": "2026-12-22T10:55:30.220Z"
       }
     ]
   },
@@ -13609,7 +13507,7 @@
   "lastResultImportAt": "2026-12-21T20:24:11.888Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-22T10:40:44.762Z"
+    "checkedAt": "2026-12-22T10:55:10.001Z"
   },
   "channelMembersHistory": [
     {
