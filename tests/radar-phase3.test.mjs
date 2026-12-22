@@ -133,3 +133,18 @@ test('fila ordena por classe de oportunidade antes do score bruto, validado segu
   validated.opportunity = { classification: 'C', total: 55 };
   assert.ok(compareQueue(validated, bLowerScore) < 0);
 });
+
+test('classe E não elimina carona fiel validada (kit gel 22/12)', async () => {
+  const { opportunityEliminates } = await import('../dist/run.js');
+  const faithful = base({ validated: true, validatedTier: 'outlier',
+    identification: { level: 'confirmado', score: 90, eligibleForValidatedPriority: true,
+      checks: {}, matchedFeatures: ['gel','moldes'], missingFeatures: [], conflictingFeatures: [], reasons: [] },
+    opportunity: { classification: 'E' } });
+  assert.equal(opportunityEliminates(faithful), false);
+  assert.equal(opportunityEliminates(base({ opportunity: { classification: 'E' } })), true);
+  assert.equal(opportunityEliminates(base({ validated: true, validatedTier: 'adjacent',
+    opportunity: { classification: 'E' } })), true);
+  assert.equal(opportunityEliminates(base({ sourceDetail: 'manual',
+    opportunity: { classification: 'E' } })), false);
+  assert.equal(opportunityEliminates(base({ opportunity: { classification: 'C' } })), false);
+});

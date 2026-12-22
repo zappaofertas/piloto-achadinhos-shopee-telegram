@@ -190,6 +190,16 @@ function minScoreFor(offer: Offer, cfg: PilotConfig): number {
   if (offer.validatedTier === 'recent') return Math.min(50, cfg.minScore);
   return cfg.minScore;
 }
+/** Classe E elimina, exceto manual e carona fiel validada. */
+export function opportunityEliminates(offer: Offer): boolean {
+  if (offer.opportunity?.classification !== 'E') return false;
+  if (offer.sourceDetail === 'manual') return false;
+  const faithfulRide = Boolean(offer.validated &&
+    (offer.validatedTier === 'outlier' || offer.validatedTier === 'recent') &&
+    offer.identification?.eligibleForValidatedPriority);
+  return !faithfulRide;
+}
+
 export function validatedLimitReason(offer: Offer, state: PilotState, queue: Offer[], now = new Date()): string | null {
   const todayForExpansion = todayInSaoPaulo(now);
   const expansionWindow = [
@@ -900,7 +910,13 @@ export async function runCycle(opts: RunCycleOptions = {}): Promise<RunCycleResu
       if (scored.score < minScoreFor(scored,cfg)) { reject(`score abaixo de ${minScoreFor(scored,cfg)}`); result.filtered += 1; continue; }
       // Radar fase 3: E = eliminada (commodity/sem evidência mínima);
       // manual sem preço nunca posta, mas também não é eliminado aqui.
-      if (scored.opportunity?.classification === 'E' && scored.sourceDetail !== 'manual') {
+      // Carona fiel (validado outlier/recente + identificação forte/
+      // confirmado) NÃO é eliminada pela classe E: a performance da
+      // referência + fidelidade substituem nota/vendas/desconto/
+      // diferencial que derrubam o total (caso kit gel 22/12: anúncio
+      // fiel confirmado/90 eliminado por E). Commodity segue bloqueada
+      // antes, em filterReason, para todos.
+      if (opportunityEliminates(scored)) {
         reject('oportunidade E eliminada'); result.filtered += 1; continue;
       }
       const exploration = explorationQuotaReason(scored,
