@@ -3266,6 +3266,114 @@
   },
   "queue": [
     {
+      "id": "shopee:55169010644",
+      "source": "shopee",
+      "itemId": "55169010644",
+      "title": "GOKOCO Renew AIR Massageador Facial e de Olhos 4 em 1 LED Lifting Compressa Quente Vibração Recarregável USB-C",
+      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-825b0-mu4cyg9mkyyoa9",
+      "price": 99,
+      "originalPrice": 99,
+      "discountPct": 45,
+      "rating": 4.9,
+      "sold": 2835,
+      "commissionRate": 13,
+      "commission": 12.87,
+      "affiliateUrl": "https://s.shopee.com.br/7fcL61lFUL",
+      "keyword": "massageador olhos",
+      "category": "massageador olhos",
+      "score": 84,
+      "firstSeenAt": "2026-12-22T13:40:39.166Z",
+      "lastPrice": 99,
+      "lastCheckedAt": "2026-12-22T13:40:39.166Z",
+      "sourceDetail": "api",
+      "shopName": "GOKOCO FULL Oficial Shop",
+      "shopId": "1766899907",
+      "sellerCommissionRate": 10,
+      "shopeeCommissionRate": 3,
+      "variantPriceMin": 99,
+      "variantPriceMax": 99,
+      "offerPeriodStart": "1791599421",
+      "offerPeriodEnd": "32503651199",
+      "discoveryLane": "core",
+      "scoreComponents": {
+        "desire": 30,
+        "proof": 21.947507780665095,
+        "commercial": 17.232142857142858,
+        "freshnessRisk": 15,
+        "learning": 0,
+        "total": 84
+      },
+      "opportunity": {
+        "total": 66.2,
+        "dimensions": {
+          "demand": 22.5,
+          "discovery": 14.5,
+          "commercial": 15.2,
+          "editorial": 14
+        },
+        "classification": "B",
+        "type": "madura",
+        "types": [
+          "madura"
+        ],
+        "confidence": "baixa",
+        "justification": [
+          "demanda 22.5/30 (desejo 30/35, prova 22/25)",
+          "descoberta 14.5/25 (sem disseminação medida; mecanismo com 0 post(s) anterior(es))",
+          "comercial 15.2/25; editorial 14/20",
+          "classe B (66.2/100), tipo madura, confiança baixa",
+          "aprovações: comercial aprovado, editorial aprovado, Telegram aprovado, Reel aprovado"
+        ],
+        "missingEvidence": [
+          "score de fonte",
+          "disseminação/saturação de mercado",
+          "amostra de intenção nos comentários",
+          "comparação de anúncios",
+          "resultado próprio (clique/pedido/comissão)"
+        ],
+        "approvals": {
+          "commercial": {
+            "status": "aprovado",
+            "score": 15.2,
+            "reasons": [
+              "comercial 15.2/25 (desconto oficial provisório 34%, comissão R$ 12.87)",
+              "sem comparação de anúncios"
+            ]
+          },
+          "editorial": {
+            "status": "aprovado",
+            "score": 14,
+            "reasons": [
+              "editorial 14/20; sinais independentes: uau, demonstracao, especializado, comercial"
+            ]
+          },
+          "distribution": {
+            "telegram": {
+              "status": "aprovado",
+              "score": 29.2,
+              "reasons": [
+                "classe B; comercial aprovado, editorial aprovado"
+              ]
+            },
+            "reel": {
+              "status": "aprovado",
+              "score": 14,
+              "reasons": [
+                "demonstração/uau filmável presente; Reel review de uso real é o formato"
+              ]
+            }
+          }
+        },
+        "exploration": {
+          "mode": "confirmar",
+          "targetConfirmPct": 75,
+          "targetExplorePct": 25,
+          "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
+        },
+        "assessedAt": "2026-12-22T13:40:20.672Z"
+      }
+    },
+    {
       "id": "shopee:18497993359",
       "source": "shopee",
       "itemId": "18497993359",
@@ -3370,7 +3478,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T13:25:09.531Z"
+        "assessedAt": "2026-12-22T13:40:20.672Z"
       }
     },
     {
@@ -3478,7 +3586,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T13:25:09.531Z"
+        "assessedAt": "2026-12-22T13:40:20.672Z"
       }
     },
     {
@@ -3579,7 +3687,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T13:25:09.531Z"
+        "assessedAt": "2026-12-22T13:40:20.672Z"
       }
     },
     {
@@ -3687,7 +3795,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T13:25:09.531Z"
+        "assessedAt": "2026-12-22T13:40:20.672Z"
       }
     },
     {
@@ -3795,7 +3903,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T13:25:09.531Z"
+        "assessedAt": "2026-12-22T13:40:20.672Z"
       }
     },
     {
@@ -3903,7 +4011,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T13:25:09.531Z"
+        "assessedAt": "2026-12-22T13:40:20.672Z"
       }
     },
     {
@@ -4011,7 +4119,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T13:25:09.531Z"
+        "assessedAt": "2026-12-22T13:40:20.672Z"
       }
     },
     {
@@ -4119,7 +4227,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T13:25:09.531Z"
+        "assessedAt": "2026-12-22T13:40:20.672Z"
       }
     },
     {
@@ -4227,7 +4335,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T13:25:09.531Z"
+        "assessedAt": "2026-12-22T13:40:20.672Z"
       }
     },
     {
@@ -4335,7 +4443,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T13:25:09.531Z"
+        "assessedAt": "2026-12-22T13:40:20.672Z"
       }
     },
     {
@@ -4436,7 +4544,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T13:25:09.531Z"
+        "assessedAt": "2026-12-22T13:40:20.672Z"
       }
     },
     {
@@ -4537,7 +4645,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T13:25:09.531Z"
+        "assessedAt": "2026-12-22T13:40:20.672Z"
       }
     },
     {
@@ -4645,7 +4753,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T13:25:09.531Z"
+        "assessedAt": "2026-12-22T13:40:20.672Z"
       }
     },
     {
@@ -4753,7 +4861,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T13:25:09.531Z"
+        "assessedAt": "2026-12-22T13:40:20.672Z"
       }
     },
     {
@@ -4861,7 +4969,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T13:25:09.531Z"
+        "assessedAt": "2026-12-22T13:40:20.672Z"
       }
     },
     {
@@ -4969,7 +5077,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T13:25:09.531Z"
+        "assessedAt": "2026-12-22T13:40:20.672Z"
       }
     },
     {
@@ -5077,7 +5185,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T13:25:09.531Z"
+        "assessedAt": "2026-12-22T13:40:20.672Z"
       }
     },
     {
@@ -5185,7 +5293,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T13:25:09.531Z"
+        "assessedAt": "2026-12-22T13:40:20.672Z"
       }
     },
     {
@@ -5286,7 +5394,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T13:25:09.531Z"
+        "assessedAt": "2026-12-22T13:40:20.672Z"
       }
     },
     {
@@ -5394,7 +5502,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T13:25:09.531Z"
+        "assessedAt": "2026-12-22T13:40:20.672Z"
       }
     },
     {
@@ -5502,7 +5610,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T13:25:09.531Z"
+        "assessedAt": "2026-12-22T13:40:20.672Z"
       }
     },
     {
@@ -5610,7 +5718,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T13:25:09.531Z"
+        "assessedAt": "2026-12-22T13:40:20.672Z"
       }
     }
   ],
@@ -5620,7 +5728,7 @@
     "date": "2026-12-22",
     "count": 8
   },
-  "lastRunAt": "2026-12-22T13:25:09.531Z",
+  "lastRunAt": "2026-12-22T13:40:20.672Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -6990,6 +7098,12 @@
       {
         "price": 25.99,
         "at": "2026-12-22T12:10:54.006Z"
+      }
+    ],
+    "55169010644": [
+      {
+        "price": 99,
+        "at": "2026-12-22T13:40:39.166Z"
       }
     ]
   },
@@ -13894,7 +14008,7 @@
   "lastResultImportAt": "2026-12-21T20:24:11.888Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-22T13:25:09.531Z"
+    "checkedAt": "2026-12-22T13:40:20.672Z"
   },
   "channelMembersHistory": [
     {
