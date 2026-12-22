@@ -2554,7 +2554,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T06:10:16.586Z"
+        "assessedAt": "2026-12-22T06:25:12.533Z"
       }
     },
     {
@@ -2662,7 +2662,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T06:10:16.586Z"
+        "assessedAt": "2026-12-22T06:25:12.533Z"
       }
     },
     {
@@ -2770,7 +2770,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T06:10:16.586Z"
+        "assessedAt": "2026-12-22T06:25:12.533Z"
       }
     },
     {
@@ -2878,7 +2878,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T06:10:16.586Z"
+        "assessedAt": "2026-12-22T06:25:12.533Z"
       }
     },
     {
@@ -2979,7 +2979,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T06:10:16.586Z"
+        "assessedAt": "2026-12-22T06:25:12.533Z"
       }
     },
     {
@@ -3087,7 +3087,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T06:10:16.586Z"
+        "assessedAt": "2026-12-22T06:25:12.533Z"
       }
     },
     {
@@ -3195,7 +3195,115 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T06:10:16.586Z"
+        "assessedAt": "2026-12-22T06:25:12.533Z"
+      }
+    },
+    {
+      "id": "shopee:21597675448",
+      "source": "shopee",
+      "itemId": "21597675448",
+      "title": "(110V) Pipoqueira Elétrica Ar Quente Máquina Fazer Pipoca Sem Óleo Minijoy - (110v) TOP",
+      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-7rd5v-luz7g0s3pj96b9",
+      "price": 67.99,
+      "originalPrice": 67.99,
+      "discountPct": 55,
+      "rating": 4.8,
+      "sold": 2245,
+      "commissionRate": 3,
+      "commission": 2.0397,
+      "affiliateUrl": "https://s.shopee.com.br/4VfKSHtJAb",
+      "keyword": "maquina pipoca eletrica",
+      "category": "maquina pipoca eletrica",
+      "score": 72,
+      "firstSeenAt": "2026-12-22T06:25:19.286Z",
+      "lastPrice": 67.99,
+      "lastCheckedAt": "2026-12-22T06:25:19.286Z",
+      "sourceDetail": "api",
+      "shopName": "TOP ELETRONICO STORE",
+      "shopId": "909400500",
+      "sellerCommissionRate": 0,
+      "shopeeCommissionRate": 3,
+      "variantPriceMin": 67.99,
+      "variantPriceMax": 67.99,
+      "offerPeriodStart": "1787713200",
+      "offerPeriodEnd": "32503651199",
+      "discoveryLane": "core",
+      "scoreComponents": {
+        "desire": 23,
+        "proof": 20.56765012501502,
+        "commercial": 13.667592949143991,
+        "freshnessRisk": 15,
+        "learning": 0,
+        "total": 72
+      },
+      "opportunity": {
+        "total": 57,
+        "dimensions": {
+          "demand": 18.7,
+          "discovery": 13,
+          "commercial": 12.8,
+          "editorial": 12.5
+        },
+        "classification": "C",
+        "type": "madura",
+        "types": [
+          "madura"
+        ],
+        "confidence": "baixa",
+        "justification": [
+          "demanda 18.7/30 (desejo 23/35, prova 21/25)",
+          "descoberta 13/25 (sem disseminação medida; mecanismo com 1 post(s) anterior(es))",
+          "comercial 12.8/25; editorial 12.5/20",
+          "classe C (57/100), tipo madura, confiança baixa",
+          "aprovações: comercial monitorar, editorial aprovado, Telegram monitorar, Reel monitorar"
+        ],
+        "missingEvidence": [
+          "score de fonte",
+          "disseminação/saturação de mercado",
+          "amostra de intenção nos comentários",
+          "comparação de anúncios",
+          "resultado próprio (clique/pedido/comissão)"
+        ],
+        "approvals": {
+          "commercial": {
+            "status": "monitorar",
+            "score": 12.8,
+            "reasons": [
+              "comercial 12.8/25 (desconto oficial provisório 41%, comissão R$ 2.04)",
+              "sem comparação de anúncios"
+            ]
+          },
+          "editorial": {
+            "status": "aprovado",
+            "score": 12.5,
+            "reasons": [
+              "editorial 12.5/20; sinais independentes: problema, demonstracao, comercial"
+            ]
+          },
+          "distribution": {
+            "telegram": {
+              "status": "monitorar",
+              "score": 25.3,
+              "reasons": [
+                "classe C; comercial monitorar, editorial aprovado"
+              ]
+            },
+            "reel": {
+              "status": "monitorar",
+              "score": 12.5,
+              "reasons": [
+                "demonstração/uau filmável presente; Reel review de uso real é o formato"
+              ]
+            }
+          }
+        },
+        "exploration": {
+          "mode": "confirmar",
+          "targetConfirmPct": 75,
+          "targetExplorePct": 25,
+          "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
+        },
+        "assessedAt": "2026-12-22T06:25:12.533Z"
       }
     },
     {
@@ -3303,7 +3411,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T06:10:16.586Z"
+        "assessedAt": "2026-12-22T06:25:12.533Z"
       }
     },
     {
@@ -3411,7 +3519,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T06:10:16.586Z"
+        "assessedAt": "2026-12-22T06:25:12.533Z"
       }
     },
     {
@@ -3519,7 +3627,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T06:10:16.586Z"
+        "assessedAt": "2026-12-22T06:25:12.533Z"
       }
     },
     {
@@ -3627,7 +3735,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T06:10:16.586Z"
+        "assessedAt": "2026-12-22T06:25:12.533Z"
       }
     },
     {
@@ -3640,7 +3748,7 @@
       "originalPrice": 33.5,
       "discountPct": 52,
       "rating": 4.6,
-      "sold": 181,
+      "sold": 191,
       "commissionRate": 13,
       "commission": 4.355,
       "affiliateUrl": "https://s.shopee.com.br/3LTMKIt6wR",
@@ -3649,13 +3757,20 @@
       "score": 68,
       "firstSeenAt": "2026-12-21T19:17:49.400Z",
       "lastPrice": 33.5,
-      "lastCheckedAt": "2026-12-21T19:17:49.400Z",
+      "lastCheckedAt": "2026-12-22T06:25:21.383Z",
       "sourceDetail": "api",
       "shopName": "Bueno-SHOP",
+      "shopId": "398664690",
+      "sellerCommissionRate": 10,
+      "shopeeCommissionRate": 3,
+      "variantPriceMin": 33.5,
+      "variantPriceMax": 33.5,
+      "offerPeriodStart": "1787713200",
+      "offerPeriodEnd": "32503651199",
       "discoveryLane": "core",
       "scoreComponents": {
         "desire": 23,
-        "proof": 14.475175691493723,
+        "proof": 14.562286648440093,
         "commercial": 15.644737608821602,
         "freshnessRisk": 15,
         "learning": 0,
@@ -3676,7 +3791,7 @@
         ],
         "confidence": "baixa",
         "justification": [
-          "demanda 16.3/30 (desejo 23/35, prova 14/25)",
+          "demanda 16.3/30 (desejo 23/35, prova 15/25)",
           "descoberta 14.5/25 (sem disseminação medida; mecanismo com 0 post(s) anterior(es))",
           "comercial 14.1/25; editorial 11/20",
           "classe C (55.9/100), tipo madura, confiança baixa",
@@ -3728,7 +3843,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T06:10:16.586Z"
+        "assessedAt": "2026-12-22T06:25:12.533Z"
       }
     },
     {
@@ -3836,7 +3951,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T06:10:16.586Z"
+        "assessedAt": "2026-12-22T06:25:12.533Z"
       }
     },
     {
@@ -3937,7 +4052,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T06:10:16.586Z"
+        "assessedAt": "2026-12-22T06:25:12.533Z"
       }
     },
     {
@@ -4038,7 +4153,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T06:10:16.586Z"
+        "assessedAt": "2026-12-22T06:25:12.533Z"
       }
     },
     {
@@ -4146,7 +4261,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T06:10:16.586Z"
+        "assessedAt": "2026-12-22T06:25:12.533Z"
       }
     },
     {
@@ -4254,7 +4369,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T06:10:16.586Z"
+        "assessedAt": "2026-12-22T06:25:12.533Z"
       }
     },
     {
@@ -4362,7 +4477,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T06:10:16.586Z"
+        "assessedAt": "2026-12-22T06:25:12.533Z"
       }
     },
     {
@@ -4470,7 +4585,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T06:10:16.586Z"
+        "assessedAt": "2026-12-22T06:25:12.533Z"
       }
     },
     {
@@ -4578,7 +4693,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T06:10:16.586Z"
+        "assessedAt": "2026-12-22T06:25:12.533Z"
       }
     },
     {
@@ -4679,7 +4794,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T06:10:16.586Z"
+        "assessedAt": "2026-12-22T06:25:12.533Z"
       }
     },
     {
@@ -4787,7 +4902,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T06:10:16.586Z"
+        "assessedAt": "2026-12-22T06:25:12.533Z"
       }
     },
     {
@@ -4895,7 +5010,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T06:10:16.586Z"
+        "assessedAt": "2026-12-22T06:25:12.533Z"
       }
     },
     {
@@ -5003,7 +5118,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T06:10:16.586Z"
+        "assessedAt": "2026-12-22T06:25:12.533Z"
       }
     }
   ],
@@ -5013,7 +5128,7 @@
     "date": "2026-12-22",
     "count": 0
   },
-  "lastRunAt": "2026-12-22T06:10:16.586Z",
+  "lastRunAt": "2026-12-22T06:25:12.533Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -6291,6 +6406,12 @@
       {
         "price": 38.88,
         "at": "2026-12-22T03:40:17.842Z"
+      }
+    ],
+    "21597675448": [
+      {
+        "price": 67.99,
+        "at": "2026-12-22T06:25:19.286Z"
       }
     ]
   },
@@ -13132,7 +13253,7 @@
   "lastResultImportAt": "2026-12-21T20:24:11.888Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-22T06:10:16.586Z"
+    "checkedAt": "2026-12-22T06:25:12.533Z"
   },
   "channelMembersHistory": [
     {
