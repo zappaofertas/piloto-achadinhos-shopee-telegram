@@ -174,6 +174,20 @@ ${btn}
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Zappa — Vitrine de ofertas Shopee com preço conferido</title>
 <meta name="description" content="Todas as ofertas da Shopee já conferidas pela Zappa: preço, desconto oficial e link direto para a loja.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Zappa">
+<meta property="og:title" content="Zappa — Vitrine de ofertas Shopee">
+<meta property="og:description" content="Ofertas da Shopee com preço conferido e link direto.">
+<meta property="og:url" content="https://zappaofertas.github.io/piloto-achadinhos-shopee-telegram/zappa/vitrine/">
+<meta property="og:image" content="https://zappaofertas.github.io/piloto-achadinhos-shopee-telegram/zappa/og-zappa.jpg?v=1">
+<meta property="og:image:secure_url" content="https://zappaofertas.github.io/piloto-achadinhos-shopee-telegram/zappa/og-zappa.jpg?v=1">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Zappa — Vitrine de ofertas Shopee">
+<meta name="twitter:description" content="Ofertas da Shopee com preço conferido e link direto.">
+<meta name="twitter:image" content="https://zappaofertas.github.io/piloto-achadinhos-shopee-telegram/zappa/og-zappa.jpg?v=1">
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
   body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; background: #FDDA02; color: #111; }
