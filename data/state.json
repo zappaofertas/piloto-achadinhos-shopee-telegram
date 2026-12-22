@@ -4646,7 +4646,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T21:31:41.544Z"
+        "assessedAt": "2026-12-22T21:32:25.289Z"
       }
     },
     {
@@ -4754,7 +4754,115 @@
           "targetExplorePct": 25,
           "reason": "explorar ocasião/emoção/identidade dentro da cota de 10%"
         },
-        "assessedAt": "2026-12-22T21:31:41.544Z"
+        "assessedAt": "2026-12-22T21:32:25.289Z"
+      }
+    },
+    {
+      "id": "shopee:58208881230",
+      "source": "shopee",
+      "itemId": "58208881230",
+      "title": "Barraca Tenda de camping automática portatil grande impermeável para acampamento de 4-6-8 pessoas",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820ls-mn2ogtinfqpw06",
+      "price": 179,
+      "originalPrice": 179,
+      "discountPct": 64,
+      "rating": 4.9,
+      "sold": 483,
+      "commissionRate": 3,
+      "commission": 5.37,
+      "affiliateUrl": "https://s.shopee.com.br/115TIALDLV",
+      "keyword": "barraca automatica",
+      "category": "barraca automatica",
+      "score": 82,
+      "firstSeenAt": "2026-12-22T21:32:39.661Z",
+      "lastPrice": 179,
+      "lastCheckedAt": "2026-12-22T21:32:39.661Z",
+      "sourceDetail": "api",
+      "shopName": "Enssu.oficialstore",
+      "shopId": "1536357143",
+      "sellerCommissionRate": 0,
+      "shopeeCommissionRate": 3,
+      "variantPriceMin": 179,
+      "variantPriceMax": 299,
+      "offerPeriodStart": "1787713200",
+      "offerPeriodEnd": "32503651199",
+      "discoveryLane": "core",
+      "scoreComponents": {
+        "desire": 30,
+        "proof": 19.068060799050603,
+        "commercial": 18.327108609067793,
+        "freshnessRisk": 15,
+        "learning": 0,
+        "total": 82
+      },
+      "opportunity": {
+        "total": 65.3,
+        "dimensions": {
+          "demand": 21.3,
+          "discovery": 14.5,
+          "commercial": 16,
+          "editorial": 13.5
+        },
+        "classification": "B",
+        "type": "madura",
+        "types": [
+          "madura"
+        ],
+        "confidence": "baixa",
+        "justification": [
+          "demanda 21.3/30 (desejo 30/35, prova 19/25)",
+          "descoberta 14.5/25 (sem disseminação medida; mecanismo com 0 post(s) anterior(es))",
+          "comercial 16/25; editorial 13.5/20",
+          "classe B (65.3/100), tipo madura, confiança baixa",
+          "aprovações: comercial aprovado, editorial aprovado, Telegram aprovado, Reel monitorar"
+        ],
+        "missingEvidence": [
+          "score de fonte",
+          "disseminação/saturação de mercado",
+          "amostra de intenção nos comentários",
+          "comparação de anúncios",
+          "resultado próprio (clique/pedido/comissão)"
+        ],
+        "approvals": {
+          "commercial": {
+            "status": "aprovado",
+            "score": 16,
+            "reasons": [
+              "comercial 16/25 (desconto oficial provisório 48%, comissão R$ 5.37)",
+              "sem comparação de anúncios"
+            ]
+          },
+          "editorial": {
+            "status": "aprovado",
+            "score": 13.5,
+            "reasons": [
+              "editorial 13.5/20; sinais independentes: problema, demonstracao, especializado, comercial"
+            ]
+          },
+          "distribution": {
+            "telegram": {
+              "status": "aprovado",
+              "score": 29.5,
+              "reasons": [
+                "classe B; comercial aprovado, editorial aprovado"
+              ]
+            },
+            "reel": {
+              "status": "monitorar",
+              "score": 13.5,
+              "reasons": [
+                "demonstração/uau filmável presente; Reel review de uso real é o formato"
+              ]
+            }
+          }
+        },
+        "exploration": {
+          "mode": "confirmar",
+          "targetConfirmPct": 75,
+          "targetExplorePct": 25,
+          "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
+        },
+        "assessedAt": "2026-12-22T21:32:25.289Z"
       }
     },
     {
@@ -4862,7 +4970,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T21:31:41.544Z"
+        "assessedAt": "2026-12-22T21:32:25.289Z"
       }
     },
     {
@@ -4970,7 +5078,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T21:31:41.544Z"
+        "assessedAt": "2026-12-22T21:32:25.289Z"
       }
     },
     {
@@ -5078,7 +5186,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T21:31:41.544Z"
+        "assessedAt": "2026-12-22T21:32:25.289Z"
       }
     },
     {
@@ -5186,7 +5294,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T21:31:41.544Z"
+        "assessedAt": "2026-12-22T21:32:25.289Z"
       }
     },
     {
@@ -5287,7 +5395,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T21:31:41.544Z"
+        "assessedAt": "2026-12-22T21:32:25.289Z"
       }
     }
   ],
@@ -5297,7 +5405,7 @@
     "date": "2026-12-22",
     "count": 20
   },
-  "lastRunAt": "2026-12-22T21:31:41.544Z",
+  "lastRunAt": "2026-12-22T21:32:25.289Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -6835,6 +6943,12 @@
       {
         "price": 74.99,
         "at": "2026-12-22T21:31:47.128Z"
+      }
+    ],
+    "58208881230": [
+      {
+        "price": 179,
+        "at": "2026-12-22T21:32:39.661Z"
       }
     ]
   },
@@ -15325,7 +15439,7 @@
   "lastResultImportAt": "2026-12-22T18:15:21.115Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-22T21:31:41.544Z"
+    "checkedAt": "2026-12-22T21:32:25.289Z"
   },
   "channelMembersHistory": [
     {
