@@ -3160,47 +3160,31 @@
         "learning": 0,
         "total": 76
       }
-    }
-  },
-  "queue": [
-    {
-      "id": "shopee:22094003196",
-      "source": "shopee",
-      "itemId": "22094003196",
-      "title": "Moto Serra Elétrica 12 Polegadas Potente 3000W Brushless Com 2 Baterias",
-      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820l4-mpnykewkfjeqb6",
+    },
+    "22094003196": {
+      "postedAt": "2026-12-22T13:25:09.531Z",
       "price": 325,
+      "title": "Moto Serra Elétrica 12 Polegadas Potente 3000W Brushless Com 2 Baterias",
+      "category": "feed recomendados vendidos",
+      "mechanism": "moto-serra-12-polegad-potente-3000w-brushles-bateri",
+      "broadCategory": "moto-serra-12-polegad-potente-3000w-brushles-bateri",
+      "shopName": "MechVolt",
+      "shopId": "1483647008",
+      "channel": "telegram",
+      "subIds": [
+        "zappa",
+        "telegram",
+        "moto-serra-12-polegad-potente-3000w-brus",
+        "core"
+      ],
+      "shortUrl": "https://s.shopee.com.br/70MfkS46MA",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820l4-mpnykewkfjeqb6",
+      "affiliateUrl": "https://s.shopee.com.br/70MfkS46MA",
       "originalPrice": 325,
       "discountPct": 68,
       "rating": 4.8,
       "sold": 412,
-      "commissionRate": 5,
-      "commission": 16.25,
-      "affiliateUrl": "https://s.shopee.com.br/70MfkS46MA",
-      "keyword": "feed recomendados vendidos",
-      "category": "feed recomendados vendidos",
-      "score": 75,
-      "firstSeenAt": "2026-12-22T11:10:17.233Z",
-      "lastPrice": 325,
-      "lastCheckedAt": "2026-12-22T13:10:23.185Z",
-      "sourceDetail": "api",
-      "shopName": "MechVolt",
-      "shopId": "1483647008",
-      "sellerCommissionRate": 2,
-      "shopeeCommissionRate": 3,
-      "variantPriceMin": 325,
-      "variantPriceMax": 325,
-      "offerPeriodStart": "1795686360",
-      "offerPeriodEnd": "32503651199",
       "discoveryLane": "core",
-      "scoreComponents": {
-        "desire": 21,
-        "proof": 17.809706191504823,
-        "commercial": 20.92857142857143,
-        "freshnessRisk": 15,
-        "learning": 0,
-        "total": 75
-      },
       "opportunity": {
         "total": 58.9,
         "dimensions": {
@@ -3268,9 +3252,19 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T13:10:19.019Z"
+        "assessedAt": "2026-12-22T13:25:09.531Z"
+      },
+      "scoreComponents": {
+        "desire": 21,
+        "proof": 17.809706191504823,
+        "commercial": 20.92857142857143,
+        "freshnessRisk": 15,
+        "learning": 0,
+        "total": 75
       }
-    },
+    }
+  },
+  "queue": [
     {
       "id": "shopee:18497993359",
       "source": "shopee",
@@ -3376,7 +3370,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T13:10:19.019Z"
+        "assessedAt": "2026-12-22T13:25:09.531Z"
       }
     },
     {
@@ -3484,7 +3478,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T13:10:19.019Z"
+        "assessedAt": "2026-12-22T13:25:09.531Z"
       }
     },
     {
@@ -3585,7 +3579,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T13:10:19.019Z"
+        "assessedAt": "2026-12-22T13:25:09.531Z"
       }
     },
     {
@@ -3602,12 +3596,12 @@
       "commissionRate": 9,
       "commission": 3.5991,
       "affiliateUrl": "https://s.shopee.com.br/5Av1dFGzcV",
-      "keyword": "feed top performance vendidos",
-      "category": "feed top performance vendidos",
+      "keyword": "feed top performance relevancia",
+      "category": "feed top performance relevancia",
       "score": 77,
       "firstSeenAt": "2026-12-22T02:10:13.973Z",
       "lastPrice": 39.99,
-      "lastCheckedAt": "2026-12-22T12:55:29.244Z",
+      "lastCheckedAt": "2026-12-22T13:25:13.568Z",
       "sourceDetail": "api",
       "shopName": "FROOG-8",
       "shopId": "1789740063",
@@ -3693,7 +3687,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T13:10:19.019Z"
+        "assessedAt": "2026-12-22T13:25:09.531Z"
       }
     },
     {
@@ -3801,7 +3795,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T13:10:19.019Z"
+        "assessedAt": "2026-12-22T13:25:09.531Z"
       }
     },
     {
@@ -3818,12 +3812,12 @@
       "commissionRate": 8,
       "commission": 2.2392,
       "affiliateUrl": "https://s.shopee.com.br/9pgrBoupPV",
-      "keyword": "feed top performance vendidos",
-      "category": "feed top performance vendidos",
+      "keyword": "feed top performance relevancia",
+      "category": "feed top performance relevancia",
       "score": 73,
       "firstSeenAt": "2026-12-21T19:23:46.964Z",
       "lastPrice": 27.99,
-      "lastCheckedAt": "2026-12-22T12:55:28.918Z",
+      "lastCheckedAt": "2026-12-22T13:25:13.270Z",
       "sourceDetail": "api",
       "shopName": "NEST&NOOK",
       "shopId": "1388228431",
@@ -3909,7 +3903,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T13:10:19.019Z"
+        "assessedAt": "2026-12-22T13:25:09.531Z"
       }
     },
     {
@@ -4017,7 +4011,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T13:10:19.019Z"
+        "assessedAt": "2026-12-22T13:25:09.531Z"
       }
     },
     {
@@ -4125,7 +4119,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T13:10:19.019Z"
+        "assessedAt": "2026-12-22T13:25:09.531Z"
       }
     },
     {
@@ -4233,7 +4227,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T13:10:19.019Z"
+        "assessedAt": "2026-12-22T13:25:09.531Z"
       }
     },
     {
@@ -4341,7 +4335,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T13:10:19.019Z"
+        "assessedAt": "2026-12-22T13:25:09.531Z"
       }
     },
     {
@@ -4442,7 +4436,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T13:10:19.019Z"
+        "assessedAt": "2026-12-22T13:25:09.531Z"
       }
     },
     {
@@ -4543,7 +4537,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T13:10:19.019Z"
+        "assessedAt": "2026-12-22T13:25:09.531Z"
       }
     },
     {
@@ -4651,7 +4645,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T13:10:19.019Z"
+        "assessedAt": "2026-12-22T13:25:09.531Z"
       }
     },
     {
@@ -4759,7 +4753,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T13:10:19.019Z"
+        "assessedAt": "2026-12-22T13:25:09.531Z"
       }
     },
     {
@@ -4776,12 +4770,12 @@
       "commissionRate": 4,
       "commission": 0.9996,
       "affiliateUrl": "https://s.shopee.com.br/4VfKq1JWyJ",
-      "keyword": "feed top performance vendidos",
-      "category": "feed top performance vendidos",
+      "keyword": "feed top performance relevancia",
+      "category": "feed top performance relevancia",
       "score": 72,
       "firstSeenAt": "2026-12-21T19:10:51.486Z",
       "lastPrice": 24.99,
-      "lastCheckedAt": "2026-12-22T12:55:29.244Z",
+      "lastCheckedAt": "2026-12-22T13:25:13.568Z",
       "sourceDetail": "api",
       "shopName": "EletroTop Store",
       "shopId": "1553736756",
@@ -4867,7 +4861,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T13:10:19.019Z"
+        "assessedAt": "2026-12-22T13:25:09.531Z"
       }
     },
     {
@@ -4884,12 +4878,12 @@
       "commissionRate": 13,
       "commission": 3.3787,
       "affiliateUrl": "https://s.shopee.com.br/7fcMbq34ns",
-      "keyword": "feed top performance vendidos",
-      "category": "feed top performance vendidos",
+      "keyword": "feed top performance relevancia",
+      "category": "feed top performance relevancia",
       "score": 71,
       "firstSeenAt": "2026-12-22T12:10:54.006Z",
       "lastPrice": 25.99,
-      "lastCheckedAt": "2026-12-22T12:55:28.917Z",
+      "lastCheckedAt": "2026-12-22T13:25:13.270Z",
       "sourceDetail": "api",
       "shopName": "SOPAMI CasaLimp",
       "shopId": "1919276685",
@@ -4975,7 +4969,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T13:10:19.019Z"
+        "assessedAt": "2026-12-22T13:25:09.531Z"
       }
     },
     {
@@ -5083,7 +5077,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T13:10:19.019Z"
+        "assessedAt": "2026-12-22T13:25:09.531Z"
       }
     },
     {
@@ -5191,7 +5185,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T13:10:19.019Z"
+        "assessedAt": "2026-12-22T13:25:09.531Z"
       }
     },
     {
@@ -5292,7 +5286,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T13:10:19.019Z"
+        "assessedAt": "2026-12-22T13:25:09.531Z"
       }
     },
     {
@@ -5309,12 +5303,12 @@
       "commissionRate": 3,
       "commission": 2.052,
       "affiliateUrl": "https://s.shopee.com.br/5LERpYGI2f",
-      "keyword": "feed top performance vendidos",
-      "category": "feed top performance vendidos",
+      "keyword": "feed top performance relevancia",
+      "category": "feed top performance relevancia",
       "score": 75,
       "firstSeenAt": "2026-12-21T23:10:21.270Z",
       "lastPrice": 68.4,
-      "lastCheckedAt": "2026-12-22T12:55:29.620Z",
+      "lastCheckedAt": "2026-12-22T13:25:13.976Z",
       "sourceDetail": "api",
       "shopName": "Loja Oficial N&M 2",
       "shopId": "1860453834",
@@ -5400,7 +5394,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T13:10:19.019Z"
+        "assessedAt": "2026-12-22T13:25:09.531Z"
       }
     },
     {
@@ -5508,7 +5502,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T13:10:19.019Z"
+        "assessedAt": "2026-12-22T13:25:09.531Z"
       }
     },
     {
@@ -5616,7 +5610,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T13:10:19.019Z"
+        "assessedAt": "2026-12-22T13:25:09.531Z"
       }
     }
   ],
@@ -5624,9 +5618,9 @@
   "paused": false,
   "postsToday": {
     "date": "2026-12-22",
-    "count": 7
+    "count": 8
   },
-  "lastRunAt": "2026-12-22T13:10:19.019Z",
+  "lastRunAt": "2026-12-22T13:25:09.531Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -6964,6 +6958,10 @@
       {
         "price": 325,
         "at": "2026-12-22T11:10:17.233Z"
+      },
+      {
+        "price": 325,
+        "at": "2026-12-22T13:25:09.531Z"
       }
     ],
     "58203580056": [
@@ -6995,7 +6993,7 @@
       }
     ]
   },
-  "nextPostAfter": "2026-12-22T13:24:19.019Z",
+  "nextPostAfter": "2026-12-22T13:42:09.531Z",
   "mechanismResults": {
     "fone": {
       "posts": 10,
@@ -8013,6 +8011,15 @@
       "commission": 0,
       "lastPostedAt": "2026-12-22T13:10:19.019Z",
       "updatedAt": "2026-12-22T13:10:19.019Z"
+    },
+    "moto-serra-12-polegad-potente-3000w-brushles-bateri": {
+      "posts": 1,
+      "clicks": 0,
+      "entries": 0,
+      "sales": 0,
+      "commission": 0,
+      "lastPostedAt": "2026-12-22T13:25:09.531Z",
+      "updatedAt": "2026-12-22T13:25:09.531Z"
     }
   },
   "radarObservations": {
@@ -13887,7 +13894,7 @@
   "lastResultImportAt": "2026-12-21T20:24:11.888Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-22T13:10:19.019Z"
+    "checkedAt": "2026-12-22T13:25:09.531Z"
   },
   "channelMembersHistory": [
     {
