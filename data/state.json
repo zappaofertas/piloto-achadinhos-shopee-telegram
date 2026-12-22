@@ -3823,7 +3823,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T15:10:15.312Z"
+        "assessedAt": "2026-12-22T15:25:12.266Z"
       }
     },
     {
@@ -3840,12 +3840,12 @@
       "commissionRate": 9,
       "commission": 3.5991,
       "affiliateUrl": "https://s.shopee.com.br/5Av1dFGzcV",
-      "keyword": "feed top performance relevancia",
-      "category": "feed top performance relevancia",
+      "keyword": "feed top performance vendidos",
+      "category": "feed top performance vendidos",
       "score": 77,
       "firstSeenAt": "2026-12-22T02:10:13.973Z",
       "lastPrice": 39.99,
-      "lastCheckedAt": "2026-12-22T14:40:16.892Z",
+      "lastCheckedAt": "2026-12-22T15:25:15.605Z",
       "sourceDetail": "api",
       "shopName": "FROOG-8",
       "shopId": "1789740063",
@@ -3931,7 +3931,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T15:10:15.312Z"
+        "assessedAt": "2026-12-22T15:25:12.266Z"
       }
     },
     {
@@ -4039,7 +4039,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T15:10:15.312Z"
+        "assessedAt": "2026-12-22T15:25:12.266Z"
       }
     },
     {
@@ -4056,12 +4056,12 @@
       "commissionRate": 8,
       "commission": 2.2392,
       "affiliateUrl": "https://s.shopee.com.br/9pgrBoupPV",
-      "keyword": "feed top performance relevancia",
-      "category": "feed top performance relevancia",
+      "keyword": "feed top performance vendidos",
+      "category": "feed top performance vendidos",
       "score": 73,
       "firstSeenAt": "2026-12-21T19:23:46.964Z",
       "lastPrice": 27.99,
-      "lastCheckedAt": "2026-12-22T14:40:16.580Z",
+      "lastCheckedAt": "2026-12-22T15:25:15.226Z",
       "sourceDetail": "api",
       "shopName": "NEST&NOOK",
       "shopId": "1388228431",
@@ -4147,7 +4147,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T15:10:15.312Z"
+        "assessedAt": "2026-12-22T15:25:12.266Z"
       }
     },
     {
@@ -4255,7 +4255,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T15:10:15.312Z"
+        "assessedAt": "2026-12-22T15:25:12.266Z"
       }
     },
     {
@@ -4363,7 +4363,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T15:10:15.312Z"
+        "assessedAt": "2026-12-22T15:25:12.266Z"
       }
     },
     {
@@ -4471,7 +4471,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T15:10:15.312Z"
+        "assessedAt": "2026-12-22T15:25:12.266Z"
       }
     },
     {
@@ -4579,7 +4579,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T15:10:15.312Z"
+        "assessedAt": "2026-12-22T15:25:12.266Z"
       }
     },
     {
@@ -4680,7 +4680,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T15:10:15.312Z"
+        "assessedAt": "2026-12-22T15:25:12.266Z"
       }
     },
     {
@@ -4788,7 +4788,115 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T15:10:15.312Z"
+        "assessedAt": "2026-12-22T15:25:12.266Z"
+      }
+    },
+    {
+      "id": "shopee:58218522864",
+      "source": "shopee",
+      "itemId": "58218522864",
+      "title": "KIT 12/24 SOPAMI Pastilhas para Limpeza de Máquinas de Lavar Roupas Efervescentes Multifuncional Limpeza profunda",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820ma-mtc67rojsg7699",
+      "price": 25.99,
+      "originalPrice": 25.99,
+      "discountPct": 50,
+      "rating": 4.9,
+      "sold": 508,
+      "commissionRate": 13,
+      "commission": 3.3787,
+      "affiliateUrl": "https://s.shopee.com.br/7fcMbq34ns",
+      "keyword": "feed top performance vendidos",
+      "category": "feed top performance vendidos",
+      "score": 72,
+      "firstSeenAt": "2026-12-22T12:10:54.006Z",
+      "lastPrice": 25.99,
+      "lastCheckedAt": "2026-12-22T15:25:15.226Z",
+      "sourceDetail": "api",
+      "shopName": "SOPAMI CasaLimp",
+      "shopId": "1919276685",
+      "sellerCommissionRate": 10,
+      "shopeeCommissionRate": 3,
+      "variantPriceMin": 25.99,
+      "variantPriceMax": 39.99,
+      "offerPeriodStart": "1794626228",
+      "offerPeriodEnd": "32503651199",
+      "discoveryLane": "core",
+      "scoreComponents": {
+        "desire": 23,
+        "proof": 19.15008148616313,
+        "commercial": 14.44916619754026,
+        "freshnessRisk": 15,
+        "learning": 0,
+        "total": 72
+      },
+      "opportunity": {
+        "total": 55.5,
+        "dimensions": {
+          "demand": 18.2,
+          "discovery": 14.5,
+          "commercial": 13.3,
+          "editorial": 9.5
+        },
+        "classification": "C",
+        "type": "madura",
+        "types": [
+          "madura"
+        ],
+        "confidence": "baixa",
+        "justification": [
+          "demanda 18.2/30 (desejo 23/35, prova 19/25)",
+          "descoberta 14.5/25 (sem disseminação medida; mecanismo com 0 post(s) anterior(es))",
+          "comercial 13.3/25; editorial 9.5/20",
+          "classe C (55.5/100), tipo madura, confiança baixa",
+          "aprovações: comercial monitorar, editorial monitorar, Telegram monitorar, Reel rejeitado"
+        ],
+        "missingEvidence": [
+          "score de fonte",
+          "disseminação/saturação de mercado",
+          "amostra de intenção nos comentários",
+          "comparação de anúncios",
+          "resultado próprio (clique/pedido/comissão)"
+        ],
+        "approvals": {
+          "commercial": {
+            "status": "monitorar",
+            "score": 13.3,
+            "reasons": [
+              "comercial 13.3/25 (desconto oficial provisório 38%, comissão R$ 3.38)",
+              "sem comparação de anúncios"
+            ]
+          },
+          "editorial": {
+            "status": "monitorar",
+            "score": 9.5,
+            "reasons": [
+              "editorial 9.5/20; sinais independentes: uau, problema, comercial"
+            ]
+          },
+          "distribution": {
+            "telegram": {
+              "status": "monitorar",
+              "score": 22.8,
+              "reasons": [
+                "classe C; comercial monitorar, editorial monitorar"
+              ]
+            },
+            "reel": {
+              "status": "rejeitado",
+              "score": 9.5,
+              "reasons": [
+                "demonstração/uau filmável presente; Reel review de uso real é o formato"
+              ]
+            }
+          }
+        },
+        "exploration": {
+          "mode": "confirmar",
+          "targetConfirmPct": 75,
+          "targetExplorePct": 25,
+          "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
+        },
+        "assessedAt": "2026-12-22T15:25:12.266Z"
       }
     },
     {
@@ -4889,7 +4997,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T15:10:15.312Z"
+        "assessedAt": "2026-12-22T15:25:12.266Z"
       }
     },
     {
@@ -4997,7 +5105,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T15:10:15.312Z"
+        "assessedAt": "2026-12-22T15:25:12.266Z"
       }
     },
     {
@@ -5105,7 +5213,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T15:10:15.312Z"
+        "assessedAt": "2026-12-22T15:25:12.266Z"
       }
     },
     {
@@ -5122,12 +5230,12 @@
       "commissionRate": 4,
       "commission": 0.9996,
       "affiliateUrl": "https://s.shopee.com.br/4VfKq1JWyJ",
-      "keyword": "feed top performance relevancia",
-      "category": "feed top performance relevancia",
+      "keyword": "feed top performance vendidos",
+      "category": "feed top performance vendidos",
       "score": 72,
       "firstSeenAt": "2026-12-21T19:10:51.486Z",
       "lastPrice": 24.99,
-      "lastCheckedAt": "2026-12-22T14:40:16.892Z",
+      "lastCheckedAt": "2026-12-22T15:25:15.605Z",
       "sourceDetail": "api",
       "shopName": "EletroTop Store",
       "shopId": "1553736756",
@@ -5213,115 +5321,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T15:10:15.312Z"
-      }
-    },
-    {
-      "id": "shopee:58218522864",
-      "source": "shopee",
-      "itemId": "58218522864",
-      "title": "KIT 12/24 SOPAMI Pastilhas para Limpeza de Máquinas de Lavar Roupas Efervescentes Multifuncional Limpeza profunda",
-      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820ma-mtc67rojsg7699",
-      "price": 25.99,
-      "originalPrice": 25.99,
-      "discountPct": 50,
-      "rating": 4.8,
-      "sold": 508,
-      "commissionRate": 13,
-      "commission": 3.3787,
-      "affiliateUrl": "https://s.shopee.com.br/7fcMbq34ns",
-      "keyword": "feed top performance relevancia",
-      "category": "feed top performance relevancia",
-      "score": 71,
-      "firstSeenAt": "2026-12-22T12:10:54.006Z",
-      "lastPrice": 25.99,
-      "lastCheckedAt": "2026-12-22T14:40:16.580Z",
-      "sourceDetail": "api",
-      "shopName": "SOPAMI CasaLimp",
-      "shopId": "1919276685",
-      "sellerCommissionRate": 10,
-      "shopeeCommissionRate": 3,
-      "variantPriceMin": 25.99,
-      "variantPriceMax": 39.99,
-      "offerPeriodStart": "1794626228",
-      "offerPeriodEnd": "32503651199",
-      "discoveryLane": "core",
-      "scoreComponents": {
-        "desire": 23,
-        "proof": 18.150081486163124,
-        "commercial": 14.44916619754026,
-        "freshnessRisk": 15,
-        "learning": 0,
-        "total": 71
-      },
-      "opportunity": {
-        "total": 55.1,
-        "dimensions": {
-          "demand": 17.8,
-          "discovery": 14.5,
-          "commercial": 13.3,
-          "editorial": 9.5
-        },
-        "classification": "C",
-        "type": "madura",
-        "types": [
-          "madura"
-        ],
-        "confidence": "baixa",
-        "justification": [
-          "demanda 17.8/30 (desejo 23/35, prova 18/25)",
-          "descoberta 14.5/25 (sem disseminação medida; mecanismo com 0 post(s) anterior(es))",
-          "comercial 13.3/25; editorial 9.5/20",
-          "classe C (55.1/100), tipo madura, confiança baixa",
-          "aprovações: comercial monitorar, editorial monitorar, Telegram monitorar, Reel rejeitado"
-        ],
-        "missingEvidence": [
-          "score de fonte",
-          "disseminação/saturação de mercado",
-          "amostra de intenção nos comentários",
-          "comparação de anúncios",
-          "resultado próprio (clique/pedido/comissão)"
-        ],
-        "approvals": {
-          "commercial": {
-            "status": "monitorar",
-            "score": 13.3,
-            "reasons": [
-              "comercial 13.3/25 (desconto oficial provisório 38%, comissão R$ 3.38)",
-              "sem comparação de anúncios"
-            ]
-          },
-          "editorial": {
-            "status": "monitorar",
-            "score": 9.5,
-            "reasons": [
-              "editorial 9.5/20; sinais independentes: uau, problema, comercial"
-            ]
-          },
-          "distribution": {
-            "telegram": {
-              "status": "monitorar",
-              "score": 22.8,
-              "reasons": [
-                "classe C; comercial monitorar, editorial monitorar"
-              ]
-            },
-            "reel": {
-              "status": "rejeitado",
-              "score": 9.5,
-              "reasons": [
-                "demonstração/uau filmável presente; Reel review de uso real é o formato"
-              ]
-            }
-          }
-        },
-        "exploration": {
-          "mode": "confirmar",
-          "targetConfirmPct": 75,
-          "targetExplorePct": 25,
-          "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
-        },
-        "assessedAt": "2026-12-22T15:10:15.312Z"
+        "assessedAt": "2026-12-22T15:25:12.266Z"
       }
     },
     {
@@ -5429,7 +5429,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T15:10:15.312Z"
+        "assessedAt": "2026-12-22T15:25:12.266Z"
       }
     },
     {
@@ -5537,7 +5537,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T15:10:15.312Z"
+        "assessedAt": "2026-12-22T15:25:12.266Z"
       }
     },
     {
@@ -5638,7 +5638,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T15:10:15.312Z"
+        "assessedAt": "2026-12-22T15:25:12.266Z"
       }
     },
     {
@@ -5655,12 +5655,12 @@
       "commissionRate": 3,
       "commission": 2.052,
       "affiliateUrl": "https://s.shopee.com.br/5LERpYGI2f",
-      "keyword": "feed top performance relevancia",
-      "category": "feed top performance relevancia",
+      "keyword": "feed top performance vendidos",
+      "category": "feed top performance vendidos",
       "score": 75,
       "firstSeenAt": "2026-12-21T23:10:21.270Z",
       "lastPrice": 68.4,
-      "lastCheckedAt": "2026-12-22T14:40:17.163Z",
+      "lastCheckedAt": "2026-12-22T15:25:15.983Z",
       "sourceDetail": "api",
       "shopName": "Loja Oficial N&M 2",
       "shopId": "1860453834",
@@ -5746,7 +5746,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T15:10:15.312Z"
+        "assessedAt": "2026-12-22T15:25:12.266Z"
       }
     },
     {
@@ -5854,7 +5854,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T15:10:15.312Z"
+        "assessedAt": "2026-12-22T15:25:12.266Z"
       }
     },
     {
@@ -5962,7 +5962,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T15:10:15.312Z"
+        "assessedAt": "2026-12-22T15:25:12.266Z"
       }
     }
   ],
@@ -5972,7 +5972,7 @@
     "date": "2026-12-22",
     "count": 12
   },
-  "lastRunAt": "2026-12-22T15:10:15.312Z",
+  "lastRunAt": "2026-12-22T15:25:12.266Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -14316,7 +14316,7 @@
   "lastResultImportAt": "2026-12-21T20:24:11.888Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-22T15:10:15.312Z"
+    "checkedAt": "2026-12-22T15:25:12.266Z"
   },
   "channelMembersHistory": [
     {
