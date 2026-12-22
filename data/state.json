@@ -4646,7 +4646,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T19:55:23.604Z"
+        "assessedAt": "2026-12-22T20:10:11.959Z"
       }
     },
     {
@@ -4754,7 +4754,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T19:55:23.604Z"
+        "assessedAt": "2026-12-22T20:10:11.959Z"
       }
     },
     {
@@ -4862,7 +4862,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T19:55:23.604Z"
+        "assessedAt": "2026-12-22T20:10:11.959Z"
       }
     },
     {
@@ -4970,7 +4970,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T19:55:23.604Z"
+        "assessedAt": "2026-12-22T20:10:11.959Z"
       }
     },
     {
@@ -5078,7 +5078,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T19:55:23.604Z"
+        "assessedAt": "2026-12-22T20:10:11.959Z"
       }
     },
     {
@@ -5186,7 +5186,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T19:55:23.604Z"
+        "assessedAt": "2026-12-22T20:10:11.959Z"
       }
     },
     {
@@ -5294,7 +5294,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T19:55:23.604Z"
+        "assessedAt": "2026-12-22T20:10:11.959Z"
       }
     },
     {
@@ -5402,7 +5402,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T19:55:23.604Z"
+        "assessedAt": "2026-12-22T20:10:11.959Z"
       }
     },
     {
@@ -5510,7 +5510,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T19:55:23.604Z"
+        "assessedAt": "2026-12-22T20:10:11.959Z"
       }
     },
     {
@@ -5618,7 +5618,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T19:55:23.604Z"
+        "assessedAt": "2026-12-22T20:10:11.959Z"
       }
     },
     {
@@ -5726,7 +5726,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T19:55:23.604Z"
+        "assessedAt": "2026-12-22T20:10:11.959Z"
       }
     },
     {
@@ -5834,7 +5834,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T19:55:23.604Z"
+        "assessedAt": "2026-12-22T20:10:11.959Z"
       }
     },
     {
@@ -5942,115 +5942,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T19:55:23.604Z"
-      }
-    },
-    {
-      "id": "shopee:22299464538",
-      "source": "shopee",
-      "itemId": "22299464538",
-      "title": "Espelho LED de Mesa com Bandeja Porta Maquiagem Luz 3 Cores Ajustável Touch USB",
-      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-820le-mnelqkm3efb465",
-      "price": 26.99,
-      "originalPrice": 26.99,
-      "discountPct": 45,
-      "rating": 4.9,
-      "sold": 2934,
-      "commissionRate": 3,
-      "commission": 0.8097,
-      "affiliateUrl": "https://s.shopee.com.br/AKd6hlG9gp",
-      "keyword": "espelho led maquiagem",
-      "category": "espelho led maquiagem",
-      "score": 70,
-      "firstSeenAt": "2026-12-21T19:55:35.881Z",
-      "lastPrice": 26.99,
-      "lastCheckedAt": "2026-12-22T02:10:21.584Z",
-      "sourceDetail": "api",
-      "shopName": "YL MIX Loja",
-      "shopId": "1102034826",
-      "sellerCommissionRate": 0,
-      "shopeeCommissionRate": 3,
-      "variantPriceMin": 26.99,
-      "variantPriceMax": 29.89,
-      "offerPeriodStart": "1787713200",
-      "offerPeriodEnd": "32503651199",
-      "discoveryLane": "core",
-      "scoreComponents": {
-        "desire": 23,
-        "proof": 22.00338922049267,
-        "commercial": 9.808208721065968,
-        "freshnessRisk": 15,
-        "learning": 0,
-        "total": 70
-      },
-      "opportunity": {
-        "total": 55,
-        "dimensions": {
-          "demand": 19.3,
-          "discovery": 14.5,
-          "commercial": 10.2,
-          "editorial": 11
-        },
-        "classification": "C",
-        "type": "madura",
-        "types": [
-          "madura"
-        ],
-        "confidence": "baixa",
-        "justification": [
-          "demanda 19.3/30 (desejo 23/35, prova 22/25)",
-          "descoberta 14.5/25 (sem disseminação medida; mecanismo com 0 post(s) anterior(es))",
-          "comercial 10.2/25; editorial 11/20",
-          "classe C (55/100), tipo madura, confiança baixa",
-          "aprovações: comercial monitorar, editorial monitorar, Telegram monitorar, Reel monitorar"
-        ],
-        "missingEvidence": [
-          "score de fonte",
-          "disseminação/saturação de mercado",
-          "amostra de intenção nos comentários",
-          "comparação de anúncios",
-          "resultado próprio (clique/pedido/comissão)"
-        ],
-        "approvals": {
-          "commercial": {
-            "status": "monitorar",
-            "score": 10.2,
-            "reasons": [
-              "comercial 10.2/25 (desconto oficial provisório 34%, comissão R$ 0.81)",
-              "sem comparação de anúncios"
-            ]
-          },
-          "editorial": {
-            "status": "monitorar",
-            "score": 11,
-            "reasons": [
-              "editorial 11/20; sinais independentes: uau, demonstracao, comercial"
-            ]
-          },
-          "distribution": {
-            "telegram": {
-              "status": "monitorar",
-              "score": 21.2,
-              "reasons": [
-                "classe C; comercial monitorar, editorial monitorar"
-              ]
-            },
-            "reel": {
-              "status": "monitorar",
-              "score": 11,
-              "reasons": [
-                "demonstração/uau filmável presente; Reel review de uso real é o formato"
-              ]
-            }
-          }
-        },
-        "exploration": {
-          "mode": "confirmar",
-          "targetConfirmPct": 75,
-          "targetExplorePct": 25,
-          "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
-        },
-        "assessedAt": "2026-12-22T19:55:23.604Z"
+        "assessedAt": "2026-12-22T20:10:11.959Z"
       }
     },
     {
@@ -6158,7 +6050,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T19:55:23.604Z"
+        "assessedAt": "2026-12-22T20:10:11.959Z"
       }
     },
     {
@@ -6266,7 +6158,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T19:55:23.604Z"
+        "assessedAt": "2026-12-22T20:10:11.959Z"
       }
     },
     {
@@ -6374,7 +6266,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T19:55:23.604Z"
+        "assessedAt": "2026-12-22T20:10:11.959Z"
       }
     },
     {
@@ -6475,7 +6367,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T19:55:23.604Z"
+        "assessedAt": "2026-12-22T20:10:11.959Z"
       }
     },
     {
@@ -6576,7 +6468,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T19:55:23.604Z"
+        "assessedAt": "2026-12-22T20:10:11.959Z"
       }
     },
     {
@@ -6684,7 +6576,115 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T19:55:23.604Z"
+        "assessedAt": "2026-12-22T20:10:11.959Z"
+      }
+    },
+    {
+      "id": "shopee:22299464538",
+      "source": "shopee",
+      "itemId": "22299464538",
+      "title": "Espelho LED de Mesa com Bandeja Porta Maquiagem Luz 3 Cores Ajustável Touch USB",
+      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-820le-mnelqkm3efb465",
+      "price": 26.99,
+      "originalPrice": 26.99,
+      "discountPct": 45,
+      "rating": 4.9,
+      "sold": 2934,
+      "commissionRate": 3,
+      "commission": 0.8097,
+      "affiliateUrl": "https://s.shopee.com.br/AKd6hlG9gp",
+      "keyword": "espelho led maquiagem",
+      "category": "espelho led maquiagem",
+      "score": 66,
+      "firstSeenAt": "2026-12-21T19:55:35.881Z",
+      "lastPrice": 26.99,
+      "lastCheckedAt": "2026-12-22T02:10:21.584Z",
+      "sourceDetail": "api",
+      "shopName": "YL MIX Loja",
+      "shopId": "1102034826",
+      "sellerCommissionRate": 0,
+      "shopeeCommissionRate": 3,
+      "variantPriceMin": 26.99,
+      "variantPriceMax": 29.89,
+      "offerPeriodStart": "1787713200",
+      "offerPeriodEnd": "32503651199",
+      "discoveryLane": "core",
+      "scoreComponents": {
+        "desire": 23,
+        "proof": 22.00338922049267,
+        "commercial": 9.808208721065968,
+        "freshnessRisk": 11,
+        "learning": 0,
+        "total": 66
+      },
+      "opportunity": {
+        "total": 53.7,
+        "dimensions": {
+          "demand": 19.3,
+          "discovery": 13.2,
+          "commercial": 10.2,
+          "editorial": 11
+        },
+        "classification": "C",
+        "type": "madura",
+        "types": [
+          "madura"
+        ],
+        "confidence": "baixa",
+        "justification": [
+          "demanda 19.3/30 (desejo 23/35, prova 22/25)",
+          "descoberta 13.2/25 (sem disseminação medida; mecanismo com 0 post(s) anterior(es))",
+          "comercial 10.2/25; editorial 11/20",
+          "classe C (53.7/100), tipo madura, confiança baixa",
+          "aprovações: comercial monitorar, editorial monitorar, Telegram monitorar, Reel monitorar"
+        ],
+        "missingEvidence": [
+          "score de fonte",
+          "disseminação/saturação de mercado",
+          "amostra de intenção nos comentários",
+          "comparação de anúncios",
+          "resultado próprio (clique/pedido/comissão)"
+        ],
+        "approvals": {
+          "commercial": {
+            "status": "monitorar",
+            "score": 10.2,
+            "reasons": [
+              "comercial 10.2/25 (desconto oficial provisório 34%, comissão R$ 0.81)",
+              "sem comparação de anúncios"
+            ]
+          },
+          "editorial": {
+            "status": "monitorar",
+            "score": 11,
+            "reasons": [
+              "editorial 11/20; sinais independentes: uau, demonstracao, comercial"
+            ]
+          },
+          "distribution": {
+            "telegram": {
+              "status": "monitorar",
+              "score": 21.2,
+              "reasons": [
+                "classe C; comercial monitorar, editorial monitorar"
+              ]
+            },
+            "reel": {
+              "status": "monitorar",
+              "score": 11,
+              "reasons": [
+                "demonstração/uau filmável presente; Reel review de uso real é o formato"
+              ]
+            }
+          }
+        },
+        "exploration": {
+          "mode": "confirmar",
+          "targetConfirmPct": 75,
+          "targetExplorePct": 25,
+          "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
+        },
+        "assessedAt": "2026-12-22T20:10:11.959Z"
       }
     },
     {
@@ -6792,7 +6792,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T19:55:23.604Z"
+        "assessedAt": "2026-12-22T20:10:11.959Z"
       }
     },
     {
@@ -6900,7 +6900,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T19:55:23.604Z"
+        "assessedAt": "2026-12-22T20:10:11.959Z"
       }
     },
     {
@@ -7001,7 +7001,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T19:55:23.604Z"
+        "assessedAt": "2026-12-22T20:10:11.959Z"
       }
     },
     {
@@ -7109,7 +7109,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T19:55:23.604Z"
+        "assessedAt": "2026-12-22T20:10:11.959Z"
       }
     },
     {
@@ -7217,7 +7217,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T19:55:23.604Z"
+        "assessedAt": "2026-12-22T20:10:11.959Z"
       }
     }
   ],
@@ -7227,7 +7227,7 @@
     "date": "2026-12-22",
     "count": 20
   },
-  "lastRunAt": "2026-12-22T19:55:23.604Z",
+  "lastRunAt": "2026-12-22T20:10:11.959Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -17225,7 +17225,7 @@
   "lastResultImportAt": "2026-12-22T18:15:21.115Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-22T19:55:23.604Z"
+    "checkedAt": "2026-12-22T20:10:11.959Z"
   },
   "channelMembersHistory": [
     {
