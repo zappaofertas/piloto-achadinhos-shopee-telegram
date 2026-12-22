@@ -4551,16 +4551,16 @@
       "originalPrice": 143.99,
       "discountPct": 31,
       "rating": 4.9,
-      "sold": 130,
+      "sold": 134,
       "commissionRate": 3,
       "commission": 4.3197,
       "affiliateUrl": "https://s.shopee.com.br/1LiJY1nkxB",
-      "keyword": "feed recomendados vendidos",
-      "category": "feed recomendados vendidos",
+      "keyword": "feed recomendados relevancia",
+      "category": "feed recomendados relevancia",
       "score": 74,
       "firstSeenAt": "2026-12-22T19:25:14.270Z",
       "lastPrice": 143.99,
-      "lastCheckedAt": "2026-12-22T19:25:14.270Z",
+      "lastCheckedAt": "2026-12-22T19:55:28.127Z",
       "sourceDetail": "api",
       "shopName": "Isabela Top",
       "shopId": "415175805",
@@ -4573,7 +4573,7 @@
       "discoveryLane": "core",
       "scoreComponents": {
         "desire": 30,
-        "proof": 16.939681159026147,
+        "proof": 16.988664900365677,
         "commercial": 12.241014270284595,
         "freshnessRisk": 15,
         "learning": 0,
@@ -4646,7 +4646,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T19:40:17.895Z"
+        "assessedAt": "2026-12-22T19:55:23.604Z"
       }
     },
     {
@@ -4754,7 +4754,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T19:40:17.895Z"
+        "assessedAt": "2026-12-22T19:55:23.604Z"
       }
     },
     {
@@ -4767,16 +4767,16 @@
       "originalPrice": 39.9,
       "discountPct": 27,
       "rating": 4.8,
-      "sold": 4421,
+      "sold": 4416,
       "commissionRate": 16,
       "commission": 6.384,
       "affiliateUrl": "https://s.shopee.com.br/7pvnHyP0lu",
-      "keyword": "feed recomendados vendidos",
-      "category": "feed recomendados vendidos",
+      "keyword": "feed recomendados relevancia",
+      "category": "feed recomendados relevancia",
       "score": 81,
       "firstSeenAt": "2026-12-22T19:25:14.270Z",
       "lastPrice": 39.9,
-      "lastCheckedAt": "2026-12-22T19:25:14.270Z",
+      "lastCheckedAt": "2026-12-22T19:55:28.127Z",
       "sourceDetail": "api",
       "shopName": "MAR.KIO ECOMMERCE",
       "shopId": "868041658",
@@ -4789,7 +4789,7 @@
       "discoveryLane": "core",
       "scoreComponents": {
         "desire": 31,
-        "proof": 21.670921845683115,
+        "proof": 21.669079344495678,
         "commercial": 13.022202594464272,
         "freshnessRisk": 15,
         "learning": 0,
@@ -4862,7 +4862,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T19:40:17.895Z"
+        "assessedAt": "2026-12-22T19:55:23.604Z"
       }
     },
     {
@@ -4879,12 +4879,12 @@
       "commissionRate": 9,
       "commission": 3.3291,
       "affiliateUrl": "https://s.shopee.com.br/7Ag6UkRtSK",
-      "keyword": "feed recomendados vendidos",
-      "category": "feed recomendados vendidos",
+      "keyword": "feed recomendados relevancia",
+      "category": "feed recomendados relevancia",
       "score": 81,
       "firstSeenAt": "2026-12-22T19:25:14.683Z",
       "lastPrice": 36.99,
-      "lastCheckedAt": "2026-12-22T19:25:14.683Z",
+      "lastCheckedAt": "2026-12-22T19:55:28.944Z",
       "sourceDetail": "api",
       "shopName": "TXB TECH LTDA",
       "shopId": "1593878986",
@@ -4970,7 +4970,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T19:40:17.895Z"
+        "assessedAt": "2026-12-22T19:55:23.604Z"
       }
     },
     {
@@ -4987,12 +4987,12 @@
       "commissionRate": 19,
       "commission": 11.9681,
       "affiliateUrl": "https://s.shopee.com.br/9V3zoNsbyO",
-      "keyword": "feed recomendados vendidos",
-      "category": "feed recomendados vendidos",
+      "keyword": "feed recomendados relevancia",
+      "category": "feed recomendados relevancia",
       "score": 75,
       "firstSeenAt": "2026-12-22T19:25:13.726Z",
       "lastPrice": 62.99,
-      "lastCheckedAt": "2026-12-22T19:25:13.726Z",
+      "lastCheckedAt": "2026-12-22T19:55:27.676Z",
       "sourceDetail": "api",
       "shopName": "BIG MO",
       "shopId": "807597901",
@@ -5078,7 +5078,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T19:40:17.895Z"
+        "assessedAt": "2026-12-22T19:55:23.604Z"
       }
     },
     {
@@ -5091,16 +5091,16 @@
       "originalPrice": 449.95,
       "discountPct": 50,
       "rating": 4.9,
-      "sold": 361,
+      "sold": 379,
       "commissionRate": 13,
       "commission": 58.4935,
       "affiliateUrl": "https://s.shopee.com.br/6q3G68Opd5",
-      "keyword": "feed recomendados vendidos",
-      "category": "feed recomendados vendidos",
+      "keyword": "feed recomendados relevancia",
+      "category": "feed recomendados relevancia",
       "score": 72,
       "firstSeenAt": "2026-12-22T19:25:13.726Z",
       "lastPrice": 449.95,
-      "lastCheckedAt": "2026-12-22T19:25:13.726Z",
+      "lastCheckedAt": "2026-12-22T19:55:27.676Z",
       "sourceDetail": "api",
       "shopName": "Urban Gear Shop",
       "shopId": "1577180835",
@@ -5113,7 +5113,7 @@
       "discoveryLane": "core",
       "scoreComponents": {
         "desire": 20,
-        "proof": 18.59505296774394,
+        "proof": 18.67408345753787,
         "commercial": 18.035714285714285,
         "freshnessRisk": 15,
         "learning": 0,
@@ -5186,7 +5186,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T19:40:17.895Z"
+        "assessedAt": "2026-12-22T19:55:23.604Z"
       }
     },
     {
@@ -5294,7 +5294,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T19:40:17.895Z"
+        "assessedAt": "2026-12-22T19:55:23.604Z"
       }
     },
     {
@@ -5402,7 +5402,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T19:40:17.895Z"
+        "assessedAt": "2026-12-22T19:55:23.604Z"
       }
     },
     {
@@ -5510,115 +5510,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T19:40:17.895Z"
-      }
-    },
-    {
-      "id": "shopee:58259832566",
-      "source": "shopee",
-      "itemId": "58259832566",
-      "title": "Barbeador Elétrico 4 Em 1 Para Mulheres Remoção De Pelos Corporais feminino/aparador de pelos do nariz e sobrancelhas",
-      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820lw-mujrqqgsfhtt5f",
-      "price": 35.55,
-      "originalPrice": 35.55,
-      "discountPct": 41,
-      "rating": 4.8,
-      "sold": 3717,
-      "commissionRate": 7.000000000000001,
-      "commission": 2.4885,
-      "affiliateUrl": "https://s.shopee.com.br/3LTMLrXOCV",
-      "keyword": "aparador pelos nariz",
-      "category": "aparador pelos nariz",
-      "score": 71,
-      "firstSeenAt": "2026-12-21T19:40:31.359Z",
-      "lastPrice": 35.55,
-      "lastCheckedAt": "2026-12-22T01:40:40.843Z",
-      "sourceDetail": "api",
-      "shopName": "X.X.X",
-      "shopId": "1200823050",
-      "sellerCommissionRate": 4,
-      "shopeeCommissionRate": 3,
-      "variantPriceMin": 35.55,
-      "variantPriceMax": 49.9,
-      "offerPeriodStart": "1787713200",
-      "offerPeriodEnd": "32503651199",
-      "discoveryLane": "core",
-      "scoreComponents": {
-        "desire": 23,
-        "proof": 21.38851483869938,
-        "commercial": 12.015672987437341,
-        "freshnessRisk": 15,
-        "learning": 0,
-        "total": 71
-      },
-      "opportunity": {
-        "total": 55.8,
-        "dimensions": {
-          "demand": 19.1,
-          "discovery": 14.5,
-          "commercial": 11.7,
-          "editorial": 10.5
-        },
-        "classification": "C",
-        "type": "madura",
-        "types": [
-          "madura"
-        ],
-        "confidence": "baixa",
-        "justification": [
-          "demanda 19.1/30 (desejo 23/35, prova 21/25)",
-          "descoberta 14.5/25 (sem disseminação medida; mecanismo com 0 post(s) anterior(es))",
-          "comercial 11.7/25; editorial 10.5/20",
-          "classe C (55.8/100), tipo madura, confiança baixa",
-          "aprovações: comercial monitorar, editorial monitorar, Telegram monitorar, Reel monitorar"
-        ],
-        "missingEvidence": [
-          "score de fonte",
-          "disseminação/saturação de mercado",
-          "amostra de intenção nos comentários",
-          "comparação de anúncios",
-          "resultado próprio (clique/pedido/comissão)"
-        ],
-        "approvals": {
-          "commercial": {
-            "status": "monitorar",
-            "score": 11.7,
-            "reasons": [
-              "comercial 11.7/25 (desconto oficial provisório 31%, comissão R$ 2.49)",
-              "sem comparação de anúncios"
-            ]
-          },
-          "editorial": {
-            "status": "monitorar",
-            "score": 10.5,
-            "reasons": [
-              "editorial 10.5/20; sinais independentes: problema, demonstracao, comercial"
-            ]
-          },
-          "distribution": {
-            "telegram": {
-              "status": "monitorar",
-              "score": 22.2,
-              "reasons": [
-                "classe C; comercial monitorar, editorial monitorar"
-              ]
-            },
-            "reel": {
-              "status": "monitorar",
-              "score": 10.5,
-              "reasons": [
-                "demonstração/uau filmável presente; Reel review de uso real é o formato"
-              ]
-            }
-          }
-        },
-        "exploration": {
-          "mode": "confirmar",
-          "targetConfirmPct": 75,
-          "targetExplorePct": 25,
-          "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
-        },
-        "assessedAt": "2026-12-22T19:40:17.895Z"
+        "assessedAt": "2026-12-22T19:55:23.604Z"
       }
     },
     {
@@ -5726,115 +5618,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T19:40:17.895Z"
-      }
-    },
-    {
-      "id": "shopee:23894201908",
-      "source": "shopee",
-      "itemId": "23894201908",
-      "title": "Mochila Horizontal Portátil Cães Gatos com Cinto Tração Segurança",
-      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820ma-mtg3cp77277nda",
-      "price": 47.99,
-      "originalPrice": 47.99,
-      "discountPct": 53,
-      "rating": 4.9,
-      "sold": 267,
-      "commissionRate": 10,
-      "commission": 4.799,
-      "affiliateUrl": "https://s.shopee.com.br/9AR9PltseQ",
-      "keyword": "feed recomendados vendidos",
-      "category": "feed recomendados vendidos",
-      "score": 72,
-      "firstSeenAt": "2026-12-21T21:25:12.609Z",
-      "lastPrice": 47.99,
-      "lastCheckedAt": "2026-12-22T19:25:13.726Z",
-      "sourceDetail": "api",
-      "shopName": "VIDCOR VARIEDADES",
-      "shopId": "1772983370",
-      "sellerCommissionRate": 7.000000000000001,
-      "shopeeCommissionRate": 3,
-      "variantPriceMin": 47.99,
-      "variantPriceMax": 69.99,
-      "offerPeriodStart": "1787713200",
-      "offerPeriodEnd": "32503651199",
-      "discoveryLane": "core",
-      "scoreComponents": {
-        "desire": 23,
-        "proof": 18.105406621854385,
-        "commercial": 16.151388230339297,
-        "freshnessRisk": 15,
-        "learning": 0,
-        "total": 72
-      },
-      "opportunity": {
-        "total": 55.3,
-        "dimensions": {
-          "demand": 17.8,
-          "discovery": 14.5,
-          "commercial": 14.5,
-          "editorial": 8.5
-        },
-        "classification": "C",
-        "type": "madura",
-        "types": [
-          "madura"
-        ],
-        "confidence": "baixa",
-        "justification": [
-          "demanda 17.8/30 (desejo 23/35, prova 18/25)",
-          "descoberta 14.5/25 (sem disseminação medida; mecanismo com 0 post(s) anterior(es))",
-          "comercial 14.5/25; editorial 8.5/20",
-          "classe C (55.3/100), tipo madura, confiança baixa",
-          "aprovações: comercial monitorar, editorial monitorar, Telegram monitorar, Reel rejeitado"
-        ],
-        "missingEvidence": [
-          "score de fonte",
-          "disseminação/saturação de mercado",
-          "amostra de intenção nos comentários",
-          "comparação de anúncios",
-          "resultado próprio (clique/pedido/comissão)"
-        ],
-        "approvals": {
-          "commercial": {
-            "status": "monitorar",
-            "score": 14.5,
-            "reasons": [
-              "comercial 14.5/25 (desconto oficial provisório 40%, comissão R$ 4.80)",
-              "sem comparação de anúncios"
-            ]
-          },
-          "editorial": {
-            "status": "monitorar",
-            "score": 8.5,
-            "reasons": [
-              "editorial 8.5/20; sinais independentes: problema, especializado, comercial"
-            ]
-          },
-          "distribution": {
-            "telegram": {
-              "status": "monitorar",
-              "score": 23,
-              "reasons": [
-                "classe C; comercial monitorar, editorial monitorar"
-              ]
-            },
-            "reel": {
-              "status": "rejeitado",
-              "score": 8.5,
-              "reasons": [
-                "sem demonstração/uau filmável; não priorizar Reel"
-              ]
-            }
-          }
-        },
-        "exploration": {
-          "mode": "confirmar",
-          "targetConfirmPct": 75,
-          "targetExplorePct": 25,
-          "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
-        },
-        "assessedAt": "2026-12-22T19:40:17.895Z"
+        "assessedAt": "2026-12-22T19:55:23.604Z"
       }
     },
     {
@@ -5942,7 +5726,115 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T19:40:17.895Z"
+        "assessedAt": "2026-12-22T19:55:23.604Z"
+      }
+    },
+    {
+      "id": "shopee:23894201908",
+      "source": "shopee",
+      "itemId": "23894201908",
+      "title": "Mochila Horizontal Portátil Cães Gatos com Cinto Tração Segurança",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820ma-mtg3cp77277nda",
+      "price": 47.99,
+      "originalPrice": 47.99,
+      "discountPct": 53,
+      "rating": 4.9,
+      "sold": 256,
+      "commissionRate": 10,
+      "commission": 4.799,
+      "affiliateUrl": "https://s.shopee.com.br/9AR9PltseQ",
+      "keyword": "feed recomendados relevancia",
+      "category": "feed recomendados relevancia",
+      "score": 72,
+      "firstSeenAt": "2026-12-21T21:25:12.609Z",
+      "lastPrice": 47.99,
+      "lastCheckedAt": "2026-12-22T19:55:27.676Z",
+      "sourceDetail": "api",
+      "shopName": "VIDCOR VARIEDADES",
+      "shopId": "1772983370",
+      "sellerCommissionRate": 7.000000000000001,
+      "shopeeCommissionRate": 3,
+      "variantPriceMin": 47.99,
+      "variantPriceMax": 69.99,
+      "offerPeriodStart": "1787713200",
+      "offerPeriodEnd": "32503651199",
+      "discoveryLane": "core",
+      "scoreComponents": {
+        "desire": 23,
+        "proof": 18.037151097776665,
+        "commercial": 16.151388230339297,
+        "freshnessRisk": 15,
+        "learning": 0,
+        "total": 72
+      },
+      "opportunity": {
+        "total": 55.2,
+        "dimensions": {
+          "demand": 17.7,
+          "discovery": 14.5,
+          "commercial": 14.5,
+          "editorial": 8.5
+        },
+        "classification": "C",
+        "type": "madura",
+        "types": [
+          "madura"
+        ],
+        "confidence": "baixa",
+        "justification": [
+          "demanda 17.7/30 (desejo 23/35, prova 18/25)",
+          "descoberta 14.5/25 (sem disseminação medida; mecanismo com 0 post(s) anterior(es))",
+          "comercial 14.5/25; editorial 8.5/20",
+          "classe C (55.2/100), tipo madura, confiança baixa",
+          "aprovações: comercial monitorar, editorial monitorar, Telegram monitorar, Reel rejeitado"
+        ],
+        "missingEvidence": [
+          "score de fonte",
+          "disseminação/saturação de mercado",
+          "amostra de intenção nos comentários",
+          "comparação de anúncios",
+          "resultado próprio (clique/pedido/comissão)"
+        ],
+        "approvals": {
+          "commercial": {
+            "status": "monitorar",
+            "score": 14.5,
+            "reasons": [
+              "comercial 14.5/25 (desconto oficial provisório 40%, comissão R$ 4.80)",
+              "sem comparação de anúncios"
+            ]
+          },
+          "editorial": {
+            "status": "monitorar",
+            "score": 8.5,
+            "reasons": [
+              "editorial 8.5/20; sinais independentes: problema, especializado, comercial"
+            ]
+          },
+          "distribution": {
+            "telegram": {
+              "status": "monitorar",
+              "score": 23,
+              "reasons": [
+                "classe C; comercial monitorar, editorial monitorar"
+              ]
+            },
+            "reel": {
+              "status": "rejeitado",
+              "score": 8.5,
+              "reasons": [
+                "sem demonstração/uau filmável; não priorizar Reel"
+              ]
+            }
+          }
+        },
+        "exploration": {
+          "mode": "confirmar",
+          "targetConfirmPct": 75,
+          "targetExplorePct": 25,
+          "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
+        },
+        "assessedAt": "2026-12-22T19:55:23.604Z"
       }
     },
     {
@@ -6050,7 +5942,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T19:40:17.895Z"
+        "assessedAt": "2026-12-22T19:55:23.604Z"
       }
     },
     {
@@ -6158,7 +6050,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T19:40:17.895Z"
+        "assessedAt": "2026-12-22T19:55:23.604Z"
       }
     },
     {
@@ -6266,7 +6158,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T19:40:17.895Z"
+        "assessedAt": "2026-12-22T19:55:23.604Z"
       }
     },
     {
@@ -6374,7 +6266,115 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T19:40:17.895Z"
+        "assessedAt": "2026-12-22T19:55:23.604Z"
+      }
+    },
+    {
+      "id": "shopee:58259832566",
+      "source": "shopee",
+      "itemId": "58259832566",
+      "title": "Barbeador Elétrico 4 Em 1 Para Mulheres Remoção De Pelos Corporais feminino/aparador de pelos do nariz e sobrancelhas",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820lw-mujrqqgsfhtt5f",
+      "price": 35.55,
+      "originalPrice": 35.55,
+      "discountPct": 41,
+      "rating": 4.8,
+      "sold": 3717,
+      "commissionRate": 7.000000000000001,
+      "commission": 2.4885,
+      "affiliateUrl": "https://s.shopee.com.br/3LTMLrXOCV",
+      "keyword": "aparador pelos nariz",
+      "category": "aparador pelos nariz",
+      "score": 67,
+      "firstSeenAt": "2026-12-21T19:40:31.359Z",
+      "lastPrice": 35.55,
+      "lastCheckedAt": "2026-12-22T01:40:40.843Z",
+      "sourceDetail": "api",
+      "shopName": "X.X.X",
+      "shopId": "1200823050",
+      "sellerCommissionRate": 4,
+      "shopeeCommissionRate": 3,
+      "variantPriceMin": 35.55,
+      "variantPriceMax": 49.9,
+      "offerPeriodStart": "1787713200",
+      "offerPeriodEnd": "32503651199",
+      "discoveryLane": "core",
+      "scoreComponents": {
+        "desire": 23,
+        "proof": 21.38851483869938,
+        "commercial": 12.015672987437341,
+        "freshnessRisk": 11,
+        "learning": 0,
+        "total": 67
+      },
+      "opportunity": {
+        "total": 54.5,
+        "dimensions": {
+          "demand": 19.1,
+          "discovery": 13.2,
+          "commercial": 11.7,
+          "editorial": 10.5
+        },
+        "classification": "C",
+        "type": "madura",
+        "types": [
+          "madura"
+        ],
+        "confidence": "baixa",
+        "justification": [
+          "demanda 19.1/30 (desejo 23/35, prova 21/25)",
+          "descoberta 13.2/25 (sem disseminação medida; mecanismo com 0 post(s) anterior(es))",
+          "comercial 11.7/25; editorial 10.5/20",
+          "classe C (54.5/100), tipo madura, confiança baixa",
+          "aprovações: comercial monitorar, editorial monitorar, Telegram monitorar, Reel monitorar"
+        ],
+        "missingEvidence": [
+          "score de fonte",
+          "disseminação/saturação de mercado",
+          "amostra de intenção nos comentários",
+          "comparação de anúncios",
+          "resultado próprio (clique/pedido/comissão)"
+        ],
+        "approvals": {
+          "commercial": {
+            "status": "monitorar",
+            "score": 11.7,
+            "reasons": [
+              "comercial 11.7/25 (desconto oficial provisório 31%, comissão R$ 2.49)",
+              "sem comparação de anúncios"
+            ]
+          },
+          "editorial": {
+            "status": "monitorar",
+            "score": 10.5,
+            "reasons": [
+              "editorial 10.5/20; sinais independentes: problema, demonstracao, comercial"
+            ]
+          },
+          "distribution": {
+            "telegram": {
+              "status": "monitorar",
+              "score": 22.2,
+              "reasons": [
+                "classe C; comercial monitorar, editorial monitorar"
+              ]
+            },
+            "reel": {
+              "status": "monitorar",
+              "score": 10.5,
+              "reasons": [
+                "demonstração/uau filmável presente; Reel review de uso real é o formato"
+              ]
+            }
+          }
+        },
+        "exploration": {
+          "mode": "confirmar",
+          "targetConfirmPct": 75,
+          "targetExplorePct": 25,
+          "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
+        },
+        "assessedAt": "2026-12-22T19:55:23.604Z"
       }
     },
     {
@@ -6475,7 +6475,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T19:40:17.895Z"
+        "assessedAt": "2026-12-22T19:55:23.604Z"
       }
     },
     {
@@ -6576,7 +6576,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T19:40:17.895Z"
+        "assessedAt": "2026-12-22T19:55:23.604Z"
       }
     },
     {
@@ -6684,7 +6684,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T19:40:17.895Z"
+        "assessedAt": "2026-12-22T19:55:23.604Z"
       }
     },
     {
@@ -6792,7 +6792,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T19:40:17.895Z"
+        "assessedAt": "2026-12-22T19:55:23.604Z"
       }
     },
     {
@@ -6809,12 +6809,12 @@
       "commissionRate": 3,
       "commission": 2.04,
       "affiliateUrl": "https://s.shopee.com.br/9KkZc4tFJN",
-      "keyword": "feed recomendados vendidos",
-      "category": "feed recomendados vendidos",
+      "keyword": "feed recomendados relevancia",
+      "category": "feed recomendados relevancia",
       "score": 69,
       "firstSeenAt": "2026-12-21T21:25:12.609Z",
       "lastPrice": 68,
-      "lastCheckedAt": "2026-12-22T19:25:13.726Z",
+      "lastCheckedAt": "2026-12-22T19:55:27.676Z",
       "sourceDetail": "api",
       "shopName": "SHOPPING WEB",
       "shopId": "1095038259",
@@ -6900,7 +6900,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T19:40:17.895Z"
+        "assessedAt": "2026-12-22T19:55:23.604Z"
       }
     },
     {
@@ -7001,7 +7001,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T19:40:17.895Z"
+        "assessedAt": "2026-12-22T19:55:23.604Z"
       }
     },
     {
@@ -7109,7 +7109,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T19:40:17.895Z"
+        "assessedAt": "2026-12-22T19:55:23.604Z"
       }
     },
     {
@@ -7217,7 +7217,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T19:40:17.895Z"
+        "assessedAt": "2026-12-22T19:55:23.604Z"
       }
     }
   ],
@@ -7227,7 +7227,7 @@
     "date": "2026-12-22",
     "count": 20
   },
-  "lastRunAt": "2026-12-22T19:40:17.895Z",
+  "lastRunAt": "2026-12-22T19:55:23.604Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -17225,7 +17225,7 @@
   "lastResultImportAt": "2026-12-22T18:15:21.115Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-22T19:40:17.895Z"
+    "checkedAt": "2026-12-22T19:55:23.604Z"
   },
   "channelMembersHistory": [
     {
