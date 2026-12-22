@@ -4436,47 +4436,31 @@
         "learning": 0,
         "total": 73
       }
-    }
-  },
-  "queue": [
-    {
-      "id": "shopee:58261357169",
-      "source": "shopee",
-      "itemId": "58261357169",
-      "title": "Termômetro Infravermelho Digital Laser Medidor De Temperatura -50 A 550°C Culinário Industrial",
-      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820m1-moogde7k3z0l9c",
+    },
+    "58261357169": {
+      "postedAt": "2026-12-22T18:55:13.646Z",
       "price": 38.88,
+      "title": "Termômetro Infravermelho Digital Laser Medidor De Temperatura -50 A 550°C Culinário Industrial",
+      "category": "termometro culinario digital",
+      "mechanism": "termometr-culinari-digital",
+      "broadCategory": "termometr-culinari-digital",
+      "shopName": "BuddyShopping",
+      "shopId": "1655406395",
+      "channel": "telegram",
+      "subIds": [
+        "zappa",
+        "telegram",
+        "termometr-culinari-digital",
+        "core"
+      ],
+      "shortUrl": "https://s.shopee.com.br/1qeZ63NNpM",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820m1-moogde7k3z0l9c",
+      "affiliateUrl": "https://s.shopee.com.br/1qeZ63NNpM",
       "originalPrice": 38.88,
       "discountPct": 61,
       "rating": 4.9,
       "sold": 617,
-      "commissionRate": 3,
-      "commission": 1.1664,
-      "affiliateUrl": "https://s.shopee.com.br/1qeZ63NNpM",
-      "keyword": "termometro culinario digital",
-      "category": "termometro culinario digital",
-      "score": 71,
-      "firstSeenAt": "2026-12-22T03:40:17.842Z",
-      "lastPrice": 38.88,
-      "lastCheckedAt": "2026-12-22T03:40:17.842Z",
-      "sourceDetail": "api",
-      "shopName": "BuddyShopping",
-      "shopId": "1655406395",
-      "sellerCommissionRate": 0,
-      "shopeeCommissionRate": 3,
-      "variantPriceMin": 38.88,
-      "variantPriceMax": 38.88,
-      "offerPeriodStart": "1787713200",
-      "offerPeriodEnd": "32503651199",
       "discoveryLane": "core",
-      "scoreComponents": {
-        "desire": 23,
-        "proof": 19.466093153101806,
-        "commercial": 13.160957898621932,
-        "freshnessRisk": 15,
-        "learning": 0,
-        "total": 71
-      },
       "opportunity": {
         "total": 56.2,
         "dimensions": {
@@ -4544,9 +4528,19 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T18:40:13.139Z"
+        "assessedAt": "2026-12-22T18:55:13.646Z"
+      },
+      "scoreComponents": {
+        "desire": 23,
+        "proof": 19.466093153101806,
+        "commercial": 13.160957898621932,
+        "freshnessRisk": 15,
+        "learning": 0,
+        "total": 71
       }
-    },
+    }
+  },
+  "queue": [
     {
       "id": "shopee:23293155288",
       "source": "shopee",
@@ -4652,7 +4646,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T18:40:13.139Z"
+        "assessedAt": "2026-12-22T18:55:13.646Z"
       }
     },
     {
@@ -4760,7 +4754,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T18:40:13.139Z"
+        "assessedAt": "2026-12-22T18:55:13.646Z"
       }
     },
     {
@@ -4868,7 +4862,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T18:40:13.139Z"
+        "assessedAt": "2026-12-22T18:55:13.646Z"
       }
     },
     {
@@ -4976,7 +4970,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T18:40:13.139Z"
+        "assessedAt": "2026-12-22T18:55:13.646Z"
       }
     },
     {
@@ -5077,7 +5071,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T18:40:13.139Z"
+        "assessedAt": "2026-12-22T18:55:13.646Z"
       }
     },
     {
@@ -5185,7 +5179,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T18:40:13.139Z"
+        "assessedAt": "2026-12-22T18:55:13.646Z"
       }
     },
     {
@@ -5293,7 +5287,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T18:40:13.139Z"
+        "assessedAt": "2026-12-22T18:55:13.646Z"
       }
     },
     {
@@ -5394,7 +5388,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T18:40:13.139Z"
+        "assessedAt": "2026-12-22T18:55:13.646Z"
       }
     },
     {
@@ -5502,7 +5496,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T18:40:13.139Z"
+        "assessedAt": "2026-12-22T18:55:13.646Z"
       }
     },
     {
@@ -5610,7 +5604,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T18:40:13.139Z"
+        "assessedAt": "2026-12-22T18:55:13.646Z"
       }
     },
     {
@@ -5718,7 +5712,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T18:40:13.139Z"
+        "assessedAt": "2026-12-22T18:55:13.646Z"
       }
     },
     {
@@ -5826,7 +5820,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T18:40:13.139Z"
+        "assessedAt": "2026-12-22T18:55:13.646Z"
       }
     },
     {
@@ -5934,7 +5928,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T18:40:13.139Z"
+        "assessedAt": "2026-12-22T18:55:13.646Z"
       }
     },
     {
@@ -6035,7 +6029,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T18:40:13.139Z"
+        "assessedAt": "2026-12-22T18:55:13.646Z"
       }
     },
     {
@@ -6143,7 +6137,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T18:40:13.139Z"
+        "assessedAt": "2026-12-22T18:55:13.646Z"
       }
     },
     {
@@ -6251,7 +6245,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T18:40:13.139Z"
+        "assessedAt": "2026-12-22T18:55:13.646Z"
       }
     },
     {
@@ -6359,7 +6353,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T18:40:13.139Z"
+        "assessedAt": "2026-12-22T18:55:13.646Z"
       }
     },
     {
@@ -6467,7 +6461,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T18:40:13.139Z"
+        "assessedAt": "2026-12-22T18:55:13.646Z"
       }
     }
   ],
@@ -6475,9 +6469,9 @@
   "paused": false,
   "postsToday": {
     "date": "2026-12-22",
-    "count": 19
+    "count": 20
   },
-  "lastRunAt": "2026-12-22T18:40:13.139Z",
+  "lastRunAt": "2026-12-22T18:55:13.646Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -7791,6 +7785,10 @@
       {
         "price": 38.88,
         "at": "2026-12-22T03:40:17.842Z"
+      },
+      {
+        "price": 38.88,
+        "at": "2026-12-22T18:55:13.646Z"
       }
     ],
     "21597675448": [
@@ -7942,7 +7940,7 @@
       }
     ]
   },
-  "nextPostAfter": "2026-12-22T18:41:17.103Z",
+  "nextPostAfter": "2026-12-22T19:09:13.646Z",
   "mechanismResults": {
     "fone": {
       "posts": 10,
@@ -9248,6 +9246,15 @@
       "commission": 0,
       "lastPostedAt": "2026-12-22T18:25:17.103Z",
       "updatedAt": "2026-12-22T18:25:17.103Z"
+    },
+    "termometr-culinari-digital": {
+      "posts": 1,
+      "clicks": 0,
+      "entries": 0,
+      "sales": 0,
+      "commission": 0,
+      "lastPostedAt": "2026-12-22T18:55:13.646Z",
+      "updatedAt": "2026-12-22T18:55:13.646Z"
     }
   },
   "radarObservations": {
@@ -16420,7 +16427,7 @@
   "lastResultImportAt": "2026-12-22T18:15:21.115Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-22T18:40:13.139Z"
+    "checkedAt": "2026-12-22T18:55:13.646Z"
   },
   "channelMembersHistory": [
     {
