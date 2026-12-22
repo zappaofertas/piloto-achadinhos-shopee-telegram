@@ -3824,47 +3824,31 @@
         "learning": 0,
         "total": 75
       }
-    }
-  },
-  "queue": [
-    {
-      "id": "shopee:58267389495",
-      "source": "shopee",
-      "itemId": "58267389495",
-      "title": "Froog Bermuda Short Masculino Esportivo c/Elastano 3 Bolsos Zíper Dry Fit Leve Respirável Refletivo Neon Corrida Academi",
-      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820lx-mvqwhoihs5j6fa",
+    },
+    "58267389495": {
+      "postedAt": "2026-12-22T16:10:27.246Z",
       "price": 39.99,
+      "title": "Froog Bermuda Short Masculino Esportivo c/Elastano 3 Bolsos Zíper Dry Fit Leve Respirável Refletivo Neon Corrida Academi",
+      "category": "feed top performance relevancia",
+      "mechanism": "froog-bermud-short-masculin-esportiv-elastan-bolso-ziper-dry-fit-leve-respiravel-refletiv-neon-corrid-academi",
+      "broadCategory": "froog-bermud-short-masculin-esportiv-elastan-bolso-ziper-dry-fit-leve-respiravel-refletiv-neon-corrid-academi",
+      "shopName": "FROOG-8",
+      "shopId": "1789740063",
+      "channel": "telegram",
+      "subIds": [
+        "zappa",
+        "telegram",
+        "froog-bermud-short-masculin-esportiv-ela",
+        "core"
+      ],
+      "shortUrl": "https://s.shopee.com.br/5Av1dFGzcV",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820lx-mvqwhoihs5j6fa",
+      "affiliateUrl": "https://s.shopee.com.br/5Av1dFGzcV",
       "originalPrice": 39.99,
       "discountPct": 50,
       "rating": 4.9,
       "sold": 9619,
-      "commissionRate": 9,
-      "commission": 3.5991,
-      "affiliateUrl": "https://s.shopee.com.br/5Av1dFGzcV",
-      "keyword": "feed top performance relevancia",
-      "category": "feed top performance relevancia",
-      "score": 77,
-      "firstSeenAt": "2026-12-22T02:10:13.973Z",
-      "lastPrice": 39.99,
-      "lastCheckedAt": "2026-12-22T15:55:20.152Z",
-      "sourceDetail": "api",
-      "shopName": "FROOG-8",
-      "shopId": "1789740063",
-      "sellerCommissionRate": 6,
-      "shopeeCommissionRate": 3,
-      "variantPriceMin": 39.99,
-      "variantPriceMax": 120,
-      "offerPeriodStart": "1788406567",
-      "offerPeriodEnd": "32503651199",
       "discoveryLane": "core",
-      "scoreComponents": {
-        "desire": 23,
-        "proof": 23.936744354608674,
-        "commercial": 14.662442812800682,
-        "freshnessRisk": 15,
-        "learning": 0,
-        "total": 77
-      },
       "opportunity": {
         "total": 57.1,
         "dimensions": {
@@ -3932,9 +3916,19 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T15:55:16.621Z"
+        "assessedAt": "2026-12-22T16:10:27.246Z"
+      },
+      "scoreComponents": {
+        "desire": 23,
+        "proof": 23.936744354608674,
+        "commercial": 14.662442812800682,
+        "freshnessRisk": 15,
+        "learning": 0,
+        "total": 77
       }
-    },
+    }
+  },
+  "queue": [
     {
       "id": "shopee:58265472733",
       "source": "shopee",
@@ -4040,7 +4034,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T15:55:16.621Z"
+        "assessedAt": "2026-12-22T16:10:27.246Z"
       }
     },
     {
@@ -4148,7 +4142,115 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T15:55:16.621Z"
+        "assessedAt": "2026-12-22T16:10:27.246Z"
+      }
+    },
+    {
+      "id": "shopee:58208580036",
+      "source": "shopee",
+      "itemId": "58208580036",
+      "title": "Ducha Higiênica Banheiro Parede Mangueira Espiral Controle de Água Fácil por Botão",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820l4-mmvt4gnwlaf5d6",
+      "price": 31.99,
+      "originalPrice": 31.99,
+      "discountPct": 75,
+      "rating": 4.8,
+      "sold": 2629,
+      "commissionRate": 5,
+      "commission": 1.5995,
+      "affiliateUrl": "https://s.shopee.com.br/3Vmnue2LPv",
+      "keyword": "ducha higienica",
+      "category": "ducha higienica",
+      "score": 75,
+      "firstSeenAt": "2026-12-22T16:10:37.700Z",
+      "lastPrice": 31.99,
+      "lastCheckedAt": "2026-12-22T16:10:37.700Z",
+      "sourceDetail": "api",
+      "shopName": "CARPEI ACESSORIO LTDA",
+      "shopId": "1177319319",
+      "sellerCommissionRate": 2,
+      "shopeeCommissionRate": 3,
+      "variantPriceMin": 31.99,
+      "variantPriceMax": 31.99,
+      "offerPeriodStart": "1792799700",
+      "offerPeriodEnd": "32503651199",
+      "discoveryLane": "core",
+      "scoreComponents": {
+        "desire": 23,
+        "proof": 20.82469482144342,
+        "commercial": 16.20246964626741,
+        "freshnessRisk": 15,
+        "learning": 0,
+        "total": 75
+      },
+      "opportunity": {
+        "total": 56.8,
+        "dimensions": {
+          "demand": 18.8,
+          "discovery": 14.5,
+          "commercial": 14.5,
+          "editorial": 9
+        },
+        "classification": "C",
+        "type": "madura",
+        "types": [
+          "madura"
+        ],
+        "confidence": "baixa",
+        "justification": [
+          "demanda 18.8/30 (desejo 23/35, prova 21/25)",
+          "descoberta 14.5/25 (sem disseminação medida; mecanismo com 0 post(s) anterior(es))",
+          "comercial 14.5/25; editorial 9/20",
+          "classe C (56.8/100), tipo madura, confiança baixa",
+          "aprovações: comercial monitorar, editorial monitorar, Telegram monitorar, Reel rejeitado"
+        ],
+        "missingEvidence": [
+          "score de fonte",
+          "disseminação/saturação de mercado",
+          "amostra de intenção nos comentários",
+          "comparação de anúncios",
+          "resultado próprio (clique/pedido/comissão)"
+        ],
+        "approvals": {
+          "commercial": {
+            "status": "monitorar",
+            "score": 14.5,
+            "reasons": [
+              "comercial 14.5/25 (desconto oficial provisório 56%, comissão R$ 1.60)",
+              "sem comparação de anúncios"
+            ]
+          },
+          "editorial": {
+            "status": "monitorar",
+            "score": 9,
+            "reasons": [
+              "editorial 9/20; sinais independentes: uau, especializado, comercial"
+            ]
+          },
+          "distribution": {
+            "telegram": {
+              "status": "monitorar",
+              "score": 23.5,
+              "reasons": [
+                "classe C; comercial monitorar, editorial monitorar"
+              ]
+            },
+            "reel": {
+              "status": "rejeitado",
+              "score": 9,
+              "reasons": [
+                "demonstração/uau filmável presente; Reel review de uso real é o formato"
+              ]
+            }
+          }
+        },
+        "exploration": {
+          "mode": "confirmar",
+          "targetConfirmPct": 75,
+          "targetExplorePct": 25,
+          "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
+        },
+        "assessedAt": "2026-12-22T16:10:27.246Z"
       }
     },
     {
@@ -4256,7 +4358,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T15:55:16.621Z"
+        "assessedAt": "2026-12-22T16:10:27.246Z"
       }
     },
     {
@@ -4364,7 +4466,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T15:55:16.621Z"
+        "assessedAt": "2026-12-22T16:10:27.246Z"
       }
     },
     {
@@ -4472,7 +4574,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T15:55:16.621Z"
+        "assessedAt": "2026-12-22T16:10:27.246Z"
       }
     },
     {
@@ -4580,7 +4682,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T15:55:16.621Z"
+        "assessedAt": "2026-12-22T16:10:27.246Z"
       }
     },
     {
@@ -4681,7 +4783,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T15:55:16.621Z"
+        "assessedAt": "2026-12-22T16:10:27.246Z"
       }
     },
     {
@@ -4789,7 +4891,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T15:55:16.621Z"
+        "assessedAt": "2026-12-22T16:10:27.246Z"
       }
     },
     {
@@ -4897,7 +4999,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T15:55:16.621Z"
+        "assessedAt": "2026-12-22T16:10:27.246Z"
       }
     },
     {
@@ -4998,7 +5100,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T15:55:16.621Z"
+        "assessedAt": "2026-12-22T16:10:27.246Z"
       }
     },
     {
@@ -5106,7 +5208,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T15:55:16.621Z"
+        "assessedAt": "2026-12-22T16:10:27.246Z"
       }
     },
     {
@@ -5214,7 +5316,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T15:55:16.621Z"
+        "assessedAt": "2026-12-22T16:10:27.246Z"
       }
     },
     {
@@ -5322,7 +5424,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T15:55:16.621Z"
+        "assessedAt": "2026-12-22T16:10:27.246Z"
       }
     },
     {
@@ -5430,7 +5532,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T15:55:16.621Z"
+        "assessedAt": "2026-12-22T16:10:27.246Z"
       }
     },
     {
@@ -5538,7 +5640,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T15:55:16.621Z"
+        "assessedAt": "2026-12-22T16:10:27.246Z"
       }
     },
     {
@@ -5639,7 +5741,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T15:55:16.621Z"
+        "assessedAt": "2026-12-22T16:10:27.246Z"
       }
     },
     {
@@ -5747,7 +5849,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T15:55:16.621Z"
+        "assessedAt": "2026-12-22T16:10:27.246Z"
       }
     },
     {
@@ -5855,7 +5957,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T15:55:16.621Z"
+        "assessedAt": "2026-12-22T16:10:27.246Z"
       }
     },
     {
@@ -5963,7 +6065,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T15:55:16.621Z"
+        "assessedAt": "2026-12-22T16:10:27.246Z"
       }
     },
     {
@@ -6071,7 +6173,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T15:55:16.621Z"
+        "assessedAt": "2026-12-22T16:10:27.246Z"
       }
     }
   ],
@@ -6079,9 +6181,9 @@
   "paused": false,
   "postsToday": {
     "date": "2026-12-22",
-    "count": 13
+    "count": 14
   },
-  "lastRunAt": "2026-12-22T15:55:16.621Z",
+  "lastRunAt": "2026-12-22T16:10:27.246Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -7367,6 +7469,10 @@
       {
         "price": 39.99,
         "at": "2026-12-22T02:10:13.973Z"
+      },
+      {
+        "price": 39.99,
+        "at": "2026-12-22T16:10:27.246Z"
       }
     ],
     "22597349492": [
@@ -7496,9 +7602,15 @@
         "price": 57.99,
         "at": "2026-12-22T15:55:27.127Z"
       }
+    ],
+    "58208580036": [
+      {
+        "price": 31.99,
+        "at": "2026-12-22T16:10:37.700Z"
+      }
     ]
   },
-  "nextPostAfter": "2026-12-22T15:58:10.343Z",
+  "nextPostAfter": "2026-12-22T16:30:27.246Z",
   "mechanismResults": {
     "fone": {
       "posts": 10,
@@ -8570,6 +8682,15 @@
       "commission": 0,
       "lastPostedAt": "2026-12-22T15:40:10.343Z",
       "updatedAt": "2026-12-22T15:40:10.343Z"
+    },
+    "froog-bermud-short-masculin-esportiv-elastan-bolso-ziper-dry-fit-leve-respiravel-refletiv-neon-corrid-academi": {
+      "posts": 1,
+      "clicks": 0,
+      "entries": 0,
+      "sales": 0,
+      "commission": 0,
+      "lastPostedAt": "2026-12-22T16:10:27.246Z",
+      "updatedAt": "2026-12-22T16:10:27.246Z"
     }
   },
   "radarObservations": {
@@ -14444,7 +14565,7 @@
   "lastResultImportAt": "2026-12-21T20:24:11.888Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-22T15:55:16.621Z"
+    "checkedAt": "2026-12-22T16:10:27.246Z"
   },
   "channelMembersHistory": [
     {
