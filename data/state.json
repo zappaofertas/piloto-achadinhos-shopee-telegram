@@ -4542,6 +4542,114 @@
   },
   "queue": [
     {
+      "id": "shopee:23493499173",
+      "source": "shopee",
+      "itemId": "23493499173",
+      "title": "Escova Secadora 110V Alisador Elétrica Quente Cabelo Com 3 Em 1 Hair Styler",
+      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-7reqp-m1x4clqtt7xy63",
+      "price": 44.99,
+      "originalPrice": 44.99,
+      "discountPct": 55,
+      "rating": 4.8,
+      "sold": 1651,
+      "commissionRate": 3,
+      "commission": 1.3497,
+      "affiliateUrl": "https://s.shopee.com.br/3B9wayBjuL",
+      "keyword": "escova secadora cabelo",
+      "category": "escova secadora cabelo",
+      "score": 79,
+      "firstSeenAt": "2026-12-22T20:32:27.210Z",
+      "lastPrice": 44.99,
+      "lastCheckedAt": "2026-12-22T20:32:27.210Z",
+      "sourceDetail": "api",
+      "shopName": "DAFUSHOP_brasil",
+      "shopId": "328666563",
+      "sellerCommissionRate": 0,
+      "shopeeCommissionRate": 3,
+      "variantPriceMin": 44.99,
+      "variantPriceMax": 48.99,
+      "offerPeriodStart": "1787713200",
+      "offerPeriodEnd": "32503651199",
+      "discoveryLane": "core",
+      "scoreComponents": {
+        "desire": 31,
+        "proof": 20.067406647538988,
+        "commercial": 12.549409883124115,
+        "freshnessRisk": 15,
+        "learning": 0,
+        "total": 79
+      },
+      "opportunity": {
+        "total": 62.7,
+        "dimensions": {
+          "demand": 22.2,
+          "discovery": 14.5,
+          "commercial": 12,
+          "editorial": 14
+        },
+        "classification": "B",
+        "type": "madura",
+        "types": [
+          "madura"
+        ],
+        "confidence": "baixa",
+        "justification": [
+          "demanda 22.2/30 (desejo 31/35, prova 20/25)",
+          "descoberta 14.5/25 (sem disseminação medida; mecanismo com 0 post(s) anterior(es))",
+          "comercial 12/25; editorial 14/20",
+          "classe B (62.7/100), tipo madura, confiança baixa",
+          "aprovações: comercial monitorar, editorial aprovado, Telegram monitorar, Reel aprovado"
+        ],
+        "missingEvidence": [
+          "score de fonte",
+          "disseminação/saturação de mercado",
+          "amostra de intenção nos comentários",
+          "comparação de anúncios",
+          "resultado próprio (clique/pedido/comissão)"
+        ],
+        "approvals": {
+          "commercial": {
+            "status": "monitorar",
+            "score": 12,
+            "reasons": [
+              "comercial 12/25 (desconto oficial provisório 41%, comissão R$ 1.35)",
+              "sem comparação de anúncios"
+            ]
+          },
+          "editorial": {
+            "status": "aprovado",
+            "score": 14,
+            "reasons": [
+              "editorial 14/20; sinais independentes: uau, demonstracao, especializado, comercial"
+            ]
+          },
+          "distribution": {
+            "telegram": {
+              "status": "monitorar",
+              "score": 26,
+              "reasons": [
+                "classe B; comercial monitorar, editorial aprovado"
+              ]
+            },
+            "reel": {
+              "status": "aprovado",
+              "score": 14,
+              "reasons": [
+                "demonstração/uau filmável presente; Reel review de uso real é o formato"
+              ]
+            }
+          }
+        },
+        "exploration": {
+          "mode": "confirmar",
+          "targetConfirmPct": 75,
+          "targetExplorePct": 25,
+          "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
+        },
+        "assessedAt": "2026-12-22T20:29:50.550Z"
+      }
+    },
+    {
       "id": "shopee:22493620066",
       "source": "shopee",
       "itemId": "22493620066",
@@ -4551,7 +4659,7 @@
       "originalPrice": 124.49,
       "discountPct": 27,
       "rating": 4.7,
-      "sold": 2558,
+      "sold": 2507,
       "commissionRate": 10,
       "commission": 12.449,
       "affiliateUrl": "https://s.shopee.com.br/6L6yXUZ2EJ",
@@ -4560,7 +4668,7 @@
       "score": 71,
       "firstSeenAt": "2026-12-21T23:55:31.668Z",
       "lastPrice": 124.49,
-      "lastCheckedAt": "2026-12-22T11:25:20.952Z",
+      "lastCheckedAt": "2026-12-22T20:30:58.926Z",
       "sourceDetail": "api",
       "shopName": "BALD COMEX",
       "shopId": "1057481903",
@@ -4573,7 +4681,7 @@
       "discoveryLane": "core",
       "scoreComponents": {
         "desire": 22,
-        "proof": 19.78012482057222,
+        "proof": 19.747339850030816,
         "commercial": 14.339285714285715,
         "freshnessRisk": 15,
         "learning": 0,
@@ -4646,7 +4754,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T20:25:11.097Z"
+        "assessedAt": "2026-12-22T20:29:50.550Z"
       }
     },
     {
@@ -4663,12 +4771,12 @@
       "commissionRate": 3,
       "commission": 2.052,
       "affiliateUrl": "https://s.shopee.com.br/5LERpYGI2f",
-      "keyword": "feed top performance vendidos",
-      "category": "feed top performance vendidos",
+      "keyword": "feed top performance relevancia",
+      "category": "feed top performance relevancia",
       "score": 75,
       "firstSeenAt": "2026-12-21T23:10:21.270Z",
       "lastPrice": 68.4,
-      "lastCheckedAt": "2026-12-22T20:25:14.180Z",
+      "lastCheckedAt": "2026-12-22T20:30:59.696Z",
       "sourceDetail": "api",
       "shopName": "Loja Oficial N&M 2",
       "shopId": "1860453834",
@@ -4754,7 +4862,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T20:25:11.097Z"
+        "assessedAt": "2026-12-22T20:29:50.550Z"
       }
     },
     {
@@ -4855,7 +4963,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T20:25:11.097Z"
+        "assessedAt": "2026-12-22T20:29:50.550Z"
       }
     }
   ],
@@ -4865,7 +4973,7 @@
     "date": "2026-12-22",
     "count": 20
   },
-  "lastRunAt": "2026-12-22T20:25:11.097Z",
+  "lastRunAt": "2026-12-22T20:29:50.550Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -6379,6 +6487,12 @@
       {
         "price": 29.99,
         "at": "2026-12-22T20:25:25.248Z"
+      }
+    ],
+    "23493499173": [
+      {
+        "price": 44.99,
+        "at": "2026-12-22T20:32:27.210Z"
       }
     ]
   },
@@ -14869,7 +14983,7 @@
   "lastResultImportAt": "2026-12-22T18:15:21.115Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-22T20:25:11.097Z"
+    "checkedAt": "2026-12-22T20:29:50.550Z"
   },
   "channelMembersHistory": [
     {
