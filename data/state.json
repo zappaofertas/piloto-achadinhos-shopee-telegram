@@ -3518,47 +3518,31 @@
         "learning": 0,
         "total": 44
       }
-    }
-  },
-  "queue": [
-    {
-      "id": "shopee:18497993359",
-      "source": "shopee",
-      "itemId": "18497993359",
-      "title": "Rodos Mop Mágico Giratório 360°, Limpeza Esfregão Lava E Seca Com Extrusão",
-      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-7rend-m1pvzlvmmtgn6d",
+    },
+    "18497993359": {
+      "postedAt": "2026-12-22T14:40:13.919Z",
       "price": 27.98,
+      "title": "Rodos Mop Mágico Giratório 360°, Limpeza Esfregão Lava E Seca Com Extrusão",
+      "category": "rodo magico",
+      "mechanism": "rodo-magic",
+      "broadCategory": "rodo-magic",
+      "shopName": "Victoria.vida",
+      "shopId": "332179884",
+      "channel": "telegram",
+      "subIds": [
+        "zappa",
+        "telegram",
+        "rodo-magic",
+        "core"
+      ],
+      "shortUrl": "https://s.shopee.com.br/4VfKoysRwP",
+      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-7rend-m1pvzlvmmtgn6d",
+      "affiliateUrl": "https://s.shopee.com.br/4VfKoysRwP",
       "originalPrice": 27.98,
       "discountPct": 72,
       "rating": 4.6,
       "sold": 932,
-      "commissionRate": 8,
-      "commission": 2.2384,
-      "affiliateUrl": "https://s.shopee.com.br/4VfKoysRwP",
-      "keyword": "rodo magico",
-      "category": "rodo magico",
-      "score": 72,
-      "firstSeenAt": "2026-12-22T11:55:46.811Z",
-      "lastPrice": 27.98,
-      "lastCheckedAt": "2026-12-22T11:55:46.811Z",
-      "sourceDetail": "api",
-      "shopName": "Victoria.vida",
-      "shopId": "332179884",
-      "sellerCommissionRate": 5,
-      "shopeeCommissionRate": 3,
-      "variantPriceMin": 27.98,
-      "variantPriceMax": 27.98,
-      "offerPeriodStart": "1787713200",
-      "offerPeriodEnd": "32503651199",
       "discoveryLane": "core",
-      "scoreComponents": {
-        "desire": 23,
-        "proof": 17.13693525235672,
-        "commercial": 16.674733479665434,
-        "freshnessRisk": 15,
-        "learning": 0,
-        "total": 72
-      },
       "opportunity": {
         "total": 57.7,
         "dimensions": {
@@ -3626,9 +3610,19 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T14:25:13.862Z"
+        "assessedAt": "2026-12-22T14:40:13.919Z"
+      },
+      "scoreComponents": {
+        "desire": 23,
+        "proof": 17.13693525235672,
+        "commercial": 16.674733479665434,
+        "freshnessRisk": 15,
+        "learning": 0,
+        "total": 72
       }
-    },
+    }
+  },
+  "queue": [
     {
       "id": "shopee:50816385464",
       "source": "shopee",
@@ -3734,7 +3728,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T14:25:13.862Z"
+        "assessedAt": "2026-12-22T14:40:13.919Z"
       }
     },
     {
@@ -3835,7 +3829,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T14:25:13.862Z"
+        "assessedAt": "2026-12-22T14:40:13.919Z"
       }
     },
     {
@@ -3857,7 +3851,7 @@
       "score": 77,
       "firstSeenAt": "2026-12-22T02:10:13.973Z",
       "lastPrice": 39.99,
-      "lastCheckedAt": "2026-12-22T13:25:13.568Z",
+      "lastCheckedAt": "2026-12-22T14:40:16.892Z",
       "sourceDetail": "api",
       "shopName": "FROOG-8",
       "shopId": "1789740063",
@@ -3943,7 +3937,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T14:25:13.862Z"
+        "assessedAt": "2026-12-22T14:40:13.919Z"
       }
     },
     {
@@ -4051,7 +4045,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T14:25:13.862Z"
+        "assessedAt": "2026-12-22T14:40:13.919Z"
       }
     },
     {
@@ -4073,7 +4067,7 @@
       "score": 73,
       "firstSeenAt": "2026-12-21T19:23:46.964Z",
       "lastPrice": 27.99,
-      "lastCheckedAt": "2026-12-22T13:25:13.270Z",
+      "lastCheckedAt": "2026-12-22T14:40:16.580Z",
       "sourceDetail": "api",
       "shopName": "NEST&NOOK",
       "shopId": "1388228431",
@@ -4159,7 +4153,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T14:25:13.862Z"
+        "assessedAt": "2026-12-22T14:40:13.919Z"
       }
     },
     {
@@ -4267,7 +4261,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T14:25:13.862Z"
+        "assessedAt": "2026-12-22T14:40:13.919Z"
       }
     },
     {
@@ -4375,7 +4369,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T14:25:13.862Z"
+        "assessedAt": "2026-12-22T14:40:13.919Z"
       }
     },
     {
@@ -4483,7 +4477,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T14:25:13.862Z"
+        "assessedAt": "2026-12-22T14:40:13.919Z"
       }
     },
     {
@@ -4591,7 +4585,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T14:25:13.862Z"
+        "assessedAt": "2026-12-22T14:40:13.919Z"
       }
     },
     {
@@ -4692,7 +4686,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T14:25:13.862Z"
+        "assessedAt": "2026-12-22T14:40:13.919Z"
       }
     },
     {
@@ -4800,7 +4794,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T14:25:13.862Z"
+        "assessedAt": "2026-12-22T14:40:13.919Z"
       }
     },
     {
@@ -4901,7 +4895,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T14:25:13.862Z"
+        "assessedAt": "2026-12-22T14:40:13.919Z"
       }
     },
     {
@@ -5009,7 +5003,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T14:25:13.862Z"
+        "assessedAt": "2026-12-22T14:40:13.919Z"
       }
     },
     {
@@ -5117,7 +5111,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T14:25:13.862Z"
+        "assessedAt": "2026-12-22T14:40:13.919Z"
       }
     },
     {
@@ -5139,7 +5133,7 @@
       "score": 72,
       "firstSeenAt": "2026-12-21T19:10:51.486Z",
       "lastPrice": 24.99,
-      "lastCheckedAt": "2026-12-22T13:25:13.568Z",
+      "lastCheckedAt": "2026-12-22T14:40:16.892Z",
       "sourceDetail": "api",
       "shopName": "EletroTop Store",
       "shopId": "1553736756",
@@ -5225,7 +5219,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T14:25:13.862Z"
+        "assessedAt": "2026-12-22T14:40:13.919Z"
       }
     },
     {
@@ -5247,7 +5241,7 @@
       "score": 71,
       "firstSeenAt": "2026-12-22T12:10:54.006Z",
       "lastPrice": 25.99,
-      "lastCheckedAt": "2026-12-22T13:25:13.270Z",
+      "lastCheckedAt": "2026-12-22T14:40:16.580Z",
       "sourceDetail": "api",
       "shopName": "SOPAMI CasaLimp",
       "shopId": "1919276685",
@@ -5333,7 +5327,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T14:25:13.862Z"
+        "assessedAt": "2026-12-22T14:40:13.919Z"
       }
     },
     {
@@ -5441,7 +5435,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T14:25:13.862Z"
+        "assessedAt": "2026-12-22T14:40:13.919Z"
       }
     },
     {
@@ -5549,7 +5543,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T14:25:13.862Z"
+        "assessedAt": "2026-12-22T14:40:13.919Z"
       }
     },
     {
@@ -5650,7 +5644,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T14:25:13.862Z"
+        "assessedAt": "2026-12-22T14:40:13.919Z"
       }
     },
     {
@@ -5672,7 +5666,7 @@
       "score": 75,
       "firstSeenAt": "2026-12-21T23:10:21.270Z",
       "lastPrice": 68.4,
-      "lastCheckedAt": "2026-12-22T13:25:13.976Z",
+      "lastCheckedAt": "2026-12-22T14:40:17.163Z",
       "sourceDetail": "api",
       "shopName": "Loja Oficial N&M 2",
       "shopId": "1860453834",
@@ -5758,7 +5752,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T14:25:13.862Z"
+        "assessedAt": "2026-12-22T14:40:13.919Z"
       }
     },
     {
@@ -5866,7 +5860,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T14:25:13.862Z"
+        "assessedAt": "2026-12-22T14:40:13.919Z"
       }
     },
     {
@@ -5974,7 +5968,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T14:25:13.862Z"
+        "assessedAt": "2026-12-22T14:40:13.919Z"
       }
     }
   ],
@@ -5982,9 +5976,9 @@
   "paused": false,
   "postsToday": {
     "date": "2026-12-22",
-    "count": 10
+    "count": 11
   },
-  "lastRunAt": "2026-12-22T14:25:13.862Z",
+  "lastRunAt": "2026-12-22T14:40:13.919Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -7342,6 +7336,10 @@
       {
         "price": 27.98,
         "at": "2026-12-22T11:55:46.811Z"
+      },
+      {
+        "price": 27.98,
+        "at": "2026-12-22T14:40:13.919Z"
       }
     ],
     "22094228471": [
@@ -7383,7 +7381,7 @@
       }
     ]
   },
-  "nextPostAfter": "2026-12-22T14:25:46.545Z",
+  "nextPostAfter": "2026-12-22T15:00:13.919Z",
   "mechanismResults": {
     "fone": {
       "posts": 10,
@@ -8428,6 +8426,15 @@
       "commission": 0,
       "lastPostedAt": "2026-12-22T14:10:46.545Z",
       "updatedAt": "2026-12-22T14:10:46.545Z"
+    },
+    "rodo-magic": {
+      "posts": 1,
+      "clicks": 0,
+      "entries": 0,
+      "sales": 0,
+      "commission": 0,
+      "lastPostedAt": "2026-12-22T14:40:13.919Z",
+      "updatedAt": "2026-12-22T14:40:13.919Z"
     }
   },
   "radarObservations": {
@@ -14302,7 +14309,7 @@
   "lastResultImportAt": "2026-12-21T20:24:11.888Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-22T14:25:13.862Z"
+    "checkedAt": "2026-12-22T14:40:13.919Z"
   },
   "channelMembersHistory": [
     {
