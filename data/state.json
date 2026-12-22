@@ -4646,7 +4646,115 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T21:30:55.734Z"
+        "assessedAt": "2026-12-22T21:31:41.544Z"
+      }
+    },
+    {
+      "id": "shopee:23297589986",
+      "source": "shopee",
+      "itemId": "23297589986",
+      "title": "Pipoqueira Elétrica Sem Óleo Rápida Silenciosa Prática Fácil Limpar Perfeita Para Família Cinema Em Casa Presente 110v",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820lh-muoway5q6rr657",
+      "price": 74.99,
+      "originalPrice": 74.99,
+      "discountPct": 50,
+      "rating": 4.8,
+      "sold": 1770,
+      "commissionRate": 3,
+      "commission": 2.2497,
+      "affiliateUrl": "https://s.shopee.com.br/1W1jt1cBH0",
+      "keyword": "pipoqueira eletrica",
+      "category": "pipoqueira eletrica",
+      "score": 79,
+      "firstSeenAt": "2026-12-22T21:31:47.128Z",
+      "lastPrice": 74.99,
+      "lastCheckedAt": "2026-12-22T21:31:47.128Z",
+      "sourceDetail": "api",
+      "shopName": "3XZ STORE",
+      "shopId": "1053378287",
+      "sellerCommissionRate": 0,
+      "shopeeCommissionRate": 3,
+      "variantPriceMin": 74.99,
+      "variantPriceMax": 79.99,
+      "offerPeriodStart": "1787713200",
+      "offerPeriodEnd": "32503651199",
+      "discoveryLane": "occasion",
+      "scoreComponents": {
+        "desire": 31,
+        "proof": 20.18068736094218,
+        "commercial": 13.154146989785339,
+        "freshnessRisk": 15,
+        "learning": 0,
+        "total": 79
+      },
+      "opportunity": {
+        "total": 65.6,
+        "dimensions": {
+          "demand": 22.2,
+          "discovery": 14,
+          "commercial": 12.4,
+          "editorial": 17
+        },
+        "classification": "B",
+        "type": "madura",
+        "types": [
+          "madura"
+        ],
+        "confidence": "baixa",
+        "justification": [
+          "demanda 22.2/30 (desejo 31/35, prova 20/25)",
+          "descoberta 14/25 (sem disseminação medida; mecanismo com 1 post(s) anterior(es))",
+          "comercial 12.4/25; editorial 17/20",
+          "classe B (65.6/100), tipo madura, confiança baixa",
+          "aprovações: comercial monitorar, editorial aprovado, Telegram monitorar, Reel aprovado"
+        ],
+        "missingEvidence": [
+          "score de fonte",
+          "disseminação/saturação de mercado",
+          "amostra de intenção nos comentários",
+          "comparação de anúncios",
+          "resultado próprio (clique/pedido/comissão)"
+        ],
+        "approvals": {
+          "commercial": {
+            "status": "monitorar",
+            "score": 12.4,
+            "reasons": [
+              "comercial 12.4/25 (desconto oficial provisório 38%, comissão R$ 2.25)",
+              "sem comparação de anúncios"
+            ]
+          },
+          "editorial": {
+            "status": "aprovado",
+            "score": 17,
+            "reasons": [
+              "editorial 17/20; sinais independentes: problema, demonstracao, especializado, comercial"
+            ]
+          },
+          "distribution": {
+            "telegram": {
+              "status": "monitorar",
+              "score": 29.4,
+              "reasons": [
+                "classe B; comercial monitorar, editorial aprovado"
+              ]
+            },
+            "reel": {
+              "status": "aprovado",
+              "score": 17,
+              "reasons": [
+                "demonstração/uau filmável presente; Reel review de uso real é o formato"
+              ]
+            }
+          }
+        },
+        "exploration": {
+          "mode": "explorar",
+          "targetConfirmPct": 75,
+          "targetExplorePct": 25,
+          "reason": "explorar ocasião/emoção/identidade dentro da cota de 10%"
+        },
+        "assessedAt": "2026-12-22T21:31:41.544Z"
       }
     },
     {
@@ -4754,7 +4862,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T21:30:55.734Z"
+        "assessedAt": "2026-12-22T21:31:41.544Z"
       }
     },
     {
@@ -4862,7 +4970,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T21:30:55.734Z"
+        "assessedAt": "2026-12-22T21:31:41.544Z"
       }
     },
     {
@@ -4970,7 +5078,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T21:30:55.734Z"
+        "assessedAt": "2026-12-22T21:31:41.544Z"
       }
     },
     {
@@ -5078,7 +5186,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T21:30:55.734Z"
+        "assessedAt": "2026-12-22T21:31:41.544Z"
       }
     },
     {
@@ -5179,7 +5287,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T21:30:55.734Z"
+        "assessedAt": "2026-12-22T21:31:41.544Z"
       }
     }
   ],
@@ -5189,7 +5297,7 @@
     "date": "2026-12-22",
     "count": 20
   },
-  "lastRunAt": "2026-12-22T21:30:55.734Z",
+  "lastRunAt": "2026-12-22T21:31:41.544Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -6721,6 +6829,12 @@
       {
         "price": 69.9,
         "at": "2026-12-22T21:16:52.505Z"
+      }
+    ],
+    "23297589986": [
+      {
+        "price": 74.99,
+        "at": "2026-12-22T21:31:47.128Z"
       }
     ]
   },
@@ -15211,7 +15325,7 @@
   "lastResultImportAt": "2026-12-22T18:15:21.115Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-22T21:30:55.734Z"
+    "checkedAt": "2026-12-22T21:31:41.544Z"
   },
   "channelMembersHistory": [
     {
