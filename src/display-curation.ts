@@ -35,22 +35,23 @@ export const DISPLAY_WEAK_TERMS = [
   'removedor de cuticula', 'repelente', 'bolsa transversal', 'lencol',
   'lacos de cabelo', 'mascara de olho', 'estojo de lapis', 'torneira filtro',
   'capa capinha', 'organizador movel', 'para barraca', 'pistola de cola',
-  'lampada de emergencia',
+  'lampada de emergencia', 'maquina de cortar cabelo', 'maquina de barbear',
+  'aparador de barba', 'aparador de pelos', 'depilador', 'moedor de cafe',
+  'irrigador oral', 'massageador facial',
 ];
 
 /** Mecanismo/desejo forte: fica mesmo se a classe Radar for C. */
 export const DISPLAY_STRONG_TERMS = [
-  'tomada de parede inteligente', 'tomada inteligente', 'valvula led', 'churrasqueira',
+  'tomada de parede inteligente', 'tomada inteligente', 'valvula led', 'tampa de valvula', 'calibrador pneu', 'compressor de ar portatil', 'churrasqueira',
   'camera wifi', 'camera de bocal', 'tesoura de ervas', 'mini chapinha', 'chapinha sem fio',
   'bola inteligente', 'magic water', 'magic gel', 'marca-texto', 'lixeira inteligente',
   'lixeira com sensor', 'lavadora de alta pressao', 'moto serra', 'motosserra',
   'rocadeira', 'descascador eletrico', 'caneca magica', 'caneca misturadora',
   'ventilador luminaria', 'compressor de ar', 'drone', 'carplay', 'parafusadeira',
-  'pistola massageadora', 'massageador', 'air fryer', 'fritadeira eletrica',
+  'pistola massageadora', 'air fryer', 'fritadeira eletrica',
   'smartwatch', 'relogio inteligente', 'caixa de som', 'fone', 'processador',
   'liquidificador', 'seladora a vacuo', 'descascador', 'espremedor eletrico',
-  'maquina de cortar cabelo', 'maquina de barbear', 'aparador', 'depilador eletrico',
-  'moedor de cafe', 'irrigador oral', 'luminaria', 'luminarias', 'lanterna',
+  'luminaria', 'luminarias', 'lanterna',
   'carregador', 'power bank', 'capa magsafe', 'magsafe', 'mini ar condicionado',
   'climatizador', 'umidificador', 'bomba pressurizadora', 'bomba de agua pressurizadora',
   'bebedouro automatico', 'selador de saco', 'cortador eletrico', 'mixer',
@@ -62,7 +63,6 @@ export const DISPLAY_STRONG_TERMS = [
 export function isDisplayWorthy(c: DisplayCandidate): boolean {
   const t = norm(c.title || '');
   if (!t) return false;
-  if (c.discoveryLane === 'validated' || c.discoveryLane === 'occasion') return true;
   const strong = DISPLAY_STRONG_TERMS.some((term) => t.includes(term));
   const weak = DISPLAY_WEAK_TERMS.some((term) => t.includes(term));
   if (weak && !strong) return false;
@@ -70,9 +70,24 @@ export function isDisplayWorthy(c: DisplayCandidate): boolean {
     // Exceção só com mecanismo nomeado no título (sensor/inteligente/automático).
     if (!/(sensor|inteligente|automatico|automatica|sem fio|recarregavel)/.test(t)) return false;
   }
+  if (c.discoveryLane === 'validated' || c.discoveryLane === 'occasion') return true;
   const cls = (c.opportunityClass || '').toUpperCase();
   if ((cls === 'C' || cls === 'D' || cls === 'E') && !strong) return false;
   return strong || cls === 'A' || cls === 'B' || cls === '';
+}
+
+/** Promoção ao topo (Fábio 22/12): mecanismo/desejo abre a vitrine. */
+export const DISPLAY_PRIORITY_TERMS = [
+  'tampa de valvula', 'valvula led', 'camera wifi', 'camera de bocal',
+  'tomada de parede inteligente', 'tomada inteligente', 'tesoura de ervas',
+  'lixeira inteligente', 'lixeira com sensor', 'compressor de ar',
+  'calibrador pneu', 'carplay', 'magic water', 'magic gel', 'kit diy',
+];
+
+export function displayPriority(title: string): number {
+  const t = norm(title || '');
+  const i = DISPLAY_PRIORITY_TERMS.findIndex((term) => t.includes(term));
+  return i === -1 ? DISPLAY_PRIORITY_TERMS.length : i;
 }
 
 /** Família de mecanismo p/ teto de repetição na vitrine (máx. 2 por família). */
@@ -106,6 +121,7 @@ export const DISPLAY_FAMILY_CAP = 2;
 
 /** Filtra fracos e corta repetição de família, preservando a ordem (nova→velha). */
 export function curateDisplay<T extends DisplayCandidate>(items: T[]): T[] {
+  items = items.map((item, i) => ({ item, i })).sort((a, b) => displayPriority(a.item.title) - displayPriority(b.item.title) || a.i - b.i).map(({ item }) => item);
   const counts = new Map<string, number>();
   const kept: T[] = [];
   for (const item of items) {
