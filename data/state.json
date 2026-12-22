@@ -4232,47 +4232,31 @@
         "learning": 0,
         "total": 73
       }
-    }
-  },
-  "queue": [
-    {
-      "id": "shopee:58208580036",
-      "source": "shopee",
-      "itemId": "58208580036",
-      "title": "Ducha Higiênica Banheiro Parede Mangueira Espiral Controle de Água Fácil por Botão",
-      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820l4-mmvt4gnwlaf5d6",
+    },
+    "58208580036": {
+      "postedAt": "2026-12-22T17:55:21.142Z",
       "price": 31.99,
+      "title": "Ducha Higiênica Banheiro Parede Mangueira Espiral Controle de Água Fácil por Botão",
+      "category": "ducha higienica",
+      "mechanism": "ducha-higienic",
+      "broadCategory": "ducha-higienic",
+      "shopName": "CARPEI ACESSORIO LTDA",
+      "shopId": "1177319319",
+      "channel": "telegram",
+      "subIds": [
+        "zappa",
+        "telegram",
+        "ducha-higienic",
+        "core"
+      ],
+      "shortUrl": "https://s.shopee.com.br/3Vmnue2LPv",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820l4-mmvt4gnwlaf5d6",
+      "affiliateUrl": "https://s.shopee.com.br/3Vmnue2LPv",
       "originalPrice": 31.99,
       "discountPct": 75,
       "rating": 4.8,
       "sold": 2629,
-      "commissionRate": 5,
-      "commission": 1.5995,
-      "affiliateUrl": "https://s.shopee.com.br/3Vmnue2LPv",
-      "keyword": "ducha higienica",
-      "category": "ducha higienica",
-      "score": 75,
-      "firstSeenAt": "2026-12-22T16:10:37.700Z",
-      "lastPrice": 31.99,
-      "lastCheckedAt": "2026-12-22T16:10:37.700Z",
-      "sourceDetail": "api",
-      "shopName": "CARPEI ACESSORIO LTDA",
-      "shopId": "1177319319",
-      "sellerCommissionRate": 2,
-      "shopeeCommissionRate": 3,
-      "variantPriceMin": 31.99,
-      "variantPriceMax": 31.99,
-      "offerPeriodStart": "1792799700",
-      "offerPeriodEnd": "32503651199",
       "discoveryLane": "core",
-      "scoreComponents": {
-        "desire": 23,
-        "proof": 20.82469482144342,
-        "commercial": 16.20246964626741,
-        "freshnessRisk": 15,
-        "learning": 0,
-        "total": 75
-      },
       "opportunity": {
         "total": 56.8,
         "dimensions": {
@@ -4340,9 +4324,19 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T17:40:07.882Z"
+        "assessedAt": "2026-12-22T17:55:21.142Z"
+      },
+      "scoreComponents": {
+        "desire": 23,
+        "proof": 20.82469482144342,
+        "commercial": 16.20246964626741,
+        "freshnessRisk": 15,
+        "learning": 0,
+        "total": 75
       }
-    },
+    }
+  },
+  "queue": [
     {
       "id": "shopee:23394969574",
       "source": "shopee",
@@ -4448,7 +4442,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T17:40:07.882Z"
+        "assessedAt": "2026-12-22T17:55:21.142Z"
       }
     },
     {
@@ -4556,7 +4550,115 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T17:40:07.882Z"
+        "assessedAt": "2026-12-22T17:55:21.142Z"
+      }
+    },
+    {
+      "id": "shopee:23598922217",
+      "source": "shopee",
+      "itemId": "23598922217",
+      "title": "Brinquedo Banho Bebê Patinho Dino - Flutuante Macio Água Banheira Piscina Vila Toy",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820lw-mruj9o5rtm2sb5",
+      "price": 28.99,
+      "originalPrice": 28.99,
+      "discountPct": 52,
+      "rating": 4.9,
+      "sold": 1004,
+      "commissionRate": 13,
+      "commission": 3.7687,
+      "affiliateUrl": "https://s.shopee.com.br/907kZxuUwv",
+      "keyword": "brinquedo banho bebe",
+      "category": "brinquedo banho bebe",
+      "score": 73,
+      "firstSeenAt": "2026-12-22T17:55:39.736Z",
+      "lastPrice": 28.99,
+      "lastCheckedAt": "2026-12-22T17:55:39.736Z",
+      "sourceDetail": "api",
+      "shopName": "Delícia de Bebê",
+      "shopId": "1494369378",
+      "sellerCommissionRate": 10,
+      "shopeeCommissionRate": 3,
+      "variantPriceMin": 28.99,
+      "variantPriceMax": 99.99,
+      "offerPeriodStart": "1787713200",
+      "offerPeriodEnd": "32503651199",
+      "discoveryLane": "core",
+      "scoreComponents": {
+        "desire": 23,
+        "proof": 20.25800050551069,
+        "commercial": 15.141142874430324,
+        "freshnessRisk": 15,
+        "learning": 0,
+        "total": 73
+      },
+      "opportunity": {
+        "total": 55.9,
+        "dimensions": {
+          "demand": 18.6,
+          "discovery": 14.5,
+          "commercial": 13.8,
+          "editorial": 9
+        },
+        "classification": "C",
+        "type": "madura",
+        "types": [
+          "madura"
+        ],
+        "confidence": "baixa",
+        "justification": [
+          "demanda 18.6/30 (desejo 23/35, prova 20/25)",
+          "descoberta 14.5/25 (sem disseminação medida; mecanismo com 0 post(s) anterior(es))",
+          "comercial 13.8/25; editorial 9/20",
+          "classe C (55.9/100), tipo madura, confiança baixa",
+          "aprovações: comercial monitorar, editorial monitorar, Telegram monitorar, Reel rejeitado"
+        ],
+        "missingEvidence": [
+          "score de fonte",
+          "disseminação/saturação de mercado",
+          "amostra de intenção nos comentários",
+          "comparação de anúncios",
+          "resultado próprio (clique/pedido/comissão)"
+        ],
+        "approvals": {
+          "commercial": {
+            "status": "monitorar",
+            "score": 13.8,
+            "reasons": [
+              "comercial 13.8/25 (desconto oficial provisório 39%, comissão R$ 3.77)",
+              "sem comparação de anúncios"
+            ]
+          },
+          "editorial": {
+            "status": "monitorar",
+            "score": 9,
+            "reasons": [
+              "editorial 9/20; sinais independentes: uau, especializado, comercial"
+            ]
+          },
+          "distribution": {
+            "telegram": {
+              "status": "monitorar",
+              "score": 22.8,
+              "reasons": [
+                "classe C; comercial monitorar, editorial monitorar"
+              ]
+            },
+            "reel": {
+              "status": "rejeitado",
+              "score": 9,
+              "reasons": [
+                "demonstração/uau filmável presente; Reel review de uso real é o formato"
+              ]
+            }
+          }
+        },
+        "exploration": {
+          "mode": "confirmar",
+          "targetConfirmPct": 75,
+          "targetExplorePct": 25,
+          "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
+        },
+        "assessedAt": "2026-12-22T17:55:21.142Z"
       }
     },
     {
@@ -4664,7 +4766,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T17:40:07.882Z"
+        "assessedAt": "2026-12-22T17:55:21.142Z"
       }
     },
     {
@@ -4772,7 +4874,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T17:40:07.882Z"
+        "assessedAt": "2026-12-22T17:55:21.142Z"
       }
     },
     {
@@ -4873,7 +4975,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T17:40:07.882Z"
+        "assessedAt": "2026-12-22T17:55:21.142Z"
       }
     },
     {
@@ -4981,7 +5083,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T17:40:07.882Z"
+        "assessedAt": "2026-12-22T17:55:21.142Z"
       }
     },
     {
@@ -4998,12 +5100,12 @@
       "commissionRate": 13,
       "commission": 3.3787,
       "affiliateUrl": "https://s.shopee.com.br/7fcMbq34ns",
-      "keyword": "feed top performance relevancia",
-      "category": "feed top performance relevancia",
+      "keyword": "feed top performance vendidos",
+      "category": "feed top performance vendidos",
       "score": 72,
       "firstSeenAt": "2026-12-22T12:10:54.006Z",
       "lastPrice": 25.99,
-      "lastCheckedAt": "2026-12-22T17:05:28.937Z",
+      "lastCheckedAt": "2026-12-22T17:55:24.101Z",
       "sourceDetail": "api",
       "shopName": "SOPAMI CasaLimp",
       "shopId": "1919276685",
@@ -5089,7 +5191,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T17:40:07.882Z"
+        "assessedAt": "2026-12-22T17:55:21.142Z"
       }
     },
     {
@@ -5190,7 +5292,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T17:40:07.882Z"
+        "assessedAt": "2026-12-22T17:55:21.142Z"
       }
     },
     {
@@ -5298,7 +5400,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T17:40:07.882Z"
+        "assessedAt": "2026-12-22T17:55:21.142Z"
       }
     },
     {
@@ -5406,7 +5508,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T17:40:07.882Z"
+        "assessedAt": "2026-12-22T17:55:21.142Z"
       }
     },
     {
@@ -5423,12 +5525,12 @@
       "commissionRate": 4,
       "commission": 0.9996,
       "affiliateUrl": "https://s.shopee.com.br/4VfKq1JWyJ",
-      "keyword": "feed top performance relevancia",
-      "category": "feed top performance relevancia",
+      "keyword": "feed top performance vendidos",
+      "category": "feed top performance vendidos",
       "score": 72,
       "firstSeenAt": "2026-12-21T19:10:51.486Z",
       "lastPrice": 24.99,
-      "lastCheckedAt": "2026-12-22T17:05:29.264Z",
+      "lastCheckedAt": "2026-12-22T17:55:24.427Z",
       "sourceDetail": "api",
       "shopName": "EletroTop Store",
       "shopId": "1553736756",
@@ -5514,7 +5616,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T17:40:07.882Z"
+        "assessedAt": "2026-12-22T17:55:21.142Z"
       }
     },
     {
@@ -5622,7 +5724,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T17:40:07.882Z"
+        "assessedAt": "2026-12-22T17:55:21.142Z"
       }
     },
     {
@@ -5730,7 +5832,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T17:40:07.882Z"
+        "assessedAt": "2026-12-22T17:55:21.142Z"
       }
     },
     {
@@ -5831,7 +5933,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T17:40:07.882Z"
+        "assessedAt": "2026-12-22T17:55:21.142Z"
       }
     },
     {
@@ -5848,12 +5950,12 @@
       "commissionRate": 3,
       "commission": 2.052,
       "affiliateUrl": "https://s.shopee.com.br/5LERpYGI2f",
-      "keyword": "feed top performance relevancia",
-      "category": "feed top performance relevancia",
+      "keyword": "feed top performance vendidos",
+      "category": "feed top performance vendidos",
       "score": 75,
       "firstSeenAt": "2026-12-21T23:10:21.270Z",
       "lastPrice": 68.4,
-      "lastCheckedAt": "2026-12-22T17:05:30.010Z",
+      "lastCheckedAt": "2026-12-22T17:55:24.855Z",
       "sourceDetail": "api",
       "shopName": "Loja Oficial N&M 2",
       "shopId": "1860453834",
@@ -5939,7 +6041,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T17:40:07.882Z"
+        "assessedAt": "2026-12-22T17:55:21.142Z"
       }
     },
     {
@@ -6047,7 +6149,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T17:40:07.882Z"
+        "assessedAt": "2026-12-22T17:55:21.142Z"
       }
     },
     {
@@ -6155,7 +6257,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T17:40:07.882Z"
+        "assessedAt": "2026-12-22T17:55:21.142Z"
       }
     },
     {
@@ -6263,7 +6365,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T17:40:07.882Z"
+        "assessedAt": "2026-12-22T17:55:21.142Z"
       }
     }
   ],
@@ -6271,9 +6373,9 @@
   "paused": false,
   "postsToday": {
     "date": "2026-12-22",
-    "count": 17
+    "count": 18
   },
-  "lastRunAt": "2026-12-22T17:40:07.882Z",
+  "lastRunAt": "2026-12-22T17:55:21.142Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -7705,6 +7807,10 @@
       {
         "price": 31.99,
         "at": "2026-12-22T16:10:37.700Z"
+      },
+      {
+        "price": 31.99,
+        "at": "2026-12-22T17:55:21.142Z"
       }
     ],
     "54461259206": [
@@ -7716,9 +7822,15 @@
         "price": 129.99,
         "at": "2026-12-22T16:40:25.922Z"
       }
+    ],
+    "23598922217": [
+      {
+        "price": 28.99,
+        "at": "2026-12-22T17:55:39.736Z"
+      }
     ]
   },
-  "nextPostAfter": "2026-12-22T17:44:11.897Z",
+  "nextPostAfter": "2026-12-22T18:15:21.142Z",
   "mechanismResults": {
     "fone": {
       "posts": 10,
@@ -8826,6 +8938,15 @@
       "commission": 0,
       "lastPostedAt": "2026-12-22T17:25:11.897Z",
       "updatedAt": "2026-12-22T17:25:11.897Z"
+    },
+    "ducha-higienic": {
+      "posts": 1,
+      "clicks": 0,
+      "entries": 0,
+      "sales": 0,
+      "commission": 0,
+      "lastPostedAt": "2026-12-22T17:55:21.142Z",
+      "updatedAt": "2026-12-22T17:55:21.142Z"
     }
   },
   "radarObservations": {
@@ -14700,7 +14821,7 @@
   "lastResultImportAt": "2026-12-21T20:24:11.888Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-22T17:40:07.882Z"
+    "checkedAt": "2026-12-22T17:55:21.142Z"
   },
   "channelMembersHistory": [
     {
