@@ -219,9 +219,20 @@ export function renderPontePage(offers: Offer[], opts: { generatedAt?: string } 
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Zappa — Achadinhos da Shopee conferidos todo dia</title>
 <meta name="description" content="Grupo grátis no WhatsApp com achadinhos da Shopee conferidos todo dia. Sem cadastro, sem pagar.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Zappa">
 <meta property="og:title" content="Zappa — grupo grátis de achadinhos da Shopee">
 <meta property="og:description" content="Ofertas conferidas todo dia no WhatsApp. Grátis, só admins postam, sem spam.">
-<meta property="og:type" content="website">
+<meta property="og:url" content="https://zappaofertas.github.io/piloto-achadinhos-shopee-telegram/zappa/ponte/">
+<meta property="og:image" content="https://zappaofertas.github.io/piloto-achadinhos-shopee-telegram/zappa/og-zappa.jpg?v=1">
+<meta property="og:image:secure_url" content="https://zappaofertas.github.io/piloto-achadinhos-shopee-telegram/zappa/og-zappa.jpg?v=1">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Zappa — grupo grátis de achadinhos da Shopee">
+<meta name="twitter:description" content="Ofertas conferidas todo dia no WhatsApp. Grátis, só admins postam, sem spam.">
+<meta name="twitter:image" content="https://zappaofertas.github.io/piloto-achadinhos-shopee-telegram/zappa/og-zappa.jpg?v=1">
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
   html,body{height:100%;overflow:hidden} body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; background: #FDDA02; color: #111; }
