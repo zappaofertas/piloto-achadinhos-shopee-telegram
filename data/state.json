@@ -4646,7 +4646,115 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T20:59:32.371Z"
+        "assessedAt": "2026-12-22T21:00:16.039Z"
+      }
+    },
+    {
+      "id": "shopee:58266564736",
+      "source": "shopee",
+      "itemId": "58266564736",
+      "title": "Limpador a Vapor Doméstico Multifuncional Portátil – Cozinha Banheiro Piso Sofá-110V/220V",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820ls-ms46eio0l3bb1a",
+      "price": 145.99,
+      "originalPrice": 145.99,
+      "discountPct": 27,
+      "rating": 4.8,
+      "sold": 1169,
+      "commissionRate": 11,
+      "commission": 16.0589,
+      "affiliateUrl": "https://s.shopee.com.br/A00HyUC2GU",
+      "keyword": "limpador vapor portatil",
+      "category": "limpador vapor portatil",
+      "score": 79,
+      "firstSeenAt": "2026-12-22T21:00:20.139Z",
+      "lastPrice": 145.99,
+      "lastCheckedAt": "2026-12-22T21:00:20.139Z",
+      "sourceDetail": "api",
+      "shopName": "MetaLabs‌",
+      "shopId": "1783863681",
+      "sellerCommissionRate": 8,
+      "shopeeCommissionRate": 3,
+      "variantPriceMin": 145.99,
+      "variantPriceMax": 149.99,
+      "offerPeriodStart": "1787713200",
+      "offerPeriodEnd": "32503651199",
+      "discoveryLane": "core",
+      "scoreComponents": {
+        "desire": 30,
+        "proof": 19.505572067632194,
+        "commercial": 14.339285714285715,
+        "freshnessRisk": 15,
+        "learning": 0,
+        "total": 79
+      },
+      "opportunity": {
+        "total": 62.3,
+        "dimensions": {
+          "demand": 21.5,
+          "discovery": 14.5,
+          "commercial": 13.3,
+          "editorial": 13
+        },
+        "classification": "B",
+        "type": "madura",
+        "types": [
+          "madura"
+        ],
+        "confidence": "baixa",
+        "justification": [
+          "demanda 21.5/30 (desejo 30/35, prova 20/25)",
+          "descoberta 14.5/25 (sem disseminação medida; mecanismo com 0 post(s) anterior(es))",
+          "comercial 13.3/25; editorial 13/20",
+          "classe B (62.3/100), tipo madura, confiança baixa",
+          "aprovações: comercial monitorar, editorial aprovado, Telegram monitorar, Reel monitorar"
+        ],
+        "missingEvidence": [
+          "score de fonte",
+          "disseminação/saturação de mercado",
+          "amostra de intenção nos comentários",
+          "comparação de anúncios",
+          "resultado próprio (clique/pedido/comissão)"
+        ],
+        "approvals": {
+          "commercial": {
+            "status": "monitorar",
+            "score": 13.3,
+            "reasons": [
+              "comercial 13.3/25 (desconto oficial provisório 20%, comissão R$ 16.06)",
+              "sem comparação de anúncios"
+            ]
+          },
+          "editorial": {
+            "status": "aprovado",
+            "score": 13,
+            "reasons": [
+              "editorial 13/20; sinais independentes: uau, demonstracao, especializado"
+            ]
+          },
+          "distribution": {
+            "telegram": {
+              "status": "monitorar",
+              "score": 26.3,
+              "reasons": [
+                "classe B; comercial monitorar, editorial aprovado"
+              ]
+            },
+            "reel": {
+              "status": "monitorar",
+              "score": 13,
+              "reasons": [
+                "demonstração/uau filmável presente; Reel review de uso real é o formato"
+              ]
+            }
+          }
+        },
+        "exploration": {
+          "mode": "confirmar",
+          "targetConfirmPct": 75,
+          "targetExplorePct": 25,
+          "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
+        },
+        "assessedAt": "2026-12-22T21:00:16.039Z"
       }
     },
     {
@@ -4754,7 +4862,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T20:59:32.371Z"
+        "assessedAt": "2026-12-22T21:00:16.039Z"
       }
     },
     {
@@ -4862,7 +4970,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T20:59:32.371Z"
+        "assessedAt": "2026-12-22T21:00:16.039Z"
       }
     },
     {
@@ -4963,7 +5071,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T20:59:32.371Z"
+        "assessedAt": "2026-12-22T21:00:16.039Z"
       }
     }
   ],
@@ -4973,7 +5081,7 @@
     "date": "2026-12-22",
     "count": 20
   },
-  "lastRunAt": "2026-12-22T20:59:32.371Z",
+  "lastRunAt": "2026-12-22T21:00:16.039Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -6493,6 +6601,12 @@
       {
         "price": 44.99,
         "at": "2026-12-22T20:32:27.210Z"
+      }
+    ],
+    "58266564736": [
+      {
+        "price": 145.99,
+        "at": "2026-12-22T21:00:20.139Z"
       }
     ]
   },
@@ -14983,7 +15097,7 @@
   "lastResultImportAt": "2026-12-22T18:15:21.115Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-22T20:59:32.371Z"
+    "checkedAt": "2026-12-22T21:00:16.039Z"
   },
   "channelMembersHistory": [
     {
