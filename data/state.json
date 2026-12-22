@@ -3058,47 +3058,31 @@
         "learning": 0,
         "total": 72
       }
-    }
-  },
-  "queue": [
-    {
-      "id": "shopee:22897977202",
-      "source": "shopee",
-      "itemId": "22897977202",
-      "title": "Bomba 2000 L/H ou Bomba 3000 L/H Aquário Lago Fonte Bombinha de Água Aquário Pequeno Submersa Sump",
-      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820la-mum3ha6jzls186",
+    },
+    "22897977202": {
+      "postedAt": "2026-12-22T13:10:19.019Z",
       "price": 61.69,
+      "title": "Bomba 2000 L/H ou Bomba 3000 L/H Aquário Lago Fonte Bombinha de Água Aquário Pequeno Submersa Sump",
+      "category": "bomba aquario",
+      "mechanism": "bomba-aquari",
+      "broadCategory": "bomba-aquari",
+      "shopName": "AQUALOVE",
+      "shopId": "715138578",
+      "channel": "telegram",
+      "subIds": [
+        "zappa",
+        "telegram",
+        "bomba-aquari",
+        "core"
+      ],
+      "shortUrl": "https://s.shopee.com.br/9V40i1yAgb",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820la-mum3ha6jzls186",
+      "affiliateUrl": "https://s.shopee.com.br/9V40i1yAgb",
       "originalPrice": 61.69,
       "discountPct": 69,
       "rating": 4.9,
       "sold": 425,
-      "commissionRate": 8,
-      "commission": 4.9352,
-      "affiliateUrl": "https://s.shopee.com.br/9V40i1yAgb",
-      "keyword": "bomba aquario",
-      "category": "bomba aquario",
-      "score": 76,
-      "firstSeenAt": "2026-12-22T10:55:30.220Z",
-      "lastPrice": 61.69,
-      "lastCheckedAt": "2026-12-22T10:55:30.220Z",
-      "sourceDetail": "api",
-      "shopName": "AQUALOVE",
-      "shopId": "715138578",
-      "sellerCommissionRate": 5,
-      "shopeeCommissionRate": 3,
-      "variantPriceMin": 61.69,
-      "variantPriceMax": 119.9,
-      "offerPeriodStart": "1787713200",
-      "offerPeriodEnd": "32503651199",
       "discoveryLane": "core",
-      "scoreComponents": {
-        "desire": 23,
-        "proof": 18.860178946454944,
-        "commercial": 18.82363929501475,
-        "freshnessRisk": 15,
-        "learning": 0,
-        "total": 76
-      },
       "opportunity": {
         "total": 58.9,
         "dimensions": {
@@ -3166,9 +3150,19 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T12:55:26.731Z"
+        "assessedAt": "2026-12-22T13:10:19.019Z"
+      },
+      "scoreComponents": {
+        "desire": 23,
+        "proof": 18.860178946454944,
+        "commercial": 18.82363929501475,
+        "freshnessRisk": 15,
+        "learning": 0,
+        "total": 76
       }
-    },
+    }
+  },
+  "queue": [
     {
       "id": "shopee:22094003196",
       "source": "shopee",
@@ -3188,7 +3182,7 @@
       "score": 75,
       "firstSeenAt": "2026-12-22T11:10:17.233Z",
       "lastPrice": 325,
-      "lastCheckedAt": "2026-12-22T11:55:28.444Z",
+      "lastCheckedAt": "2026-12-22T13:10:23.185Z",
       "sourceDetail": "api",
       "shopName": "MechVolt",
       "shopId": "1483647008",
@@ -3274,7 +3268,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T12:55:26.731Z"
+        "assessedAt": "2026-12-22T13:10:19.019Z"
       }
     },
     {
@@ -3382,7 +3376,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T12:55:26.731Z"
+        "assessedAt": "2026-12-22T13:10:19.019Z"
       }
     },
     {
@@ -3490,7 +3484,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T12:55:26.731Z"
+        "assessedAt": "2026-12-22T13:10:19.019Z"
       }
     },
     {
@@ -3591,7 +3585,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T12:55:26.731Z"
+        "assessedAt": "2026-12-22T13:10:19.019Z"
       }
     },
     {
@@ -3699,7 +3693,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T12:55:26.731Z"
+        "assessedAt": "2026-12-22T13:10:19.019Z"
       }
     },
     {
@@ -3807,7 +3801,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T12:55:26.731Z"
+        "assessedAt": "2026-12-22T13:10:19.019Z"
       }
     },
     {
@@ -3915,7 +3909,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T12:55:26.731Z"
+        "assessedAt": "2026-12-22T13:10:19.019Z"
       }
     },
     {
@@ -4023,7 +4017,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T12:55:26.731Z"
+        "assessedAt": "2026-12-22T13:10:19.019Z"
       }
     },
     {
@@ -4131,7 +4125,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T12:55:26.731Z"
+        "assessedAt": "2026-12-22T13:10:19.019Z"
       }
     },
     {
@@ -4239,7 +4233,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T12:55:26.731Z"
+        "assessedAt": "2026-12-22T13:10:19.019Z"
       }
     },
     {
@@ -4347,7 +4341,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T12:55:26.731Z"
+        "assessedAt": "2026-12-22T13:10:19.019Z"
       }
     },
     {
@@ -4448,7 +4442,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T12:55:26.731Z"
+        "assessedAt": "2026-12-22T13:10:19.019Z"
       }
     },
     {
@@ -4549,7 +4543,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T12:55:26.731Z"
+        "assessedAt": "2026-12-22T13:10:19.019Z"
       }
     },
     {
@@ -4657,7 +4651,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T12:55:26.731Z"
+        "assessedAt": "2026-12-22T13:10:19.019Z"
       }
     },
     {
@@ -4765,7 +4759,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T12:55:26.731Z"
+        "assessedAt": "2026-12-22T13:10:19.019Z"
       }
     },
     {
@@ -4873,7 +4867,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T12:55:26.731Z"
+        "assessedAt": "2026-12-22T13:10:19.019Z"
       }
     },
     {
@@ -4981,7 +4975,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T12:55:26.731Z"
+        "assessedAt": "2026-12-22T13:10:19.019Z"
       }
     },
     {
@@ -5089,7 +5083,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T12:55:26.731Z"
+        "assessedAt": "2026-12-22T13:10:19.019Z"
       }
     },
     {
@@ -5197,7 +5191,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T12:55:26.731Z"
+        "assessedAt": "2026-12-22T13:10:19.019Z"
       }
     },
     {
@@ -5298,7 +5292,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T12:55:26.731Z"
+        "assessedAt": "2026-12-22T13:10:19.019Z"
       }
     },
     {
@@ -5406,7 +5400,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T12:55:26.731Z"
+        "assessedAt": "2026-12-22T13:10:19.019Z"
       }
     },
     {
@@ -5514,7 +5508,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T12:55:26.731Z"
+        "assessedAt": "2026-12-22T13:10:19.019Z"
       }
     },
     {
@@ -5622,7 +5616,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T12:55:26.731Z"
+        "assessedAt": "2026-12-22T13:10:19.019Z"
       }
     }
   ],
@@ -5630,9 +5624,9 @@
   "paused": false,
   "postsToday": {
     "date": "2026-12-22",
-    "count": 6
+    "count": 7
   },
-  "lastRunAt": "2026-12-22T12:55:26.731Z",
+  "lastRunAt": "2026-12-22T13:10:19.019Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -6960,6 +6954,10 @@
       {
         "price": 61.69,
         "at": "2026-12-22T10:55:30.220Z"
+      },
+      {
+        "price": 61.69,
+        "at": "2026-12-22T13:10:19.019Z"
       }
     ],
     "22094003196": [
@@ -6997,7 +6995,7 @@
       }
     ]
   },
-  "nextPostAfter": "2026-12-22T12:57:21.175Z",
+  "nextPostAfter": "2026-12-22T13:24:19.019Z",
   "mechanismResults": {
     "fone": {
       "posts": 10,
@@ -8006,6 +8004,15 @@
       "commission": 0,
       "lastPostedAt": "2026-12-22T12:40:21.175Z",
       "updatedAt": "2026-12-22T12:40:21.175Z"
+    },
+    "bomba-aquari": {
+      "posts": 1,
+      "clicks": 0,
+      "entries": 0,
+      "sales": 0,
+      "commission": 0,
+      "lastPostedAt": "2026-12-22T13:10:19.019Z",
+      "updatedAt": "2026-12-22T13:10:19.019Z"
     }
   },
   "radarObservations": {
@@ -13880,7 +13887,7 @@
   "lastResultImportAt": "2026-12-21T20:24:11.888Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-22T12:55:26.731Z"
+    "checkedAt": "2026-12-22T13:10:19.019Z"
   },
   "channelMembersHistory": [
     {
