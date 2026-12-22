@@ -3,8 +3,12 @@ on:
   workflow_dispatch:
     inputs:
       message_id:
-        description: 'ID da mensagem duplicada a apagar do canal'
-        required: true
+        description: 'ID da mensagem a apagar do canal (uma só)'
+        required: false
+        type: string
+      message_ids:
+        description: 'IDs separados por virgula para apagar em lote'
+        required: false
         type: string
 permissions:
   contents: read
@@ -24,4 +28,5 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           MESSAGE_ID: ${{ inputs.message_id }}
+          MESSAGE_IDS: ${{ inputs.message_ids }}
         run: node dist/apagar-mensagem.js

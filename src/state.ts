@@ -120,9 +120,10 @@ export function recordPrice(
  *  Guarda também o título, para o dedup por título valer contra posts
  *  antigos (antes só valia contra a fila viva), e a categoria, para a
  *  regra de diversidade (máx. 2 posts da mesma categoria por dia). */
-export function markPosted(state: PilotState, offer: Offer, at = new Date().toISOString()): void {
+export function markPosted(state: PilotState, offer: Offer, at = new Date().toISOString(), telegramMessageId?: number): void {
   state.posted[offer.itemId] = {
     postedAt: at,
+    ...(telegramMessageId ? { telegramMessageId } : {}),
     price: offer.price,
     title: offer.title,
     category: offer.category ?? offer.keyword ?? '',

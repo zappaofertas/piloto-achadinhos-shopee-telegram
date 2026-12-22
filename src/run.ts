@@ -1069,7 +1069,7 @@ async function tryPostOffer(
     client: { getOffer(itemId: string, keyword?: string): Promise<Offer | null>; generateShortLink(url: string, keyword?: string, subIds?: string[]): Promise<string> };
     state: ReturnType<typeof loadState>;
     dryRun: boolean;
-    sender?: (offer: Offer, opts?: { priceDropFrom?: number }) => Promise<void>;
+    sender?: (offer: Offer, opts?: { priceDropFrom?: number }) => Promise<number | void>;
     alertSender?: (adminId: string, text: string) => Promise<void>;
     statePath: string;
     log: (msg: string) => void;
@@ -1197,13 +1197,14 @@ async function tryPostOffer(
     }
   }
 
+  let sentMessageId: number | void;
   try {
     // Repost por queda de preço: o sender usa a mensagem de queda, com o
     // preço anterior real (nunca inventado) — ver templates.ts.
     const postedEntry = state.posted[offer.itemId];
     const priceDropFrom =
       postedEntry && isRepostEligible(offer, state, cfg, now) ? postedEntry.price : undefined;
-    await ctx.sender(offer, priceDropFrom !== undefined ? { priceDropFrom } : undefined);
+    sentMessageId = await ctx.sender(offer, priceDropFrom !== undefined ? { priceDropFrom } : undefined);
   } catch (err) {
     const msg = err instanceof Error ? err.message : String(err);
     log(`[piloto] Falha ao enviar "${offer.title.slice(0, 60)}": ${msg}`);
@@ -1213,7 +1214,7 @@ async function tryPostOffer(
     return 'failed';
   }
 
-  markPosted(state, { ...offer, postedAt: now.toISOString() }, now.toISOString());
+  markPosted(state, { ...offer, postedAt: now.toISOString() }, now.toISOString(), typeof sentMessageId === 'number' ? sentMessageId : undefined);
   log(`[piloto] POSTADO: "${offer.title}" | R$ ${offer.price.toFixed(2)} | score ${offer.score}.`);
   return 'posted';
 }

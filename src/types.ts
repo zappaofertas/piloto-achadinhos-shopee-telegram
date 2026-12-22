@@ -145,6 +145,8 @@ export interface ManualOfferInput {
 /** Registro de um item já postado no Telegram. */
 export interface PostedRecord {
   postedAt: string; // ISO
+  /** message_id no canal Telegram (apagar/curar depois sem caçar log). */
+  telegramMessageId?: number;
   price: number;
   title?: string;
   category?: string;
@@ -260,7 +262,7 @@ export interface ShopeeClientLike {
  *  O motor nunca chama a API do Telegram diretamente.
  *  `opts.priceDropFrom`: preço anterior real, quando o post é um repost
  *  por queda de preço — o sender usa a mensagem de queda, não a normal. */
-export type OfferSender = (offer: Offer, opts?: { priceDropFrom?: number }) => Promise<void>;
+export type OfferSender = (offer: Offer, opts?: { priceDropFrom?: number }) => Promise<number | void>;
 
 /** Opções do ciclo (src/run.ts). */
 export interface RunCycleOptions {

@@ -288,10 +288,11 @@ export function createOfferSender(
   chatId: string,
   opts: TelegramSendOptions = {},
 ): OfferSender {
-  return async (offer: Offer, sendOpts?: { priceDropFrom?: number }): Promise<void> => {
+  return async (offer: Offer, sendOpts?: { priceDropFrom?: number }): Promise<number | void> => {
     const merged: TelegramSendOptions = { ...opts };
     if (sendOpts?.priceDropFrom !== undefined) merged.priceDropFrom = sendOpts.priceDropFrom;
     const result = await postOffer(token, chatId, offer, merged);
     if (!result.ok) throw new Error('Envio ao Telegram não retornou ok.');
+    return result.messageId;
   };
 }
