@@ -9,7 +9,7 @@ const base = (o = {}) => makeOffer({
   discountPct: 50, rating: 4.9, sold: 3000, commission: 5, commissionRate: 10,
   firstSeenAt: NOW.toISOString(), lastCheckedAt: NOW.toISOString(),
   scoreComponents: { desire: 28, proof: 21, commercial: 19, freshnessRisk: 15, learning: 0, total: 83 },
-  score: 83, discoveryLane: 'core', ...o,
+  score: 83, discoveryLane: 'core', radarSourceScore: undefined, listingComparison: undefined, ...o,
 });
 
 test('dimensões somam 30/25/25/20 e classe tem justificativa e confiança', () => {
@@ -147,4 +147,18 @@ test('classe E não elimina carona fiel validada (kit gel 22/12)', async () => {
   assert.equal(opportunityEliminates(base({ sourceDetail: 'manual',
     opportunity: { classification: 'E' } })), false);
   assert.equal(opportunityEliminates(base({ opportunity: { classification: 'C' } })), false);
+});
+
+
+test('trava 22/12: classe C comum fora da lane core, B e validado passam, exceção dos 3 aprovados', async () => {
+  const { coreClassGateReason } = await import('../dist/run.js');
+  const base = (over={}) => ({ itemId:'999', title:'x', price:50, discoveryLane:'core', ...over });
+  assert.match(coreClassGateReason(base({ opportunity:{classification:'C'} })), /classe C fora/);
+  assert.match(coreClassGateReason(base({ opportunity:{classification:'D'} })), /classe D fora/);
+  assert.equal(coreClassGateReason(base({ opportunity:{classification:'B'} })), null);
+  assert.equal(coreClassGateReason(base({ opportunity:{classification:'A'} })), null);
+  assert.equal(coreClassGateReason(base({ validated:true, opportunity:{classification:'C'} })), null);
+  assert.equal(coreClassGateReason(base({ discoveryLane:'occasion', opportunity:{classification:'C'} })), null);
+  for (const id of ['22493620066','23095162038','22594222138'])
+    assert.equal(coreClassGateReason(base({ itemId:id, opportunity:{classification:'C'} })), null);
 });

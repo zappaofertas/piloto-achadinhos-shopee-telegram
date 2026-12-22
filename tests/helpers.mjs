@@ -52,8 +52,8 @@ export function makeOffer(overrides = {}) {
     title: overrides.title ?? [
       'Descascador elétrico automático de legumes','Torneira elétrica visor temperatura giratória',
       'Bebedouro automático pet sensor usb','Luminária solar sensor movimento jardim',
-      'Massageador elétrico cervical recarregável','Seladora a vácuo portátil alimentos',
-      'Projetor galáxia led quarto','Caneca termossensível muda de cor presente',
+      'Luminária solar sensor movimento jardim','Descascador elétrico automático de legumes',
+      'Torneira elétrica visor temperatura giratória','Caneca termossensível muda de cor presente',
       'Guarda-chuva cápsula impermeável viagem','Bomba elétrica garrafão água usb',
     ][Math.abs([...String(itemId)].reduce((a,c)=>a+c.charCodeAt(0),0)) % 10] + ` ${itemId}`,
     imageUrl: 'https://example.com/img.jpg',
@@ -72,6 +72,10 @@ export function makeOffer(overrides = {}) {
     lastPrice: 49.9,
     lastCheckedAt: '2026-12-09T10:00:00.000Z',
     sourceDetail: 'api',
+    // Fixture forte classe B+ (trava 22/12: lane comum só B ou acima):
+    // fonte classificada + anúncio comparado como evidência.
+    radarSourceScore: 90,
+    listingComparison: { score: 90, rank: 1, candidatesConsidered: 3 },
     ...overrides,
   };
 }

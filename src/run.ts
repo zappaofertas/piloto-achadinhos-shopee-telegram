@@ -191,6 +191,25 @@ function minScoreFor(offer: Offer, cfg: PilotConfig): number {
   return cfg.minScore;
 }
 /** Classe E elimina, exceto manual e carona fiel validada. */
+/** Exceção única aprovada por Fábio em 2026-12-22: três itens já na fila
+ * ficam apesar da classe C; não autoriza classe C nova na lane comum. */
+export const CORE_CLASS_C_GRANDFATHERED_ITEM_IDS = new Set([
+  '22493620066', // lavadora de alta pressão sem fio
+  '23095162038', // lixeira com sensor 16L
+  '22594222138', // bolsa de viagem impermeável
+]);
+/** Trava 2026-12-22: lane comum só classe B ou acima. Classe C/D/E
+ * comum não entra nem permanece na fila; validado/manual seguem suas
+ * regras próprias (carona fiel nunca é eliminada por classe). */
+export function coreClassGateReason(offer: Offer): string | null {
+  if (offer.sourceDetail === 'manual' || offer.validated) return null;
+  if (discoveryLaneOf(offer) !== 'core') return null;
+  if (CORE_CLASS_C_GRANDFATHERED_ITEM_IDS.has(offer.itemId)) return null;
+  const cls = offer.opportunity?.classification;
+  if (!cls || cls === 'A' || cls === 'B') return null;
+  return `classe ${cls} fora da lane comum (só B ou acima)`;
+}
+
 export function opportunityEliminates(offer: Offer): boolean {
   if (offer.opportunity?.classification !== 'E') return false;
   if (offer.sourceDetail === 'manual') return false;
@@ -635,7 +654,7 @@ export async function runCycle(opts: RunCycleOptions = {}): Promise<RunCycleResu
     const before = state.queue.length;
     state.queue = state.queue.filter((o) => {
       if (o.sourceDetail === 'manual' || o.price <= 0) return true; // manual sem preço validado fica (nunca posta assim)
-      const reason = filterReason(o, cfg, priceHistoryFor(state,o)) ??
+      const reason = coreClassGateReason(o) ?? filterReason(o, cfg, priceHistoryFor(state,o)) ??
         (o.score < minScoreFor(o,cfg) ? `score separado ${o.score} abaixo de ${minScoreFor(o,cfg)}` : null);
       if (reason) log(`[piloto] Fila limpa pelo critério atual: "${o.title.slice(0, 50)}" (${reason}).`);
       return !reason;
@@ -919,6 +938,8 @@ export async function runCycle(opts: RunCycleOptions = {}): Promise<RunCycleResu
       if (opportunityEliminates(scored)) {
         reject('oportunidade E eliminada'); result.filtered += 1; continue;
       }
+      const classGate = coreClassGateReason(scored);
+      if (classGate) { reject(classGate); result.filtered += 1; continue; }
       const exploration = explorationQuotaReason(scored,
         [...recentPostedLanes, ...state.queue, ...toQueue], { postableQueue: postableCount() });
       if (exploration) { reject(exploration.split(':')[0]); log(`[piloto] ${exploration}: "${scored.title.slice(0,50)}".`); result.filtered += 1; continue; }
