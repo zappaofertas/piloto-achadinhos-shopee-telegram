@@ -4542,6 +4542,114 @@
   },
   "queue": [
     {
+      "id": "shopee:22198913132",
+      "source": "shopee",
+      "itemId": "22198913132",
+      "title": "Esfregão Elétrico Sem fio Escova 9 Em 1 Recarregável De Limpeza Ajustável Janela Banheiro E Cozinha 360 Giratória",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-81z1k-meilb6hubf9c41",
+      "price": 69.9,
+      "originalPrice": 69.9,
+      "discountPct": 63,
+      "rating": 4.8,
+      "sold": 4214,
+      "commissionRate": 8,
+      "commission": 5.592,
+      "affiliateUrl": "https://s.shopee.com.br/3LTO3Mzw2o",
+      "keyword": "escova limpeza eletrica giratoria recarregavel",
+      "category": "escova limpeza eletrica giratoria recarregavel",
+      "score": 86,
+      "firstSeenAt": "2026-12-22T21:16:52.505Z",
+      "lastPrice": 69.9,
+      "lastCheckedAt": "2026-12-22T21:16:52.505Z",
+      "sourceDetail": "api",
+      "shopName": "ANXIN TECH LTDA",
+      "shopId": "1534000949",
+      "sellerCommissionRate": 5,
+      "shopeeCommissionRate": 3,
+      "variantPriceMin": 69.9,
+      "variantPriceMax": 72.89,
+      "offerPeriodStart": "1787713200",
+      "offerPeriodEnd": "32503651199",
+      "discoveryLane": "core",
+      "scoreComponents": {
+        "desire": 31,
+        "proof": 21.592843346060018,
+        "commercial": 18.315171986890594,
+        "freshnessRisk": 15,
+        "learning": 0,
+        "total": 86
+      },
+      "opportunity": {
+        "total": 65.8,
+        "dimensions": {
+          "demand": 22.8,
+          "discovery": 13,
+          "commercial": 16,
+          "editorial": 14
+        },
+        "classification": "B",
+        "type": "madura",
+        "types": [
+          "madura"
+        ],
+        "confidence": "baixa",
+        "justification": [
+          "demanda 22.8/30 (desejo 31/35, prova 22/25)",
+          "descoberta 13/25 (sem disseminação medida; mecanismo com 1 post(s) anterior(es))",
+          "comercial 16/25; editorial 14/20",
+          "classe B (65.8/100), tipo madura, confiança baixa",
+          "aprovações: comercial aprovado, editorial aprovado, Telegram aprovado, Reel aprovado"
+        ],
+        "missingEvidence": [
+          "score de fonte",
+          "disseminação/saturação de mercado",
+          "amostra de intenção nos comentários",
+          "comparação de anúncios",
+          "resultado próprio (clique/pedido/comissão)"
+        ],
+        "approvals": {
+          "commercial": {
+            "status": "aprovado",
+            "score": 16,
+            "reasons": [
+              "comercial 16/25 (desconto oficial provisório 47%, comissão R$ 5.59)",
+              "sem comparação de anúncios"
+            ]
+          },
+          "editorial": {
+            "status": "aprovado",
+            "score": 14,
+            "reasons": [
+              "editorial 14/20; sinais independentes: uau, demonstracao, especializado, comercial"
+            ]
+          },
+          "distribution": {
+            "telegram": {
+              "status": "aprovado",
+              "score": 30,
+              "reasons": [
+                "classe B; comercial aprovado, editorial aprovado"
+              ]
+            },
+            "reel": {
+              "status": "aprovado",
+              "score": 14,
+              "reasons": [
+                "demonstração/uau filmável presente; Reel review de uso real é o formato"
+              ]
+            }
+          }
+        },
+        "exploration": {
+          "mode": "confirmar",
+          "targetConfirmPct": 75,
+          "targetExplorePct": 25,
+          "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
+        },
+        "assessedAt": "2026-12-22T21:16:47.927Z"
+      }
+    },
+    {
       "id": "shopee:23493499173",
       "source": "shopee",
       "itemId": "23493499173",
@@ -4646,7 +4754,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T21:15:34.050Z"
+        "assessedAt": "2026-12-22T21:16:47.927Z"
       }
     },
     {
@@ -4754,7 +4862,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T21:15:34.050Z"
+        "assessedAt": "2026-12-22T21:16:47.927Z"
       }
     },
     {
@@ -4862,7 +4970,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T21:15:34.050Z"
+        "assessedAt": "2026-12-22T21:16:47.927Z"
       }
     },
     {
@@ -4970,7 +5078,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T21:15:34.050Z"
+        "assessedAt": "2026-12-22T21:16:47.927Z"
       }
     },
     {
@@ -5071,7 +5179,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T21:15:34.050Z"
+        "assessedAt": "2026-12-22T21:16:47.927Z"
       }
     }
   ],
@@ -5081,7 +5189,7 @@
     "date": "2026-12-22",
     "count": 20
   },
-  "lastRunAt": "2026-12-22T21:15:34.050Z",
+  "lastRunAt": "2026-12-22T21:16:47.927Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -6607,6 +6715,12 @@
       {
         "price": 145.99,
         "at": "2026-12-22T21:00:20.139Z"
+      }
+    ],
+    "22198913132": [
+      {
+        "price": 69.9,
+        "at": "2026-12-22T21:16:52.505Z"
       }
     ]
   },
@@ -15097,7 +15211,7 @@
   "lastResultImportAt": "2026-12-22T18:15:21.115Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-22T21:15:34.050Z"
+    "checkedAt": "2026-12-22T21:16:47.927Z"
   },
   "channelMembersHistory": [
     {
