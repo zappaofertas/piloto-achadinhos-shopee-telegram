@@ -2752,47 +2752,31 @@
         "learning": 0,
         "total": 79
       }
-    }
-  },
-  "queue": [
-    {
-      "id": "shopee:23694248441",
-      "source": "shopee",
-      "itemId": "23694248441",
-      "title": "Cortador de Unhas Pet | Alicate + Lixa + Led + Tesoura | Para Cães e Gatos",
-      "imageUrl": "https://cf.shopee.com.br/file/br-11134211-81z1k-melz70gvn7cy6d",
+    },
+    "23694248441": {
+      "postedAt": "2026-12-22T11:40:23.213Z",
       "price": 17.99,
+      "title": "Cortador de Unhas Pet | Alicate + Lixa + Led + Tesoura | Para Cães e Gatos",
+      "category": "cortador unha pet led",
+      "mechanism": "cortador-unha-pet",
+      "broadCategory": "pet",
+      "shopName": "YOULIFEEE",
+      "shopId": "1345899619",
+      "channel": "telegram",
+      "subIds": [
+        "zappa",
+        "telegram",
+        "cortador-unha-pet",
+        "core"
+      ],
+      "shortUrl": "https://s.shopee.com.br/Lpkxfu1KD",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134211-81z1k-melz70gvn7cy6d",
+      "affiliateUrl": "https://s.shopee.com.br/Lpkxfu1KD",
       "originalPrice": 17.99,
       "discountPct": 63,
       "rating": 4.9,
       "sold": 1923,
-      "commissionRate": 3,
-      "commission": 0.5397,
-      "affiliateUrl": "https://s.shopee.com.br/Lpkxfu1KD",
-      "keyword": "cortador unha pet led",
-      "category": "cortador unha pet led",
-      "score": 77,
-      "firstSeenAt": "2026-12-21T22:25:26.730Z",
-      "lastPrice": 17.99,
-      "lastCheckedAt": "2026-12-21T22:25:26.730Z",
-      "sourceDetail": "api",
-      "shopName": "YOULIFEEE",
-      "shopId": "1345899619",
-      "sellerCommissionRate": 0,
-      "shopeeCommissionRate": 3,
-      "variantPriceMin": 17.99,
-      "variantPriceMax": 18.99,
-      "offerPeriodStart": "1787713200",
-      "offerPeriodEnd": "32503651199",
       "discoveryLane": "core",
-      "scoreComponents": {
-        "desire": 29,
-        "proof": 21.315635295255802,
-        "commercial": 11.999361097737081,
-        "freshnessRisk": 15,
-        "learning": 0,
-        "total": 77
-      },
       "opportunity": {
         "total": 60.5,
         "dimensions": {
@@ -2860,9 +2844,19 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T11:25:07.612Z"
+        "assessedAt": "2026-12-22T11:40:23.213Z"
+      },
+      "scoreComponents": {
+        "desire": 29,
+        "proof": 21.315635295255802,
+        "commercial": 11.999361097737081,
+        "freshnessRisk": 15,
+        "learning": 0,
+        "total": 77
       }
-    },
+    }
+  },
+  "queue": [
     {
       "id": "shopee:23698370339",
       "source": "shopee",
@@ -2968,7 +2962,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T11:25:07.612Z"
+        "assessedAt": "2026-12-22T11:40:23.213Z"
       }
     },
     {
@@ -3076,7 +3070,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T11:25:07.612Z"
+        "assessedAt": "2026-12-22T11:40:23.213Z"
       }
     },
     {
@@ -3184,7 +3178,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T11:25:07.612Z"
+        "assessedAt": "2026-12-22T11:40:23.213Z"
       }
     },
     {
@@ -3292,7 +3286,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T11:25:07.612Z"
+        "assessedAt": "2026-12-22T11:40:23.213Z"
       }
     },
     {
@@ -3393,7 +3387,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T11:25:07.612Z"
+        "assessedAt": "2026-12-22T11:40:23.213Z"
       }
     },
     {
@@ -3410,12 +3404,12 @@
       "commissionRate": 9,
       "commission": 3.5991,
       "affiliateUrl": "https://s.shopee.com.br/AAJgRZhKgr",
-      "keyword": "feed top performance relevancia",
-      "category": "feed top performance relevancia",
+      "keyword": "feed top performance vendidos",
+      "category": "feed top performance vendidos",
       "score": 77,
       "firstSeenAt": "2026-12-22T02:10:13.973Z",
       "lastPrice": 39.99,
-      "lastCheckedAt": "2026-12-22T10:55:12.154Z",
+      "lastCheckedAt": "2026-12-22T11:40:26.185Z",
       "sourceDetail": "api",
       "shopName": "FROOG-8",
       "shopId": "1789740063",
@@ -3501,7 +3495,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T11:25:07.612Z"
+        "assessedAt": "2026-12-22T11:40:23.213Z"
       }
     },
     {
@@ -3609,7 +3603,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T11:25:07.612Z"
+        "assessedAt": "2026-12-22T11:40:23.213Z"
       }
     },
     {
@@ -3626,12 +3620,12 @@
       "commissionRate": 8,
       "commission": 2.2392,
       "affiliateUrl": "https://s.shopee.com.br/1W1i7eEKGz",
-      "keyword": "feed top performance relevancia",
-      "category": "feed top performance relevancia",
+      "keyword": "feed top performance vendidos",
+      "category": "feed top performance vendidos",
       "score": 73,
       "firstSeenAt": "2026-12-21T19:23:46.964Z",
       "lastPrice": 27.99,
-      "lastCheckedAt": "2026-12-22T10:55:12.154Z",
+      "lastCheckedAt": "2026-12-22T11:40:25.831Z",
       "sourceDetail": "api",
       "shopName": "NEST&NOOK",
       "shopId": "1388228431",
@@ -3717,7 +3711,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T11:25:07.612Z"
+        "assessedAt": "2026-12-22T11:40:23.213Z"
       }
     },
     {
@@ -3825,7 +3819,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T11:25:07.612Z"
+        "assessedAt": "2026-12-22T11:40:23.213Z"
       }
     },
     {
@@ -3933,7 +3927,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T11:25:07.612Z"
+        "assessedAt": "2026-12-22T11:40:23.213Z"
       }
     },
     {
@@ -4041,7 +4035,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T11:25:07.612Z"
+        "assessedAt": "2026-12-22T11:40:23.213Z"
       }
     },
     {
@@ -4149,7 +4143,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T11:25:07.612Z"
+        "assessedAt": "2026-12-22T11:40:23.213Z"
       }
     },
     {
@@ -4257,7 +4251,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T11:25:07.612Z"
+        "assessedAt": "2026-12-22T11:40:23.213Z"
       }
     },
     {
@@ -4358,7 +4352,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T11:25:07.612Z"
+        "assessedAt": "2026-12-22T11:40:23.213Z"
       }
     },
     {
@@ -4459,7 +4453,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T11:25:07.612Z"
+        "assessedAt": "2026-12-22T11:40:23.213Z"
       }
     },
     {
@@ -4567,7 +4561,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T11:25:07.612Z"
+        "assessedAt": "2026-12-22T11:40:23.213Z"
       }
     },
     {
@@ -4675,7 +4669,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T11:25:07.612Z"
+        "assessedAt": "2026-12-22T11:40:23.213Z"
       }
     },
     {
@@ -4692,12 +4686,12 @@
       "commissionRate": 4,
       "commission": 0.9996,
       "affiliateUrl": "https://s.shopee.com.br/6VQO4pvhjF",
-      "keyword": "feed top performance relevancia",
-      "category": "feed top performance relevancia",
+      "keyword": "feed top performance vendidos",
+      "category": "feed top performance vendidos",
       "score": 72,
       "firstSeenAt": "2026-12-21T19:10:51.486Z",
       "lastPrice": 24.99,
-      "lastCheckedAt": "2026-12-22T10:55:12.793Z",
+      "lastCheckedAt": "2026-12-22T11:40:26.185Z",
       "sourceDetail": "api",
       "shopName": "EletroTop Store",
       "shopId": "1553736756",
@@ -4783,7 +4777,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T11:25:07.612Z"
+        "assessedAt": "2026-12-22T11:40:23.213Z"
       }
     },
     {
@@ -4891,7 +4885,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T11:25:07.612Z"
+        "assessedAt": "2026-12-22T11:40:23.213Z"
       }
     },
     {
@@ -4999,7 +4993,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T11:25:07.612Z"
+        "assessedAt": "2026-12-22T11:40:23.213Z"
       }
     },
     {
@@ -5100,7 +5094,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T11:25:07.612Z"
+        "assessedAt": "2026-12-22T11:40:23.213Z"
       }
     },
     {
@@ -5117,12 +5111,12 @@
       "commissionRate": 3,
       "commission": 2.052,
       "affiliateUrl": "https://s.shopee.com.br/8Ks2zHLcXe",
-      "keyword": "feed top performance relevancia",
-      "category": "feed top performance relevancia",
+      "keyword": "feed top performance vendidos",
+      "category": "feed top performance vendidos",
       "score": 75,
       "firstSeenAt": "2026-12-21T23:10:21.270Z",
       "lastPrice": 68.4,
-      "lastCheckedAt": "2026-12-22T10:55:12.793Z",
+      "lastCheckedAt": "2026-12-22T11:40:26.517Z",
       "sourceDetail": "api",
       "shopName": "Loja Oficial N&M 2",
       "shopId": "1860453834",
@@ -5208,7 +5202,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T11:25:07.612Z"
+        "assessedAt": "2026-12-22T11:40:23.213Z"
       }
     },
     {
@@ -5316,7 +5310,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T11:25:07.612Z"
+        "assessedAt": "2026-12-22T11:40:23.213Z"
       }
     },
     {
@@ -5424,7 +5418,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T11:25:07.612Z"
+        "assessedAt": "2026-12-22T11:40:23.213Z"
       }
     }
   ],
@@ -5432,9 +5426,9 @@
   "paused": false,
   "postsToday": {
     "date": "2026-12-22",
-    "count": 3
+    "count": 4
   },
-  "lastRunAt": "2026-12-22T11:25:07.612Z",
+  "lastRunAt": "2026-12-22T11:40:23.213Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -6658,6 +6652,10 @@
       {
         "price": 17.99,
         "at": "2026-12-21T22:25:26.730Z"
+      },
+      {
+        "price": 17.99,
+        "at": "2026-12-22T11:40:23.213Z"
       }
     ],
     "23095162038": [
@@ -6763,7 +6761,7 @@
       }
     ]
   },
-  "nextPostAfter": "2026-12-22T11:26:13.580Z",
+  "nextPostAfter": "2026-12-22T12:00:23.213Z",
   "mechanismResults": {
     "fone": {
       "posts": 10,
@@ -7745,6 +7743,15 @@
       "commission": 0,
       "lastPostedAt": "2026-12-22T10:40:44.762Z",
       "updatedAt": "2026-12-22T10:40:44.762Z"
+    },
+    "cortador-unha-pet": {
+      "posts": 1,
+      "clicks": 0,
+      "entries": 0,
+      "sales": 0,
+      "commission": 0,
+      "lastPostedAt": "2026-12-22T11:40:23.213Z",
+      "updatedAt": "2026-12-22T11:40:23.213Z"
     }
   },
   "radarObservations": {
@@ -13619,7 +13626,7 @@
   "lastResultImportAt": "2026-12-21T20:24:11.888Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-22T11:25:07.612Z"
+    "checkedAt": "2026-12-22T11:40:23.213Z"
   },
   "channelMembersHistory": [
     {
