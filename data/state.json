@@ -4542,6 +4542,546 @@
   },
   "queue": [
     {
+      "id": "shopee:58200883581",
+      "source": "shopee",
+      "itemId": "58200883581",
+      "title": "Câmera De Segurança Lente Dupla IP66 Wi-Fi 360° Sensor Movimento Visão Noturna ICSEE/YOOSEE",
+      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-8227t-mhdgmsqlw6x47b",
+      "price": 143.99,
+      "originalPrice": 143.99,
+      "discountPct": 31,
+      "rating": 4.9,
+      "sold": 130,
+      "commissionRate": 3,
+      "commission": 4.3197,
+      "affiliateUrl": "https://s.shopee.com.br/1LiJY1nkxB",
+      "keyword": "feed recomendados vendidos",
+      "category": "feed recomendados vendidos",
+      "score": 74,
+      "firstSeenAt": "2026-12-22T19:25:14.270Z",
+      "lastPrice": 143.99,
+      "lastCheckedAt": "2026-12-22T19:25:14.270Z",
+      "sourceDetail": "api",
+      "shopName": "Isabela Top",
+      "shopId": "415175805",
+      "sellerCommissionRate": 0,
+      "shopeeCommissionRate": 3,
+      "variantPriceMin": 143.99,
+      "variantPriceMax": 151.59,
+      "offerPeriodStart": "1787713200",
+      "offerPeriodEnd": "32503651199",
+      "discoveryLane": "core",
+      "scoreComponents": {
+        "desire": 30,
+        "proof": 16.939681159026147,
+        "commercial": 12.241014270284595,
+        "freshnessRisk": 15,
+        "learning": 0,
+        "total": 74
+      },
+      "opportunity": {
+        "total": 62.3,
+        "dimensions": {
+          "demand": 20.5,
+          "discovery": 14.5,
+          "commercial": 11.8,
+          "editorial": 15.5
+        },
+        "classification": "B",
+        "type": "madura",
+        "types": [
+          "madura"
+        ],
+        "confidence": "baixa",
+        "justification": [
+          "demanda 20.5/30 (desejo 30/35, prova 17/25)",
+          "descoberta 14.5/25 (sem disseminação medida; mecanismo com 0 post(s) anterior(es))",
+          "comercial 11.8/25; editorial 15.5/20",
+          "classe B (62.3/100), tipo madura, confiança baixa",
+          "aprovações: comercial monitorar, editorial aprovado, Telegram monitorar, Reel aprovado"
+        ],
+        "missingEvidence": [
+          "score de fonte",
+          "disseminação/saturação de mercado",
+          "amostra de intenção nos comentários",
+          "comparação de anúncios",
+          "resultado próprio (clique/pedido/comissão)"
+        ],
+        "approvals": {
+          "commercial": {
+            "status": "monitorar",
+            "score": 11.8,
+            "reasons": [
+              "comercial 11.8/25 (desconto oficial provisório 23%, comissão R$ 4.32)",
+              "sem comparação de anúncios"
+            ]
+          },
+          "editorial": {
+            "status": "aprovado",
+            "score": 15.5,
+            "reasons": [
+              "editorial 15.5/20; sinais independentes: uau, problema, demonstracao"
+            ]
+          },
+          "distribution": {
+            "telegram": {
+              "status": "monitorar",
+              "score": 27.3,
+              "reasons": [
+                "classe B; comercial monitorar, editorial aprovado"
+              ]
+            },
+            "reel": {
+              "status": "aprovado",
+              "score": 15.5,
+              "reasons": [
+                "demonstração/uau filmável presente; Reel review de uso real é o formato"
+              ]
+            }
+          }
+        },
+        "exploration": {
+          "mode": "confirmar",
+          "targetConfirmPct": 75,
+          "targetExplorePct": 25,
+          "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
+        },
+        "assessedAt": "2026-12-22T19:25:10.998Z"
+      }
+    },
+    {
+      "id": "shopee:22193204213",
+      "source": "shopee",
+      "itemId": "22193204213",
+      "title": "Capa de Cobrir Moto em Couro Forrada Impermeável Anti-Uv Protetora Anti-Risco",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-7r98o-lyf1l76vxp2d35",
+      "price": 39.9,
+      "originalPrice": 39.9,
+      "discountPct": 27,
+      "rating": 4.8,
+      "sold": 4421,
+      "commissionRate": 16,
+      "commission": 6.384,
+      "affiliateUrl": "https://s.shopee.com.br/7pvnHyP0lu",
+      "keyword": "feed recomendados vendidos",
+      "category": "feed recomendados vendidos",
+      "score": 81,
+      "firstSeenAt": "2026-12-22T19:25:14.270Z",
+      "lastPrice": 39.9,
+      "lastCheckedAt": "2026-12-22T19:25:14.270Z",
+      "sourceDetail": "api",
+      "shopName": "MAR.KIO ECOMMERCE",
+      "shopId": "868041658",
+      "sellerCommissionRate": 13,
+      "shopeeCommissionRate": 3,
+      "variantPriceMin": 39.9,
+      "variantPriceMax": 39.9,
+      "offerPeriodStart": "1787713200",
+      "offerPeriodEnd": "32503651199",
+      "discoveryLane": "core",
+      "scoreComponents": {
+        "desire": 31,
+        "proof": 21.670921845683115,
+        "commercial": 13.022202594464272,
+        "freshnessRisk": 15,
+        "learning": 0,
+        "total": 81
+      },
+      "opportunity": {
+        "total": 61.2,
+        "dimensions": {
+          "demand": 22.8,
+          "discovery": 14.5,
+          "commercial": 12.4,
+          "editorial": 11.5
+        },
+        "classification": "C",
+        "type": "madura",
+        "types": [
+          "madura"
+        ],
+        "confidence": "baixa",
+        "justification": [
+          "demanda 22.8/30 (desejo 31/35, prova 22/25)",
+          "descoberta 14.5/25 (sem disseminação medida; mecanismo com 0 post(s) anterior(es))",
+          "comercial 12.4/25; editorial 11.5/20",
+          "classe C (61.2/100), tipo madura, confiança baixa",
+          "aprovações: comercial monitorar, editorial monitorar, Telegram monitorar, Reel monitorar"
+        ],
+        "missingEvidence": [
+          "score de fonte",
+          "disseminação/saturação de mercado",
+          "amostra de intenção nos comentários",
+          "comparação de anúncios",
+          "resultado próprio (clique/pedido/comissão)"
+        ],
+        "approvals": {
+          "commercial": {
+            "status": "monitorar",
+            "score": 12.4,
+            "reasons": [
+              "comercial 12.4/25 (desconto oficial provisório 20%, comissão R$ 6.38)",
+              "sem comparação de anúncios"
+            ]
+          },
+          "editorial": {
+            "status": "monitorar",
+            "score": 11.5,
+            "reasons": [
+              "editorial 11.5/20; sinais independentes: uau, problema, especializado"
+            ]
+          },
+          "distribution": {
+            "telegram": {
+              "status": "monitorar",
+              "score": 23.9,
+              "reasons": [
+                "classe C; comercial monitorar, editorial monitorar"
+              ]
+            },
+            "reel": {
+              "status": "monitorar",
+              "score": 11.5,
+              "reasons": [
+                "demonstração/uau filmável presente; Reel review de uso real é o formato"
+              ]
+            }
+          }
+        },
+        "exploration": {
+          "mode": "confirmar",
+          "targetConfirmPct": 75,
+          "targetExplorePct": 25,
+          "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
+        },
+        "assessedAt": "2026-12-22T19:25:10.998Z"
+      }
+    },
+    {
+      "id": "shopee:23198865297",
+      "source": "shopee",
+      "itemId": "23198865297",
+      "title": "Fatiador de cozinha multifuncional profissional em aço inoxidável 16 em 1/3 em 1  fatiador de vegetais/frutas/legumes",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-81z1k-mei0j64uiwoy0c",
+      "price": 36.99,
+      "originalPrice": 36.99,
+      "discountPct": 63,
+      "rating": 4.8,
+      "sold": 482,
+      "commissionRate": 9,
+      "commission": 3.3291,
+      "affiliateUrl": "https://s.shopee.com.br/7Ag6UkRtSK",
+      "keyword": "feed recomendados vendidos",
+      "category": "feed recomendados vendidos",
+      "score": 81,
+      "firstSeenAt": "2026-12-22T19:25:14.683Z",
+      "lastPrice": 36.99,
+      "lastCheckedAt": "2026-12-22T19:25:14.683Z",
+      "sourceDetail": "api",
+      "shopName": "TXB TECH LTDA",
+      "shopId": "1593878986",
+      "sellerCommissionRate": 6,
+      "shopeeCommissionRate": 3,
+      "variantPriceMin": 36.99,
+      "variantPriceMax": 39.98,
+      "offerPeriodStart": "1787713200",
+      "offerPeriodEnd": "32503651199",
+      "discoveryLane": "core",
+      "scoreComponents": {
+        "desire": 31,
+        "proof": 18.064692469771565,
+        "commercial": 16.488976179098504,
+        "freshnessRisk": 15,
+        "learning": 0,
+        "total": 81
+      },
+      "opportunity": {
+        "total": 59.6,
+        "dimensions": {
+          "demand": 21.4,
+          "discovery": 11,
+          "commercial": 14.7,
+          "editorial": 12.5
+        },
+        "classification": "C",
+        "type": "madura",
+        "types": [
+          "madura"
+        ],
+        "confidence": "baixa",
+        "justification": [
+          "demanda 21.4/30 (desejo 31/35, prova 18/25)",
+          "descoberta 11/25 (sem disseminação medida; mecanismo com 2 post(s) anterior(es))",
+          "comercial 14.7/25; editorial 12.5/20",
+          "classe C (59.6/100), tipo madura, confiança baixa",
+          "aprovações: comercial monitorar, editorial aprovado, Telegram monitorar, Reel monitorar"
+        ],
+        "missingEvidence": [
+          "score de fonte",
+          "disseminação/saturação de mercado",
+          "amostra de intenção nos comentários",
+          "comparação de anúncios",
+          "resultado próprio (clique/pedido/comissão)"
+        ],
+        "approvals": {
+          "commercial": {
+            "status": "monitorar",
+            "score": 14.7,
+            "reasons": [
+              "comercial 14.7/25 (desconto oficial provisório 47%, comissão R$ 3.33)",
+              "sem comparação de anúncios"
+            ]
+          },
+          "editorial": {
+            "status": "aprovado",
+            "score": 12.5,
+            "reasons": [
+              "editorial 12.5/20; sinais independentes: uau, problema, especializado, comercial"
+            ]
+          },
+          "distribution": {
+            "telegram": {
+              "status": "monitorar",
+              "score": 27.2,
+              "reasons": [
+                "classe C; comercial monitorar, editorial aprovado"
+              ]
+            },
+            "reel": {
+              "status": "monitorar",
+              "score": 12.5,
+              "reasons": [
+                "demonstração/uau filmável presente; Reel review de uso real é o formato"
+              ]
+            }
+          }
+        },
+        "exploration": {
+          "mode": "confirmar",
+          "targetConfirmPct": 75,
+          "targetExplorePct": 25,
+          "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
+        },
+        "assessedAt": "2026-12-22T19:25:10.998Z"
+      }
+    },
+    {
+      "id": "shopee:23497309877",
+      "source": "shopee",
+      "itemId": "23497309877",
+      "title": "Espremedor Elétrico Laranja Limão Frutas Fazer Sucos Recarregável Usb Cozinha",
+      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-8259f-msgkvfvn2sju02",
+      "price": 62.99,
+      "originalPrice": 62.99,
+      "discountPct": 55,
+      "rating": 4.6,
+      "sold": 1502,
+      "commissionRate": 19,
+      "commission": 11.9681,
+      "affiliateUrl": "https://s.shopee.com.br/9V3zoNsbyO",
+      "keyword": "feed recomendados vendidos",
+      "category": "feed recomendados vendidos",
+      "score": 75,
+      "firstSeenAt": "2026-12-22T19:25:13.726Z",
+      "lastPrice": 62.99,
+      "lastCheckedAt": "2026-12-22T19:25:13.726Z",
+      "sourceDetail": "api",
+      "shopName": "BIG MO",
+      "shopId": "807597901",
+      "sellerCommissionRate": 16,
+      "shopeeCommissionRate": 3,
+      "variantPriceMin": 62.99,
+      "variantPriceMax": 62.99,
+      "offerPeriodStart": "1787713200",
+      "offerPeriodEnd": "32503651199",
+      "discoveryLane": "core",
+      "scoreComponents": {
+        "desire": 23,
+        "proof": 17.913466834845245,
+        "commercial": 18.839285714285715,
+        "freshnessRisk": 15,
+        "learning": 0,
+        "total": 75
+      },
+      "opportunity": {
+        "total": 58.5,
+        "dimensions": {
+          "demand": 17.7,
+          "discovery": 14.5,
+          "commercial": 16.3,
+          "editorial": 10
+        },
+        "classification": "C",
+        "type": "madura",
+        "types": [
+          "madura"
+        ],
+        "confidence": "baixa",
+        "justification": [
+          "demanda 17.7/30 (desejo 23/35, prova 18/25)",
+          "descoberta 14.5/25 (sem disseminação medida; mecanismo com 0 post(s) anterior(es))",
+          "comercial 16.3/25; editorial 10/20",
+          "classe C (58.5/100), tipo madura, confiança baixa",
+          "aprovações: comercial aprovado, editorial monitorar, Telegram monitorar, Reel monitorar"
+        ],
+        "missingEvidence": [
+          "score de fonte",
+          "disseminação/saturação de mercado",
+          "amostra de intenção nos comentários",
+          "comparação de anúncios",
+          "resultado próprio (clique/pedido/comissão)"
+        ],
+        "approvals": {
+          "commercial": {
+            "status": "aprovado",
+            "score": 16.3,
+            "reasons": [
+              "comercial 16.3/25 (desconto oficial provisório 41%, comissão R$ 11.97)",
+              "sem comparação de anúncios"
+            ]
+          },
+          "editorial": {
+            "status": "monitorar",
+            "score": 10,
+            "reasons": [
+              "editorial 10/20; sinais independentes: demonstracao, especializado, comercial"
+            ]
+          },
+          "distribution": {
+            "telegram": {
+              "status": "monitorar",
+              "score": 26.3,
+              "reasons": [
+                "classe C; comercial aprovado, editorial monitorar"
+              ]
+            },
+            "reel": {
+              "status": "monitorar",
+              "score": 10,
+              "reasons": [
+                "demonstração/uau filmável presente; Reel review de uso real é o formato"
+              ]
+            }
+          }
+        },
+        "exploration": {
+          "mode": "confirmar",
+          "targetConfirmPct": 75,
+          "targetExplorePct": 25,
+          "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
+        },
+        "assessedAt": "2026-12-22T19:25:10.998Z"
+      }
+    },
+    {
+      "id": "shopee:22998902914",
+      "source": "shopee",
+      "itemId": "22998902914",
+      "title": "Cadeira Gamer Ergonômica Reclinável Giratória Ajuste Altura Escritório DG-02 Apoio Pés",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820mb-msxhku064phhd5",
+      "price": 449.95,
+      "originalPrice": 449.95,
+      "discountPct": 50,
+      "rating": 4.9,
+      "sold": 361,
+      "commissionRate": 13,
+      "commission": 58.4935,
+      "affiliateUrl": "https://s.shopee.com.br/6q3G68Opd5",
+      "keyword": "feed recomendados vendidos",
+      "category": "feed recomendados vendidos",
+      "score": 72,
+      "firstSeenAt": "2026-12-22T19:25:13.726Z",
+      "lastPrice": 449.95,
+      "lastCheckedAt": "2026-12-22T19:25:13.726Z",
+      "sourceDetail": "api",
+      "shopName": "Urban Gear Shop",
+      "shopId": "1577180835",
+      "sellerCommissionRate": 10,
+      "shopeeCommissionRate": 3,
+      "variantPriceMin": 449.95,
+      "variantPriceMax": 530,
+      "offerPeriodStart": "1787713200",
+      "offerPeriodEnd": "32503651199",
+      "discoveryLane": "core",
+      "scoreComponents": {
+        "desire": 20,
+        "proof": 18.59505296774394,
+        "commercial": 18.035714285714285,
+        "freshnessRisk": 15,
+        "learning": 0,
+        "total": 72
+      },
+      "opportunity": {
+        "total": 56.9,
+        "dimensions": {
+          "demand": 16.6,
+          "discovery": 14.5,
+          "commercial": 15.8,
+          "editorial": 10
+        },
+        "classification": "C",
+        "type": "madura",
+        "types": [
+          "madura"
+        ],
+        "confidence": "baixa",
+        "justification": [
+          "demanda 16.6/30 (desejo 20/35, prova 19/25)",
+          "descoberta 14.5/25 (sem disseminação medida; mecanismo com 0 post(s) anterior(es))",
+          "comercial 15.8/25; editorial 10/20",
+          "classe C (56.9/100), tipo madura, confiança baixa",
+          "aprovações: comercial aprovado, editorial monitorar, Telegram monitorar, Reel monitorar"
+        ],
+        "missingEvidence": [
+          "score de fonte",
+          "disseminação/saturação de mercado",
+          "amostra de intenção nos comentários",
+          "comparação de anúncios",
+          "resultado próprio (clique/pedido/comissão)"
+        ],
+        "approvals": {
+          "commercial": {
+            "status": "aprovado",
+            "score": 15.8,
+            "reasons": [
+              "comercial 15.8/25 (desconto oficial provisório 38%, comissão R$ 58.49)",
+              "sem comparação de anúncios"
+            ]
+          },
+          "editorial": {
+            "status": "monitorar",
+            "score": 10,
+            "reasons": [
+              "editorial 10/20; sinais independentes: demonstracao, especializado, comercial"
+            ]
+          },
+          "distribution": {
+            "telegram": {
+              "status": "monitorar",
+              "score": 25.8,
+              "reasons": [
+                "classe C; comercial aprovado, editorial monitorar"
+              ]
+            },
+            "reel": {
+              "status": "monitorar",
+              "score": 10,
+              "reasons": [
+                "demonstração/uau filmável presente; Reel review de uso real é o formato"
+              ]
+            }
+          }
+        },
+        "exploration": {
+          "mode": "confirmar",
+          "targetConfirmPct": 75,
+          "targetExplorePct": 25,
+          "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
+        },
+        "assessedAt": "2026-12-22T19:25:10.998Z"
+      }
+    },
+    {
       "id": "shopee:23797127405",
       "source": "shopee",
       "itemId": "23797127405",
@@ -4646,7 +5186,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T19:10:09.281Z"
+        "assessedAt": "2026-12-22T19:25:10.998Z"
       }
     },
     {
@@ -4754,7 +5294,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T19:10:09.281Z"
+        "assessedAt": "2026-12-22T19:25:10.998Z"
       }
     },
     {
@@ -4862,115 +5402,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T19:10:09.281Z"
-      }
-    },
-    {
-      "id": "shopee:18025626583",
-      "source": "shopee",
-      "itemId": "18025626583",
-      "title": "Suporte 4 Escovas de Dentes com Luz UV e Dispenser Automático de Pasta de Dente Recarregável",
-      "imageUrl": "https://cf.shopee.com.br/file/84309bc804ce475b6d518033eb3ada47",
-      "price": 33.5,
-      "originalPrice": 33.5,
-      "discountPct": 52,
-      "rating": 4.6,
-      "sold": 191,
-      "commissionRate": 13,
-      "commission": 4.355,
-      "affiliateUrl": "https://s.shopee.com.br/3LTMKIt6wR",
-      "keyword": "esterilizador escova dental",
-      "category": "esterilizador escova dental",
-      "score": 68,
-      "firstSeenAt": "2026-12-21T19:17:49.400Z",
-      "lastPrice": 33.5,
-      "lastCheckedAt": "2026-12-22T06:25:21.383Z",
-      "sourceDetail": "api",
-      "shopName": "Bueno-SHOP",
-      "shopId": "398664690",
-      "sellerCommissionRate": 10,
-      "shopeeCommissionRate": 3,
-      "variantPriceMin": 33.5,
-      "variantPriceMax": 33.5,
-      "offerPeriodStart": "1787713200",
-      "offerPeriodEnd": "32503651199",
-      "discoveryLane": "core",
-      "scoreComponents": {
-        "desire": 23,
-        "proof": 14.562286648440093,
-        "commercial": 15.644737608821602,
-        "freshnessRisk": 15,
-        "learning": 0,
-        "total": 68
-      },
-      "opportunity": {
-        "total": 55.9,
-        "dimensions": {
-          "demand": 16.3,
-          "discovery": 14.5,
-          "commercial": 14.1,
-          "editorial": 11
-        },
-        "classification": "C",
-        "type": "madura",
-        "types": [
-          "madura"
-        ],
-        "confidence": "baixa",
-        "justification": [
-          "demanda 16.3/30 (desejo 23/35, prova 15/25)",
-          "descoberta 14.5/25 (sem disseminação medida; mecanismo com 0 post(s) anterior(es))",
-          "comercial 14.1/25; editorial 11/20",
-          "classe C (55.9/100), tipo madura, confiança baixa",
-          "aprovações: comercial monitorar, editorial monitorar, Telegram monitorar, Reel monitorar"
-        ],
-        "missingEvidence": [
-          "score de fonte",
-          "disseminação/saturação de mercado",
-          "amostra de intenção nos comentários",
-          "comparação de anúncios",
-          "resultado próprio (clique/pedido/comissão)"
-        ],
-        "approvals": {
-          "commercial": {
-            "status": "monitorar",
-            "score": 14.1,
-            "reasons": [
-              "comercial 14.1/25 (desconto oficial provisório 39%, comissão R$ 4.36)",
-              "sem comparação de anúncios"
-            ]
-          },
-          "editorial": {
-            "status": "monitorar",
-            "score": 11,
-            "reasons": [
-              "editorial 11/20; sinais independentes: uau, demonstracao, comercial"
-            ]
-          },
-          "distribution": {
-            "telegram": {
-              "status": "monitorar",
-              "score": 25.1,
-              "reasons": [
-                "classe C; comercial monitorar, editorial monitorar"
-              ]
-            },
-            "reel": {
-              "status": "monitorar",
-              "score": 11,
-              "reasons": [
-                "demonstração/uau filmável presente; Reel review de uso real é o formato"
-              ]
-            }
-          }
-        },
-        "exploration": {
-          "mode": "confirmar",
-          "targetConfirmPct": 75,
-          "targetExplorePct": 25,
-          "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
-        },
-        "assessedAt": "2026-12-22T19:10:09.281Z"
+        "assessedAt": "2026-12-22T19:25:10.998Z"
       }
     },
     {
@@ -5078,108 +5510,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T19:10:09.281Z"
-      }
-    },
-    {
-      "id": "shopee:19198318460",
-      "source": "shopee",
-      "itemId": "19198318460",
-      "title": "Mosquiteiro Portátil Dobrável Retrátil para Cama Viagem Camping Proteção contra Insetos",
-      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-81z1k-mfcqcgyii51jba",
-      "price": 69.99,
-      "originalPrice": 69.99,
-      "discountPct": 46,
-      "rating": 4.7,
-      "sold": 263,
-      "commissionRate": 15,
-      "commission": 10.4985,
-      "affiliateUrl": "https://s.shopee.com.br/8fUsfnkslu",
-      "keyword": "rede camping dobravel",
-      "category": "rede camping dobravel",
-      "score": 71,
-      "firstSeenAt": "2026-12-21T19:13:24.387Z",
-      "lastPrice": 69.99,
-      "lastCheckedAt": "2026-12-21T19:13:24.387Z",
-      "sourceDetail": "api",
-      "shopName": "Bueno-SHOP",
-      "discoveryLane": "core",
-      "scoreComponents": {
-        "desire": 23,
-        "proof": 16.08091613589707,
-        "commercial": 17.392857142857142,
-        "freshnessRisk": 15,
-        "learning": 0,
-        "total": 71
-      },
-      "opportunity": {
-        "total": 55.7,
-        "dimensions": {
-          "demand": 16.9,
-          "discovery": 14.5,
-          "commercial": 15.3,
-          "editorial": 9
-        },
-        "classification": "C",
-        "type": "madura",
-        "types": [
-          "madura"
-        ],
-        "confidence": "baixa",
-        "justification": [
-          "demanda 16.9/30 (desejo 23/35, prova 16/25)",
-          "descoberta 14.5/25 (sem disseminação medida; mecanismo com 0 post(s) anterior(es))",
-          "comercial 15.3/25; editorial 9/20",
-          "classe C (55.7/100), tipo madura, confiança baixa",
-          "aprovações: comercial aprovado, editorial monitorar, Telegram monitorar, Reel rejeitado"
-        ],
-        "missingEvidence": [
-          "score de fonte",
-          "disseminação/saturação de mercado",
-          "amostra de intenção nos comentários",
-          "comparação de anúncios",
-          "resultado próprio (clique/pedido/comissão)"
-        ],
-        "approvals": {
-          "commercial": {
-            "status": "aprovado",
-            "score": 15.3,
-            "reasons": [
-              "comercial 15.3/25 (desconto oficial provisório 35%, comissão R$ 10.50)",
-              "sem comparação de anúncios"
-            ]
-          },
-          "editorial": {
-            "status": "monitorar",
-            "score": 9,
-            "reasons": [
-              "editorial 9/20; sinais independentes: uau, especializado, comercial"
-            ]
-          },
-          "distribution": {
-            "telegram": {
-              "status": "monitorar",
-              "score": 24.3,
-              "reasons": [
-                "classe C; comercial aprovado, editorial monitorar"
-              ]
-            },
-            "reel": {
-              "status": "rejeitado",
-              "score": 9,
-              "reasons": [
-                "demonstração/uau filmável presente; Reel review de uso real é o formato"
-              ]
-            }
-          }
-        },
-        "exploration": {
-          "mode": "confirmar",
-          "targetConfirmPct": 75,
-          "targetExplorePct": 25,
-          "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
-        },
-        "assessedAt": "2026-12-22T19:10:09.281Z"
+        "assessedAt": "2026-12-22T19:25:10.998Z"
       }
     },
     {
@@ -5287,7 +5618,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T19:10:09.281Z"
+        "assessedAt": "2026-12-22T19:25:10.998Z"
       }
     },
     {
@@ -5395,108 +5726,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T19:10:09.281Z"
-      }
-    },
-    {
-      "id": "shopee:21697752855",
-      "source": "shopee",
-      "itemId": "21697752855",
-      "title": "Brinquedo pistola lança bolha de sabão automática ASAS com led ou Máquina De Bolhas de Sabão Gear",
-      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-820oo-mnolmrx7lhq892",
-      "price": 20.99,
-      "originalPrice": 20.99,
-      "discountPct": 57,
-      "rating": 4.9,
-      "sold": 4843,
-      "commissionRate": 3,
-      "commission": 0.6297,
-      "affiliateUrl": "https://s.shopee.com.br/9KkZStcdfQ",
-      "keyword": "maquina bolhas sabao",
-      "category": "maquina bolhas sabao",
-      "score": 70,
-      "firstSeenAt": "2026-12-21T19:11:30.265Z",
-      "lastPrice": 20.99,
-      "lastCheckedAt": "2026-12-21T19:11:30.265Z",
-      "sourceDetail": "api",
-      "shopName": "Tom - Toys e Acessorios",
-      "discoveryLane": "core",
-      "scoreComponents": {
-        "desire": 21,
-        "proof": 22.819365469913727,
-        "commercial": 11.281790941190875,
-        "freshnessRisk": 15,
-        "learning": 0,
-        "total": 70
-      },
-      "opportunity": {
-        "total": 55.4,
-        "dimensions": {
-          "demand": 18.7,
-          "discovery": 14.5,
-          "commercial": 11.2,
-          "editorial": 11
-        },
-        "classification": "C",
-        "type": "madura",
-        "types": [
-          "madura"
-        ],
-        "confidence": "baixa",
-        "justification": [
-          "demanda 18.7/30 (desejo 21/35, prova 23/25)",
-          "descoberta 14.5/25 (sem disseminação medida; mecanismo com 0 post(s) anterior(es))",
-          "comercial 11.2/25; editorial 11/20",
-          "classe C (55.4/100), tipo madura, confiança baixa",
-          "aprovações: comercial monitorar, editorial monitorar, Telegram monitorar, Reel monitorar"
-        ],
-        "missingEvidence": [
-          "score de fonte",
-          "disseminação/saturação de mercado",
-          "amostra de intenção nos comentários",
-          "comparação de anúncios",
-          "resultado próprio (clique/pedido/comissão)"
-        ],
-        "approvals": {
-          "commercial": {
-            "status": "monitorar",
-            "score": 11.2,
-            "reasons": [
-              "comercial 11.2/25 (desconto oficial provisório 43%, comissão R$ 0.63)",
-              "sem comparação de anúncios"
-            ]
-          },
-          "editorial": {
-            "status": "monitorar",
-            "score": 11,
-            "reasons": [
-              "editorial 11/20; sinais independentes: uau, demonstracao, comercial"
-            ]
-          },
-          "distribution": {
-            "telegram": {
-              "status": "monitorar",
-              "score": 22.2,
-              "reasons": [
-                "classe C; comercial monitorar, editorial monitorar"
-              ]
-            },
-            "reel": {
-              "status": "monitorar",
-              "score": 11,
-              "reasons": [
-                "demonstração/uau filmável presente; Reel review de uso real é o formato"
-              ]
-            }
-          }
-        },
-        "exploration": {
-          "mode": "confirmar",
-          "targetConfirmPct": 75,
-          "targetExplorePct": 25,
-          "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
-        },
-        "assessedAt": "2026-12-22T19:10:09.281Z"
+        "assessedAt": "2026-12-22T19:25:10.998Z"
       }
     },
     {
@@ -5518,7 +5748,7 @@
       "score": 72,
       "firstSeenAt": "2026-12-21T21:25:12.609Z",
       "lastPrice": 47.99,
-      "lastCheckedAt": "2026-12-22T10:40:48.409Z",
+      "lastCheckedAt": "2026-12-22T19:25:13.726Z",
       "sourceDetail": "api",
       "shopName": "VIDCOR VARIEDADES",
       "shopId": "1772983370",
@@ -5604,7 +5834,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T19:10:09.281Z"
+        "assessedAt": "2026-12-22T19:25:10.998Z"
       }
     },
     {
@@ -5712,115 +5942,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T19:10:09.281Z"
-      }
-    },
-    {
-      "id": "shopee:58210259588",
-      "source": "shopee",
-      "itemId": "58210259588",
-      "title": "Difusor de Aroma Sem Fio de Parede | Umidificador e Desodorizador de Ambientes",
-      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-820nm-mny3khec3g1u51",
-      "price": 24.99,
-      "originalPrice": 24.99,
-      "discountPct": 75,
-      "rating": 4.7,
-      "sold": 5519,
-      "commissionRate": 4,
-      "commission": 0.9996,
-      "affiliateUrl": "https://s.shopee.com.br/8AYdfYRb2V",
-      "keyword": "feed top performance vendidos",
-      "category": "feed top performance vendidos",
-      "score": 72,
-      "firstSeenAt": "2026-12-21T19:10:51.486Z",
-      "lastPrice": 24.99,
-      "lastCheckedAt": "2026-12-22T19:10:13.128Z",
-      "sourceDetail": "api",
-      "shopName": "EletroTop Store",
-      "shopId": "1553736756",
-      "sellerCommissionRate": 1,
-      "shopeeCommissionRate": 3,
-      "variantPriceMin": 24.99,
-      "variantPriceMax": 59.98,
-      "offerPeriodStart": "1793635680",
-      "offerPeriodEnd": "32503651199",
-      "discoveryLane": "core",
-      "scoreComponents": {
-        "desire": 21,
-        "proof": 21.03211919730316,
-        "commercial": 15.063002709376955,
-        "freshnessRisk": 15,
-        "learning": 0,
-        "total": 72
-      },
-      "opportunity": {
-        "total": 55.2,
-        "dimensions": {
-          "demand": 18,
-          "discovery": 13,
-          "commercial": 13.7,
-          "editorial": 10.5
-        },
-        "classification": "C",
-        "type": "madura",
-        "types": [
-          "madura"
-        ],
-        "confidence": "baixa",
-        "justification": [
-          "demanda 18/30 (desejo 21/35, prova 21/25)",
-          "descoberta 13/25 (sem disseminação medida; mecanismo com 1 post(s) anterior(es))",
-          "comercial 13.7/25; editorial 10.5/20",
-          "classe C (55.2/100), tipo madura, confiança baixa",
-          "aprovações: comercial monitorar, editorial monitorar, Telegram monitorar, Reel monitorar"
-        ],
-        "missingEvidence": [
-          "score de fonte",
-          "disseminação/saturação de mercado",
-          "amostra de intenção nos comentários",
-          "comparação de anúncios",
-          "resultado próprio (clique/pedido/comissão)"
-        ],
-        "approvals": {
-          "commercial": {
-            "status": "monitorar",
-            "score": 13.7,
-            "reasons": [
-              "comercial 13.7/25 (desconto oficial provisório 56%, comissão R$ 1.00)",
-              "sem comparação de anúncios"
-            ]
-          },
-          "editorial": {
-            "status": "monitorar",
-            "score": 10.5,
-            "reasons": [
-              "editorial 10.5/20; sinais independentes: problema, demonstracao, comercial"
-            ]
-          },
-          "distribution": {
-            "telegram": {
-              "status": "monitorar",
-              "score": 24.2,
-              "reasons": [
-                "classe C; comercial monitorar, editorial monitorar"
-              ]
-            },
-            "reel": {
-              "status": "monitorar",
-              "score": 10.5,
-              "reasons": [
-                "demonstração/uau filmável presente; Reel review de uso real é o formato"
-              ]
-            }
-          }
-        },
-        "exploration": {
-          "mode": "confirmar",
-          "targetConfirmPct": 75,
-          "targetExplorePct": 25,
-          "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
-        },
-        "assessedAt": "2026-12-22T19:10:09.281Z"
+        "assessedAt": "2026-12-22T19:25:10.998Z"
       }
     },
     {
@@ -5928,7 +6050,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T19:10:09.281Z"
+        "assessedAt": "2026-12-22T19:25:10.998Z"
       }
     },
     {
@@ -6036,47 +6158,54 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T19:10:09.281Z"
+        "assessedAt": "2026-12-22T19:25:10.998Z"
       }
     },
     {
-      "id": "shopee:22594222138",
+      "id": "shopee:18025626583",
       "source": "shopee",
-      "itemId": "22594222138",
-      "title": "Bolsa de viagem à prova d'água com grande capacidade",
-      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-7r98o-mc33saq1qu93e7",
-      "price": 35.9,
-      "originalPrice": 35.9,
-      "discountPct": 40,
-      "rating": 4.9,
-      "sold": 1346,
-      "commissionRate": 8,
-      "commission": 2.872,
-      "affiliateUrl": "https://s.shopee.com.br/6VQO5wGhYq",
-      "keyword": "mala viagem dobravel",
-      "category": "mala viagem dobravel",
-      "score": 71,
-      "firstSeenAt": "2026-12-21T19:15:08.652Z",
-      "lastPrice": 35.9,
-      "lastCheckedAt": "2026-12-21T19:15:08.652Z",
+      "itemId": "18025626583",
+      "title": "Suporte 4 Escovas de Dentes com Luz UV e Dispenser Automático de Pasta de Dente Recarregável",
+      "imageUrl": "https://cf.shopee.com.br/file/84309bc804ce475b6d518033eb3ada47",
+      "price": 33.5,
+      "originalPrice": 33.5,
+      "discountPct": 52,
+      "rating": 4.6,
+      "sold": 191,
+      "commissionRate": 13,
+      "commission": 4.355,
+      "affiliateUrl": "https://s.shopee.com.br/3LTMKIt6wR",
+      "keyword": "esterilizador escova dental",
+      "category": "esterilizador escova dental",
+      "score": 64,
+      "firstSeenAt": "2026-12-21T19:17:49.400Z",
+      "lastPrice": 33.5,
+      "lastCheckedAt": "2026-12-22T06:25:21.383Z",
       "sourceDetail": "api",
-      "shopName": "Novelty Department Store",
+      "shopName": "Bueno-SHOP",
+      "shopId": "398664690",
+      "sellerCommissionRate": 10,
+      "shopeeCommissionRate": 3,
+      "variantPriceMin": 33.5,
+      "variantPriceMax": 33.5,
+      "offerPeriodStart": "1787713200",
+      "offerPeriodEnd": "32503651199",
       "discoveryLane": "core",
       "scoreComponents": {
         "desire": 23,
-        "proof": 20.735001079175987,
-        "commercial": 12.30792491493499,
-        "freshnessRisk": 15,
+        "proof": 14.562286648440093,
+        "commercial": 15.644737608821602,
+        "freshnessRisk": 11,
         "learning": 0,
-        "total": 71
+        "total": 64
       },
       "opportunity": {
-        "total": 53.7,
+        "total": 54.6,
         "dimensions": {
-          "demand": 18.8,
-          "discovery": 14.5,
-          "commercial": 11.9,
-          "editorial": 8.5
+          "demand": 16.3,
+          "discovery": 13.2,
+          "commercial": 14.1,
+          "editorial": 11
         },
         "classification": "C",
         "type": "madura",
@@ -6085,11 +6214,11 @@
         ],
         "confidence": "baixa",
         "justification": [
-          "demanda 18.8/30 (desejo 23/35, prova 21/25)",
-          "descoberta 14.5/25 (sem disseminação medida; mecanismo com 0 post(s) anterior(es))",
-          "comercial 11.9/25; editorial 8.5/20",
-          "classe C (53.7/100), tipo madura, confiança baixa",
-          "aprovações: comercial monitorar, editorial monitorar, Telegram monitorar, Reel rejeitado"
+          "demanda 16.3/30 (desejo 23/35, prova 15/25)",
+          "descoberta 13.2/25 (sem disseminação medida; mecanismo com 0 post(s) anterior(es))",
+          "comercial 14.1/25; editorial 11/20",
+          "classe C (54.6/100), tipo madura, confiança baixa",
+          "aprovações: comercial monitorar, editorial monitorar, Telegram monitorar, Reel monitorar"
         ],
         "missingEvidence": [
           "score de fonte",
@@ -6101,32 +6230,32 @@
         "approvals": {
           "commercial": {
             "status": "monitorar",
-            "score": 11.9,
+            "score": 14.1,
             "reasons": [
-              "comercial 11.9/25 (desconto oficial provisório 30%, comissão R$ 2.87)",
+              "comercial 14.1/25 (desconto oficial provisório 39%, comissão R$ 4.36)",
               "sem comparação de anúncios"
             ]
           },
           "editorial": {
             "status": "monitorar",
-            "score": 8.5,
+            "score": 11,
             "reasons": [
-              "editorial 8.5/20; sinais independentes: problema, especializado, comercial"
+              "editorial 11/20; sinais independentes: uau, demonstracao, comercial"
             ]
           },
           "distribution": {
             "telegram": {
               "status": "monitorar",
-              "score": 20.4,
+              "score": 25.1,
               "reasons": [
                 "classe C; comercial monitorar, editorial monitorar"
               ]
             },
             "reel": {
-              "status": "rejeitado",
-              "score": 8.5,
+              "status": "monitorar",
+              "score": 11,
               "reasons": [
-                "sem demonstração/uau filmável; não priorizar Reel"
+                "demonstração/uau filmável presente; Reel review de uso real é o formato"
               ]
             }
           }
@@ -6137,7 +6266,317 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T19:10:09.281Z"
+        "assessedAt": "2026-12-22T19:25:10.998Z"
+      }
+    },
+    {
+      "id": "shopee:19198318460",
+      "source": "shopee",
+      "itemId": "19198318460",
+      "title": "Mosquiteiro Portátil Dobrável Retrátil para Cama Viagem Camping Proteção contra Insetos",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-81z1k-mfcqcgyii51jba",
+      "price": 69.99,
+      "originalPrice": 69.99,
+      "discountPct": 46,
+      "rating": 4.7,
+      "sold": 263,
+      "commissionRate": 15,
+      "commission": 10.4985,
+      "affiliateUrl": "https://s.shopee.com.br/8fUsfnkslu",
+      "keyword": "rede camping dobravel",
+      "category": "rede camping dobravel",
+      "score": 67,
+      "firstSeenAt": "2026-12-21T19:13:24.387Z",
+      "lastPrice": 69.99,
+      "lastCheckedAt": "2026-12-21T19:13:24.387Z",
+      "sourceDetail": "api",
+      "shopName": "Bueno-SHOP",
+      "discoveryLane": "core",
+      "scoreComponents": {
+        "desire": 23,
+        "proof": 16.08091613589707,
+        "commercial": 17.392857142857142,
+        "freshnessRisk": 11,
+        "learning": 0,
+        "total": 67
+      },
+      "opportunity": {
+        "total": 54.4,
+        "dimensions": {
+          "demand": 16.9,
+          "discovery": 13.2,
+          "commercial": 15.3,
+          "editorial": 9
+        },
+        "classification": "C",
+        "type": "madura",
+        "types": [
+          "madura"
+        ],
+        "confidence": "baixa",
+        "justification": [
+          "demanda 16.9/30 (desejo 23/35, prova 16/25)",
+          "descoberta 13.2/25 (sem disseminação medida; mecanismo com 0 post(s) anterior(es))",
+          "comercial 15.3/25; editorial 9/20",
+          "classe C (54.4/100), tipo madura, confiança baixa",
+          "aprovações: comercial aprovado, editorial monitorar, Telegram monitorar, Reel rejeitado"
+        ],
+        "missingEvidence": [
+          "score de fonte",
+          "disseminação/saturação de mercado",
+          "amostra de intenção nos comentários",
+          "comparação de anúncios",
+          "resultado próprio (clique/pedido/comissão)"
+        ],
+        "approvals": {
+          "commercial": {
+            "status": "aprovado",
+            "score": 15.3,
+            "reasons": [
+              "comercial 15.3/25 (desconto oficial provisório 35%, comissão R$ 10.50)",
+              "sem comparação de anúncios"
+            ]
+          },
+          "editorial": {
+            "status": "monitorar",
+            "score": 9,
+            "reasons": [
+              "editorial 9/20; sinais independentes: uau, especializado, comercial"
+            ]
+          },
+          "distribution": {
+            "telegram": {
+              "status": "monitorar",
+              "score": 24.3,
+              "reasons": [
+                "classe C; comercial aprovado, editorial monitorar"
+              ]
+            },
+            "reel": {
+              "status": "rejeitado",
+              "score": 9,
+              "reasons": [
+                "demonstração/uau filmável presente; Reel review de uso real é o formato"
+              ]
+            }
+          }
+        },
+        "exploration": {
+          "mode": "confirmar",
+          "targetConfirmPct": 75,
+          "targetExplorePct": 25,
+          "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
+        },
+        "assessedAt": "2026-12-22T19:25:10.998Z"
+      }
+    },
+    {
+      "id": "shopee:21697752855",
+      "source": "shopee",
+      "itemId": "21697752855",
+      "title": "Brinquedo pistola lança bolha de sabão automática ASAS com led ou Máquina De Bolhas de Sabão Gear",
+      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-820oo-mnolmrx7lhq892",
+      "price": 20.99,
+      "originalPrice": 20.99,
+      "discountPct": 57,
+      "rating": 4.9,
+      "sold": 4843,
+      "commissionRate": 3,
+      "commission": 0.6297,
+      "affiliateUrl": "https://s.shopee.com.br/9KkZStcdfQ",
+      "keyword": "maquina bolhas sabao",
+      "category": "maquina bolhas sabao",
+      "score": 66,
+      "firstSeenAt": "2026-12-21T19:11:30.265Z",
+      "lastPrice": 20.99,
+      "lastCheckedAt": "2026-12-21T19:11:30.265Z",
+      "sourceDetail": "api",
+      "shopName": "Tom - Toys e Acessorios",
+      "discoveryLane": "core",
+      "scoreComponents": {
+        "desire": 21,
+        "proof": 22.819365469913727,
+        "commercial": 11.281790941190875,
+        "freshnessRisk": 11,
+        "learning": 0,
+        "total": 66
+      },
+      "opportunity": {
+        "total": 54.1,
+        "dimensions": {
+          "demand": 18.7,
+          "discovery": 13.2,
+          "commercial": 11.2,
+          "editorial": 11
+        },
+        "classification": "C",
+        "type": "madura",
+        "types": [
+          "madura"
+        ],
+        "confidence": "baixa",
+        "justification": [
+          "demanda 18.7/30 (desejo 21/35, prova 23/25)",
+          "descoberta 13.2/25 (sem disseminação medida; mecanismo com 0 post(s) anterior(es))",
+          "comercial 11.2/25; editorial 11/20",
+          "classe C (54.1/100), tipo madura, confiança baixa",
+          "aprovações: comercial monitorar, editorial monitorar, Telegram monitorar, Reel monitorar"
+        ],
+        "missingEvidence": [
+          "score de fonte",
+          "disseminação/saturação de mercado",
+          "amostra de intenção nos comentários",
+          "comparação de anúncios",
+          "resultado próprio (clique/pedido/comissão)"
+        ],
+        "approvals": {
+          "commercial": {
+            "status": "monitorar",
+            "score": 11.2,
+            "reasons": [
+              "comercial 11.2/25 (desconto oficial provisório 43%, comissão R$ 0.63)",
+              "sem comparação de anúncios"
+            ]
+          },
+          "editorial": {
+            "status": "monitorar",
+            "score": 11,
+            "reasons": [
+              "editorial 11/20; sinais independentes: uau, demonstracao, comercial"
+            ]
+          },
+          "distribution": {
+            "telegram": {
+              "status": "monitorar",
+              "score": 22.2,
+              "reasons": [
+                "classe C; comercial monitorar, editorial monitorar"
+              ]
+            },
+            "reel": {
+              "status": "monitorar",
+              "score": 11,
+              "reasons": [
+                "demonstração/uau filmável presente; Reel review de uso real é o formato"
+              ]
+            }
+          }
+        },
+        "exploration": {
+          "mode": "confirmar",
+          "targetConfirmPct": 75,
+          "targetExplorePct": 25,
+          "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
+        },
+        "assessedAt": "2026-12-22T19:25:10.998Z"
+      }
+    },
+    {
+      "id": "shopee:58210259588",
+      "source": "shopee",
+      "itemId": "58210259588",
+      "title": "Difusor de Aroma Sem Fio de Parede | Umidificador e Desodorizador de Ambientes",
+      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-820nm-mny3khec3g1u51",
+      "price": 24.99,
+      "originalPrice": 24.99,
+      "discountPct": 75,
+      "rating": 4.7,
+      "sold": 5519,
+      "commissionRate": 4,
+      "commission": 0.9996,
+      "affiliateUrl": "https://s.shopee.com.br/8AYdfYRb2V",
+      "keyword": "feed top performance vendidos",
+      "category": "feed top performance vendidos",
+      "score": 68,
+      "firstSeenAt": "2026-12-21T19:10:51.486Z",
+      "lastPrice": 24.99,
+      "lastCheckedAt": "2026-12-22T19:10:13.128Z",
+      "sourceDetail": "api",
+      "shopName": "EletroTop Store",
+      "shopId": "1553736756",
+      "sellerCommissionRate": 1,
+      "shopeeCommissionRate": 3,
+      "variantPriceMin": 24.99,
+      "variantPriceMax": 59.98,
+      "offerPeriodStart": "1793635680",
+      "offerPeriodEnd": "32503651199",
+      "discoveryLane": "core",
+      "scoreComponents": {
+        "desire": 21,
+        "proof": 21.03211919730316,
+        "commercial": 15.063002709376955,
+        "freshnessRisk": 11,
+        "learning": 0,
+        "total": 68
+      },
+      "opportunity": {
+        "total": 53.9,
+        "dimensions": {
+          "demand": 18,
+          "discovery": 11.7,
+          "commercial": 13.7,
+          "editorial": 10.5
+        },
+        "classification": "C",
+        "type": "madura",
+        "types": [
+          "madura"
+        ],
+        "confidence": "baixa",
+        "justification": [
+          "demanda 18/30 (desejo 21/35, prova 21/25)",
+          "descoberta 11.7/25 (sem disseminação medida; mecanismo com 1 post(s) anterior(es))",
+          "comercial 13.7/25; editorial 10.5/20",
+          "classe C (53.9/100), tipo madura, confiança baixa",
+          "aprovações: comercial monitorar, editorial monitorar, Telegram monitorar, Reel monitorar"
+        ],
+        "missingEvidence": [
+          "score de fonte",
+          "disseminação/saturação de mercado",
+          "amostra de intenção nos comentários",
+          "comparação de anúncios",
+          "resultado próprio (clique/pedido/comissão)"
+        ],
+        "approvals": {
+          "commercial": {
+            "status": "monitorar",
+            "score": 13.7,
+            "reasons": [
+              "comercial 13.7/25 (desconto oficial provisório 56%, comissão R$ 1.00)",
+              "sem comparação de anúncios"
+            ]
+          },
+          "editorial": {
+            "status": "monitorar",
+            "score": 10.5,
+            "reasons": [
+              "editorial 10.5/20; sinais independentes: problema, demonstracao, comercial"
+            ]
+          },
+          "distribution": {
+            "telegram": {
+              "status": "monitorar",
+              "score": 24.2,
+              "reasons": [
+                "classe C; comercial monitorar, editorial monitorar"
+              ]
+            },
+            "reel": {
+              "status": "monitorar",
+              "score": 10.5,
+              "reasons": [
+                "demonstração/uau filmável presente; Reel review de uso real é o formato"
+              ]
+            }
+          }
+        },
+        "exploration": {
+          "mode": "confirmar",
+          "targetConfirmPct": 75,
+          "targetExplorePct": 25,
+          "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
+        },
+        "assessedAt": "2026-12-22T19:25:10.998Z"
       }
     },
     {
@@ -6245,7 +6684,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T19:10:09.281Z"
+        "assessedAt": "2026-12-22T19:25:10.998Z"
       }
     },
     {
@@ -6258,7 +6697,7 @@
       "originalPrice": 68,
       "discountPct": 32,
       "rating": 4.8,
-      "sold": 4010,
+      "sold": 3970,
       "commissionRate": 3,
       "commission": 2.04,
       "affiliateUrl": "https://s.shopee.com.br/9KkZc4tFJN",
@@ -6267,7 +6706,7 @@
       "score": 69,
       "firstSeenAt": "2026-12-21T21:25:12.609Z",
       "lastPrice": 68,
-      "lastCheckedAt": "2026-12-22T10:40:48.409Z",
+      "lastCheckedAt": "2026-12-22T19:25:13.726Z",
       "sourceDetail": "api",
       "shopName": "SHOPPING WEB",
       "shopId": "1095038259",
@@ -6280,7 +6719,7 @@
       "discoveryLane": "core",
       "scoreComponents": {
         "desire": 23,
-        "proof": 21.512050784538573,
+        "proof": 21.495728055809874,
         "commercial": 9.971592978944681,
         "freshnessRisk": 15,
         "learning": 0,
@@ -6301,7 +6740,7 @@
         ],
         "confidence": "baixa",
         "justification": [
-          "demanda 19.1/30 (desejo 23/35, prova 22/25)",
+          "demanda 19.1/30 (desejo 23/35, prova 21/25)",
           "descoberta 14.5/25 (sem disseminação medida; mecanismo com 0 post(s) anterior(es))",
           "comercial 10.3/25; editorial 9/20",
           "classe C (52.9/100), tipo madura, confiança baixa",
@@ -6353,7 +6792,108 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T19:10:09.281Z"
+        "assessedAt": "2026-12-22T19:25:10.998Z"
+      }
+    },
+    {
+      "id": "shopee:22594222138",
+      "source": "shopee",
+      "itemId": "22594222138",
+      "title": "Bolsa de viagem à prova d'água com grande capacidade",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-7r98o-mc33saq1qu93e7",
+      "price": 35.9,
+      "originalPrice": 35.9,
+      "discountPct": 40,
+      "rating": 4.9,
+      "sold": 1346,
+      "commissionRate": 8,
+      "commission": 2.872,
+      "affiliateUrl": "https://s.shopee.com.br/6VQO5wGhYq",
+      "keyword": "mala viagem dobravel",
+      "category": "mala viagem dobravel",
+      "score": 67,
+      "firstSeenAt": "2026-12-21T19:15:08.652Z",
+      "lastPrice": 35.9,
+      "lastCheckedAt": "2026-12-21T19:15:08.652Z",
+      "sourceDetail": "api",
+      "shopName": "Novelty Department Store",
+      "discoveryLane": "core",
+      "scoreComponents": {
+        "desire": 23,
+        "proof": 20.735001079175987,
+        "commercial": 12.30792491493499,
+        "freshnessRisk": 11,
+        "learning": 0,
+        "total": 67
+      },
+      "opportunity": {
+        "total": 52.4,
+        "dimensions": {
+          "demand": 18.8,
+          "discovery": 13.2,
+          "commercial": 11.9,
+          "editorial": 8.5
+        },
+        "classification": "C",
+        "type": "madura",
+        "types": [
+          "madura"
+        ],
+        "confidence": "baixa",
+        "justification": [
+          "demanda 18.8/30 (desejo 23/35, prova 21/25)",
+          "descoberta 13.2/25 (sem disseminação medida; mecanismo com 0 post(s) anterior(es))",
+          "comercial 11.9/25; editorial 8.5/20",
+          "classe C (52.4/100), tipo madura, confiança baixa",
+          "aprovações: comercial monitorar, editorial monitorar, Telegram monitorar, Reel rejeitado"
+        ],
+        "missingEvidence": [
+          "score de fonte",
+          "disseminação/saturação de mercado",
+          "amostra de intenção nos comentários",
+          "comparação de anúncios",
+          "resultado próprio (clique/pedido/comissão)"
+        ],
+        "approvals": {
+          "commercial": {
+            "status": "monitorar",
+            "score": 11.9,
+            "reasons": [
+              "comercial 11.9/25 (desconto oficial provisório 30%, comissão R$ 2.87)",
+              "sem comparação de anúncios"
+            ]
+          },
+          "editorial": {
+            "status": "monitorar",
+            "score": 8.5,
+            "reasons": [
+              "editorial 8.5/20; sinais independentes: problema, especializado, comercial"
+            ]
+          },
+          "distribution": {
+            "telegram": {
+              "status": "monitorar",
+              "score": 20.4,
+              "reasons": [
+                "classe C; comercial monitorar, editorial monitorar"
+              ]
+            },
+            "reel": {
+              "status": "rejeitado",
+              "score": 8.5,
+              "reasons": [
+                "sem demonstração/uau filmável; não priorizar Reel"
+              ]
+            }
+          }
+        },
+        "exploration": {
+          "mode": "confirmar",
+          "targetConfirmPct": 75,
+          "targetExplorePct": 25,
+          "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
+        },
+        "assessedAt": "2026-12-22T19:25:10.998Z"
       }
     },
     {
@@ -6461,7 +7001,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T19:10:09.281Z"
+        "assessedAt": "2026-12-22T19:25:10.998Z"
       }
     },
     {
@@ -6569,7 +7109,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T19:10:09.281Z"
+        "assessedAt": "2026-12-22T19:25:10.998Z"
       }
     }
   ],
@@ -6579,7 +7119,7 @@
     "date": "2026-12-22",
     "count": 20
   },
-  "lastRunAt": "2026-12-22T19:10:09.281Z",
+  "lastRunAt": "2026-12-22T19:25:10.998Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -8051,6 +8591,36 @@
       {
         "price": 59.98,
         "at": "2026-12-22T19:10:30.923Z"
+      }
+    ],
+    "22193204213": [
+      {
+        "price": 39.9,
+        "at": "2026-12-22T19:25:14.270Z"
+      }
+    ],
+    "23497309877": [
+      {
+        "price": 62.99,
+        "at": "2026-12-22T19:25:13.726Z"
+      }
+    ],
+    "23198865297": [
+      {
+        "price": 36.99,
+        "at": "2026-12-22T19:25:14.683Z"
+      }
+    ],
+    "22998902914": [
+      {
+        "price": 449.95,
+        "at": "2026-12-22T19:25:13.726Z"
+      }
+    ],
+    "58200883581": [
+      {
+        "price": 143.99,
+        "at": "2026-12-22T19:25:14.270Z"
       }
     ]
   },
@@ -16541,7 +17111,7 @@
   "lastResultImportAt": "2026-12-22T18:15:21.115Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-22T19:10:09.281Z"
+    "checkedAt": "2026-12-22T19:25:10.998Z"
   },
   "channelMembersHistory": [
     {
