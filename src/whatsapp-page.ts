@@ -56,6 +56,7 @@ import { existsSync, mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { BLOCKED_ITEM_IDS } from './dedup.js';
+import { curateDisplay } from './display-curation.js';
 import { DEFAULT_STATE_PATH, loadState } from './state.js';
 import { escapeHtml, formatBRL, truncate } from './templates.js';
 import { formatWhatsAppPack, WHATSAPP_CHANNEL_UTM_MEDIUM } from './whatsapp-pack.js';
@@ -453,9 +454,9 @@ export interface GeneratePacksResult {
   pagePath: string;
 }
 
-/** Quantas ofertas postadas a página mostra: todas (pedido do Fábio em
- *  2026-12-11, "mostrar todas as ofertas que foram postadas"), mais nova
- *  primeiro. O teto alto só evita página infinita daqui a meses. */
+/** Teto de exibição. Fábio 2026-12-22 supersede o "todas as postadas"
+ *  de 2026-12-11 NA EXIBIÇÃO: vitrine/pacotes/linkbio só mecanismo/desejo
+ *  (curateDisplay); histórico em posted fica intacto p/ dedup/Radar. */
 export const PACKS_POSTED_LIMIT = 500;
 
 /**
@@ -464,11 +465,16 @@ export const PACKS_POSTED_LIMIT = 500;
  * `limit`. Devolve no formato Offer que o renderizador já usa.
  */
 export function postedOffersForPacks(state: PilotState, limit = PACKS_POSTED_LIMIT): Offer[] {
-  return Object.entries(state.posted)
+  const entries: Array<[string, PilotState['posted'][string]]> = Object.entries(state.posted)
     .filter(([itemId, r]) => !BLOCKED_ITEM_IDS.has(itemId) && typeof r.affiliateUrl === 'string' && r.affiliateUrl !== '')
-    .sort((a, b) => b[1].postedAt.localeCompare(a[1].postedAt))
+    .sort((a, b) => b[1].postedAt.localeCompare(a[1].postedAt));
+  return curateDisplay(entries.map(([itemId, r]) => ({
+      itemId, r, title: r.title ?? '',
+      opportunityClass: r.opportunity?.classification,
+      discoveryLane: r.discoveryLane,
+    })))
     .slice(0, limit)
-    .map(([itemId, r]) => ({
+    .map(({ itemId, r }) => ({
       id: itemId,
       source: 'shopee' as const,
       itemId,

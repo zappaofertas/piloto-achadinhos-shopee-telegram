@@ -103,8 +103,25 @@
     fetch('https://raw.githubusercontent.com/zappaofertas/piloto-achadinhos-shopee-telegram/main/data/state.json')
       .then(function (r) { return r.json(); })
       .then(function (state) {
+        // Curadoria de exibição (Fábio 22/12): só mecanismo/desejo na
+        // linkbio; commodity fraco fora. Espelha src/display-curation.ts.
+        var WEAK = ["termometro", "ducha higienica", "para-sol", "para sol automotivo", "bermuda", "cama pet", "secador de sapatos", "aquecedor e secador de sapatos", "rodo", "mop", "bomba de aquario", "bomba aquario", "cortador de unhas pet", "cozedor de ovos", "repelente eletronico", "bolsa de praia", "removedor de cuticulas", "guarda-chuva", "guarda chuva", "torneira bomba", "lampada de barraca", "braco musculoso", "camiseta gato", "prendedor porta", "prateleira organizadora", "cabides", "varal de chao", "organizador de cosmetico", "chinelo ortopedico", "porta joia", "estante com rodinhas", "garrafa termica", "copo termico", "marmitas", "saco de lixo", "saco para seladora", "faixas de cabelo", "faixa de cabelo", "elastico de cabelo", "scrunchie", "oleos extraordinario", "hidratacao", "antifrizz", "travesseiro", "melatonina", "creatina", "whey", "bcaa", "magnesio", "termogenico", "ksm-66", "mascara de dormir", "tapa olho", "jogo de panela", "panelas antiaderente", "jogo de lencol", "bolsa de ombro", "conector femea", "percarbonato", "tira manchas", "porta ovos", "sapateira", "estojo zip", "necessaire", "tenis infantil", "tenis masculino e feminino", "bomba eletrica portatil para inflar", "organizador bolsas", "organizador multiuso modular", "removedor de cuticula", "repelente", "bolsa transversal", "lencol", "lacos de cabelo", "mascara de olho", "estojo de lapis", "torneira filtro", "capa capinha", "organizador movel", "para barraca", "pistola de cola", "lampada de emergencia"];
+        var STRONG = ["tomada de parede inteligente", "tomada inteligente", "valvula led", "churrasqueira", "camera wifi", "camera de bocal", "tesoura de ervas", "mini chapinha", "chapinha sem fio", "bola inteligente", "magic water", "magic gel", "marca-texto", "lixeira inteligente", "lixeira com sensor", "lavadora de alta pressao", "moto serra", "motosserra", "rocadeira", "descascador eletrico", "caneca magica", "caneca misturadora", "ventilador luminaria", "compressor de ar", "drone", "carplay", "parafusadeira", "pistola massageadora", "massageador", "air fryer", "fritadeira eletrica", "smartwatch", "relogio inteligente", "caixa de som", "fone", "processador", "liquidificador", "seladora a vacuo", "descascador", "espremedor eletrico", "maquina de cortar cabelo", "maquina de barbear", "aparador", "depilador eletrico", "moedor de cafe", "irrigador oral", "luminaria", "luminarias", "lanterna", "carregador", "power bank", "capa magsafe", "magsafe", "mini ar condicionado", "climatizador", "umidificador", "bomba pressurizadora", "bomba de agua pressurizadora", "bebedouro automatico", "selador de saco", "cortador eletrico", "mixer", "batedor misturador", "maquina de waffles", "waffle", "escova de limpeza", "escova secadora", "kit de luz interior led", "faixa de luz de grade led", "controle remoto barata", "barata falsa", "kit diy", "squishies"];
+        function norm(t) { return (t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); }
+        function worthy(i) {
+          var t = norm(i.title);
+          if (!t) return false;
+          if (i.discoveryLane === 'validated' || i.discoveryLane === 'occasion') return true;
+          var strong = STRONG.some(function (x) { return t.indexOf(x) >= 0; });
+          var weak = WEAK.some(function (x) { return t.indexOf(x) >= 0; });
+          if (weak && !strong) return false;
+          if (weak && strong && !/(sensor|inteligente|automatico|automatica|sem fio|recarregavel)/.test(t)) return false;
+          var cls = ((i.opportunity || {}).classification || '').toUpperCase();
+          if ((cls === 'C' || cls === 'D' || cls === 'E') && !strong) return false;
+          return true;
+        }
         var items = Object.values(state.posted || {})
-          .filter(function (i) { return i && i.affiliateUrl && i.imageUrl; })
+          .filter(function (i) { return i && i.affiliateUrl && i.imageUrl && worthy(i); })
           .sort(function (a, b) { return (b.postedAt || '').localeCompare(a.postedAt || ''); })
           .slice(0, 12);
         if (!items.length) return;
