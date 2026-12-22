@@ -4028,47 +4028,31 @@
         "learning": 0,
         "total": 73
       }
-    }
-  },
-  "queue": [
-    {
-      "id": "shopee:58265472733",
-      "source": "shopee",
-      "itemId": "58265472733",
-      "title": "Maquina De Cortar Cabelo Kemei 2299 Profissional Aparador De Barba Sem Fio Acabamento Bivolt",
-      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-8258y-mrft69acxoudea",
+    },
+    "58265472733": {
+      "postedAt": "2026-12-22T17:05:26.170Z",
       "price": 79.99,
+      "title": "Maquina De Cortar Cabelo Kemei 2299 Profissional Aparador De Barba Sem Fio Acabamento Bivolt",
+      "category": "feed recomendados relevancia",
+      "mechanism": "maquin-cortar-cabel-kemei-2299-profissional-aparador-barba-acabament-bivolt",
+      "broadCategory": "maquin-cortar-cabel-kemei-2299-profissional-aparador-barba-acabament-bivolt",
+      "shopName": "Rivirla variedades",
+      "shopId": "768659092",
+      "channel": "telegram",
+      "subIds": [
+        "zappa",
+        "telegram",
+        "maquin-cortar-cabel-kemei-2299-profissio",
+        "core"
+      ],
+      "shortUrl": "https://s.shopee.com.br/1gL8TzMQs8",
+      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-8258y-mrft69acxoudea",
+      "affiliateUrl": "https://s.shopee.com.br/1gL8TzMQs8",
       "originalPrice": 79.99,
       "discountPct": 47,
       "rating": 4.9,
       "sold": 121,
-      "commissionRate": 28.000000000000004,
-      "commission": 22.3972,
-      "affiliateUrl": "https://s.shopee.com.br/1gL8TzMQs8",
-      "keyword": "feed recomendados relevancia",
-      "category": "feed recomendados relevancia",
-      "score": 72,
-      "firstSeenAt": "2026-12-21T21:25:12.609Z",
-      "lastPrice": 79.99,
-      "lastCheckedAt": "2026-12-21T21:25:12.609Z",
-      "sourceDetail": "api",
-      "shopName": "Rivirla variedades",
-      "shopId": "768659092",
-      "sellerCommissionRate": 25,
-      "shopeeCommissionRate": 3,
-      "variantPriceMin": 79.99,
-      "variantPriceMax": 79.99,
-      "offerPeriodStart": "1787713200",
-      "offerPeriodEnd": "32503651199",
       "discoveryLane": "core",
-      "scoreComponents": {
-        "desire": 23,
-        "proof": 16.823764423834376,
-        "commercial": 17.55357142857143,
-        "freshnessRisk": 15,
-        "learning": 0,
-        "total": 72
-      },
       "opportunity": {
         "total": 57.1,
         "dimensions": {
@@ -4136,9 +4120,19 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T16:55:30.834Z"
+        "assessedAt": "2026-12-22T17:05:26.170Z"
+      },
+      "scoreComponents": {
+        "desire": 23,
+        "proof": 16.823764423834376,
+        "commercial": 17.55357142857143,
+        "freshnessRisk": 15,
+        "learning": 0,
+        "total": 72
       }
-    },
+    }
+  },
+  "queue": [
     {
       "id": "shopee:58261446368",
       "source": "shopee",
@@ -4153,12 +4147,12 @@
       "commissionRate": 8,
       "commission": 2.2392,
       "affiliateUrl": "https://s.shopee.com.br/9pgrBoupPV",
-      "keyword": "feed top performance vendidos",
-      "category": "feed top performance vendidos",
+      "keyword": "feed top performance relevancia",
+      "category": "feed top performance relevancia",
       "score": 73,
       "firstSeenAt": "2026-12-21T19:23:46.964Z",
       "lastPrice": 27.99,
-      "lastCheckedAt": "2026-12-22T16:40:29.288Z",
+      "lastCheckedAt": "2026-12-22T17:05:28.937Z",
       "sourceDetail": "api",
       "shopName": "NEST&NOOK",
       "shopId": "1388228431",
@@ -4244,7 +4238,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T16:55:30.834Z"
+        "assessedAt": "2026-12-22T17:05:26.170Z"
       }
     },
     {
@@ -4352,7 +4346,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T16:55:30.834Z"
+        "assessedAt": "2026-12-22T17:05:26.170Z"
       }
     },
     {
@@ -4460,7 +4454,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T16:55:30.834Z"
+        "assessedAt": "2026-12-22T17:05:26.170Z"
       }
     },
     {
@@ -4568,7 +4562,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T16:55:30.834Z"
+        "assessedAt": "2026-12-22T17:05:26.170Z"
       }
     },
     {
@@ -4676,7 +4670,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T16:55:30.834Z"
+        "assessedAt": "2026-12-22T17:05:26.170Z"
       }
     },
     {
@@ -4784,7 +4778,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T16:55:30.834Z"
+        "assessedAt": "2026-12-22T17:05:26.170Z"
       }
     },
     {
@@ -4885,7 +4879,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T16:55:30.834Z"
+        "assessedAt": "2026-12-22T17:05:26.170Z"
       }
     },
     {
@@ -4993,7 +4987,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T16:55:30.834Z"
+        "assessedAt": "2026-12-22T17:05:26.170Z"
       }
     },
     {
@@ -5010,12 +5004,12 @@
       "commissionRate": 13,
       "commission": 3.3787,
       "affiliateUrl": "https://s.shopee.com.br/7fcMbq34ns",
-      "keyword": "feed top performance vendidos",
-      "category": "feed top performance vendidos",
+      "keyword": "feed top performance relevancia",
+      "category": "feed top performance relevancia",
       "score": 72,
       "firstSeenAt": "2026-12-22T12:10:54.006Z",
       "lastPrice": 25.99,
-      "lastCheckedAt": "2026-12-22T16:40:29.288Z",
+      "lastCheckedAt": "2026-12-22T17:05:28.937Z",
       "sourceDetail": "api",
       "shopName": "SOPAMI CasaLimp",
       "shopId": "1919276685",
@@ -5101,7 +5095,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T16:55:30.834Z"
+        "assessedAt": "2026-12-22T17:05:26.170Z"
       }
     },
     {
@@ -5202,7 +5196,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T16:55:30.834Z"
+        "assessedAt": "2026-12-22T17:05:26.170Z"
       }
     },
     {
@@ -5310,7 +5304,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T16:55:30.834Z"
+        "assessedAt": "2026-12-22T17:05:26.170Z"
       }
     },
     {
@@ -5418,7 +5412,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T16:55:30.834Z"
+        "assessedAt": "2026-12-22T17:05:26.170Z"
       }
     },
     {
@@ -5435,12 +5429,12 @@
       "commissionRate": 4,
       "commission": 0.9996,
       "affiliateUrl": "https://s.shopee.com.br/4VfKq1JWyJ",
-      "keyword": "feed top performance vendidos",
-      "category": "feed top performance vendidos",
+      "keyword": "feed top performance relevancia",
+      "category": "feed top performance relevancia",
       "score": 72,
       "firstSeenAt": "2026-12-21T19:10:51.486Z",
       "lastPrice": 24.99,
-      "lastCheckedAt": "2026-12-22T16:40:29.622Z",
+      "lastCheckedAt": "2026-12-22T17:05:29.264Z",
       "sourceDetail": "api",
       "shopName": "EletroTop Store",
       "shopId": "1553736756",
@@ -5526,7 +5520,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T16:55:30.834Z"
+        "assessedAt": "2026-12-22T17:05:26.170Z"
       }
     },
     {
@@ -5634,7 +5628,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T16:55:30.834Z"
+        "assessedAt": "2026-12-22T17:05:26.170Z"
       }
     },
     {
@@ -5742,7 +5736,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T16:55:30.834Z"
+        "assessedAt": "2026-12-22T17:05:26.170Z"
       }
     },
     {
@@ -5843,7 +5837,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T16:55:30.834Z"
+        "assessedAt": "2026-12-22T17:05:26.170Z"
       }
     },
     {
@@ -5860,12 +5854,12 @@
       "commissionRate": 3,
       "commission": 2.052,
       "affiliateUrl": "https://s.shopee.com.br/5LERpYGI2f",
-      "keyword": "feed top performance vendidos",
-      "category": "feed top performance vendidos",
+      "keyword": "feed top performance relevancia",
+      "category": "feed top performance relevancia",
       "score": 75,
       "firstSeenAt": "2026-12-21T23:10:21.270Z",
       "lastPrice": 68.4,
-      "lastCheckedAt": "2026-12-22T16:40:29.972Z",
+      "lastCheckedAt": "2026-12-22T17:05:30.010Z",
       "sourceDetail": "api",
       "shopName": "Loja Oficial N&M 2",
       "shopId": "1860453834",
@@ -5951,7 +5945,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T16:55:30.834Z"
+        "assessedAt": "2026-12-22T17:05:26.170Z"
       }
     },
     {
@@ -6059,7 +6053,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T16:55:30.834Z"
+        "assessedAt": "2026-12-22T17:05:26.170Z"
       }
     },
     {
@@ -6167,7 +6161,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T16:55:30.834Z"
+        "assessedAt": "2026-12-22T17:05:26.170Z"
       }
     },
     {
@@ -6275,7 +6269,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T16:55:30.834Z"
+        "assessedAt": "2026-12-22T17:05:26.170Z"
       }
     }
   ],
@@ -6283,9 +6277,9 @@
   "paused": false,
   "postsToday": {
     "date": "2026-12-22",
-    "count": 15
+    "count": 16
   },
-  "lastRunAt": "2026-12-22T16:55:30.834Z",
+  "lastRunAt": "2026-12-22T17:05:26.170Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -7511,6 +7505,10 @@
       {
         "price": 79.99,
         "at": "2026-12-21T21:25:12.609Z"
+      },
+      {
+        "price": 79.99,
+        "at": "2026-12-22T17:05:26.170Z"
       }
     ],
     "23694248441": [
@@ -7722,7 +7720,7 @@
       }
     ]
   },
-  "nextPostAfter": "2026-12-22T16:59:25.922Z",
+  "nextPostAfter": "2026-12-22T17:21:26.170Z",
   "mechanismResults": {
     "fone": {
       "posts": 10,
@@ -8812,6 +8810,15 @@
       "commission": 0,
       "lastPostedAt": "2026-12-22T16:40:25.922Z",
       "updatedAt": "2026-12-22T16:40:25.922Z"
+    },
+    "maquin-cortar-cabel-kemei-2299-profissional-aparador-barba-acabament-bivolt": {
+      "posts": 1,
+      "clicks": 0,
+      "entries": 0,
+      "sales": 0,
+      "commission": 0,
+      "lastPostedAt": "2026-12-22T17:05:26.170Z",
+      "updatedAt": "2026-12-22T17:05:26.170Z"
     }
   },
   "radarObservations": {
@@ -14686,7 +14693,7 @@
   "lastResultImportAt": "2026-12-21T20:24:11.888Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-22T16:55:30.834Z"
+    "checkedAt": "2026-12-22T17:05:26.170Z"
   },
   "channelMembersHistory": [
     {
