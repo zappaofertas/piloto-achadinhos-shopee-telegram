@@ -5449,6 +5449,109 @@
         "learning": 0,
         "total": 82
       }
+    },
+    "23295164377": {
+      "postedAt": "2026-12-23T13:10:05.970Z",
+      "telegramMessageId": 222,
+      "price": 16.96,
+      "title": "3 Em 1 Aparador De Pelos Elétrico Recarregável Para Nariz Orelha Rosto Portátil Unissex",
+      "category": "aparador pelos nariz",
+      "mechanism": "aparador-pelo-nariz",
+      "broadCategory": "aparador-pelo-nariz",
+      "shopName": "Turbo Panda Store",
+      "shopId": "1584166693",
+      "channel": "telegram",
+      "subIds": [
+        "zappa",
+        "telegram",
+        "aparador-pelo-nariz",
+        "core"
+      ],
+      "shortUrl": "https://s.shopee.com.br/AKd6gj6k0D",
+      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-82598-mrhtp60uerd3a0",
+      "affiliateUrl": "https://s.shopee.com.br/AKd6gj6k0D",
+      "originalPrice": 16.96,
+      "discountPct": 52,
+      "rating": 4.8,
+      "sold": 1041,
+      "discoveryLane": "core",
+      "opportunity": {
+        "total": 65.2,
+        "dimensions": {
+          "demand": 22.8,
+          "discovery": 14.5,
+          "commercial": 10.4,
+          "editorial": 17.5
+        },
+        "classification": "B",
+        "type": "madura",
+        "types": [
+          "madura"
+        ],
+        "confidence": "baixa",
+        "justification": [
+          "demanda 22.8/30 (desejo 33/35, prova 19/25)",
+          "descoberta 14.5/25 (sem disseminação medida; mecanismo com 0 post(s) anterior(es))",
+          "comercial 10.4/25; editorial 17.5/20",
+          "classe B (65.2/100), tipo madura, confiança baixa",
+          "aprovações: comercial monitorar, editorial aprovado, Telegram monitorar, Reel aprovado"
+        ],
+        "missingEvidence": [
+          "score de fonte",
+          "disseminação/saturação de mercado",
+          "amostra de intenção nos comentários",
+          "comparação de anúncios",
+          "resultado próprio (clique/pedido/comissão)"
+        ],
+        "approvals": {
+          "commercial": {
+            "status": "monitorar",
+            "score": 10.4,
+            "reasons": [
+              "comercial 10.4/25 (desconto oficial provisório 39%, comissão R$ 0.51)",
+              "sem comparação de anúncios"
+            ]
+          },
+          "editorial": {
+            "status": "aprovado",
+            "score": 17.5,
+            "reasons": [
+              "editorial 17.5/20; sinais independentes: uau, problema, demonstracao, especializado, comercial"
+            ]
+          },
+          "distribution": {
+            "telegram": {
+              "status": "monitorar",
+              "score": 27.9,
+              "reasons": [
+                "classe B; comercial monitorar, editorial aprovado"
+              ]
+            },
+            "reel": {
+              "status": "aprovado",
+              "score": 17.5,
+              "reasons": [
+                "demonstração/uau filmável presente; Reel review de uso real é o formato"
+              ]
+            }
+          }
+        },
+        "exploration": {
+          "mode": "confirmar",
+          "targetConfirmPct": 75,
+          "targetExplorePct": 25,
+          "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
+        },
+        "assessedAt": "2026-12-23T13:10:05.970Z"
+      },
+      "scoreComponents": {
+        "desire": 33,
+        "proof": 19.316881080781165,
+        "commercial": 10.14345961107539,
+        "freshnessRisk": 15,
+        "learning": 0,
+        "total": 77
+      }
     }
   },
   "queue": [
@@ -5557,7 +5660,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-23T12:55:05.552Z"
+        "assessedAt": "2026-12-23T13:10:05.970Z"
       }
     },
     {
@@ -5665,7 +5768,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-23T12:55:05.552Z"
+        "assessedAt": "2026-12-23T13:10:05.970Z"
       }
     },
     {
@@ -5773,7 +5876,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-23T12:55:05.552Z"
+        "assessedAt": "2026-12-23T13:10:05.970Z"
       }
     },
     {
@@ -5881,7 +5984,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-23T12:55:05.552Z"
+        "assessedAt": "2026-12-23T13:10:05.970Z"
       }
     },
     {
@@ -5989,7 +6092,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-23T12:55:05.552Z"
+        "assessedAt": "2026-12-23T13:10:05.970Z"
       }
     },
     {
@@ -6097,7 +6200,7 @@
           "targetExplorePct": 25,
           "reason": "explorar ocasião/emoção/identidade dentro da cota de 10%"
         },
-        "assessedAt": "2026-12-23T12:55:05.552Z"
+        "assessedAt": "2026-12-23T13:10:05.970Z"
       }
     },
     {
@@ -6205,7 +6308,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-23T12:55:05.552Z"
+        "assessedAt": "2026-12-23T13:10:05.970Z"
       }
     },
     {
@@ -6306,7 +6409,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-23T12:55:05.552Z"
+        "assessedAt": "2026-12-23T13:10:05.970Z"
       }
     },
     {
@@ -6414,7 +6517,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-23T12:55:05.552Z"
+        "assessedAt": "2026-12-23T13:10:05.970Z"
       }
     }
   ],
@@ -6422,9 +6525,9 @@
   "paused": false,
   "postsToday": {
     "date": "2026-12-23",
-    "count": 8
+    "count": 9
   },
-  "lastRunAt": "2026-12-23T12:55:05.552Z",
+  "lastRunAt": "2026-12-23T13:10:05.970Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -8055,9 +8158,19 @@
         "price": 27.99,
         "at": "2026-12-23T12:40:08.795Z"
       }
+    ],
+    "23295164377": [
+      {
+        "price": 16.96,
+        "at": "2026-12-23T13:12:28.745Z"
+      },
+      {
+        "price": 16.96,
+        "at": "2026-12-23T13:10:05.970Z"
+      }
     ]
   },
-  "nextPostAfter": "2026-12-23T12:56:08.795Z",
+  "nextPostAfter": "2026-12-23T13:26:05.970Z",
   "mechanismResults": {
     "fone": {
       "posts": 10,
@@ -9417,6 +9530,15 @@
       "commission": 0,
       "lastPostedAt": "2026-12-23T12:40:08.795Z",
       "updatedAt": "2026-12-23T12:40:08.795Z"
+    },
+    "aparador-pelo-nariz": {
+      "posts": 1,
+      "clicks": 0,
+      "entries": 0,
+      "sales": 0,
+      "commission": 0,
+      "lastPostedAt": "2026-12-23T13:10:05.970Z",
+      "updatedAt": "2026-12-23T13:10:05.970Z"
     }
   },
   "radarObservations": {
@@ -16600,7 +16722,7 @@
   "lastResultImportAt": "2026-12-22T18:15:21.115Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-23T12:55:05.552Z"
+    "checkedAt": "2026-12-23T13:10:05.970Z"
   },
   "channelMembersHistory": [
     {
