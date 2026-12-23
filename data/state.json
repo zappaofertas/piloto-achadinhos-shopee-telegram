@@ -5161,7 +5161,7 @@
           "targetExplorePct": 25,
           "reason": "explorar ocasião/emoção/identidade dentro da cota de 10%"
         },
-        "assessedAt": "2026-12-23T11:55:06.162Z"
+        "assessedAt": "2026-12-23T12:10:10.142Z"
       }
     },
     {
@@ -5269,7 +5269,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-23T11:55:06.162Z"
+        "assessedAt": "2026-12-23T12:10:10.142Z"
       }
     },
     {
@@ -5291,7 +5291,7 @@
       "score": 82,
       "firstSeenAt": "2026-12-23T11:27:02.455Z",
       "lastPrice": 176.28,
-      "lastCheckedAt": "2026-12-23T11:27:02.455Z",
+      "lastCheckedAt": "2026-12-23T12:11:10.624Z",
       "sourceDetail": "api",
       "shopName": "Jorge.store",
       "shopId": "410705973",
@@ -5377,7 +5377,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-23T11:55:06.162Z"
+        "assessedAt": "2026-12-23T12:10:10.142Z"
       }
     },
     {
@@ -5485,7 +5485,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-23T11:55:06.162Z"
+        "assessedAt": "2026-12-23T12:10:10.142Z"
       }
     },
     {
@@ -5593,7 +5593,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-23T11:55:06.162Z"
+        "assessedAt": "2026-12-23T12:10:10.142Z"
       }
     },
     {
@@ -5701,7 +5701,115 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-23T11:55:06.162Z"
+        "assessedAt": "2026-12-23T12:10:10.142Z"
+      }
+    },
+    {
+      "id": "shopee:58267389333",
+      "source": "shopee",
+      "itemId": "58267389333",
+      "title": "Máquina Fazer Bolhas Sabão Automática Elétrica LED Colorido Brinquedo Menino Menina Presente",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820ln-mwf1fphcr28207",
+      "price": 20.7,
+      "originalPrice": 20.7,
+      "discountPct": 41,
+      "rating": 4.9,
+      "sold": 2421,
+      "commissionRate": 3,
+      "commission": 0.621,
+      "affiliateUrl": "https://s.shopee.com.br/7VIy0cypSF",
+      "keyword": "maquina bolhas sabao",
+      "category": "maquina bolhas sabao",
+      "score": 74,
+      "firstSeenAt": "2026-12-23T12:13:52.342Z",
+      "lastPrice": 20.7,
+      "lastCheckedAt": "2026-12-23T12:13:52.342Z",
+      "sourceDetail": "api",
+      "shopName": "Xadem",
+      "shopId": "1869973924",
+      "sellerCommissionRate": 0,
+      "shopeeCommissionRate": 3,
+      "variantPriceMin": 20.7,
+      "variantPriceMax": 49.97,
+      "offerPeriodStart": "1787713200",
+      "offerPeriodEnd": "32503651199",
+      "discoveryLane": "occasion",
+      "scoreComponents": {
+        "desire": 29,
+        "proof": 21.69051524189664,
+        "commercial": 8.687115862770863,
+        "freshnessRisk": 15,
+        "learning": 0,
+        "total": 74
+      },
+      "opportunity": {
+        "total": 62.3,
+        "dimensions": {
+          "demand": 21.9,
+          "discovery": 15.5,
+          "commercial": 9.4,
+          "editorial": 15.5
+        },
+        "classification": "B",
+        "type": "madura",
+        "types": [
+          "madura"
+        ],
+        "confidence": "baixa",
+        "justification": [
+          "demanda 21.9/30 (desejo 29/35, prova 22/25)",
+          "descoberta 15.5/25 (sem disseminação medida; mecanismo com 0 post(s) anterior(es))",
+          "comercial 9.4/25; editorial 15.5/20",
+          "classe B (62.3/100), tipo madura, confiança baixa",
+          "aprovações: comercial monitorar, editorial aprovado, Telegram monitorar, Reel aprovado"
+        ],
+        "missingEvidence": [
+          "score de fonte",
+          "disseminação/saturação de mercado",
+          "amostra de intenção nos comentários",
+          "comparação de anúncios",
+          "resultado próprio (clique/pedido/comissão)"
+        ],
+        "approvals": {
+          "commercial": {
+            "status": "monitorar",
+            "score": 9.4,
+            "reasons": [
+              "comercial 9.4/25 (desconto oficial provisório 31%, comissão R$ 0.62)",
+              "sem comparação de anúncios"
+            ]
+          },
+          "editorial": {
+            "status": "aprovado",
+            "score": 15.5,
+            "reasons": [
+              "editorial 15.5/20; sinais independentes: uau, demonstracao, especializado, comercial"
+            ]
+          },
+          "distribution": {
+            "telegram": {
+              "status": "monitorar",
+              "score": 24.9,
+              "reasons": [
+                "classe B; comercial monitorar, editorial aprovado"
+              ]
+            },
+            "reel": {
+              "status": "aprovado",
+              "score": 15.5,
+              "reasons": [
+                "demonstração/uau filmável presente; Reel review de uso real é o formato"
+              ]
+            }
+          }
+        },
+        "exploration": {
+          "mode": "explorar",
+          "targetConfirmPct": 75,
+          "targetExplorePct": 25,
+          "reason": "explorar ocasião/emoção/identidade dentro da cota de 10%"
+        },
+        "assessedAt": "2026-12-23T12:10:10.142Z"
       }
     },
     {
@@ -5809,7 +5917,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-23T11:55:06.162Z"
+        "assessedAt": "2026-12-23T12:10:10.142Z"
       }
     },
     {
@@ -5910,7 +6018,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-23T11:55:06.162Z"
+        "assessedAt": "2026-12-23T12:10:10.142Z"
       }
     },
     {
@@ -5927,12 +6035,12 @@
       "commissionRate": 3,
       "commission": 2.052,
       "affiliateUrl": "https://s.shopee.com.br/5LERpYGI2f",
-      "keyword": "feed top performance vendidos",
-      "category": "feed top performance vendidos",
+      "keyword": "feed top performance relevancia",
+      "category": "feed top performance relevancia",
       "score": 71,
       "firstSeenAt": "2026-12-21T23:10:21.270Z",
       "lastPrice": 68.4,
-      "lastCheckedAt": "2026-12-22T20:56:35.278Z",
+      "lastCheckedAt": "2026-12-23T12:12:03.911Z",
       "sourceDetail": "api",
       "shopName": "Loja Oficial N&M 2",
       "shopId": "1860453834",
@@ -6018,7 +6126,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-23T11:55:06.162Z"
+        "assessedAt": "2026-12-23T12:10:10.142Z"
       }
     }
   ],
@@ -6028,7 +6136,7 @@
     "date": "2026-12-23",
     "count": 5
   },
-  "lastRunAt": "2026-12-23T11:55:06.162Z",
+  "lastRunAt": "2026-12-23T12:10:10.142Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -7628,6 +7736,12 @@
       {
         "price": 39.98,
         "at": "2026-12-23T11:55:06.162Z"
+      }
+    ],
+    "58267389333": [
+      {
+        "price": 20.7,
+        "at": "2026-12-23T12:13:52.342Z"
       }
     ]
   },
@@ -16145,7 +16259,7 @@
   "lastResultImportAt": "2026-12-22T18:15:21.115Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-23T11:55:06.162Z"
+    "checkedAt": "2026-12-23T12:10:10.142Z"
   },
   "channelMembersHistory": [
     {
