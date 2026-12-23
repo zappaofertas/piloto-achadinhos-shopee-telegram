@@ -5758,47 +5758,32 @@
         "learning": 0,
         "total": 82
       }
-    }
-  },
-  "queue": [
-    {
-      "id": "shopee:15757438501",
-      "source": "shopee",
-      "itemId": "15757438501",
-      "title": "Tenis Calcado Sapato Led Infantil Juvenil Menina Com Luzinha Luz Automatica",
-      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-7r98o-m2035zwsbwbj94",
+    },
+    "15757438501": {
+      "postedAt": "2026-12-23T14:40:06.727Z",
+      "telegramMessageId": 225,
       "price": 52.98,
+      "title": "Tenis Calcado Sapato Led Infantil Juvenil Menina Com Luzinha Luz Automatica",
+      "category": "tenis led infantil",
+      "mechanism": "tenis-led",
+      "broadCategory": "infantil",
+      "shopName": "Pemania",
+      "shopId": "448188642",
+      "channel": "telegram",
+      "subIds": [
+        "zappa",
+        "telegram",
+        "tenis-led",
+        "core"
+      ],
+      "shortUrl": "https://s.shopee.com.br/1CxCv13p5",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-7r98o-m2035zwsbwbj94",
+      "affiliateUrl": "https://s.shopee.com.br/1CxCv13p5",
       "originalPrice": 52.98,
       "discountPct": 30,
       "rating": 4.9,
       "sold": 897,
-      "commissionRate": 21,
-      "commission": 11.1258,
-      "affiliateUrl": "https://s.shopee.com.br/1CxCv13p5",
-      "keyword": "tenis led infantil",
-      "category": "tenis led infantil",
-      "score": 81,
-      "firstSeenAt": "2026-12-23T14:11:26.311Z",
-      "lastPrice": 52.98,
-      "lastCheckedAt": "2026-12-23T14:11:26.311Z",
-      "sourceDetail": "api",
-      "shopName": "Pemania",
-      "shopId": "448188642",
-      "sellerCommissionRate": 18,
-      "shopeeCommissionRate": 3,
-      "variantPriceMin": 52.98,
-      "variantPriceMax": 57.54,
-      "offerPeriodStart": "1787713200",
-      "offerPeriodEnd": "32503651199",
       "discoveryLane": "core",
-      "scoreComponents": {
-        "desire": 31,
-        "proof": 20.074666026855468,
-        "commercial": 14.821428571428573,
-        "freshnessRisk": 15,
-        "learning": 0,
-        "total": 81
-      },
       "opportunity": {
         "total": 63.3,
         "dimensions": {
@@ -5866,9 +5851,19 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-23T14:25:11.281Z"
+        "assessedAt": "2026-12-23T14:40:06.727Z"
+      },
+      "scoreComponents": {
+        "desire": 31,
+        "proof": 20.074666026855468,
+        "commercial": 14.821428571428573,
+        "freshnessRisk": 15,
+        "learning": 0,
+        "total": 81
       }
-    },
+    }
+  },
+  "queue": [
     {
       "id": "shopee:22198119017",
       "source": "shopee",
@@ -5888,7 +5883,7 @@
       "score": 78,
       "firstSeenAt": "2026-12-22T21:56:42.705Z",
       "lastPrice": 129.99,
-      "lastCheckedAt": "2026-12-23T12:58:25.843Z",
+      "lastCheckedAt": "2026-12-23T14:41:39.529Z",
       "sourceDetail": "api",
       "shopName": "NOVA GERACAO MOVEIS E ELETRONICOS",
       "shopId": "1249020836",
@@ -5974,7 +5969,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-23T14:25:11.281Z"
+        "assessedAt": "2026-12-23T14:40:06.727Z"
       }
     },
     {
@@ -6082,7 +6077,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-23T14:25:11.281Z"
+        "assessedAt": "2026-12-23T14:40:06.727Z"
       }
     },
     {
@@ -6190,7 +6185,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-23T14:25:11.281Z"
+        "assessedAt": "2026-12-23T14:40:06.727Z"
       }
     },
     {
@@ -6298,7 +6293,7 @@
           "targetExplorePct": 25,
           "reason": "explorar ocasião/emoção/identidade dentro da cota de 10%"
         },
-        "assessedAt": "2026-12-23T14:25:11.281Z"
+        "assessedAt": "2026-12-23T14:40:06.727Z"
       }
     },
     {
@@ -6406,7 +6401,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-23T14:25:11.281Z"
+        "assessedAt": "2026-12-23T14:40:06.727Z"
       }
     },
     {
@@ -6514,7 +6509,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-23T14:25:11.281Z"
+        "assessedAt": "2026-12-23T14:40:06.727Z"
       }
     },
     {
@@ -6615,7 +6610,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-23T14:25:11.281Z"
+        "assessedAt": "2026-12-23T14:40:06.727Z"
       }
     },
     {
@@ -6723,7 +6718,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-23T14:25:11.281Z"
+        "assessedAt": "2026-12-23T14:40:06.727Z"
       }
     }
   ],
@@ -6731,9 +6726,9 @@
   "paused": false,
   "postsToday": {
     "date": "2026-12-23",
-    "count": 11
+    "count": 12
   },
-  "lastRunAt": "2026-12-23T14:25:11.281Z",
+  "lastRunAt": "2026-12-23T14:40:06.727Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -8393,10 +8388,14 @@
       {
         "price": 52.98,
         "at": "2026-12-23T14:11:26.311Z"
+      },
+      {
+        "price": 52.98,
+        "at": "2026-12-23T14:40:06.727Z"
       }
     ]
   },
-  "nextPostAfter": "2026-12-23T14:30:07.771Z",
+  "nextPostAfter": "2026-12-23T14:55:06.727Z",
   "mechanismResults": {
     "fone": {
       "posts": 10,
@@ -9774,6 +9773,15 @@
       "commission": 0,
       "lastPostedAt": "2026-12-23T13:40:12.143Z",
       "updatedAt": "2026-12-23T13:40:12.143Z"
+    },
+    "tenis-led": {
+      "posts": 1,
+      "clicks": 0,
+      "entries": 0,
+      "sales": 0,
+      "commission": 0,
+      "lastPostedAt": "2026-12-23T14:40:06.727Z",
+      "updatedAt": "2026-12-23T14:40:06.727Z"
     }
   },
   "radarObservations": {
@@ -16957,7 +16965,7 @@
   "lastResultImportAt": "2026-12-22T18:15:21.115Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-23T14:25:11.281Z"
+    "checkedAt": "2026-12-23T14:40:06.727Z"
   },
   "channelMembersHistory": [
     {
