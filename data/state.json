@@ -4646,7 +4646,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T23:55:11.342Z"
+        "assessedAt": "2026-12-23T00:10:08.196Z"
       }
     },
     {
@@ -4754,7 +4754,7 @@
           "targetExplorePct": 25,
           "reason": "explorar ocasião/emoção/identidade dentro da cota de 10%"
         },
-        "assessedAt": "2026-12-22T23:55:11.342Z"
+        "assessedAt": "2026-12-23T00:10:08.196Z"
       }
     },
     {
@@ -4862,7 +4862,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T23:55:11.342Z"
+        "assessedAt": "2026-12-23T00:10:08.196Z"
       }
     },
     {
@@ -4970,7 +4970,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T23:55:11.342Z"
+        "assessedAt": "2026-12-23T00:10:08.196Z"
       }
     },
     {
@@ -5078,7 +5078,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T23:55:11.342Z"
+        "assessedAt": "2026-12-23T00:10:08.196Z"
       }
     },
     {
@@ -5186,7 +5186,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T23:55:11.342Z"
+        "assessedAt": "2026-12-23T00:10:08.196Z"
       }
     },
     {
@@ -5294,7 +5294,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T23:55:11.342Z"
+        "assessedAt": "2026-12-23T00:10:08.196Z"
       }
     },
     {
@@ -5313,7 +5313,7 @@
       "affiliateUrl": "https://s.shopee.com.br/6L6yXUZ2EJ",
       "keyword": "lavadora alta pressao portatil",
       "category": "lavadora alta pressao portatil",
-      "score": 71,
+      "score": 67,
       "firstSeenAt": "2026-12-21T23:55:31.668Z",
       "lastPrice": 124.49,
       "lastCheckedAt": "2026-12-22T20:30:58.926Z",
@@ -5331,15 +5331,15 @@
         "desire": 22,
         "proof": 19.747339850030816,
         "commercial": 14.339285714285715,
-        "freshnessRisk": 15,
+        "freshnessRisk": 11,
         "learning": 0,
-        "total": 71
+        "total": 67
       },
       "opportunity": {
-        "total": 54.8,
+        "total": 53.5,
         "dimensions": {
           "demand": 18,
-          "discovery": 14.5,
+          "discovery": 13.2,
           "commercial": 13.3,
           "editorial": 9
         },
@@ -5351,9 +5351,9 @@
         "confidence": "baixa",
         "justification": [
           "demanda 18/30 (desejo 22/35, prova 20/25)",
-          "descoberta 14.5/25 (sem disseminação medida; mecanismo com 0 post(s) anterior(es))",
+          "descoberta 13.2/25 (sem disseminação medida; mecanismo com 0 post(s) anterior(es))",
           "comercial 13.3/25; editorial 9/20",
-          "classe C (54.8/100), tipo madura, confiança baixa",
+          "classe C (53.5/100), tipo madura, confiança baixa",
           "aprovações: comercial monitorar, editorial monitorar, Telegram monitorar, Reel rejeitado"
         ],
         "missingEvidence": [
@@ -5402,7 +5402,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T23:55:11.342Z"
+        "assessedAt": "2026-12-23T00:10:08.196Z"
       }
     },
     {
@@ -5503,7 +5503,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T23:55:11.342Z"
+        "assessedAt": "2026-12-23T00:10:08.196Z"
       }
     },
     {
@@ -5611,7 +5611,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-22T23:55:11.342Z"
+        "assessedAt": "2026-12-23T00:10:08.196Z"
       }
     }
   ],
@@ -5621,7 +5621,7 @@
     "date": "2026-12-22",
     "count": 20
   },
-  "lastRunAt": "2026-12-22T23:55:11.342Z",
+  "lastRunAt": "2026-12-23T00:10:08.196Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -15667,7 +15667,7 @@
   "lastResultImportAt": "2026-12-22T18:15:21.115Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-22T23:55:11.342Z"
+    "checkedAt": "2026-12-23T00:10:08.196Z"
   },
   "channelMembersHistory": [
     {
