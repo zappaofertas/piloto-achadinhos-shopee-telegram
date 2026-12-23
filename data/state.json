@@ -6582,47 +6582,32 @@
         "learning": 0,
         "total": 75
       }
-    }
-  },
-  "queue": [
-    {
-      "id": "shopee:22493620066",
-      "source": "shopee",
-      "itemId": "22493620066",
-      "title": "Lavadora de Alta Pressão Pistola Portátil Profissional Sem Fio Recarregável a Bateria Original Carro",
-      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-7r98o-m4g8xopn148xfe",
+    },
+    "22493620066": {
+      "postedAt": "2026-12-23T18:10:10.220Z",
+      "telegramMessageId": 233,
       "price": 124.49,
+      "title": "Lavadora de Alta Pressão Pistola Portátil Profissional Sem Fio Recarregável a Bateria Original Carro",
+      "category": "lavadora alta pressao portatil",
+      "mechanism": "lavadora-pressao",
+      "broadCategory": "casa",
+      "shopName": "BALD COMEX",
+      "shopId": "1057481903",
+      "channel": "telegram",
+      "subIds": [
+        "zappa",
+        "telegram",
+        "lavadora-pressao",
+        "core"
+      ],
+      "shortUrl": "https://s.shopee.com.br/1CxQIiUle",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-7r98o-m4g8xopn148xfe",
+      "affiliateUrl": "https://s.shopee.com.br/1CxQIiUle",
       "originalPrice": 124.49,
       "discountPct": 27,
       "rating": 4.7,
       "sold": 2507,
-      "commissionRate": 10,
-      "commission": 12.449,
-      "affiliateUrl": "https://s.shopee.com.br/1CxQIiUle",
-      "keyword": "lavadora alta pressao portatil",
-      "category": "lavadora alta pressao portatil",
-      "score": 66,
-      "firstSeenAt": "2026-12-21T23:55:31.668Z",
-      "lastPrice": 124.49,
-      "lastCheckedAt": "2026-12-23T17:42:31.679Z",
-      "sourceDetail": "api",
-      "shopName": "BALD COMEX",
-      "shopId": "1057481903",
-      "sellerCommissionRate": 7.000000000000001,
-      "shopeeCommissionRate": 3,
-      "variantPriceMin": 124.49,
-      "variantPriceMax": 149.99,
-      "offerPeriodStart": "1787713200",
-      "offerPeriodEnd": "32503651199",
       "discoveryLane": "core",
-      "scoreComponents": {
-        "desire": 22,
-        "proof": 19.747339850030816,
-        "commercial": 14.339285714285715,
-        "freshnessRisk": 11,
-        "learning": 0,
-        "total": 66
-      },
       "opportunity": {
         "total": 53.5,
         "dimensions": {
@@ -6640,6 +6625,8 @@
         "justification": [
           "demanda 18/30 (desejo 22/35, prova 20/25)",
           "descoberta 13.2/25 (sem disseminação medida; mecanismo com 0 post(s) anterior(es))",
+          "concorrência: ShôRadar não medido",
+          "Meta Ads: tempo no ar não medido",
           "comercial 13.3/25; editorial 9/20",
           "classe C (53.5/100), tipo madura, confiança baixa",
           "aprovações: comercial monitorar, editorial monitorar, Telegram monitorar, Reel rejeitado"
@@ -6649,7 +6636,9 @@
           "disseminação/saturação de mercado",
           "amostra de intenção nos comentários",
           "comparação de anúncios",
-          "resultado próprio (clique/pedido/comissão)"
+          "resultado próprio (clique/pedido/comissão)",
+          "concorrência/saturação ShôRadar (não medido)",
+          "tempo no ar de anúncio Meta (não medido)"
         ],
         "approvals": {
           "commercial": {
@@ -6690,9 +6679,19 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-23T17:55:26.976Z"
+        "assessedAt": "2026-12-23T18:10:10.220Z"
+      },
+      "scoreComponents": {
+        "desire": 22,
+        "proof": 19.747339850030816,
+        "commercial": 14.339285714285715,
+        "freshnessRisk": 11,
+        "learning": 0,
+        "total": 66
       }
-    },
+    }
+  },
+  "queue": [
     {
       "id": "shopee:23095162038",
       "source": "shopee",
@@ -6712,7 +6711,7 @@
       "score": 70,
       "firstSeenAt": "2026-12-21T23:10:21.270Z",
       "lastPrice": 68.4,
-      "lastCheckedAt": "2026-12-23T17:27:21.402Z",
+      "lastCheckedAt": "2026-12-23T18:11:14.606Z",
       "sourceDetail": "api",
       "shopName": "Loja Oficial N&M 2",
       "shopId": "1860453834",
@@ -6748,6 +6747,8 @@
         "justification": [
           "demanda 19.4/30 (desejo 23/35, prova 22/25)",
           "descoberta 9.7/25 (sem disseminação medida; mecanismo com 2 post(s) anterior(es))",
+          "concorrência: ShôRadar não medido",
+          "Meta Ads: tempo no ar não medido",
           "comercial 13.2/25; editorial 10/20",
           "classe C (52.3/100), tipo madura, confiança baixa",
           "aprovações: comercial monitorar, editorial monitorar, Telegram monitorar, Reel monitorar"
@@ -6757,7 +6758,9 @@
           "disseminação/saturação de mercado",
           "amostra de intenção nos comentários",
           "comparação de anúncios",
-          "resultado próprio (clique/pedido/comissão)"
+          "resultado próprio (clique/pedido/comissão)",
+          "concorrência/saturação ShôRadar (não medido)",
+          "tempo no ar de anúncio Meta (não medido)"
         ],
         "approvals": {
           "commercial": {
@@ -6798,7 +6801,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-23T17:55:26.976Z"
+        "assessedAt": "2026-12-23T18:10:10.220Z"
       }
     }
   ],
@@ -6806,9 +6809,9 @@
   "paused": false,
   "postsToday": {
     "date": "2026-12-23",
-    "count": 19
+    "count": 20
   },
-  "lastRunAt": "2026-12-23T17:55:26.976Z",
+  "lastRunAt": "2026-12-23T18:10:10.220Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -8068,6 +8071,10 @@
       {
         "price": 124.49,
         "at": "2026-12-21T23:55:31.668Z"
+      },
+      {
+        "price": 124.49,
+        "at": "2026-12-23T18:10:10.220Z"
       }
     ],
     "20098032388": [
@@ -8525,7 +8532,7 @@
       }
     ]
   },
-  "nextPostAfter": "2026-12-23T17:58:12.104Z",
+  "nextPostAfter": "2026-12-23T18:25:10.220Z",
   "mechanismResults": {
     "fone": {
       "posts": 10,
@@ -9966,6 +9973,15 @@
       "commission": 0,
       "lastPostedAt": "2026-12-23T17:40:12.104Z",
       "updatedAt": "2026-12-23T17:40:12.104Z"
+    },
+    "lavadora-pressao": {
+      "posts": 1,
+      "clicks": 0,
+      "entries": 0,
+      "sales": 0,
+      "commission": 0,
+      "lastPostedAt": "2026-12-23T18:10:10.220Z",
+      "updatedAt": "2026-12-23T18:10:10.220Z"
     }
   },
   "radarObservations": {
@@ -17149,7 +17165,7 @@
   "lastResultImportAt": "2026-12-22T18:15:21.115Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-23T17:55:26.976Z"
+    "checkedAt": "2026-12-23T18:10:10.220Z"
   },
   "channelMembersHistory": [
     {
