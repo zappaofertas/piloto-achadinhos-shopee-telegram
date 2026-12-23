@@ -5053,47 +5053,32 @@
         "learning": 0,
         "total": 83
       }
-    }
-  },
-  "queue": [
-    {
-      "id": "shopee:58219854544",
-      "source": "shopee",
-      "itemId": "58219854544",
-      "title": "Moedor Elétrico de Café e Grãos 150W Inox Potente Multifuncional Compacto 110V 220V Profissional",
-      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-825a8-mtzl4aar9uyre0",
+    },
+    "58219854544": {
+      "postedAt": "2026-12-23T12:14:11.527Z",
+      "telegramMessageId": 219,
       "price": 37.49,
+      "title": "Moedor Elétrico de Café e Grãos 150W Inox Potente Multifuncional Compacto 110V 220V Profissional",
+      "category": "moedor cafe eletrico",
+      "mechanism": "moedor-cafe",
+      "broadCategory": "cozinha",
+      "shopName": "sunrise82kk",
+      "shopId": "1933245535",
+      "channel": "telegram",
+      "subIds": [
+        "zappa",
+        "telegram",
+        "moedor-cafe",
+        "occasion"
+      ],
+      "shortUrl": "https://s.shopee.com.br/8Ks38Yn0G5",
+      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-825a8-mtzl4aar9uyre0",
+      "affiliateUrl": "https://s.shopee.com.br/8Ks38Yn0G5",
       "originalPrice": 37.49,
       "discountPct": 43,
       "rating": 4.8,
       "sold": 2640,
-      "commissionRate": 10,
-      "commission": 3.749,
-      "affiliateUrl": "https://s.shopee.com.br/8Ks38Yn0G5",
-      "keyword": "moedor cafe eletrico",
-      "category": "moedor cafe eletrico",
-      "score": 81,
-      "firstSeenAt": "2026-12-23T10:26:27.240Z",
-      "lastPrice": 37.49,
-      "lastCheckedAt": "2026-12-23T10:26:27.240Z",
-      "sourceDetail": "api",
-      "shopName": "sunrise82kk",
-      "shopId": "1933245535",
-      "sellerCommissionRate": 7.000000000000001,
-      "shopeeCommissionRate": 3,
-      "variantPriceMin": 37.49,
-      "variantPriceMax": 37.99,
-      "offerPeriodStart": "1791310469",
-      "offerPeriodEnd": "32503651199",
       "discoveryLane": "occasion",
-      "scoreComponents": {
-        "desire": 31,
-        "proof": 20.83149219533493,
-        "commercial": 13.67673598153447,
-        "freshnessRisk": 15,
-        "learning": 0,
-        "total": 81
-      },
       "opportunity": {
         "total": 64.8,
         "dimensions": {
@@ -5161,9 +5146,19 @@
           "targetExplorePct": 25,
           "reason": "explorar ocasião/emoção/identidade dentro da cota de 10%"
         },
-        "assessedAt": "2026-12-23T12:10:10.142Z"
+        "assessedAt": "2026-12-23T12:14:11.527Z"
+      },
+      "scoreComponents": {
+        "desire": 31,
+        "proof": 20.83149219533493,
+        "commercial": 13.67673598153447,
+        "freshnessRisk": 15,
+        "learning": 0,
+        "total": 81
       }
-    },
+    }
+  },
+  "queue": [
     {
       "id": "shopee:45615367174",
       "source": "shopee",
@@ -5269,7 +5264,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-23T12:10:10.142Z"
+        "assessedAt": "2026-12-23T12:14:11.527Z"
       }
     },
     {
@@ -5377,7 +5372,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-23T12:10:10.142Z"
+        "assessedAt": "2026-12-23T12:14:11.527Z"
       }
     },
     {
@@ -5485,7 +5480,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-23T12:10:10.142Z"
+        "assessedAt": "2026-12-23T12:14:11.527Z"
       }
     },
     {
@@ -5593,7 +5588,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-23T12:10:10.142Z"
+        "assessedAt": "2026-12-23T12:14:11.527Z"
       }
     },
     {
@@ -5701,7 +5696,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-23T12:10:10.142Z"
+        "assessedAt": "2026-12-23T12:14:11.527Z"
       }
     },
     {
@@ -5809,7 +5804,7 @@
           "targetExplorePct": 25,
           "reason": "explorar ocasião/emoção/identidade dentro da cota de 10%"
         },
-        "assessedAt": "2026-12-23T12:10:10.142Z"
+        "assessedAt": "2026-12-23T12:14:11.527Z"
       }
     },
     {
@@ -5917,7 +5912,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-23T12:10:10.142Z"
+        "assessedAt": "2026-12-23T12:14:11.527Z"
       }
     },
     {
@@ -6018,7 +6013,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-23T12:10:10.142Z"
+        "assessedAt": "2026-12-23T12:14:11.527Z"
       }
     },
     {
@@ -6126,7 +6121,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-23T12:10:10.142Z"
+        "assessedAt": "2026-12-23T12:14:11.527Z"
       }
     }
   ],
@@ -6134,9 +6129,9 @@
   "paused": false,
   "postsToday": {
     "date": "2026-12-23",
-    "count": 5
+    "count": 6
   },
-  "lastRunAt": "2026-12-23T12:10:10.142Z",
+  "lastRunAt": "2026-12-23T12:14:11.527Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -7710,6 +7705,10 @@
       {
         "price": 37.49,
         "at": "2026-12-23T10:26:27.240Z"
+      },
+      {
+        "price": 37.49,
+        "at": "2026-12-23T12:14:11.527Z"
       }
     ],
     "58271665085": [
@@ -7745,7 +7744,7 @@
       }
     ]
   },
-  "nextPostAfter": "2026-12-23T12:11:06.162Z",
+  "nextPostAfter": "2026-12-23T12:32:11.527Z",
   "mechanismResults": {
     "fone": {
       "posts": 10,
@@ -8756,7 +8755,7 @@
       "updatedAt": "2026-12-22T18:15:21.115Z"
     },
     "moedor-cafe": {
-      "posts": 1,
+      "posts": 2,
       "clicks": 0,
       "entries": 0,
       "sales": 0,
@@ -8770,8 +8769,8 @@
       "approvedCommission": 0,
       "refundAmount": 0,
       "calibration": 0,
-      "lastPostedAt": "2026-12-22T10:40:44.762Z",
-      "updatedAt": "2026-12-22T18:15:21.115Z"
+      "lastPostedAt": "2026-12-23T12:14:11.527Z",
+      "updatedAt": "2026-12-23T12:14:11.527Z"
     },
     "cortador-unha-pet": {
       "posts": 1,
@@ -16259,7 +16258,7 @@
   "lastResultImportAt": "2026-12-22T18:15:21.115Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-23T12:10:10.142Z"
+    "checkedAt": "2026-12-23T12:14:11.527Z"
   },
   "channelMembersHistory": [
     {
