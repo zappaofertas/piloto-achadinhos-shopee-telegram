@@ -4538,56 +4538,41 @@
         "learning": 0,
         "total": 71
       }
-    }
-  },
-  "queue": [
-    {
-      "id": "shopee:22198913132",
-      "source": "shopee",
-      "itemId": "22198913132",
+    },
+    "22198913132": {
+      "postedAt": "2026-12-23T10:10:05.471Z",
+      "telegramMessageId": 214,
+      "price": 66.9,
       "title": "Esfregão Elétrico Sem fio Escova 9 Em 1 Recarregável De Limpeza Ajustável Janela Banheiro E Cozinha 360 Giratória",
-      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-81z1k-meilb6hubf9c41",
-      "price": 69.9,
-      "originalPrice": 69.9,
-      "discountPct": 63,
-      "rating": 4.8,
-      "sold": 4214,
-      "commissionRate": 8,
-      "commission": 5.592,
-      "affiliateUrl": "https://s.shopee.com.br/3LTO3Mzw2o",
-      "keyword": "escova limpeza eletrica giratoria recarregavel",
       "category": "escova limpeza eletrica giratoria recarregavel",
-      "score": 86,
-      "firstSeenAt": "2026-12-22T21:16:52.505Z",
-      "lastPrice": 69.9,
-      "lastCheckedAt": "2026-12-22T21:16:52.505Z",
-      "sourceDetail": "api",
+      "mechanism": "escova-limpeza",
+      "broadCategory": "casa",
       "shopName": "ANXIN TECH LTDA",
       "shopId": "1534000949",
-      "sellerCommissionRate": 5,
-      "shopeeCommissionRate": 3,
-      "variantPriceMin": 69.9,
-      "variantPriceMax": 72.89,
-      "offerPeriodStart": "1787713200",
-      "offerPeriodEnd": "32503651199",
+      "channel": "telegram",
+      "subIds": [
+        "zappa",
+        "telegram",
+        "escova-limpeza",
+        "core"
+      ],
+      "shortUrl": "https://s.shopee.com.br/3LTO3Mzw2o",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-81z1k-meilb6hubf9c41",
+      "affiliateUrl": "https://s.shopee.com.br/3LTO3Mzw2o",
+      "originalPrice": 66.9,
+      "discountPct": 65,
+      "rating": 4.8,
+      "sold": 4214,
       "discoveryLane": "core",
-      "scoreComponents": {
-        "desire": 31,
-        "proof": 21.592843346060018,
-        "commercial": 18.315171986890594,
-        "freshnessRisk": 15,
-        "learning": 0,
-        "total": 86
-      },
       "opportunity": {
-        "total": 65.8,
+        "total": 59.4,
         "dimensions": {
           "demand": 22.8,
           "discovery": 13,
-          "commercial": 16,
+          "commercial": 9.6,
           "editorial": 14
         },
-        "classification": "B",
+        "classification": "C",
         "type": "madura",
         "types": [
           "madura"
@@ -4596,9 +4581,9 @@
         "justification": [
           "demanda 22.8/30 (desejo 31/35, prova 22/25)",
           "descoberta 13/25 (sem disseminação medida; mecanismo com 1 post(s) anterior(es))",
-          "comercial 16/25; editorial 14/20",
-          "classe B (65.8/100), tipo madura, confiança baixa",
-          "aprovações: comercial aprovado, editorial aprovado, Telegram aprovado, Reel aprovado"
+          "comercial 9.6/25; editorial 14/20",
+          "classe C (59.4/100), tipo madura, confiança baixa",
+          "aprovações: comercial monitorar, editorial aprovado, Telegram monitorar, Reel aprovado"
         ],
         "missingEvidence": [
           "score de fonte",
@@ -4609,10 +4594,10 @@
         ],
         "approvals": {
           "commercial": {
-            "status": "aprovado",
-            "score": 16,
+            "status": "monitorar",
+            "score": 9.6,
             "reasons": [
-              "comercial 16/25 (desconto oficial provisório 47%, comissão R$ 5.59)",
+              "comercial 9.6/25 (desconto oficial provisório 4%, comissão R$ 5.35)",
               "sem comparação de anúncios"
             ]
           },
@@ -4625,10 +4610,10 @@
           },
           "distribution": {
             "telegram": {
-              "status": "aprovado",
-              "score": 30,
+              "status": "monitorar",
+              "score": 23.6,
               "reasons": [
-                "classe B; comercial aprovado, editorial aprovado"
+                "classe C; comercial monitorar, editorial aprovado"
               ]
             },
             "reel": {
@@ -4646,9 +4631,19 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-23T09:55:06.040Z"
+        "assessedAt": "2026-12-23T10:10:05.471Z"
+      },
+      "scoreComponents": {
+        "desire": 31,
+        "proof": 21.592843346060018,
+        "commercial": 8.948786071382305,
+        "freshnessRisk": 15,
+        "learning": 0,
+        "total": 77
       }
-    },
+    }
+  },
+  "queue": [
     {
       "id": "shopee:23297589986",
       "source": "shopee",
@@ -4754,7 +4749,7 @@
           "targetExplorePct": 25,
           "reason": "explorar ocasião/emoção/identidade dentro da cota de 10%"
         },
-        "assessedAt": "2026-12-23T09:55:06.040Z"
+        "assessedAt": "2026-12-23T10:10:05.471Z"
       }
     },
     {
@@ -4862,7 +4857,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-23T09:55:06.040Z"
+        "assessedAt": "2026-12-23T10:10:05.471Z"
       }
     },
     {
@@ -4970,7 +4965,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-23T09:55:06.040Z"
+        "assessedAt": "2026-12-23T10:10:05.471Z"
       }
     },
     {
@@ -5078,7 +5073,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-23T09:55:06.040Z"
+        "assessedAt": "2026-12-23T10:10:05.471Z"
       }
     },
     {
@@ -5186,7 +5181,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-23T09:55:06.040Z"
+        "assessedAt": "2026-12-23T10:10:05.471Z"
       }
     },
     {
@@ -5294,7 +5289,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-23T09:55:06.040Z"
+        "assessedAt": "2026-12-23T10:10:05.471Z"
       }
     },
     {
@@ -5402,7 +5397,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-23T09:55:06.040Z"
+        "assessedAt": "2026-12-23T10:10:05.471Z"
       }
     },
     {
@@ -5503,7 +5498,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-23T09:55:06.040Z"
+        "assessedAt": "2026-12-23T10:10:05.471Z"
       }
     },
     {
@@ -5611,7 +5606,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-23T09:55:06.040Z"
+        "assessedAt": "2026-12-23T10:10:05.471Z"
       }
     }
   ],
@@ -5619,9 +5614,9 @@
   "paused": false,
   "postsToday": {
     "date": "2026-12-23",
-    "count": 0
+    "count": 1
   },
-  "lastRunAt": "2026-12-23T09:55:06.040Z",
+  "lastRunAt": "2026-12-23T10:10:05.471Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -7153,6 +7148,10 @@
       {
         "price": 69.9,
         "at": "2026-12-22T21:16:52.505Z"
+      },
+      {
+        "price": 66.9,
+        "at": "2026-12-23T10:10:05.471Z"
       }
     ],
     "23297589986": [
@@ -7180,7 +7179,7 @@
       }
     ]
   },
-  "nextPostAfter": "2026-12-22T19:09:13.646Z",
+  "nextPostAfter": "2026-12-23T10:26:05.471Z",
   "mechanismResults": {
     "fone": {
       "posts": 10,
@@ -7705,7 +7704,7 @@
       "updatedAt": "2026-12-22T18:15:21.115Z"
     },
     "escova-limpeza": {
-      "posts": 1,
+      "posts": 2,
       "clicks": 0,
       "entries": 0,
       "sales": 0,
@@ -7719,8 +7718,8 @@
       "approvedCommission": 0,
       "refundAmount": 0,
       "calibration": 0,
-      "lastPostedAt": "2026-12-15T13:10:03.212Z",
-      "updatedAt": "2026-12-22T18:15:21.115Z"
+      "lastPostedAt": "2026-12-23T10:10:05.471Z",
+      "updatedAt": "2026-12-23T10:10:05.471Z"
     },
     "bebedouro-pet": {
       "posts": 1,
@@ -15667,7 +15666,7 @@
   "lastResultImportAt": "2026-12-22T18:15:21.115Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-23T09:55:06.040Z"
+    "checkedAt": "2026-12-23T10:10:05.471Z"
   },
   "channelMembersHistory": [
     {
