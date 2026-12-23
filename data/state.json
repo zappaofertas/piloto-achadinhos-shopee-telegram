@@ -6479,47 +6479,32 @@
         "learning": 0,
         "total": 70
       }
-    }
-  },
-  "queue": [
-    {
-      "id": "shopee:58272413972",
-      "source": "shopee",
-      "itemId": "58272413972",
-      "title": "Spoetry- Espelho Articulado de Mesa com Led e Ventilação para Maquiagem Carregamento USB Ideal para Make",
-      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820lc-mvlj8lrr90xt79",
+    },
+    "58272413972": {
+      "postedAt": "2026-12-23T17:40:12.104Z",
+      "telegramMessageId": 232,
       "price": 39.9,
+      "title": "Spoetry- Espelho Articulado de Mesa com Led e Ventilação para Maquiagem Carregamento USB Ideal para Make",
+      "category": "espelho led maquiagem",
+      "mechanism": "espelho-led",
+      "broadCategory": "beleza",
+      "shopName": "Spoetry_Brazil",
+      "shopId": "1749603745",
+      "channel": "telegram",
+      "subIds": [
+        "zappa",
+        "telegram",
+        "espelho-led",
+        "core"
+      ],
+      "shortUrl": "https://s.shopee.com.br/30qVyHi4a7",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820lc-mvlj8lrr90xt79",
+      "affiliateUrl": "https://s.shopee.com.br/30qVyHi4a7",
       "originalPrice": 39.9,
       "discountPct": 89,
       "rating": 4.9,
       "sold": 368,
-      "commissionRate": 13,
-      "commission": 5.187,
-      "affiliateUrl": "https://s.shopee.com.br/30qVyHi4a7",
-      "keyword": "espelho led maquiagem",
-      "category": "espelho led maquiagem",
-      "score": 75,
-      "firstSeenAt": "2026-12-23T13:27:03.376Z",
-      "lastPrice": 39.9,
-      "lastCheckedAt": "2026-12-23T13:27:03.376Z",
-      "sourceDetail": "api",
-      "shopName": "Spoetry_Brazil",
-      "shopId": "1749603745",
-      "sellerCommissionRate": 10,
-      "shopeeCommissionRate": 3,
-      "variantPriceMin": 39.9,
-      "variantPriceMax": 39.9,
-      "offerPeriodStart": "1793933575",
-      "offerPeriodEnd": "32503651199",
       "discoveryLane": "core",
-      "scoreComponents": {
-        "desire": 23,
-        "proof": 18.62624436270171,
-        "commercial": 22.218372588771437,
-        "freshnessRisk": 15,
-        "learning": 0,
-        "total": 75
-      },
       "opportunity": {
         "total": 62.1,
         "dimensions": {
@@ -6587,9 +6572,19 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-23T17:25:19.227Z"
+        "assessedAt": "2026-12-23T17:40:12.104Z"
+      },
+      "scoreComponents": {
+        "desire": 23,
+        "proof": 18.62624436270171,
+        "commercial": 22.218372588771437,
+        "freshnessRisk": 15,
+        "learning": 0,
+        "total": 75
       }
-    },
+    }
+  },
+  "queue": [
     {
       "id": "shopee:22493620066",
       "source": "shopee",
@@ -6609,7 +6604,7 @@
       "score": 66,
       "firstSeenAt": "2026-12-21T23:55:31.668Z",
       "lastPrice": 124.49,
-      "lastCheckedAt": "2026-12-23T17:26:18.352Z",
+      "lastCheckedAt": "2026-12-23T17:42:31.679Z",
       "sourceDetail": "api",
       "shopName": "BALD COMEX",
       "shopId": "1057481903",
@@ -6695,7 +6690,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-23T17:25:19.227Z"
+        "assessedAt": "2026-12-23T17:40:12.104Z"
       }
     },
     {
@@ -6803,7 +6798,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-23T17:25:19.227Z"
+        "assessedAt": "2026-12-23T17:40:12.104Z"
       }
     }
   ],
@@ -6811,9 +6806,9 @@
   "paused": false,
   "postsToday": {
     "date": "2026-12-23",
-    "count": 18
+    "count": 19
   },
-  "lastRunAt": "2026-12-23T17:25:19.227Z",
+  "lastRunAt": "2026-12-23T17:40:12.104Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -8483,6 +8478,10 @@
       {
         "price": 39.9,
         "at": "2026-12-23T13:27:03.376Z"
+      },
+      {
+        "price": 39.9,
+        "at": "2026-12-23T17:40:12.104Z"
       }
     ],
     "15757438501": [
@@ -8526,7 +8525,7 @@
       }
     ]
   },
-  "nextPostAfter": "2026-12-23T17:29:07.077Z",
+  "nextPostAfter": "2026-12-23T17:58:12.104Z",
   "mechanismResults": {
     "fone": {
       "posts": 10,
@@ -9958,6 +9957,15 @@
       "commission": 0,
       "lastPostedAt": "2026-12-23T17:10:07.077Z",
       "updatedAt": "2026-12-23T17:10:07.077Z"
+    },
+    "espelho-led": {
+      "posts": 1,
+      "clicks": 0,
+      "entries": 0,
+      "sales": 0,
+      "commission": 0,
+      "lastPostedAt": "2026-12-23T17:40:12.104Z",
+      "updatedAt": "2026-12-23T17:40:12.104Z"
     }
   },
   "radarObservations": {
@@ -17141,7 +17149,7 @@
   "lastResultImportAt": "2026-12-22T18:15:21.115Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-23T17:25:19.227Z"
+    "checkedAt": "2026-12-23T17:40:12.104Z"
   },
   "channelMembersHistory": [
     {
