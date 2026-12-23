@@ -4749,7 +4749,7 @@
           "targetExplorePct": 25,
           "reason": "explorar ocasião/emoção/identidade dentro da cota de 10%"
         },
-        "assessedAt": "2026-12-23T10:10:05.471Z"
+        "assessedAt": "2026-12-23T10:25:09.050Z"
       }
     },
     {
@@ -4766,12 +4766,12 @@
       "commissionRate": 3,
       "commission": 5.37,
       "affiliateUrl": "https://s.shopee.com.br/115TIALDLV",
-      "keyword": "barraca automatica",
-      "category": "barraca automatica",
+      "keyword": "barraca camping automatica",
+      "category": "barraca camping automatica",
       "score": 82,
       "firstSeenAt": "2026-12-22T21:32:39.661Z",
       "lastPrice": 179,
-      "lastCheckedAt": "2026-12-22T21:32:39.661Z",
+      "lastCheckedAt": "2026-12-23T10:25:17.467Z",
       "sourceDetail": "api",
       "shopName": "Enssu.oficialstore",
       "shopId": "1536357143",
@@ -4857,7 +4857,115 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-23T10:10:05.471Z"
+        "assessedAt": "2026-12-23T10:25:09.050Z"
+      }
+    },
+    {
+      "id": "shopee:58219854544",
+      "source": "shopee",
+      "itemId": "58219854544",
+      "title": "Moedor Elétrico de Café e Grãos 150W Inox Potente Multifuncional Compacto 110V 220V Profissional",
+      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-825a8-mtzl4aar9uyre0",
+      "price": 37.49,
+      "originalPrice": 37.49,
+      "discountPct": 43,
+      "rating": 4.8,
+      "sold": 2640,
+      "commissionRate": 10,
+      "commission": 3.749,
+      "affiliateUrl": "https://s.shopee.com.br/8Ks38Yn0G5",
+      "keyword": "moedor cafe eletrico",
+      "category": "moedor cafe eletrico",
+      "score": 81,
+      "firstSeenAt": "2026-12-23T10:26:27.240Z",
+      "lastPrice": 37.49,
+      "lastCheckedAt": "2026-12-23T10:26:27.240Z",
+      "sourceDetail": "api",
+      "shopName": "sunrise82kk",
+      "shopId": "1933245535",
+      "sellerCommissionRate": 7.000000000000001,
+      "shopeeCommissionRate": 3,
+      "variantPriceMin": 37.49,
+      "variantPriceMax": 37.99,
+      "offerPeriodStart": "1791310469",
+      "offerPeriodEnd": "32503651199",
+      "discoveryLane": "occasion",
+      "scoreComponents": {
+        "desire": 31,
+        "proof": 20.83149219533493,
+        "commercial": 13.67673598153447,
+        "freshnessRisk": 15,
+        "learning": 0,
+        "total": 81
+      },
+      "opportunity": {
+        "total": 64.8,
+        "dimensions": {
+          "demand": 22.5,
+          "discovery": 14,
+          "commercial": 12.8,
+          "editorial": 15.5
+        },
+        "classification": "B",
+        "type": "madura",
+        "types": [
+          "madura"
+        ],
+        "confidence": "baixa",
+        "justification": [
+          "demanda 22.5/30 (desejo 31/35, prova 21/25)",
+          "descoberta 14/25 (sem disseminação medida; mecanismo com 1 post(s) anterior(es))",
+          "comercial 12.8/25; editorial 15.5/20",
+          "classe B (64.8/100), tipo madura, confiança baixa",
+          "aprovações: comercial monitorar, editorial aprovado, Telegram monitorar, Reel aprovado"
+        ],
+        "missingEvidence": [
+          "score de fonte",
+          "disseminação/saturação de mercado",
+          "amostra de intenção nos comentários",
+          "comparação de anúncios",
+          "resultado próprio (clique/pedido/comissão)"
+        ],
+        "approvals": {
+          "commercial": {
+            "status": "monitorar",
+            "score": 12.8,
+            "reasons": [
+              "comercial 12.8/25 (desconto oficial provisório 32%, comissão R$ 3.75)",
+              "sem comparação de anúncios"
+            ]
+          },
+          "editorial": {
+            "status": "aprovado",
+            "score": 15.5,
+            "reasons": [
+              "editorial 15.5/20; sinais independentes: uau, demonstracao, especializado, comercial"
+            ]
+          },
+          "distribution": {
+            "telegram": {
+              "status": "monitorar",
+              "score": 28.3,
+              "reasons": [
+                "classe B; comercial monitorar, editorial aprovado"
+              ]
+            },
+            "reel": {
+              "status": "aprovado",
+              "score": 15.5,
+              "reasons": [
+                "demonstração/uau filmável presente; Reel review de uso real é o formato"
+              ]
+            }
+          }
+        },
+        "exploration": {
+          "mode": "explorar",
+          "targetConfirmPct": 75,
+          "targetExplorePct": 25,
+          "reason": "explorar ocasião/emoção/identidade dentro da cota de 10%"
+        },
+        "assessedAt": "2026-12-23T10:25:09.050Z"
       }
     },
     {
@@ -4965,7 +5073,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-23T10:10:05.471Z"
+        "assessedAt": "2026-12-23T10:25:09.050Z"
       }
     },
     {
@@ -5073,7 +5181,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-23T10:10:05.471Z"
+        "assessedAt": "2026-12-23T10:25:09.050Z"
       }
     },
     {
@@ -5181,7 +5289,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-23T10:10:05.471Z"
+        "assessedAt": "2026-12-23T10:25:09.050Z"
       }
     },
     {
@@ -5289,7 +5397,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-23T10:10:05.471Z"
+        "assessedAt": "2026-12-23T10:25:09.050Z"
       }
     },
     {
@@ -5397,7 +5505,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-23T10:10:05.471Z"
+        "assessedAt": "2026-12-23T10:25:09.050Z"
       }
     },
     {
@@ -5498,7 +5606,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-23T10:10:05.471Z"
+        "assessedAt": "2026-12-23T10:25:09.050Z"
       }
     },
     {
@@ -5606,7 +5714,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-23T10:10:05.471Z"
+        "assessedAt": "2026-12-23T10:25:09.050Z"
       }
     }
   ],
@@ -5616,7 +5724,7 @@
     "date": "2026-12-23",
     "count": 1
   },
-  "lastRunAt": "2026-12-23T10:10:05.471Z",
+  "lastRunAt": "2026-12-23T10:25:09.050Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -7176,6 +7284,12 @@
       {
         "price": 129.99,
         "at": "2026-12-22T21:56:42.705Z"
+      }
+    ],
+    "58219854544": [
+      {
+        "price": 37.49,
+        "at": "2026-12-23T10:26:27.240Z"
       }
     ]
   },
@@ -15666,7 +15780,7 @@
   "lastResultImportAt": "2026-12-22T18:15:21.115Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-23T10:10:05.471Z"
+    "checkedAt": "2026-12-23T10:25:09.050Z"
   },
   "channelMembersHistory": [
     {
