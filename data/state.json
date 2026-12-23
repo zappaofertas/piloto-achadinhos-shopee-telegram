@@ -6711,7 +6711,7 @@
       "score": 79,
       "firstSeenAt": "2026-12-23T20:02:20.149Z",
       "lastPrice": 66.57,
-      "lastCheckedAt": "2026-12-23T22:13:23.203Z",
+      "lastCheckedAt": "2026-12-23T23:11:41.239Z",
       "sourceDetail": "api",
       "shopName": "qianghuanc.br",
       "shopId": "805294657",
@@ -6801,7 +6801,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-23T22:55:26.120Z"
+        "assessedAt": "2026-12-23T23:10:11.417Z"
       }
     },
     {
@@ -6823,7 +6823,7 @@
       "score": 70,
       "firstSeenAt": "2026-12-21T23:10:21.270Z",
       "lastPrice": 68.4,
-      "lastCheckedAt": "2026-12-23T22:40:45.101Z",
+      "lastCheckedAt": "2026-12-23T23:13:28.296Z",
       "sourceDetail": "api",
       "shopName": "Loja Oficial N&M 2",
       "shopId": "1860453834",
@@ -6913,7 +6913,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-23T22:55:26.120Z"
+        "assessedAt": "2026-12-23T23:10:11.417Z"
       }
     }
   ],
@@ -6923,7 +6923,7 @@
     "date": "2026-12-23",
     "count": 20
   },
-  "lastRunAt": "2026-12-23T22:55:26.120Z",
+  "lastRunAt": "2026-12-23T23:10:11.417Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -18140,7 +18140,7 @@
   "lastResultImportAt": "2026-12-23T18:14:14.368Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-23T22:55:26.120Z"
+    "checkedAt": "2026-12-23T23:10:11.417Z"
   },
   "channelMembersHistory": [
     {
