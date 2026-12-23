@@ -84,11 +84,13 @@ test('cota 70/20/10 e keywords de ocasião por calendário', () => {
   assert.ok(occasionKeywordsForDate(spDate(2026, 5, 10, 10, 0)).some(k => k.includes('caneca') || k.includes('projetor')));
 });
 
-test('validado em camadas: limites dia/tema e adjacente comum', () => {
+test('validado em camadas: limite 4/dia, SEM teto de tema, adjacente comum', () => {
   const state = emptyState();
   state.posted['1'] = { postedAt: NOW.toISOString(), price: 50, title: 'Produto pet', category: 'pet', broadCategory: 'pet', discoveryLane: 'validated', validatedTier: 'outlier' };
   const sameTheme = makeOffer({ itemId: '2', title: 'Brinquedo pet interativo', validated: true, validatedTier: 'recent' });
-  assert.match(validatedLimitReason(sameTheme, state, [], NOW), /tema pet/);
+  // Auditoria 2026-12-23: fim do teto 1/tema/dia — mesmo tema com
+  // mecanismo diferente entra; o limite é 4 validadas/dia no total.
+  assert.equal(validatedLimitReason(sameTheme, state, [], NOW), null);
   const adjacent = makeOffer({ itemId: '3', title: 'Jogo de panelas', validated: false, validatedTier: 'adjacent' });
   assert.equal(validatedLimitReason(adjacent, state, [], NOW), null);
   assert.match(differentialReason(adjacent), /batido/);

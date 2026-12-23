@@ -5,7 +5,10 @@
  */
 
 export type DiscoveryLane = 'core' | 'validated' | 'occasion';
-export type ValidatedTier = 'outlier' | 'recent' | 'adjacent';
+/** 'provavel' = zona provável-bom da auditoria 2026-12-23 (§9.2):
+ * identificação provável >= 50 + termo distintivo + performance
+ * outlier — carona com pisos reduzidos e teto próprio de 1/dia. */
+export type ValidatedTier = 'outlier' | 'recent' | 'adjacent' | 'provavel';
 export type DiscoverySource = 'shopee-api' | 'reference-profile' | 'shopee-videos' | 'manual' | 'tiktok' | 'telegram-public' | 'google-trends' | 'pinterest' | 'tiktok-creative-center';
 export interface ScoreComponents { desire:number; proof:number; commercial:number; freshnessRisk:number; learning:number; total:number }
 import type { DisseminationAnalysis, RadarObservation } from './radar.js';
@@ -280,6 +283,8 @@ export interface RunCycleOptions {
   keywordsPath?: string;
   /** Caminho alternativo do manual-links.json (testes). */
   manualLinksPath?: string;
+  /** Caminho alternativo do inbox de carona (testes). */
+  inboxPath?: string;
   /** Logger injetável (testes). Default: console. */
   log?: (msg: string) => void;
   /** Config injetável (testes). Default: a config do processo. */

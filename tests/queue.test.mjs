@@ -61,7 +61,9 @@ test('countByCategory conta por categoria (keyword de origem)', () => {
   ];
   const counts = countByCategory(q);
   assert.equal(counts.get('fone'), 2); // sinônimo normalizado
-  assert.equal(counts.get('mochil'), 1);
+  // Auditoria 2026-12-23: produto sem regra na taxonomia cai em
+  // 'outros' (com teto próprio), não num slug do próprio título.
+  assert.equal(counts.get('outros'), 1);
 });
 
 test('validado fura fila/avoid, nunca teto/cooldown', () => {

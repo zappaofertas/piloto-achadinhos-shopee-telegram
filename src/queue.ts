@@ -71,7 +71,7 @@ export function enqueue(queue: Offer[], offers: Offer[]): Offer[] {
 
 /** Ordem da fila: validado primeiro (mais recente), depois score. */
 export function validatedRank(o: Offer): number {
-  return o.validatedTier === 'outlier' ? 3 : o.validatedTier === 'recent' ? 2 : o.validated ? 1 : 0;
+  return o.validatedTier === 'outlier' ? 3 : o.validatedTier === 'recent' || o.validatedTier === 'provavel' ? 2 : o.validated ? 1 : 0;
 }
 export function compareQueue(a: Offer, b: Offer): number {
   const rank = validatedRank(b) - validatedRank(a);
@@ -81,9 +81,12 @@ export function compareQueue(a: Offer, b: Offer): number {
     (b.firstSeenAt ?? '').localeCompare(a.firstSeenAt ?? '');
   // Radar fase 3: classe de oportunidade ordena antes do score bruto;
   // D não prioriza e E nem deveria estar na fila (filtro do ciclo).
+  // Auditoria 2026-12-23: frescor é SÓ desempate final de ordenação —
+  // não entra no score de ninguém.
   return opportunityClassRank(b.opportunity?.classification) - opportunityClassRank(a.opportunity?.classification) ||
     (b.opportunity?.total ?? 0) - (a.opportunity?.total ?? 0) ||
-    b.score - a.score || b.discountPct - a.discountPct;
+    b.score - a.score || b.discountPct - a.discountPct ||
+    (b.scoreComponents?.freshnessRisk ?? 0) - (a.scoreComponents?.freshnessRisk ?? 0);
 }
 /** Idade da descoberta na fila, em horas. */
 export function queueAgeHours(offer: Offer, now = new Date()): number {

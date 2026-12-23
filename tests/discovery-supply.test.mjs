@@ -40,7 +40,9 @@ test('taxonomia nova: título manda, keyword adjacente não rotula mecanismo', (
   assert.equal(mechanismOf({ title:'Pato Pelúcia Som Cachorro Mordedor' }), 'pato-pelucia-pet');
   assert.equal(mechanismOf({ title:'Almofada Giratória 360 Assento Carro Idoso' }), 'almofada-giratoria');
   assert.equal(mechanismOf({ title:'Capa Chuva Tênis Silicone Impermeável Cano Alto' }), 'capa-tenis-chuva');
-  assert.equal(mechanismOf({ title:'Bolsa Telefone Retrô' }), 'bolsa-telefone-retro');
+  // Auditoria 2026-12-23: sem regra na taxonomia = 'outros' (com teto
+  // próprio), nunca slug derivado do título/categoria.
+  assert.equal(mechanismOf({ title:'Bolsa Telefone Retrô' }), 'outros');
 });
 
 test('mecanismos demonstráveis novos têm diferencial independente', () => {

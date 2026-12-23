@@ -21,7 +21,8 @@
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { canPostReally, config as defaultConfig, hasShopeeCredentials, loadKeywords, type PilotConfig } from './config.js';
-import { BLOCKED_ITEM_IDS, broadCategoryOf, dedupReason, mechanismCapReason, mechanismOf, pruneDuplicateQueue, MAX_BROAD_LAST_40, MAX_BROAD_PER_DAY, MAX_MECHANISM_PER_7_DAYS, MAX_MECHANISM_PER_DAY } from './dedup.js';
+import { BLOCKED_ITEM_IDS, broadCategoryOf, dedupReason, mechanismCapReason, mechanismOf, pruneDuplicateQueue, MAX_BROAD_LAST_40, MAX_BROAD_PER_DAY, MAX_MECHANISM_PER_7_DAYS, MAX_MECHANISM_PER_DAY, MAX_OUTROS_PER_DAY } from './dedup.js';
+import { inboxEntryToConfig, loadValidatedInbox, pendingInboxEntries, saveValidatedInbox } from './inbox.js';
 import { loadManualOffers } from './manual.js';
 import { dequeueDiverse, discoveryLaneOf, discoveryQuotaReason, enqueue, isQueueExpired, needsQueueRevalidation, queueAgeHours } from './queue.js';
 import { canPostNow, isRepostEligible, nextPostTime, recordFailure, isWithinWindow } from './scheduler.js';
@@ -109,8 +110,32 @@ export function searchVariantForAttempt(attempt: number, slot = 0) {
   return SEARCH_VARIANTS[Math.abs(attempt + slot) % SEARCH_VARIANTS.length];
 }
 export const MAX_KEYWORD_ATTEMPTS = 36;
-export const MAX_VALIDATED_PER_DAY = 2;
-export const MAX_VALIDATED_PER_THEME_PER_DAY = 1;
+/** Auditoria 2026-12-23 (§9.3/P0): validadas até 4/dia e FIM do teto
+ * de 1/tema/dia — tema repetido com mecanismo diferente pode entrar;
+ * o que continua proibido é repetir MECANISMO. Zona provável-bom tem
+ * teto próprio de 1/dia. */
+export const MAX_VALIDATED_PER_DAY = 4;
+export const MAX_PROVAVEL_PER_DAY = 1;
+/** Auditoria 2026-12-23 (§9.6/P2): feed genérico é preenchedor
+ * residual — no máximo 30% dos posts do dia. */
+export const GENERIC_FEED_MAX_SHARE = 0.3;
+export function isGenericFeedOrigin(o: { keyword?: string; category?: string }): boolean {
+  return ((o.keyword ?? '') || (o.category ?? '')).startsWith('feed ');
+}
+export function genericFeedCapReason(
+  offer: Offer, state: PilotState, queue: Offer[], now = new Date(),
+): string | null {
+  if (!isGenericFeedOrigin(offer)) return null;
+  const today = todayInSaoPaulo(now);
+  const postedToday = Object.values(state.posted).filter(p => todayInSaoPaulo(new Date(p.postedAt)) === today);
+  const window = [...postedToday, ...queue.filter(o => o.itemId !== offer.itemId)];
+  const total = window.length + 1;
+  if (total < 4) return null;
+  const feedCount = window.filter(o => isGenericFeedOrigin(o)).length + 1;
+  return feedCount / total > GENERIC_FEED_MAX_SHARE
+    ? `feed genérico acima de 30% do dia (${feedCount}/${total})`
+    : null;
+}
 // Ocasião é produto/mecanismo específico, nunca busca genérica de
 // "presente criativo" (foi o que trouxe envelope natalino fraco).
 export const OCCASION_KEYWORDS = [
@@ -152,8 +177,10 @@ function priceHistoryFor(state: PilotState, offer: Offer): number[] {
     .map(h => h.price);
 }
 function enrichOffer(offer: Offer, state: PilotState, now: Date): Offer {
-  const validatedTier = offer.validated && !offer.validatedTier ? 'recent' as const : offer.validatedTier;
-  const withTier = { ...offer, ...(validatedTier ? { validatedTier } : {}) };
+  // Auditoria 2026-12-23 (§4.7): validado SEM camada classificada não
+  // ganha mais isenção de "recente" automática — camada se prova na
+  // classificação, não se presume.
+  const withTier = { ...offer };
   const discoveryLane = discoveryLaneOf(withTier);
   const mechanism = mechanismOf(withTier);
   const breakdown = scoreBreakdown({ ...withTier, priceHistory: priceHistoryFor(state, withTier),
@@ -186,7 +213,7 @@ function enrichOffer(offer: Offer, state: PilotState, now: Date): Offer {
   return scored;
 }
 function minScoreFor(offer: Offer, cfg: PilotConfig): number {
-  if (offer.validatedTier === 'outlier') return 0;
+  if (offer.validatedTier === 'outlier' || offer.validatedTier === 'provavel') return 0;
   if (offer.validatedTier === 'recent') return Math.min(50, cfg.minScore);
   return cfg.minScore;
 }
@@ -214,9 +241,18 @@ export function opportunityEliminates(offer: Offer): boolean {
   if (offer.opportunity?.classification !== 'E') return false;
   if (offer.sourceDetail === 'manual') return false;
   const faithfulRide = Boolean(offer.validated &&
-    (offer.validatedTier === 'outlier' || offer.validatedTier === 'recent') &&
-    offer.identification?.eligibleForValidatedPriority);
+    (offer.validatedTier === 'outlier' || offer.validatedTier === 'recent' || offer.validatedTier === 'provavel'));
   return !faithfulRide;
+}
+
+/**
+ * Auditoria 2026-12-23 (§9.4.2/P0): aprovação de Telegram do motor de
+ * oportunidade PASSA A TRAVAR. Antes o robô reprovava e postava o
+ * mesmo produto no mesmo ciclo (tapete pet, 23/12). Manual é exceção.
+ */
+export function telegramApprovalBlocks(offer: Offer): boolean {
+  if (offer.sourceDetail === 'manual') return false;
+  return offer.opportunity?.approvals.distribution.telegram.status === 'rejeitado';
 }
 
 export function validatedLimitReason(offer: Offer, state: PilotState, queue: Offer[], now = new Date()): string | null {
@@ -232,10 +268,11 @@ export function validatedLimitReason(offer: Offer, state: PilotState, queue: Off
   const postedToday = Object.values(state.posted).filter(p => p.discoveryLane === 'validated' && todayInSaoPaulo(new Date(p.postedAt)) === today);
   const queued = queue.filter(o => o.itemId !== offer.itemId && discoveryLaneOf(o) === 'validated');
   if (postedToday.length + queued.length >= MAX_VALIDATED_PER_DAY) return `limite de caronas validadas: ${MAX_VALIDATED_PER_DAY}/dia`;
-  const theme = broadCategoryOf(offer);
-  const sameTheme = postedToday.filter(p => (p.broadCategory ?? broadCategoryOf(p)) === theme).length +
-    queued.filter(o => broadCategoryOf(o) === theme).length;
-  if (sameTheme >= MAX_VALIDATED_PER_THEME_PER_DAY) return `limite de carona validada por tema ${theme}: ${MAX_VALIDATED_PER_THEME_PER_DAY}/dia`;
+  if (offer.validatedTier === 'provavel') {
+    const provavelToday = postedToday.filter(p => p.validatedTier === 'provavel').length +
+      queued.filter(o => o.validatedTier === 'provavel').length;
+    if (provavelToday >= MAX_PROVAVEL_PER_DAY) return `limite zona provável-bom: ${MAX_PROVAVEL_PER_DAY}/dia`;
+  }
   if (offer.discoverySource === 'shopee-videos') {
     const videosToday = postedToday.filter(p => p.discoverySource === 'shopee-videos').length +
       queued.filter(o => o.discoverySource === 'shopee-videos').length;
@@ -402,19 +439,35 @@ export function expansionAssessmentForConfig(cfg: PilotConfig, now = new Date(),
  * decide prioridade/camada; a FIDELIDADE decide a entrada.
  * Recência/velocidade/impulso modulam a camada (ver acima).
  */
-export function classifyValidatedTier(cfg: PilotConfig, now = new Date(), identification?: IdentificationAssessment): 'outlier' | 'recent' | 'adjacent' {
+export function classifyValidatedTier(cfg: PilotConfig, now = new Date(), identification?: IdentificationAssessment): 'outlier' | 'recent' | 'adjacent' | 'provavel' {
   if (cfg.validatedFidelity === 'adjacent' || cfg.validatedTier === 'adjacent') return 'adjacent';
+  const plays = cfg.validatedPlays; const comments = cfg.validatedComments; const median = cfg.validatedProfileMedianPlays;
+  const curated = isCuratedReference(cfg);
+  const m = validatedMomentum(cfg, now); const T = MOMENTUM_THRESHOLDS;
+  const outlierEvidenceEarly = plays >= 100000 || comments >= 500 || cfg.videoSales >= 1000 || (median > 0 && plays >= median * 3 && comments >= 300);
   // Fase 2: sem correspondência forte/confirmada, adjacente comum e
   // sem herança de prioridade. Sem evidência de referência detalhada,
   // os três checks legados verdadeiros equivalem a forte; qualquer
   // check ausente sem prova textual/distintiva não sustenta carona.
   if (identification) {
-    if (!identification.eligibleForValidatedPriority) return 'adjacent';
+    if (!identification.eligibleForValidatedPriority) {
+      // Auditoria 2026-12-23 (§9.2/P0): ZONA PROVÁVEL BOM. Fidelidade
+      // deixou de ser binária: identificação provável >= 50 + termo
+      // distintivo conferido (matchedFeatures) + performance outlier
+      // (ou recente com intenção de compra >= 35%) = carona com pisos
+      // reduzidos e teto próprio de 1/dia. A boneca enfermeira
+      // (provável/63, 677 mil plays) entrava aqui — e morria no piso
+      // da lane comum. Provável fraco continua adjacente comum.
+      const intent = summarizeCommentIntent(cfg.validatedCommentSamples);
+      const recentStrongIntent = (plays >= 10000 || comments >= 100) &&
+        intent.sample >= 5 && intent.purchaseIntentRate >= 0.35 && intent.negativeRate <= 0.15;
+      const provavelOk = identification.level === 'provavel' && identification.score >= 50 &&
+        identification.matchedFeatures.length >= 1 && (outlierEvidenceEarly || recentStrongIntent);
+      if (provavelOk && !(m.ageHours !== undefined && m.ageHours > T.staleHours)) return 'provavel';
+      return 'adjacent';
+    }
   } else if (!cfg.validatedForm || !cfg.validatedMechanism || !cfg.validatedImageDescription) return 'adjacent';
   if (cfg.validatedSource === 'shopee-videos' && !cfg.videoDemonstrated) return 'adjacent';
-  const plays = cfg.validatedPlays; const comments = cfg.validatedComments; const median = cfg.validatedProfileMedianPlays;
-  const curated = isCuratedReference(cfg);
-  const m = validatedMomentum(cfg, now); const T = MOMENTUM_THRESHOLDS;
   const velocity = m.intervalPlaysPerHour ?? m.playsPerHour ?? 0;
   const commentVelocity = m.intervalCommentsPerHour ?? m.commentsPerHour ?? 0;
   const accelerating = (m.impulseRatio ?? 0) >= T.impulseUpRatio && velocity >= T.recentPlaysPerHour;
@@ -423,7 +476,7 @@ export function classifyValidatedTier(cfg: PilotConfig, now = new Date(), identi
   const aboveProfileAverage = median > 0 && plays > median;
   const recentEvidence = plays >= 10000 || comments >= 100 || cfg.videoSales >= 100 ||
     (median > 0 && plays >= median * 1.5) || (curated && aboveProfileAverage);
-  let tier: 'outlier' | 'recent' | 'adjacent' = outlierEvidence ? 'outlier'
+  let tier: 'outlier' | 'recent' | 'adjacent' | 'provavel' = outlierEvidence ? 'outlier'
     : recentEvidence ? 'recent'
     : curated && !(plays > 0 || comments > 0 || cfg.videoSales > 0) ? 'recent' : 'adjacent';
   if (m.ageHours !== undefined) {
@@ -454,8 +507,9 @@ export function classifyValidatedTier(cfg: PilotConfig, now = new Date(), identi
   if (tier === 'outlier' && dissemination?.saturation === 'alta' && velocity < T.recentPlaysPerHour && !accelerating) tier = 'recent';
   if (isExpansionPlatform(cfg.validatedSource)) {
     const expansion = expansionAssessmentForConfig(cfg, now, identification);
-    const rank = { adjacent: 0, recent: 1, outlier: 2 } as const;
-    if (rank[tier] > rank[expansion.tierCap]) tier = expansion.tierCap;
+    const rank = { adjacent: 0, provavel: 1, recent: 1, outlier: 2 } as const;
+    const capRank = rank[expansion.tierCap as keyof typeof rank] ?? 0;
+    if (rank[tier] > capRank) tier = expansion.tierCap;
   }
   return tier;
 }
@@ -476,13 +530,12 @@ export function diversitySets(
   const entries = Object.values(state.posted).map(entry=>({entry,at:new Date(entry.postedAt).getTime(),mech:mechanismOf(entry),broad:broadCategoryOf(entry)})).filter(x=>!Number.isNaN(x.at)).sort((a,b)=>b.at-a.at);
   const blocked = new Set<string>();
   for (const mech of new Set(entries.map(x=>x.mech))) {
-    if (mech==='outros') continue;
     const todayN=entries.filter(x=>x.mech===mech&&todayInSaoPaulo(new Date(x.at))===today).length;
     const weekN=entries.filter(x=>x.mech===mech&&now.getTime()-x.at<7*86400000&&x.at<=now.getTime()).length;
-    if (todayN>=MAX_MECHANISM_PER_DAY||weekN>=MAX_MECHANISM_PER_7_DAYS) blocked.add(mech);
+    // 'outros' tem teto próprio (auditoria 2026-12-23): 2/dia, sem isenção.
+    if (mech==='outros' ? todayN>=MAX_OUTROS_PER_DAY : (todayN>=MAX_MECHANISM_PER_DAY||weekN>=MAX_MECHANISM_PER_7_DAYS)) blocked.add(mech);
   }
   for (const broad of new Set(entries.map(x=>x.broad))) {
-    if (broad==='outros') continue;
     const todayN=entries.filter(x=>x.broad===broad&&todayInSaoPaulo(new Date(x.at))===today).length;
     const last40=entries.slice(0,40).filter(x=>x.broad===broad).length;
     if (todayN>=MAX_BROAD_PER_DAY||last40>=MAX_BROAD_LAST_40) blocked.add(`ampla:${broad}`);
@@ -526,8 +579,8 @@ export function filterReason(offer: Offer, cfg: PilotConfig, priceHistory: numbe
   // deles substitui nota/pontuação e vendas exibidas; desconto entra
   // quando houver, sem inventar. Preço/ticket, link, anti-repetição e
   // segurança continuam valendo.
-  const outlier = offer.validated && offer.validatedTier === 'outlier';
-  const recent = offer.validated && (offer.validatedTier === 'recent' || !offer.validatedTier);
+  const outlier = offer.validated && (offer.validatedTier === 'outlier' || offer.validatedTier === 'provavel');
+  const recent = offer.validated && offer.validatedTier === 'recent';
   if (!outlier && offer.discountPct < cfg.minDiscountPct) {
     return `desconto ${offer.discountPct}% abaixo do mínimo ${cfg.minDiscountPct}%`;
   }
@@ -613,6 +666,118 @@ export async function alertAutoPause(
       log(`[piloto] Falha ao alertar admin ${adminId}: ${err instanceof Error ? err.message : String(err)}`);
     }
   }
+}
+
+export const DEFAULT_INBOX_PATH = resolve('data/validated-inbox.json');
+
+/**
+ * Auditoria 2026-12-23 (§9.1/P0): consumo AUTOMÁTICO do inbox de
+ * carona pelo próprio ciclo — sem workflow_dispatch manual. Até 2
+ * entradas por ciclo; cada uma roda a MESMA classificação, filtros,
+ * limites e dedup do dispatch validado. Entrada consumida ganha
+ * status/outcome e nunca é reprocessada (em dry-run, não persiste).
+ */
+export async function processValidatedInbox(args: {
+  cfg: PilotConfig;
+  client: { searchOffers(keyword: string, page?: number, limit?: number): Promise<Offer[]> };
+  state: PilotState;
+  now: Date;
+  log: (msg: string) => void;
+  inboxPath: string;
+  dryRun: boolean;
+}): Promise<number> {
+  const { cfg, client, state, now, log, inboxPath, dryRun } = args;
+  const entries = loadValidatedInbox(inboxPath);
+  const pending = pendingInboxEntries(entries);
+  if (pending.length === 0) return 0;
+  let changed = false;
+  let queuedCount = 0;
+  for (const entry of pending.slice(0, 2)) {
+    const vcfg = inboxEntryToConfig(cfg, entry);
+    let outcome = '';
+    try {
+      const offers = await client.searchOffers(entry.searchKeyword, 1, 50);
+      const candidates = offers.filter((o) => isValidatedTitle(o.title, vcfg.validatedTerms));
+      if (candidates.length === 0) {
+        outcome = 'sem anúncio com termos de fidelidade na busca';
+      } else {
+        const assessments = new Map(candidates.map((o) => [o.itemId, assessValidatedCandidate(vcfg, o)]));
+        const faithful = candidates.filter((o) => assessments.get(o.itemId)?.eligibleForValidatedPriority);
+        const listings = compareListings(faithful.length ? faithful : candidates);
+        const sorted = [...candidates].sort((a, b) =>
+          Number(assessments.get(b.itemId)?.eligibleForValidatedPriority ?? false) -
+          Number(assessments.get(a.itemId)?.eligibleForValidatedPriority ?? false) ||
+          (listings.get(b.itemId)?.score ?? 0) - (listings.get(a.itemId)?.score ?? 0) ||
+          (assessments.get(b.itemId)?.score ?? 0) - (assessments.get(a.itemId)?.score ?? 0));
+        const postedTitles = Object.entries(state.posted)
+          .filter(([, p]) => typeof p.title === 'string' && p.title !== '')
+          .map(([itemId, p]) => ({ itemId, title: p.title as string, postedAt: p.postedAt }));
+        let accepted: Offer | null = null;
+        let lastReason = 'sem candidato avaliado';
+        for (const raw of sorted.slice(0, 5)) {
+          if (state.queue.some((q) => q.itemId === raw.itemId)) { lastReason = 'já na fila'; continue; }
+          const identification = assessments.get(raw.itemId);
+          const tier = classifyValidatedTier(vcfg, now, identification);
+          const momentum = validatedMomentum(vcfg, now);
+          const scored = enrichOffer({
+            ...raw,
+            validated: tier !== 'adjacent', validatedTier: tier,
+            validatedPlays: vcfg.validatedPlays || undefined,
+            validatedComments: vcfg.validatedComments || undefined,
+            validatedCuratedProfile: isCuratedReference(vcfg) || undefined,
+            referenceProfile: vcfg.referenceProfile || undefined,
+            referencePostUrl: vcfg.referencePostUrl || undefined,
+            fidelity: { form: vcfg.validatedForm, mechanism: vcfg.validatedMechanism, imageDescription: vcfg.validatedImageDescription },
+            identification, listingComparison: listings.get(raw.itemId),
+            referencePublishedAt: vcfg.validatedPublishedAt || undefined,
+            referenceSnapshotAt: momentum?.snapshotAt,
+            referencePreviousPlays: vcfg.validatedPreviousPlays || undefined,
+            referencePreviousComments: vcfg.validatedPreviousComments || undefined,
+            referencePreviousSnapshotAt: vcfg.validatedPreviousSnapshotAt || undefined,
+            validatedAgeHours: momentum?.ageHours, validatedPlaysPerHour: momentum?.playsPerHour,
+            validatedCommentsPerHour: momentum?.commentsPerHour,
+            validatedIntervalPlaysPerHour: momentum?.intervalPlaysPerHour,
+            validatedIntervalCommentsPerHour: momentum?.intervalCommentsPerHour,
+            validatedImpulseRatio: momentum?.impulseRatio,
+            validatedMomentumScore: momentum?.momentumScore,
+            discoverySource: vcfg.validatedSource,
+            videoDemonstrated: vcfg.videoDemonstrated,
+            videoSales: vcfg.videoSales || undefined, videoCreators: vcfg.videoCreators || undefined,
+          }, state, now);
+          const queueTitles = state.queue.map((o) => ({ itemId: o.itemId, title: o.title, postedAt: now.toISOString() }));
+          const reason = filterReason(scored, vcfg, priceHistoryFor(state, scored))
+            ?? (scored.score < minScoreFor(scored, vcfg) ? `score ${scored.score} abaixo de ${minScoreFor(scored, vcfg)}` : null)
+            ?? (opportunityEliminates(scored) ? 'oportunidade E eliminada' : null)
+            ?? coreClassGateReason(scored)
+            ?? validatedLimitReason(scored, state, state.queue, now)
+            ?? dedupReason(scored, state, [...postedTitles, ...queueTitles], vcfg.dedupDays, now, { queue: state.queue });
+          if (reason) { lastReason = reason; continue; }
+          accepted = scored;
+          break;
+        }
+        if (accepted) {
+          state.queue = enqueue(state.queue, [accepted]);
+          recordPrice(state, accepted.itemId, accepted.price, now.toISOString());
+          queuedCount += 1;
+          outcome = `enfileirado item ${accepted.itemId} camada ${accepted.validatedTier ?? 'sem'}`;
+          log(`[piloto] Carona do inbox enfileirada prioritária: "${accepted.title.slice(0, 80)}" | R$ ${accepted.price.toFixed(2)} | camada ${accepted.validatedTier} | item ${accepted.itemId}.`);
+        } else {
+          outcome = `nenhum candidato passou: ${lastReason}`;
+        }
+      }
+    } catch (err) {
+      outcome = `erro na busca: ${err instanceof Error ? err.message : String(err)}`;
+    }
+    entry.status = outcome.startsWith('enfileirado') ? 'queued' : 'discarded';
+    entry.outcome = outcome;
+    entry.consumedAt = now.toISOString();
+    changed = true;
+    log(`[piloto] Inbox de carona: "${entry.id}" -> ${outcome}.`);
+  }
+  if (changed && !dryRun) {
+    try { saveValidatedInbox(inboxPath, entries); } catch { /* inbox ilegível não para o ciclo */ }
+  }
+  return queuedCount;
 }
 
 export async function runCycle(opts: RunCycleOptions = {}): Promise<RunCycleResult> {
@@ -731,6 +896,25 @@ export async function runCycle(opts: RunCycleOptions = {}): Promise<RunCycleResu
   const batchTitles = [...postedTitles, ...queuedTitles];
   const queuedItemIds = new Set(state.queue.map((o) => o.itemId));
   let transientSearchErrors = 0;
+
+  // Inbox automático de carona (auditoria 2026-12-23 §9.1): o ciclo
+  // consome data/validated-inbox.json ANTES de girar feeds/keywords —
+  // carona é a estratégia principal, não preenchimento. Ciclo de
+  // dispatch validado dedicado (cfg.validatedProduct) não consome.
+  if (!cfg.validatedProduct && hasShopeeCredentials(cfg)) {
+    const inboxQueued = await processValidatedInbox({
+      cfg, client, state, now, log,
+      inboxPath: opts.inboxPath ?? DEFAULT_INBOX_PATH,
+      dryRun,
+    });
+    if (inboxQueued > 0) {
+      result.queued += inboxQueued;
+      for (const o of state.queue) {
+        queuedItemIds.add(o.itemId);
+        batchTitles.push({ itemId: o.itemId, title: o.title, postedAt: now.toISOString() });
+      }
+    }
+  }
 
   for (let attempt = 0; attempt < Math.min(MAX_KEYWORD_ATTEMPTS, keywordSequence.length); attempt++) {
     if (attempt > 0 && postableCount() >= TARGET_POSTABLE_QUEUE && !(occasionDeficit && attempt < 3)) break;
@@ -948,6 +1132,8 @@ export async function runCycle(opts: RunCycleOptions = {}): Promise<RunCycleResu
       if (quota) { reject(quota.split(':')[0]); log(`[piloto] ${quota}: "${scored.title.slice(0,50)}".`); result.filtered += 1; continue; }
       const vLimit = validatedLimitReason(scored, state, [...state.queue,...toQueue], now);
       if (vLimit) { reject(vLimit.split(':')[0]); log(`[piloto] ${vLimit}: "${scored.title.slice(0,50)}".`); result.filtered += 1; continue; }
+      const feedCap = genericFeedCapReason(scored, state, [...state.queue,...toQueue], now);
+      if (feedCap) { reject('feed genérico acima de 30% do dia'); log(`[piloto] ${feedCap}: "${scored.title.slice(0,50)}".`); result.filtered += 1; continue; }
       const repost = isRepostEligible(scored, state, cfg, now);
       // Sem isenção: repost só dispensa próprio item/título; mecanismo,
       // categoria ampla e tetos da fila bloqueiam inclusive validado.
@@ -1053,6 +1239,18 @@ export async function runCycle(opts: RunCycleOptions = {}): Promise<RunCycleResu
 
   await refreshChannelMembers(state, cfg, dryRun, now, log);
 
+  // Auditoria 2026-12-23 (§9.3/§9.6): mix de fontes do dia VISÍVEL em
+  // todo ciclo — carona 0 ou feed genérico acima de 30% é desvio
+  // registrado, nunca descoberta posterior.
+  {
+    const todayStr = todayInSaoPaulo(now);
+    const postsTodayAll = Object.values(state.posted).filter((p) => todayInSaoPaulo(new Date(p.postedAt)) === todayStr);
+    const validatedToday = postsTodayAll.filter((p) => p.discoveryLane === 'validated').length;
+    const feedToday = postsTodayAll.filter((p) => isGenericFeedOrigin({ category: p.category })).length;
+    log(`[piloto] Fontes de hoje: ${postsTodayAll.length} post(s) — carona ${validatedToday}, feed genérico ${feedToday} (${postsTodayAll.length ? Math.round((feedToday / postsTodayAll.length) * 100) : 0}%).`);
+    if (validatedToday === 0) log('[piloto] Carona 0 hoje até aqui: nenhum validado postado (inbox/suprimento) — registrado, não silencioso.');
+  }
+
   state.lastRunAt = now.toISOString();
   result.failures = state.failures;
   result.paused = state.paused;
@@ -1077,6 +1275,10 @@ async function tryPostOffer(
   },
 ): Promise<PostOutcome> {
   const { cfg, client, state, log, now } = ctx;
+  if (telegramApprovalBlocks(offer)) {
+    log(`[piloto] Descartada "${offer.title.slice(0,60)}": motor de oportunidade REPROVOU a distribuição no Telegram — aprovação agora trava (auditoria 2026-12-23).`);
+    return 'discarded';
+  }
   if (isQueueExpired(offer, now)) {
     log(`[piloto] Descartada "${offer.title.slice(0,60)}": TTL da fila vencido (${Math.floor(queueAgeHours(offer,now))}h > 72h).`);
     return 'discarded';
@@ -1106,7 +1308,7 @@ async function tryPostOffer(
       log(`[piloto] Descartada "${offer.title.slice(0, 60)}": item sumiu da API na revalidação.`);
       return 'discarded';
     }
-    if (fresh.price > offer.price || (offer.validatedTier !== 'outlier' && fresh.discountPct < cfg.minDiscountPct)) {
+    if (fresh.price > offer.price || (offer.validatedTier !== 'outlier' && offer.validatedTier !== 'provavel' && fresh.discountPct < cfg.minDiscountPct)) {
       log(
         `[piloto] Descartada "${offer.title.slice(0, 60)}": preço subiu R$ ${offer.price.toFixed(2)} -> R$ ${fresh.price.toFixed(2)} ou desconto sumiu (${fresh.discountPct}%).`,
       );
@@ -1131,6 +1333,10 @@ async function tryPostOffer(
       videoDemonstrated: offer.videoDemonstrated, videoSales: offer.videoSales,
       videoCreators: offer.videoCreators, expansionSourceId: offer.expansionSourceId, expansionPlatform: offer.expansionPlatform, expansionSourceStatus: offer.expansionSourceStatus, expansionNeed: offer.expansionNeed, expansionSignal: offer.expansionSignal, discoveryLane: offer.discoveryLane, radarSourceScore: offer.radarSourceScore, radarSourceRole: offer.radarSourceRole, radarCommentIntentScore: offer.radarCommentIntentScore, radarPurchaseIntentRate: offer.radarPurchaseIntentRate, radarDissemination: offer.radarDissemination, identification: offer.identification, listingComparison: offer.listingComparison }, state, now);
     const freshReason = filterReason(offer, cfg, priceHistoryFor(state,offer));
+    if (telegramApprovalBlocks(offer)) {
+      log(`[piloto] Descartada "${offer.title.slice(0,60)}" na revalidação: aprovação de Telegram rejeitada pelo motor de oportunidade.`);
+      return 'discarded';
+    }
     if (freshReason || offer.score < minScoreFor(offer,cfg)) {
       log(`[piloto] Descartada "${offer.title.slice(0,60)}" na revalidação: ${freshReason ?? `score ${offer.score}`}.`);
       recordPrice(state, offer.itemId, offer.price, now.toISOString());

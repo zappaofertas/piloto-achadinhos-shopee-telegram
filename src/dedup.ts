@@ -203,6 +203,10 @@ const MECHANISM_RULES: [RegExp, string][] = [
   [/lanterna/, 'lanterna'],
   [/irrigador oral/, 'irrigador-oral'],
   [/depilador/, 'depilador'],
+  // Família cabelo/barba (auditoria 2026-12-23 §9.5): os dois Kemei de
+  // 22/12 viraram slugs diferentes e postaram 2x no mesmo dia. Toda a
+  // família colapsa num mecanismo só, com teto próprio.
+  [/maquina.*(cortar cabelo|barbear)|cortador.*cabelo|aparador.*(barba|pelos)|barbeador|aparador eletrico/, 'cabelo-barba'],
   [/escova secadora|secadora.*cabelo/, 'escova-secadora'],
   [/modelador.*cachos|cacheador automatico/, 'modelador-cachos'],
   [/compressor.*(pneu|ar portatil)|calibrador.*pneu/, 'compressor-pneu'],
@@ -298,7 +302,7 @@ const BROAD: Record<string,string> = {
   organizador:'casa',aspirador:'casa','escova-limpeza':'casa',umidificador:'casa','ventilador-climatizador-portatil':'casa','ar-condicionado-portatil':'casa','ventilador-portatil':'casa','guarda-chuva':'utilidades',travesseiro:'sono',
   luminaria:'iluminacao',led:'iluminacao',massageador:'bem-estar','garrafa-termica':'utilidades','escova-dental':'higiene',
   carregador:'eletronicos','suporte-celular':'eletronicos',drone:'eletronicos',chuveiro:'banho',torneira:'banho',
-  'descascador-abacaxi':'cozinha','espremedor-alho-tambor':'cozinha','cortina-pia':'casa','porta-ovos-andares':'cozinha','raquete-mosquito':'casa','varal-dobravel':'casa','capa-celular-impermeavel':'viagem','barraca-praia-automatica':'viagem','bomba-inflar':'viagem','colchao-inflavel':'viagem','escova-vapor-pet':'pet','pipoqueira':'cozinha','acendedor-churrasqueira':'churrasco','saca-rolhas-eletrico':'cozinha','peneira-tapioca':'cozinha','mop-agua-separada':'casa','limpador-cravos':'beleza','camera-seguranca':'seguranca','lixeira-sensor':'casa',lanterna:'utilidades','irrigador-oral':'higiene',depilador:'beleza','escova-secadora':'beleza','modelador-cachos':'beleza','compressor-pneu':'automotivo','lavadora-pressao':'casa','furadeira-parafusadeira':'ferramentas','trena-laser':'ferramentas','casa-inteligente':'eletronicos','fechadura-digital':'seguranca','campainha-video':'seguranca','maquina-algodao-doce':'cozinha',crepeira:'cozinha','grill-eletrico':'cozinha',cafeteira:'cozinha','moedor-cafe':'cozinha','espumador-leite':'cozinha','abridor-eletrico':'cozinha','ralador-giratorio':'cozinha','balanca-cozinha':'cozinha','lousa-magica':'infantil','bolhas-sabao':'infantil','bolsa-praia-termica':'viagem','mosquiteiro-dobravel':'casa','anti-mofo':'casa','rocadeira-eletrica':'jardim','pato-pelucia-pet':'pet','almofada-giratoria':'bem-estar','capa-tenis-chuva':'utilidades','cinto-termico-colica':'bem-estar','bide-portatil':'higiene','protetor-auricular-pet':'pet','colher-medidora-digital':'cozinha','porta-sanfonada':'casa','brinquedo-construcao-magnetico':'infantil','escova-pet':'pet','tapete-pet':'pet','cortador-unha-pet':'pet','secador-pet':'pet','aspirador-nasal':'saude','massageador-olhos':'bem-estar','aquecedor-pes':'bem-estar','tenis-led':'infantil','espelho-led':'beleza','globo-levitante':'decoracao','fonte-chocolate':'cozinha','mini-impressora':'papelaria','caneta-3d':'papelaria',
+  'descascador-abacaxi':'cozinha','espremedor-alho-tambor':'cozinha','cortina-pia':'casa','porta-ovos-andares':'cozinha','raquete-mosquito':'casa','varal-dobravel':'casa','capa-celular-impermeavel':'viagem','barraca-praia-automatica':'viagem','bomba-inflar':'viagem','colchao-inflavel':'viagem','escova-vapor-pet':'pet','pipoqueira':'cozinha','acendedor-churrasqueira':'churrasco','saca-rolhas-eletrico':'cozinha','peneira-tapioca':'cozinha','mop-agua-separada':'casa','limpador-cravos':'beleza','camera-seguranca':'seguranca','lixeira-sensor':'casa',lanterna:'utilidades','irrigador-oral':'higiene',depilador:'beleza','cabelo-barba':'beleza','escova-secadora':'beleza','modelador-cachos':'beleza','compressor-pneu':'automotivo','lavadora-pressao':'casa','furadeira-parafusadeira':'ferramentas','trena-laser':'ferramentas','casa-inteligente':'eletronicos','fechadura-digital':'seguranca','campainha-video':'seguranca','maquina-algodao-doce':'cozinha',crepeira:'cozinha','grill-eletrico':'cozinha',cafeteira:'cozinha','moedor-cafe':'cozinha','espumador-leite':'cozinha','abridor-eletrico':'cozinha','ralador-giratorio':'cozinha','balanca-cozinha':'cozinha','lousa-magica':'infantil','bolhas-sabao':'infantil','bolsa-praia-termica':'viagem','mosquiteiro-dobravel':'casa','anti-mofo':'casa','rocadeira-eletrica':'jardim','pato-pelucia-pet':'pet','almofada-giratoria':'bem-estar','capa-tenis-chuva':'utilidades','cinto-termico-colica':'bem-estar','bide-portatil':'higiene','protetor-auricular-pet':'pet','colher-medidora-digital':'cozinha','porta-sanfonada':'casa','brinquedo-construcao-magnetico':'infantil','escova-pet':'pet','tapete-pet':'pet','cortador-unha-pet':'pet','secador-pet':'pet','aspirador-nasal':'saude','massageador-olhos':'bem-estar','aquecedor-pes':'bem-estar','tenis-led':'infantil','espelho-led':'beleza','globo-levitante':'decoracao','fonte-chocolate':'cozinha','mini-impressora':'papelaria','caneta-3d':'papelaria',
 };
 const GENERIC_CATEGORY = new Set(['','outros','achadinhos','eletronicos','cozinha','casa','utilidades','fitness','beleza','sono','cabelo','papelaria','decoracao','livros']);
 function plain(s=''): string { return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''); }
@@ -316,11 +320,11 @@ export function mechanismOf(input: MechanismInput): string {
     .join(' ');
   const text = plain(source);
   for (const [re, mech] of MECHANISM_RULES) if (re.test(text)) return mech;
-  const cat = plain([input.category, input.keyword]
-    .find((v) => typeof v === 'string' && v.trim() !== '' && !plain(v).startsWith('feed ')) ?? input.title ?? '').trim();
-  if (GENERIC_CATEGORY.has(cat)) return 'outros';
-  const toks = normalizeTitle(cat).filter(t=>!['mini','portatil','eletrico','eletrica','automatico','automatica','usb','recarregavel','bluetooth','sem','fio','magnetico','dobravel','em'].includes(t)).map(stem);
-  return toks.length ? toks.join('-') : 'outros';
+  // Auditoria 2026-12-23 (§9.5/P0): FIM do fallback slug-do-título.
+  // Mecanismo sem regra na taxonomia é 'outros' — e 'outros' tem teto
+  // próprio (não é mais isenção). Antes, cada produto virava sua
+  // própria "categoria" e os tetos amplos nunca disparavam.
+  return 'outros';
 }
 export function broadCategoryOf(input: MechanismInput): string {
   const mech = mechanismOf(input);
@@ -332,12 +336,28 @@ export const MAX_BROAD_PER_DAY = 3;
 export const MAX_BROAD_LAST_40 = 8;
 export const MAX_MECHANISM_IN_QUEUE = 1;
 export const MAX_BROAD_IN_QUEUE = 8;
+/** Auditoria 2026-12-23 (§9.5/P0): 'outros' NÃO é mais isento de teto. */
+export const MAX_OUTROS_PER_DAY = 2;
+export const MAX_OUTROS_IN_QUEUE = 2;
+export const FAMILY_WINDOW_DAYS = 30;
+export const FAMILY_MAX_IN_WINDOW = 3;
 function spDay(d: Date): string { return new Intl.DateTimeFormat('en-CA',{timeZone:'America/Sao_Paulo',year:'numeric',month:'2-digit',day:'2-digit'}).format(d); }
 /** Teto/cooldown mecanismo+categoria ampla contra postados. */
 export function mechanismCapReason(offer: MechanismInput, state: PilotState, now = new Date()): string | null {
-  const mech = mechanismOf(offer); if (mech === 'outros') return null;
+  const mech = mechanismOf(offer);
   const broad = broadCategoryOf(offer); const today = spDay(now);
   const entries = Object.values(state.posted).map(p=>({p,at:new Date(p.postedAt).getTime(),mech:mechanismOf(p),broad:broadCategoryOf(p)})).filter(x=>!Number.isNaN(x.at)).sort((a,b)=>b.at-a.at);
+  if (mech === 'outros') {
+    // Teto próprio de 'outros' + família por similaridade (janela 30d):
+    // produto não-classificado conta junto, não escapa de toda regra.
+    const outrosToday = entries.filter(x=>x.mech==='outros' && spDay(new Date(x.at))===today).length;
+    if (outrosToday >= MAX_OUTROS_PER_DAY) return `teto mecanismo outros: ${outrosToday} post(s) hoje (máx ${MAX_OUTROS_PER_DAY}/dia)`;
+    if (offer.title) {
+      const family = entries.filter(x=>x.p.title && now.getTime()-x.at < FAMILY_WINDOW_DAYS*86400000 && x.at<=now.getTime() && isSimilarTitle(offer.title!, x.p.title)).length;
+      if (family >= FAMILY_MAX_IN_WINDOW) return `teto família similar (30 dias): ${family} posts similares (máx ${FAMILY_MAX_IN_WINDOW})`;
+    }
+    return null;
+  }
   const mechToday = entries.filter(x=>x.mech===mech && spDay(new Date(x.at))===today).length;
   if (mechToday >= MAX_MECHANISM_PER_DAY) return `teto mecanismo ${mech}: ${mechToday} post(s) hoje (máx ${MAX_MECHANISM_PER_DAY}/dia)`;
   const mech7 = entries.filter(x=>x.mech===mech && now.getTime()-x.at < 7*86400000 && x.at<=now.getTime()).length;
@@ -350,8 +370,13 @@ export function mechanismCapReason(offer: MechanismInput, state: PilotState, now
 }
 /** Tetos da fila viva contra ofertas já mantidas/enfileiradas. */
 export function queueCapReason(offer: MechanismInput & {itemId?:string}, queue: Offer[]): string | null {
-  const mech = mechanismOf(offer); if (mech === 'outros') return null;
+  const mech = mechanismOf(offer);
   const broad = broadCategoryOf(offer);
+  if (mech === 'outros') {
+    const othersQ = queue.filter(o=>o.itemId !== offer.itemId);
+    if (othersQ.filter(o=>mechanismOf(o)==='outros').length >= MAX_OUTROS_IN_QUEUE) return `fila: mecanismo outros já tem ${MAX_OUTROS_IN_QUEUE} ofertas`;
+    return null;
+  }
   const others = queue.filter(o=>o.itemId !== offer.itemId);
   if (others.filter(o=>mechanismOf(o)===mech).length >= MAX_MECHANISM_IN_QUEUE) return `fila: mecanismo ${mech} já tem ${MAX_MECHANISM_IN_QUEUE} ofertas`;
   if (others.filter(o=>broadCategoryOf(o)===broad).length >= MAX_BROAD_IN_QUEUE) return `fila: categoria ampla ${broad} já tem ${MAX_BROAD_IN_QUEUE} ofertas`;

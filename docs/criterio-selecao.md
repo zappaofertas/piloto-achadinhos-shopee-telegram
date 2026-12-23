@@ -5,6 +5,16 @@ diferenciados que induzem compra instantânea, em alta com comissão,
 muitas vendas e poucos divulgadores.
 
 ## O que já existia
+> ⚠️ **SUPERSEDIDO (auditoria 2026-12-23, §9.8):** esta seção é
+> HISTÓRICO. O score antigo (desconto 35 + comissão 20 + vendas 30 +
+> avaliação 15), os pisos antigos (nota ≥4,0, vendas ≥50, preço
+> R$10–500), o dedup de 5 dias e o bônus `impulsePoints` NÃO são mais
+> a regra vigente. Vigente: score separado desejo/prova/comercial
+> (seção "Ajustes prioritários", 21/12) com as correções da auditoria
+> de 23/12 no fim deste documento; pisos nota ≥4,6, vendas ≥100, preço
+> R$15–500, dedup 7 dias. Preservar histórico ≠ manter contradição
+> ativa: em conflito, vale a seção mais recente datada.
+
 Score 0–100 (desconto 35 + comissão 20 + vendas 30 + avaliação 15,
 limiar 60), filtros de qualidade (desconto ≥20%, nota ≥4,0, vendas ≥50,
 preço R$10–500), dedup 5 dias, diversidade por categoria, keywords
@@ -393,3 +403,62 @@ Coleta inicial real de 2026-12-21 está em `workspace/ofertas/referencias/radar-
 
 ## Trava classe C na lane comum (Fábio, 22/12/2026)
 Auditoria da fila: 22/22 classe C na lane comum, commodity passando no número e reprovando no desejo. Regra agregada sem apagar pisos: **classe C/D/E não entra nem permanece na lane comum (core); só classe B ou acima**. Validado/carona fiel e manual seguem regras próprias. Fila limpa em 22/12 mantendo só lavadora de alta pressão sem fio, lixeira com sensor e bolsa de viagem (exceção única aprovada, apesar de classe C). Sem item forte, robô posta menos e reporta o gargalo — nunca enche fila baixando o piso.
+
+## Auditoria 2026-12-23 — P0+P1+P2 implementados (Fábio: "pegar carona mesmo, sem bloqueios enrijecidos")
+
+Nota da auditoria: 4,5/10 (bom software, má inteligência de escolha).
+Correções implementadas no código e testadas (tests/audit-2026-12-23):
+
+**P0 — carona de verdade**
+- **Inbox automático:** a rotina de monitoramento grava candidatos em
+  `data/validated-inbox.json` (formato em `src/inbox.ts` /
+  `data/validated-inbox.example.json`) e o próprio ciclo consome até
+  2 entradas/ciclo, com a mesma classificação/filtros/dedup do
+  dispatch. Acabou o payload manual de ~35 campos por produto.
+  Shopee Vídeos/TikTok entram pelo MESMO inbox (source correspondente).
+- **Fidelidade gradual — zona provável-bom:** identificação provável
+  ≥50 + característica distintiva conferida + performance outlier (ou
+  recente com intenção ≥35%) = camada `provavel`: carona com pisos
+  reduzidos (como outlier), teto próprio de 1/dia. Abaixo disso,
+  adjacente comum. (Caso boneca enfermeira, provável/63.)
+- **Cotas:** validadas até **4/dia**; **fim do teto 1/tema/dia**
+  (mecanismo repetido continua proibido; tema, não). Cota 70/20/10
+  segue como teto de excesso + mix de fontes logado todo ciclo;
+  carona 0 no dia é registrado no log, nunca silencioso.
+- **`outros`/família nos tetos:** mecanismo sem regra na taxonomia é
+  `outros` (fim do fallback slug-do-título) com teto **2/dia** e
+  **2 na fila**; família por similaridade de título: máx 3 em 30 dias.
+  Família cabelo/barba colapsa num mecanismo só (os dois Kemei).
+- **Aprovação de Telegram trava:** se o motor de oportunidade reprova
+  a distribuição no Telegram, o produto NÃO posta (manual é exceção).
+
+**P1 — um score só, aprendizado e governança**
+- **Frescor fora do score:** freshnessRisk é só desempate/reporting;
+  total = desejo+prova+comercial+aprendizado−penalidades, reescalado
+  85→100 (piso 60 intacto). A ponte usa o MESMO score do Telegram
+  (`impulsePoints` aposentado das decisões).
+- **Validado sem camada não ganha isenção** automática de "recente".
+- **Classe C/D/E fora da lane comum também na limpeza de fila**
+  (trava de 22/12 aplicada no ciclo inteiro; exceções grandfathered
+  de 22/12 registradas no código).
+- **Sub ID em todo post:** `zappa|telegram|<mecanismo>|<fonte>` no
+  link curto (fase 4 lê a cadeia; aprendizado calibra com dado real
+  futuro — sem dado, sem calibração inventada).
+
+**P2 — suprimento e desejo real**
+- **Feed genérico ≤30% dos posts do dia** (teto aplicado na seleção;
+  mix de fontes logado por ciclo). Feed é preenchedor residual.
+- **Desejo com sinal externo:** sem vendas ≥1.000, comissão ≥R$3,
+  validação ou divulgadores, desejo fica limitado a 20 — título
+  sozinho não sustenta desejo alto.
+- **Commodity por mecanismo:** bloqueio vale pelo mecanismo
+  normalizado (moedor de café, depilador, irrigador oral,
+  cabelo/barba, máquina de cortar cabelo/barbear, massageador
+  facial) e por termo com fronteira/plural — "Rodos Mop" não fura
+  mais por um caractere. Keywords contraditórias removidas de
+  `data/keywords.json` e variantes duplicadas deduplicadas.
+
+**Pisos originais intactos:** preço R$15–500, desconto ≥20% (lane
+comum), nota ≥4,6, vendas ≥100, score ≥60, link de afiliado,
+anti-repetição de item/título/mecanismo, itens banidos, janela
+07–22h, teto 20/dia, trava pré-envio, alerta de pausa.

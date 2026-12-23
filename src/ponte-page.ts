@@ -17,7 +17,7 @@ import { DEFAULT_STATE_PATH, loadState } from './state.js';
 import { escapeHtml, formatBRL, formatCompactNumber, offerLink, truncate } from './templates.js';
 import { postedOffersForPacks } from './whatsapp-page.js';
 import { dedupeSimilarOffers, strongSocialProof } from './vitrine-page.js';
-import { impulsePoints } from './scoring.js';
+import { scoreBreakdown } from './scoring.js';
 import type { Offer } from './types.js';
 
 export const PONTE_PAGE_URL =
@@ -130,7 +130,7 @@ export function dayRank(o: Offer, now = new Date()): number {
   return Math.min(o.discountPct, 70)
     + Math.log10(Math.max(o.sold, 0) + 1) * 8
     + o.rating * 4
-    + impulsePoints(o) * 4
+    + scoreBreakdown(o).total * 0.5
     + Math.min(wowHits, 3) * 10
     + appeal
     + ticket

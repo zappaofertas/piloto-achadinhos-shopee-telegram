@@ -175,7 +175,10 @@ test('simulação do dia inteiro: 07h–22h, 1 ciclo a cada 15 min (cron), mock 
   // cron: gaps reais de 30 ou 45 min (média 41,25 min) em 900 min de
   // janela. O teto é provado separadamente (ver run-cycle.test.mjs:
   // com 20 posts no dia, o ciclo não posta).
-  assert.ok(posts.length >= 16 && posts.length <= 20, `posts no dia: ${posts.length}`);
+  // Auditoria 2026-12-23: tetos novos (outros 2/dia, feed genérico
+  // <=30%, aprovação de Telegram travando) reduzem o volume de
+  // propósito — posta menos e melhor; a faixa esperada cai para 12–20.
+  assert.ok(posts.length >= 12 && posts.length <= 20, `posts no dia: ${posts.length}`);
   assert.equal(totals.posted, posts.length);
   assert.equal(state.postsToday.count, posts.length);
   assert.equal(state.postsToday.date, '2026-12-10');

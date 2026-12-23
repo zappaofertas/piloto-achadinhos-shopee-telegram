@@ -12,6 +12,7 @@
  * (antes 25), avaliação 15. O piso de qualidade NÃO muda: desconto real
  * >= 20% e avaliação >= 4,0 continuam obrigatórios nos filtros.
  */
+import { mechanismOf } from './dedup.js';
 import type { MechanismResult, Offer, ValidatedTier } from './types.js';
 
 export const MIN_SCORE_DEFAULT = 60;
@@ -65,15 +66,42 @@ export const COMMODITY_TERMS = [
   'detergente', 'esponja de limpeza', 'papel higiênico', 'papel higienico',
   'sabonete', 'shampoo', 'condicionador', 'creme dental', 'fio dental',
   'lenço umedecido', 'lenco umedecido', 'fralda', 'absorvente',
-  'pilha alcalina', 'vassoura', 'rodo ', 'pano de prato', 'flanela',
+  'pilha alcalina', 'vassoura', 'rodo', 'pano de prato', 'flanela',
   'saco organizador a vácuo', 'saco a vácuo', 'saco a vacuo',
   'suporte organizador de ovos', 'dispenser para geladeira', 'sapateira',
   'pistola de cola quente', 'almofada em forma',
+  // Removidos por Fábio da vitrine/Telegram em 2026-12-22 como
+  // commodity sem diferencial (auditoria 2026-12-23: commodity se
+  // julga pelo MECANISMO, não por termo solto de título).
+  'maquina de cortar cabelo', 'máquina de cortar cabelo',
+  'maquina de barbear', 'máquina de barbear', 'massageador facial',
 ] as const;
 
+/**
+ * Mecanismos commodity por desenho (auditoria 2026-12-23, §9.4/P0):
+ * o bloqueio vale pelo mecanismo normalizado do produto — um título
+ * recheado de adjetivos ou uma grafia variante ("Rodos Mop…") não
+ * fura mais o bloqueio por um caractere.
+ */
+export const COMMODITY_MECHANISMS = new Set([
+  'moedor-cafe', 'depilador', 'irrigador-oral', 'cabelo-barba',
+]);
+
+export function isCommodityMechanism(input: { title?: string; category?: string; keyword?: string }): boolean {
+  return COMMODITY_MECHANISMS.has(mechanismOf(input));
+}
+
 export function isCommodityTitle(title: string | undefined): boolean {
-  const t = (title ?? '').toLowerCase();
-  return COMMODITY_TERMS.some((term) => t.includes(term));
+  const t = (title ?? '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+  const hit = COMMODITY_TERMS.some((rawTerm) => {
+    const term = rawTerm.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').trim();
+    if (term.includes(' ') || term.includes('-')) return t.includes(term);
+    // Termo de uma palavra: fronteira de palavra com plural opcional —
+    // "rodo" casa "Rodos Mop" (o furo de 22/12) sem casar "rodopio".
+    return new RegExp(`(^|[^a-z0-9])${term}s?([^a-z0-9]|$)`).test(t);
+  });
+  if (hit) return true;
+  return isCommodityMechanism({ title });
 }
 
 /** Quantos termos uau/diferenciado o título tem. */
@@ -200,7 +228,7 @@ export function differentialOf(offer: DifferentialInput): Differential {
  * camada, sem isenção. */
 export function differentialReason(offer: DifferentialInput): string | null {
   if (offer.sourceDetail === 'manual') return null;
-  if (offer.validated && (offer.validatedTier === 'outlier' || offer.validatedTier === 'recent')) return null;
+  if (offer.validated && (offer.validatedTier === 'outlier' || offer.validatedTier === 'recent' || offer.validatedTier === 'provavel')) return null;
   const d = differentialOf(offer);
   if (d.batido && (d.categories.length < 3 || !d.novelMechanism)) {
     return `produto batido sem mecanismo novo demonstrável (sinais independentes: ${d.categories.join(', ') || 'nenhum'}; exige 3 + mecanismo novo, adjetivo não basta)`;
@@ -225,7 +253,7 @@ export function differentialReason(offer: DifferentialInput): string | null {
  */
 export function marginalQualityReason(offer: DifferentialInput & ScoreInput): string | null {
   if (offer.sourceDetail === 'manual') return null;
-  if (offer.validated && (offer.validatedTier === 'outlier' || offer.validatedTier === 'recent')) return null;
+  if (offer.validated && (offer.validatedTier === 'outlier' || offer.validatedTier === 'recent' || offer.validatedTier === 'provavel')) return null;
   const b = scoreBreakdown(offer);
   const core = b.desire + b.proof + b.commercial;
   const hasWow = differentialOf(offer).categories.includes('uau');
@@ -322,7 +350,15 @@ function learningPoints(result?: MechanismResult): number {
 export function scoreBreakdown(offer: ScoreInput): ScoreBreakdown {
   const diff = differentialOf(offer);
   const titleCategories = diff.categories.filter((c) => c !== 'comercial').length;
-  const desire = Math.min(35, [0,10,20,28,32][Math.min(4,titleCategories)] + ticketDesirePoints(offer.price ?? 0));
+  let desire = Math.min(35, [0,10,20,28,32][Math.min(4,titleCategories)] + ticketDesirePoints(offer.price ?? 0));
+  // Auditoria 2026-12-23 (§9.4.4/P2): título sozinho mede SEO do
+  // vendedor, não desejo. Sem NENHUM sinal externo (vendas >= 1.000,
+  // comissão >= R$ 3, validação de referência ou divulgadores de
+  // vídeo), o desejo fica limitado a 20 — categoria de título nenhuma
+  // sustenta desejo alto sozinha.
+  const hasExternalSignal = (offer.sold ?? 0) >= 1000 || (offer.commission ?? 0) >= 3 ||
+    Boolean(offer.validated) || (offer.videoCreators !== undefined && offer.videoCreators > 0);
+  if (!hasExternalSignal) desire = Math.min(desire, 20);
   const sold = Math.min(15, (Math.log10(Math.max(0, offer.sold) + 1) / Math.log10(10001)) * 15);
   const rating = offer.rating >= 4 ? Math.min(10, (offer.rating - 4) * 10) : 0;
   const externalProof = (offer.validatedTier === 'outlier' ? 10 : offer.validatedTier === 'recent' ? 5 : 0) + (offer.videoCreators !== undefined && offer.videoCreators > 0 && offer.videoCreators <= 5 ? 2 : 0);
@@ -334,8 +370,14 @@ export function scoreBreakdown(offer: ScoreInput): ScoreBreakdown {
   const learning = learningPoints(offer.mechanismResult);
   const commodityPenalty = isCommodityTitle(offer.title) ? 25 : 0;
   const batidoPenalty = diff.penalty;
-  const total = Math.round(Math.max(0, Math.min(100,
-    desire + proof + commercial + freshnessRisk + learning - commodityPenalty - batidoPenalty)));
+  // Auditoria 2026-12-23 (§9.4.3/P1): FRESCOR FORA DO SCORE. Novidade
+  // não é qualidade: freshnessRisk continua calculado e reportado
+  // (desempate de ordenação da fila), mas NÃO soma no total. Um score
+  // só decide: desejo + prova + comercial + aprendizado − penalidades,
+  // reescalado de 85 para a escala 0–100 (o piso original de 60 segue
+  // valendo na mesma escala de sempre).
+  const coreTotal = desire + proof + commercial + learning - commodityPenalty - batidoPenalty;
+  const total = Math.round(Math.max(0, Math.min(100, (coreTotal / 85) * 100)));
   return {
     desire, proof, commercial, freshnessRisk, learning,
     discount, commission, sold, rating,
