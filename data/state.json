@@ -4641,47 +4641,32 @@
         "learning": 0,
         "total": 77
       }
-    }
-  },
-  "queue": [
-    {
-      "id": "shopee:23297589986",
-      "source": "shopee",
-      "itemId": "23297589986",
-      "title": "Pipoqueira Elétrica Sem Óleo Rápida Silenciosa Prática Fácil Limpar Perfeita Para Família Cinema Em Casa Presente 110v",
-      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820lh-muoway5q6rr657",
+    },
+    "23297589986": {
+      "postedAt": "2026-12-23T10:40:09.203Z",
+      "telegramMessageId": 215,
       "price": 74.99,
+      "title": "Pipoqueira Elétrica Sem Óleo Rápida Silenciosa Prática Fácil Limpar Perfeita Para Família Cinema Em Casa Presente 110v",
+      "category": "pipoqueira eletrica",
+      "mechanism": "pipoqueira",
+      "broadCategory": "cozinha",
+      "shopName": "3XZ STORE",
+      "shopId": "1053378287",
+      "channel": "telegram",
+      "subIds": [
+        "zappa",
+        "telegram",
+        "pipoqueira",
+        "occasion"
+      ],
+      "shortUrl": "https://s.shopee.com.br/1W1jt1cBH0",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820lh-muoway5q6rr657",
+      "affiliateUrl": "https://s.shopee.com.br/1W1jt1cBH0",
       "originalPrice": 74.99,
       "discountPct": 50,
       "rating": 4.8,
       "sold": 1770,
-      "commissionRate": 3,
-      "commission": 2.2497,
-      "affiliateUrl": "https://s.shopee.com.br/1W1jt1cBH0",
-      "keyword": "pipoqueira eletrica",
-      "category": "pipoqueira eletrica",
-      "score": 79,
-      "firstSeenAt": "2026-12-22T21:31:47.128Z",
-      "lastPrice": 74.99,
-      "lastCheckedAt": "2026-12-22T21:31:47.128Z",
-      "sourceDetail": "api",
-      "shopName": "3XZ STORE",
-      "shopId": "1053378287",
-      "sellerCommissionRate": 0,
-      "shopeeCommissionRate": 3,
-      "variantPriceMin": 74.99,
-      "variantPriceMax": 79.99,
-      "offerPeriodStart": "1787713200",
-      "offerPeriodEnd": "32503651199",
       "discoveryLane": "occasion",
-      "scoreComponents": {
-        "desire": 31,
-        "proof": 20.18068736094218,
-        "commercial": 13.154146989785339,
-        "freshnessRisk": 15,
-        "learning": 0,
-        "total": 79
-      },
       "opportunity": {
         "total": 65.6,
         "dimensions": {
@@ -4749,9 +4734,19 @@
           "targetExplorePct": 25,
           "reason": "explorar ocasião/emoção/identidade dentro da cota de 10%"
         },
-        "assessedAt": "2026-12-23T10:25:09.050Z"
+        "assessedAt": "2026-12-23T10:40:09.203Z"
+      },
+      "scoreComponents": {
+        "desire": 31,
+        "proof": 20.18068736094218,
+        "commercial": 13.154146989785339,
+        "freshnessRisk": 15,
+        "learning": 0,
+        "total": 79
       }
-    },
+    }
+  },
+  "queue": [
     {
       "id": "shopee:58208881230",
       "source": "shopee",
@@ -4857,7 +4852,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-23T10:25:09.050Z"
+        "assessedAt": "2026-12-23T10:40:09.203Z"
       }
     },
     {
@@ -4965,7 +4960,7 @@
           "targetExplorePct": 25,
           "reason": "explorar ocasião/emoção/identidade dentro da cota de 10%"
         },
-        "assessedAt": "2026-12-23T10:25:09.050Z"
+        "assessedAt": "2026-12-23T10:40:09.203Z"
       }
     },
     {
@@ -5073,7 +5068,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-23T10:25:09.050Z"
+        "assessedAt": "2026-12-23T10:40:09.203Z"
       }
     },
     {
@@ -5181,7 +5176,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-23T10:25:09.050Z"
+        "assessedAt": "2026-12-23T10:40:09.203Z"
       }
     },
     {
@@ -5289,7 +5284,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-23T10:25:09.050Z"
+        "assessedAt": "2026-12-23T10:40:09.203Z"
       }
     },
     {
@@ -5397,7 +5392,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-23T10:25:09.050Z"
+        "assessedAt": "2026-12-23T10:40:09.203Z"
       }
     },
     {
@@ -5505,7 +5500,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-23T10:25:09.050Z"
+        "assessedAt": "2026-12-23T10:40:09.203Z"
       }
     },
     {
@@ -5606,7 +5601,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-23T10:25:09.050Z"
+        "assessedAt": "2026-12-23T10:40:09.203Z"
       }
     },
     {
@@ -5714,7 +5709,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-23T10:25:09.050Z"
+        "assessedAt": "2026-12-23T10:40:09.203Z"
       }
     }
   ],
@@ -5722,9 +5717,9 @@
   "paused": false,
   "postsToday": {
     "date": "2026-12-23",
-    "count": 1
+    "count": 2
   },
-  "lastRunAt": "2026-12-23T10:25:09.050Z",
+  "lastRunAt": "2026-12-23T10:40:09.203Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -7266,6 +7261,10 @@
       {
         "price": 74.99,
         "at": "2026-12-22T21:31:47.128Z"
+      },
+      {
+        "price": 74.99,
+        "at": "2026-12-23T10:40:09.203Z"
       }
     ],
     "58208881230": [
@@ -7293,7 +7292,7 @@
       }
     ]
   },
-  "nextPostAfter": "2026-12-23T10:26:05.471Z",
+  "nextPostAfter": "2026-12-23T10:54:09.203Z",
   "mechanismResults": {
     "fone": {
       "posts": 10,
@@ -7530,7 +7529,7 @@
       "updatedAt": "2026-12-22T18:15:21.115Z"
     },
     "pipoqueira": {
-      "posts": 1,
+      "posts": 2,
       "clicks": 0,
       "entries": 0,
       "sales": 0,
@@ -7544,8 +7543,8 @@
       "approvedCommission": 0,
       "refundAmount": 0,
       "calibration": 0,
-      "lastPostedAt": "2026-12-11T12:40:04.071Z",
-      "updatedAt": "2026-12-22T18:15:21.115Z"
+      "lastPostedAt": "2026-12-23T10:40:09.203Z",
+      "updatedAt": "2026-12-23T10:40:09.203Z"
     },
     "torneira": {
       "posts": 2,
@@ -15780,7 +15779,7 @@
   "lastResultImportAt": "2026-12-22T18:15:21.115Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-23T10:25:09.050Z"
+    "checkedAt": "2026-12-23T10:40:09.203Z"
   },
   "channelMembersHistory": [
     {
