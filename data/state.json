@@ -5861,9 +5861,220 @@
         "learning": 0,
         "total": 81
       }
+    },
+    "55617729797": {
+      "postedAt": "2026-12-23T14:55:11.695Z",
+      "telegramMessageId": 226,
+      "price": 17.8,
+      "title": "2 em 1 Projetor de Estrelas USB Luz Noturna Ajustável Lâmpada de Atmosfera Galáxia para Interior de Carro, Casa, Quarto,",
+      "category": "projetor estrelas",
+      "mechanism": "projetor-estrel",
+      "broadCategory": "projetor-estrel",
+      "shopName": "Choice Oficial",
+      "shopId": "1006215031",
+      "channel": "telegram",
+      "subIds": [
+        "zappa",
+        "telegram",
+        "projetor-estrel",
+        "core"
+      ],
+      "shortUrl": "https://s.shopee.com.br/3VmpQS2ZZ8",
+      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-8259n-mwv4ipfrej9fa7",
+      "affiliateUrl": "https://s.shopee.com.br/3VmpQS2ZZ8",
+      "originalPrice": 17.8,
+      "discountPct": 76,
+      "rating": 4.6,
+      "sold": 5929,
+      "discoveryLane": "core",
+      "opportunity": {
+        "total": 64.4,
+        "dimensions": {
+          "demand": 21.3,
+          "discovery": 14.5,
+          "commercial": 14.6,
+          "editorial": 14
+        },
+        "classification": "B",
+        "type": "madura",
+        "types": [
+          "madura"
+        ],
+        "confidence": "baixa",
+        "justification": [
+          "demanda 21.3/30 (desejo 29/35, prova 20/25)",
+          "descoberta 14.5/25 (sem disseminação medida; mecanismo com 0 post(s) anterior(es))",
+          "comercial 14.6/25; editorial 14/20",
+          "classe B (64.4/100), tipo madura, confiança baixa",
+          "aprovações: comercial monitorar, editorial aprovado, Telegram monitorar, Reel aprovado"
+        ],
+        "missingEvidence": [
+          "score de fonte",
+          "disseminação/saturação de mercado",
+          "amostra de intenção nos comentários",
+          "comparação de anúncios",
+          "resultado próprio (clique/pedido/comissão)"
+        ],
+        "approvals": {
+          "commercial": {
+            "status": "monitorar",
+            "score": 14.6,
+            "reasons": [
+              "comercial 14.6/25 (desconto oficial provisório 57%, comissão R$ 1.60)",
+              "sem comparação de anúncios"
+            ]
+          },
+          "editorial": {
+            "status": "aprovado",
+            "score": 14,
+            "reasons": [
+              "editorial 14/20; sinais independentes: uau, demonstracao, especializado, comercial"
+            ]
+          },
+          "distribution": {
+            "telegram": {
+              "status": "monitorar",
+              "score": 28.6,
+              "reasons": [
+                "classe B; comercial monitorar, editorial aprovado"
+              ]
+            },
+            "reel": {
+              "status": "aprovado",
+              "score": 14,
+              "reasons": [
+                "demonstração/uau filmável presente; Reel review de uso real é o formato"
+              ]
+            }
+          }
+        },
+        "exploration": {
+          "mode": "confirmar",
+          "targetConfirmPct": 75,
+          "targetExplorePct": 25,
+          "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
+        },
+        "assessedAt": "2026-12-23T14:55:11.695Z"
+      },
+      "scoreComponents": {
+        "desire": 29,
+        "proof": 20.148801489136098,
+        "commercial": 16.36735863654139,
+        "freshnessRisk": 15,
+        "learning": 0,
+        "total": 81
+      }
     }
   },
   "queue": [
+    {
+      "id": "shopee:58214898068",
+      "source": "shopee",
+      "itemId": "58214898068",
+      "title": "Brinquedo Interativo para Gatos com Tapete 65cm Movimento 360° Recarregável USB-C",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820m9-mr0xu3w9qxae67",
+      "price": 29.99,
+      "originalPrice": 29.99,
+      "discountPct": 63,
+      "rating": 5,
+      "sold": 1170,
+      "commissionRate": 3,
+      "commission": 0.8997,
+      "affiliateUrl": "https://s.shopee.com.br/6VQR05N2cT",
+      "keyword": "brinquedo interativo pet",
+      "category": "brinquedo interativo pet",
+      "score": 80,
+      "firstSeenAt": "2026-12-23T14:58:21.361Z",
+      "lastPrice": 29.99,
+      "lastCheckedAt": "2026-12-23T14:58:21.361Z",
+      "sourceDetail": "api",
+      "shopName": "OnShopComercio",
+      "shopId": "518270617",
+      "sellerCommissionRate": 0,
+      "shopeeCommissionRate": 3,
+      "variantPriceMin": 29.99,
+      "variantPriceMax": 29.99,
+      "offerPeriodStart": "1787713200",
+      "offerPeriodEnd": "32503651199",
+      "discoveryLane": "core",
+      "scoreComponents": {
+        "desire": 31,
+        "proof": 21.50696342749971,
+        "commercial": 12.911850227256839,
+        "freshnessRisk": 15,
+        "learning": 0,
+        "total": 80
+      },
+      "opportunity": {
+        "total": 64.1,
+        "dimensions": {
+          "demand": 22.8,
+          "discovery": 13,
+          "commercial": 12.3,
+          "editorial": 16
+        },
+        "classification": "B",
+        "type": "madura",
+        "types": [
+          "madura"
+        ],
+        "confidence": "baixa",
+        "justification": [
+          "demanda 22.8/30 (desejo 31/35, prova 22/25)",
+          "descoberta 13/25 (sem disseminação medida; mecanismo com 1 post(s) anterior(es))",
+          "comercial 12.3/25; editorial 16/20",
+          "classe B (64.1/100), tipo madura, confiança baixa",
+          "aprovações: comercial monitorar, editorial aprovado, Telegram monitorar, Reel aprovado"
+        ],
+        "missingEvidence": [
+          "score de fonte",
+          "disseminação/saturação de mercado",
+          "amostra de intenção nos comentários",
+          "comparação de anúncios",
+          "resultado próprio (clique/pedido/comissão)"
+        ],
+        "approvals": {
+          "commercial": {
+            "status": "monitorar",
+            "score": 12.3,
+            "reasons": [
+              "comercial 12.3/25 (desconto oficial provisório 47%, comissão R$ 0.90)",
+              "sem comparação de anúncios"
+            ]
+          },
+          "editorial": {
+            "status": "aprovado",
+            "score": 16,
+            "reasons": [
+              "editorial 16/20; sinais independentes: uau, demonstracao, especializado, comercial"
+            ]
+          },
+          "distribution": {
+            "telegram": {
+              "status": "monitorar",
+              "score": 28.3,
+              "reasons": [
+                "classe B; comercial monitorar, editorial aprovado"
+              ]
+            },
+            "reel": {
+              "status": "aprovado",
+              "score": 16,
+              "reasons": [
+                "demonstração/uau filmável presente; Reel review de uso real é o formato"
+              ]
+            }
+          }
+        },
+        "exploration": {
+          "mode": "confirmar",
+          "targetConfirmPct": 75,
+          "targetExplorePct": 25,
+          "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
+        },
+        "assessedAt": "2026-12-23T14:55:11.695Z"
+      }
+    },
     {
       "id": "shopee:22198119017",
       "source": "shopee",
@@ -5969,7 +6180,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-23T14:40:06.727Z"
+        "assessedAt": "2026-12-23T14:55:11.695Z"
       }
     },
     {
@@ -6077,7 +6288,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-23T14:40:06.727Z"
+        "assessedAt": "2026-12-23T14:55:11.695Z"
       }
     },
     {
@@ -6185,7 +6396,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-23T14:40:06.727Z"
+        "assessedAt": "2026-12-23T14:55:11.695Z"
       }
     },
     {
@@ -6293,7 +6504,7 @@
           "targetExplorePct": 25,
           "reason": "explorar ocasião/emoção/identidade dentro da cota de 10%"
         },
-        "assessedAt": "2026-12-23T14:40:06.727Z"
+        "assessedAt": "2026-12-23T14:55:11.695Z"
       }
     },
     {
@@ -6401,7 +6612,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-23T14:40:06.727Z"
+        "assessedAt": "2026-12-23T14:55:11.695Z"
       }
     },
     {
@@ -6509,7 +6720,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-23T14:40:06.727Z"
+        "assessedAt": "2026-12-23T14:55:11.695Z"
       }
     },
     {
@@ -6522,22 +6733,29 @@
       "originalPrice": 35.9,
       "discountPct": 40,
       "rating": 4.9,
-      "sold": 1346,
+      "sold": 1371,
       "commissionRate": 8,
       "commission": 2.872,
-      "affiliateUrl": "https://s.shopee.com.br/6VQO5wGhYq",
+      "affiliateUrl": "https://s.shopee.com.br/70MhazQQFj",
       "keyword": "mala viagem dobravel",
       "category": "mala viagem dobravel",
       "score": 67,
       "firstSeenAt": "2026-12-21T19:15:08.652Z",
       "lastPrice": 35.9,
-      "lastCheckedAt": "2026-12-21T19:15:08.652Z",
+      "lastCheckedAt": "2026-12-23T14:58:08.965Z",
       "sourceDetail": "api",
       "shopName": "Novelty Department Store",
+      "shopId": "1087983137",
+      "sellerCommissionRate": 5,
+      "shopeeCommissionRate": 3,
+      "variantPriceMin": 35.9,
+      "variantPriceMax": 35.9,
+      "offerPeriodStart": "1787713200",
+      "offerPeriodEnd": "32503651199",
       "discoveryLane": "core",
       "scoreComponents": {
         "desire": 23,
-        "proof": 20.735001079175987,
+        "proof": 20.764950187702983,
         "commercial": 12.30792491493499,
         "freshnessRisk": 11,
         "learning": 0,
@@ -6610,7 +6828,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-23T14:40:06.727Z"
+        "assessedAt": "2026-12-23T14:55:11.695Z"
       }
     },
     {
@@ -6718,7 +6936,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-23T14:40:06.727Z"
+        "assessedAt": "2026-12-23T14:55:11.695Z"
       }
     }
   ],
@@ -6726,9 +6944,9 @@
   "paused": false,
   "postsToday": {
     "date": "2026-12-23",
-    "count": 12
+    "count": 13
   },
-  "lastRunAt": "2026-12-23T14:40:06.727Z",
+  "lastRunAt": "2026-12-23T14:55:11.695Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -8393,9 +8611,25 @@
         "price": 52.98,
         "at": "2026-12-23T14:40:06.727Z"
       }
+    ],
+    "55617729797": [
+      {
+        "price": 17.8,
+        "at": "2026-12-23T14:56:35.272Z"
+      },
+      {
+        "price": 17.8,
+        "at": "2026-12-23T14:55:11.695Z"
+      }
+    ],
+    "58214898068": [
+      {
+        "price": 29.99,
+        "at": "2026-12-23T14:58:21.361Z"
+      }
     ]
   },
-  "nextPostAfter": "2026-12-23T14:55:06.727Z",
+  "nextPostAfter": "2026-12-23T15:15:11.695Z",
   "mechanismResults": {
     "fone": {
       "posts": 10,
@@ -9782,6 +10016,15 @@
       "commission": 0,
       "lastPostedAt": "2026-12-23T14:40:06.727Z",
       "updatedAt": "2026-12-23T14:40:06.727Z"
+    },
+    "projetor-estrel": {
+      "posts": 1,
+      "clicks": 0,
+      "entries": 0,
+      "sales": 0,
+      "commission": 0,
+      "lastPostedAt": "2026-12-23T14:55:11.695Z",
+      "updatedAt": "2026-12-23T14:55:11.695Z"
     }
   },
   "radarObservations": {
@@ -16965,7 +17208,7 @@
   "lastResultImportAt": "2026-12-22T18:15:21.115Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-23T14:40:06.727Z"
+    "checkedAt": "2026-12-23T14:55:11.695Z"
   },
   "channelMembersHistory": [
     {
