@@ -6587,7 +6587,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-23T17:10:07.077Z"
+        "assessedAt": "2026-12-23T17:25:19.227Z"
       }
     },
     {
@@ -6603,13 +6603,13 @@
       "sold": 2507,
       "commissionRate": 10,
       "commission": 12.449,
-      "affiliateUrl": "https://s.shopee.com.br/6L6yXUZ2EJ",
+      "affiliateUrl": "https://s.shopee.com.br/1CxQIiUle",
       "keyword": "lavadora alta pressao portatil",
       "category": "lavadora alta pressao portatil",
       "score": 66,
       "firstSeenAt": "2026-12-21T23:55:31.668Z",
       "lastPrice": 124.49,
-      "lastCheckedAt": "2026-12-22T20:30:58.926Z",
+      "lastCheckedAt": "2026-12-23T17:26:18.352Z",
       "sourceDetail": "api",
       "shopName": "BALD COMEX",
       "shopId": "1057481903",
@@ -6695,7 +6695,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-23T17:10:07.077Z"
+        "assessedAt": "2026-12-23T17:25:19.227Z"
       }
     },
     {
@@ -6712,12 +6712,12 @@
       "commissionRate": 3,
       "commission": 2.052,
       "affiliateUrl": "https://s.shopee.com.br/5LERpYGI2f",
-      "keyword": "feed top performance relevancia",
-      "category": "feed top performance relevancia",
+      "keyword": "lixeira sensor automatica",
+      "category": "lixeira sensor automatica",
       "score": 70,
       "firstSeenAt": "2026-12-21T23:10:21.270Z",
       "lastPrice": 68.4,
-      "lastCheckedAt": "2026-12-23T15:40:32.088Z",
+      "lastCheckedAt": "2026-12-23T17:27:21.402Z",
       "sourceDetail": "api",
       "shopName": "Loja Oficial N&M 2",
       "shopId": "1860453834",
@@ -6803,7 +6803,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-23T17:10:07.077Z"
+        "assessedAt": "2026-12-23T17:25:19.227Z"
       }
     }
   ],
@@ -6813,7 +6813,7 @@
     "date": "2026-12-23",
     "count": 18
   },
-  "lastRunAt": "2026-12-23T17:10:07.077Z",
+  "lastRunAt": "2026-12-23T17:25:19.227Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -17141,7 +17141,7 @@
   "lastResultImportAt": "2026-12-22T18:15:21.115Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-23T17:10:07.077Z"
+    "checkedAt": "2026-12-23T17:25:19.227Z"
   },
   "channelMembersHistory": [
     {
