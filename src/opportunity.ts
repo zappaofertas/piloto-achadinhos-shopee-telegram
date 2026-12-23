@@ -108,15 +108,21 @@ export function assessOpportunity(offer: Offer, context: OpportunityContext = {}
   const ageHours = offer.validatedAgeHours ?? dissemination?.ageHours;
   const intentRate = offer.radarPurchaseIntentRate ?? dissemination?.commentIntent.purchaseIntentRate;
   const intentScore = offer.radarCommentIntentScore ?? dissemination?.commentIntent.score;
+  // ShôRadar (2026-12-23): concorrência/saturação medida e tempo no ar
+  // de anúncio Meta agregam a este motor — sem substituir portões.
+  const competition = offer.competition;
+  const metaAd = offer.metaAdSignal;
 
   // --- Demanda e interesse (30): desejo/prova do score separado uma
   // vez, mais velocidade e intenção de compra externas quando reais.
+  // Tempo no ar de anúncio Meta medido soma validação paga (0–4).
   const velocityPoints = velocity > 0 ? Math.min(4, Math.log10(velocity + 1) / Math.log10(2501) * 4) : 0;
   const intentPoints = intentRate !== undefined
     ? Math.min(3, intentRate * 6)
     : intentScore !== undefined ? Math.min(3, intentScore / 100 * 3) : 0;
+  const metaAdPoints = metaAd?.measured ? metaAd.demandPoints : 0;
   const demand = round1(clamp(
-    breakdown.desire / 35 * 16 + breakdown.proof / 25 * 10 + velocityPoints + intentPoints,
+    breakdown.desire / 35 * 16 + breakdown.proof / 25 * 10 + velocityPoints + intentPoints + metaAdPoints,
     0, 30,
   ));
 
@@ -124,9 +130,18 @@ export function assessOpportunity(offer: Offer, context: OpportunityContext = {}
   // fase 1 quando existe; sem ela, só espaço interno do mecanismo
   // (anti-repetição) como sinal parcial, nunca saturação de mercado.
   const mechanismPosts = context.mechanismPosts ?? 0;
-  const saturationPoints = dissemination
+  // ShôRadar medido tem precedência sobre a saturação da fase 1 para o
+  // componente de saturação: livre rende o teto do componente, saturado
+  // quase zera; NÃO MEDIDO mantém a régua anterior (neutro).
+  const saturationPoints = competition?.measured
+    ? competition.saturation === 'livre' ? 7
+      : competition.saturation === 'moderado' ? 5
+      : competition.saturation === 'saturado' ? 2 : 0.5
+    : dissemination
     ? (100 - dissemination.saturationScore) / 100 * 7
     : mechanismPosts === 0 ? 5 : mechanismPosts === 1 ? 3.5 : 1.5;
+  // Tração forte com pouca oferta medida: bônus de espaço competitivo.
+  const tractionBonus = competition?.measured && competition.saturation === 'livre' && competition.traction === 'forte' ? 2 : 0;
   const sourcePoints = offer.radarSourceScore !== undefined
     ? offer.radarSourceScore / 100 * 6
     : faithfulRide ? 3 : 2;
@@ -138,7 +153,7 @@ export function assessOpportunity(offer: Offer, context: OpportunityContext = {}
     : offer.listingComparison ? offer.listingComparison.score / 100 * 3 : 1.5;
   const noveltyPoints = lane === 'occasion' ? 2 : lane === 'validated' ? 1.5 : 1;
   const discovery = round1(clamp(
-    saturationPoints + sourcePoints + momentumPoints + identificationPoints + noveltyPoints,
+    saturationPoints + sourcePoints + momentumPoints + identificationPoints + noveltyPoints + tractionBonus,
     0, 25,
   ));
 
@@ -183,6 +198,11 @@ export function assessOpportunity(offer: Offer, context: OpportunityContext = {}
     evidence.push(`resultado oficial do mecanismo (${context.mechanismResult.clicks} cliques, ${context.mechanismResult.completedOrders ?? context.mechanismResult.sales} pedidos concluídos, calibração ${context.mechanismResult.calibration ?? 0})`);
   } else missingEvidence.push('resultado próprio (clique/pedido/comissão)');
   if (offer.sold > 0 && offer.rating > 0) evidence.push('prova comercial Shopee (vendas/nota)');
+  if (competition?.measured) evidence.push(`concorrência/saturação ShôRadar medida (oferta ${competition.supplyScore}/100, ${competition.saturation})`);
+  else missingEvidence.push('concorrência/saturação ShôRadar (não medido)');
+  if (metaAd?.countsAsEvidence) evidence.push(`anúncio Meta longevo (${metaAd.tier}) — validação paga sustentada`);
+  else if (!metaAd?.measured) missingEvidence.push('tempo no ar de anúncio Meta (não medido)');
+  else missingEvidence.push(`tempo no ar de anúncio Meta fraco/ausente (${metaAd.tier})`);
 
   const confidence: OpportunityConfidence = evidence.length >= 5 ? 'alta'
     : evidence.length >= 3 ? 'media'
@@ -192,6 +212,14 @@ export function assessOpportunity(offer: Offer, context: OpportunityContext = {}
   // --- Classe A–E com tetos por evidência/risco. E = eliminada;
   // D = não priorizar (segurar/monitorar, não encher fila por ela).
   let classification = classFromTotal(total);
+  // ShôRadar: saturado PERDE classe (1–2 degraus, piso D — saturação
+  // não elimina sozinha); tração forte com pouca oferta SOBE 1 degrau.
+  // Aplicado ANTES dos tetos de evidência: teto continua vencendo.
+  if (competition?.measured && competition.classDelta !== 0) {
+    const order: OpportunityClass[] = ['E', 'D', 'C', 'B', 'A'];
+    const idx = Math.max(1, Math.min(order.length - 1, order.indexOf(classification) + competition.classDelta));
+    classification = order[idx];
+  }
   if (isCommodityTitle(offer.title)) classification = 'E';
   if (offer.sourceDetail === 'manual' && offer.price <= 0) classification = capClass(classification, 'D');
   if (confidence === 'baixa' || confidence === 'evidencia-insuficiente') classification = capClass(classification, 'B');
@@ -217,6 +245,7 @@ export function assessOpportunity(offer: Offer, context: OpportunityContext = {}
   );
   const mature = Boolean(
     (ageHours !== undefined && ageHours > 7 * 24) ||
+    (competition?.measured && (competition.saturation === 'saturado' || competition.saturation === 'hipersaturado')) ||
     dissemination?.saturation === 'alta' ||
     (dissemination?.independentSources ?? 0) >= 4 ||
     (!faithfulRide && lane === 'core'),
@@ -299,6 +328,8 @@ export function assessOpportunity(offer: Offer, context: OpportunityContext = {}
   const justification = [
     `demanda ${demand}/30 (desejo ${Math.round(breakdown.desire)}/35, prova ${Math.round(breakdown.proof)}/25${velocity ? `, ${Math.round(velocity)} plays/h` : ''}${intentRate !== undefined ? `, intenção ${Math.round(intentRate * 100)}%` : ''})`,
     `descoberta ${discovery}/25 (${dissemination ? `saturação ${dissemination.saturation}, ${dissemination.independentSources} fonte(s) independente(s)` : `sem disseminação medida; mecanismo com ${mechanismPosts} post(s) anterior(es)`})`,
+    ...(competition ? competition.reasons.map((r) => `concorrência: ${r}`) : ['concorrência: ShôRadar não medido']),
+    ...(metaAd ? metaAd.reasons.map((r) => `Meta Ads: ${r}`) : ['Meta Ads: tempo no ar não medido']),
     `comercial ${commercial}/25; editorial ${editorial}/20`,
     `classe ${classification} (${total}/100), tipo ${type}, confiança ${confidence}`,
     `aprovações: comercial ${commercialApproval.status}, editorial ${editorialApproval.status}, Telegram ${telegramApproval.status}, Reel ${reelApproval.status}`,

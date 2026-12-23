@@ -80,6 +80,9 @@ export interface ValidatedInboxEntry {
   expansionSourceStatus?: string;
   expansionNeed?: string;
   evidenceKind?: string;
+  /** ShôRadar (2026-12-23): medições JSON (objeto) de concorrência e de anúncio Meta. */
+  competition?: Record<string, unknown>;
+  metaAd?: Record<string, unknown>;
   consumedAt?: string;
   outcome?: string;
 }
@@ -148,5 +151,7 @@ export function inboxEntryToConfig(base: PilotConfig, e: ValidatedInboxEntry): P
     validatedExpansionSourceStatus: e.expansionSourceStatus ?? '',
     validatedExpansionNeed: e.expansionNeed ?? '',
     validatedEvidenceKind: e.evidenceKind ?? '',
+    validatedCompetitionJson: e.competition ? JSON.stringify(e.competition) : '',
+    validatedMetaAdJson: e.metaAd ? JSON.stringify(e.metaAd) : '',
   };
 }

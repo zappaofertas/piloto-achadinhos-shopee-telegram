@@ -12,6 +12,7 @@ export type ValidatedTier = 'outlier' | 'recent' | 'adjacent' | 'provavel';
 export type DiscoverySource = 'shopee-api' | 'reference-profile' | 'shopee-videos' | 'manual' | 'tiktok' | 'telegram-public' | 'google-trends' | 'pinterest' | 'tiktok-creative-center';
 export interface ScoreComponents { desire:number; proof:number; commercial:number; freshnessRisk:number; learning:number; total:number }
 import type { DisseminationAnalysis, RadarObservation } from './radar.js';
+import type { CompetitionAssessment, MetaAdAssessment } from './shoradar.js';
 import type { IdentificationAssessment, ListingComparison } from './identification.js';
 import type { OpportunityAssessment } from './opportunity.js';
 import type { ExpansionPlatform, ExpansionSignalAssessment, ExpansionSourcePerformance, ExpansionSourceStatus } from './expansion.js';
@@ -86,6 +87,10 @@ export interface Offer {
   radarCommentIntentScore?: number;
   radarPurchaseIntentRate?: number;
   radarDissemination?: DisseminationAnalysis;
+  /** ShôRadar (2026-12-23): concorrência/saturação medida por produto/mecanismo. */
+  competition?: CompetitionAssessment;
+  /** ShôRadar (2026-12-23): tempo no ar de anúncio Meta como validação quantificada. */
+  metaAdSignal?: MetaAdAssessment;
   identification?: IdentificationAssessment;
   listingComparison?: ListingComparison;
   /** Radar fase 3: motor de oportunidade A–E (agrega, não substitui score/pisos). */
@@ -171,6 +176,8 @@ export interface PostedRecord {
   radarCommentIntentScore?: number;
   radarPurchaseIntentRate?: number;
   radarDissemination?: DisseminationAnalysis;
+  competition?: CompetitionAssessment;
+  metaAdSignal?: MetaAdAssessment;
   identification?: IdentificationAssessment;
   listingComparison?: ListingComparison;
   opportunity?: OpportunityAssessment;

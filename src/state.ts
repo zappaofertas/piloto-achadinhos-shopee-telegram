@@ -157,6 +157,8 @@ export function markPosted(state: PilotState, offer: Offer, at = new Date().toIS
     ...(offer.radarCommentIntentScore !== undefined ? { radarCommentIntentScore: offer.radarCommentIntentScore } : {}),
     ...(offer.radarPurchaseIntentRate !== undefined ? { radarPurchaseIntentRate: offer.radarPurchaseIntentRate } : {}),
     ...(offer.radarDissemination ? { radarDissemination: offer.radarDissemination } : {}),
+    ...(offer.competition ? { competition: offer.competition } : {}),
+    ...(offer.metaAdSignal ? { metaAdSignal: offer.metaAdSignal } : {}),
     ...(offer.identification ? { identification: offer.identification } : {}),
     ...(offer.listingComparison ? { listingComparison: offer.listingComparison } : {}),
     ...(offer.opportunity ? { opportunity: offer.opportunity } : {}),

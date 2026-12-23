@@ -462,3 +462,80 @@ Correções implementadas no código e testadas (tests/audit-2026-12-23):
 comum), nota ≥4,6, vendas ≥100, score ≥60, link de afiliado,
 anti-repetição de item/título/mecanismo, itens banidos, janela
 07–22h, teto 20/dia, trava pré-envio, alerta de pausa.
+
+## ShôRadar — concorrência/saturação + tempo no ar Meta (Fábio, 2026-12-23)
+
+Agregado a TODOS os critérios acima, sem apagar nem substituir
+nenhum portão (pisos, diferencial, fidelidade, anti-repetição,
+tetos/cooldown, TTL, classe B na lane comum seguem decidindo
+elegibilidade). Implementado em `src/shoradar.ts`, integrado ao
+motor de oportunidade (`src/opportunity.ts`), aos campos da oferta/
+post (`competition`, `metaAdSignal`), ao payload validado
+(`competition`/`metaAd` dentro de `validated_payload_json`, sem
+aumentar os inputs do workflow) e ao inbox automático
+(`competition`/`metaAd` por entrada). Testes em
+`tests/shoradar.test.mjs`.
+
+**1) Dimensão concorrência/saturação por produto/mecanismo.**
+Mecanismo inspirado no ShoRadar (ferramenta comercial registrada na
+coleta da fase 5): medir a OFERTA de divulgação do produto, não só a
+demanda. Fontes, cada uma registrada como MEDIDA ou NÃO MEDIDA:
+- Shopee Vídeos: nº de vídeos do produto/mecanismo, views
+  total/maior e nº de divulgadores/criadores — só quando visíveis/
+  verificáveis na coleta (a API de afiliados não expõe; ShoRadar é
+  terceiro comercial, sinal de oferta, nunca prova de demanda).
+- Referências monitoradas: nº de vídeos/posts do mesmo
+  produto/mecanismo nos 12 perfis, plays somados e janela de
+  disseminação (≥3 perfis em ≤24h soma saturação).
+`supplyScore` 0–100 → saturação: <22 livre, 22–44 moderado,
+45–69 saturado, ≥70 hipersaturado. Tração = plays ÷ vídeos medidos
+(≥100 mil/vídeo forte, ≥25 mil média).
+Efeitos no motor de oportunidade (dimensão descoberta, teto 25):
+- Medido substitui o componente de saturação da fase 1: livre = 7,
+  moderado = 5, saturado = 2, hipersaturado = 0,5; tração forte com
+  pouca oferta (livre) soma +2 de bônus de espaço.
+- **Saturado perde classe**: saturado −1 degrau, hipersaturado −2
+  (piso D; saturação sozinha não elimina) e vira tipo "madura".
+- **Tração forte com pouca oferta sobe**: livre + tração forte =
+  +1 degrau de classe, aplicado ANTES dos tetos de evidência
+  (teto continua vencendo: adjacente segue no máx. C, candidate
+  segue no máx. B, sem evidência externa não vira A só por isso).
+- **Não medido = neutro de verdade**: sem medição, total e classe
+  são idênticos aos de antes (teste travado) e a ausência entra em
+  `missingEvidence` como "concorrência/saturação ShôRadar (não
+  medido)". Número ausente nunca é estimado nem lido como zero.
+
+**2) Tempo no ar de anúncio Meta (Biblioteca de Anúncios).**
+Sinal quantificado de validação paga: quem mantém anúncio do mesmo
+produto/mecanismo há semanas está vendendo. Medição por candidato:
+dias no ar do anúncio ativo mais longevo, nº de anúncios ativos e
+nº de anunciantes. Faixas: ≥30d forte (+3 demanda), 14–29d moderado
+(+2), 7–13d fraco (+1), 1–6d incipiente (+0,5); ≥3 anunciantes com
+anúncio longevo (≥14d) completa +4. Pontos entram na demanda do
+motor (teto 30). ≥14d (ou ≥3 anunciantes com ≥7d) conta como
+evidência de confiança. Medido sem anúncio ativo = ausente, neutro
+(não penaliza). Não medido = neutro + `missingEvidence`.
+**Nunca substitui portão**: não isenta piso/desconto/diferencial,
+não cria carona, não fura fidelidade/anti-repetição/teto — é sinal
+agregado ao critério atual, como Fábio pediu.
+
+**Coleta (rotina de monitoramento 09:10)**: por candidato, gravar
+no log e no inbox/payload os dois blocos de medição com
+`collectedAt`; quando uma fonte não puder ser medida, gravar
+explicitamente "não medido" (ausência registrada, nunca chute).
+
+**Primeira avaliação (23/12, medições reais das referências;
+Shopee Vídeos e Meta Ads NÃO medidos nesta coleta — API não expõe
+Shopee Vídeos e o fetch da Biblioteca de Anúncios retornou 403,
+registrado sem forçar outra rota)**: arquivo completo em
+`workspace/ofertas/referencias/shoradar-avaliacao-2026-12-23.json`.
+- Tapete gelado pet: oferta 9/100 livre, tração forte (258.573
+  plays/vídeo) → oportunidade 59,3/C → 63,3/B (+1 classe). Postado.
+- Boneca enfermeira: oferta 18/100 livre, tração forte (363.917/
+  vídeo), delta +1 — mas SEM anúncio fiel: portão de fidelidade
+  continua barrando. ShôRadar não fura portão.
+- Pato interativo pet: oferta 28/100 moderado (3 perfis em ≤24h),
+  delta 0 — anti-repetição segue bloqueando nesta janela.
+- Caneca coador, scooter aquática e tênis Homem-Aranha: oferta
+  6–11/100 livre, tração fraca, +2,0 de total pela descoberta
+  medida (componente de saturação 7 vs 5 do fallback neutro).

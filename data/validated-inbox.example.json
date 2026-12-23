@@ -1,1 +1,63 @@
-[{"candidateEvidenceJson":"","commentSamples":["quero o link","onde compra?"],"comments":6554,"curatedProfile":true,"distinctiveFeatures":["característica distintiva 1","característica distintiva 2"],"evidenceKind":"","expansionNeed":"","expansionSourceId":"","expansionSourceStatus":"","form":true,"id":"exemplo-produto-2026-12-23","imageDescription":true,"mechanism":true,"observationsJson":"","plays":677479,"previousComments":0,"previousPlays":0,"previousSnapshotAt":"","productKey":"produto-exemplo","profileMedianPlays":234000,"publishedAt":"2026-12-22T10:00:00-03:00","referenceCategory":"","referenceForm":"","referenceImageDescription":"","referenceMechanism":"","referencePostUrl":"https://www.instagram.com/reel/EXEMPLO/","referenceProfile":"achadinhos_imperr","referenceTitle":"título do produto na referência","searchKeyword":"termo de busca do produto na Shopee","snapshotAt":"2026-12-23T09:10:00-03:00","source":"reference-profile","status":"pending","terms":["frase distintiva do produto"],"tier":"outlier","videoCreators":0,"videoDemonstrated":false,"videoSales":0}]
+[
+ {
+  "candidateEvidenceJson": "",
+  "commentSamples": [
+   "quero o link",
+   "onde compra?"
+  ],
+  "comments": 6554,
+  "curatedProfile": true,
+  "distinctiveFeatures": [
+   "característica distintiva 1",
+   "característica distintiva 2"
+  ],
+  "evidenceKind": "",
+  "expansionNeed": "",
+  "expansionSourceId": "",
+  "expansionSourceStatus": "",
+  "form": true,
+  "id": "exemplo-produto-2026-12-23",
+  "imageDescription": true,
+  "mechanism": true,
+  "observationsJson": "",
+  "plays": 677479,
+  "previousComments": 0,
+  "previousPlays": 0,
+  "previousSnapshotAt": "",
+  "productKey": "produto-exemplo",
+  "profileMedianPlays": 234000,
+  "publishedAt": "2026-12-22T10:00:00-03:00",
+  "referenceCategory": "",
+  "referenceForm": "",
+  "referenceImageDescription": "",
+  "referenceMechanism": "",
+  "referencePostUrl": "https://www.instagram.com/reel/EXEMPLO/",
+  "referenceProfile": "achadinhos_imperr",
+  "referenceTitle": "título do produto na referência",
+  "searchKeyword": "termo de busca do produto na Shopee",
+  "snapshotAt": "2026-12-23T09:10:00-03:00",
+  "source": "reference-profile",
+  "status": "pending",
+  "terms": [
+   "frase distintiva do produto"
+  ],
+  "tier": "outlier",
+  "videoCreators": 0,
+  "videoDemonstrated": false,
+  "videoSales": 0,
+  "competition": {
+   "productKey": "produto-exemplo",
+   "collectedAt": "2026-12-23T09:10:00-03:00",
+   "sourceKind": "referencia",
+   "referenceVideoCount": 1,
+   "referencePlaysTotal": 677479
+  },
+  "metaAd": {
+   "productKey": "produto-exemplo",
+   "collectedAt": "2026-12-23T09:10:00-03:00",
+   "longestDaysRunning": 0,
+   "activeAdsCount": 0,
+   "advertisersCount": 0
+  }
+ }
+]

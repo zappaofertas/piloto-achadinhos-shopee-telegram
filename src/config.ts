@@ -83,6 +83,9 @@ export interface PilotConfig {
   videoCreators: number;
   validatedCommentSamples: string[];
   validatedObservationsJson: string;
+  /** ShôRadar (2026-12-23): medições JSON de concorrência/saturação e de anúncio Meta. */
+  validatedCompetitionJson: string;
+  validatedMetaAdJson: string;
   validatedProductKey: string;
   /** Radar fase 2: evidência do produto de referência e candidatos. */
   validatedReferenceTitle: string;
@@ -300,6 +303,10 @@ export function loadConfig(envObj: Record<string, string | undefined> = process.
       : payloadList(payload, '|', 'commentSamples', 'validatedCommentSamples', 'validated_comment_samples'),
     validatedObservationsJson: get('VALIDATED_OBSERVATIONS_JSON')
       || payloadJson(payload, 'observations', 'observationsJson', 'validatedObservations', 'validatedObservationsJson', 'validated_observations_json'),
+    validatedCompetitionJson: get('VALIDATED_COMPETITION_JSON')
+      || payloadJson(payload, 'competition', 'competitionJson', 'validatedCompetition', 'validatedCompetitionJson', 'validated_competition_json'),
+    validatedMetaAdJson: get('VALIDATED_META_AD_JSON')
+      || payloadJson(payload, 'metaAd', 'metaAdJson', 'validatedMetaAd', 'validatedMetaAdJson', 'validated_meta_ad_json'),
     validatedProductKey: get('VALIDATED_PRODUCT_KEY') || pString('productKey', 'validatedProductKey', 'validated_product_key'),
     validatedReferenceTitle: get('VALIDATED_REFERENCE_TITLE')
       || pString('referenceTitle', 'validatedReferenceTitle', 'validated_reference_title')

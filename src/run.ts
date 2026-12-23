@@ -32,6 +32,7 @@ import { loadState, markPosted, recordChannelMembers, recordPrice, resetDailyCou
 import { analyzeDissemination, parseRadarObservations, sourceByHandle, sourceScore, summarizeCommentIntent } from './radar.js';
 import { assessIdentification, compareListings, parseCandidateEvidence, type IdentificationAssessment } from './identification.js';
 import { assessOpportunity, explorationQuotaReason } from './opportunity.js';
+import { assessCompetition, assessMetaAdSignal, parseCompetitionMeasurement, parseMetaAdMeasurement } from './shoradar.js';
 import { resultCalibrationForOffer } from './results.js';
 import { assessExpansionSignal, classifyTrendNeed, expansionQuotaReason, expansionSourceByHandle, expansionSourceById, expansionSourceScore, isExpansionPlatform, type ExpansionEvidenceKind, type ExpansionPlatform, type ExpansionSourceStatus } from './expansion.js';
 import { createOfferSender, getChatMemberCount, sendText } from './telegram.js';
@@ -1053,7 +1054,7 @@ export async function runCycle(opts: RunCycleOptions = {}): Promise<RunCycleResu
             validatedMomentumScore: existing.validatedMomentumScore,
             fidelity: existing.fidelity, discoverySource: existing.discoverySource,
             videoDemonstrated: existing.videoDemonstrated, videoSales: existing.videoSales,
-            videoCreators: existing.videoCreators, expansionSourceId: existing.expansionSourceId, expansionPlatform: existing.expansionPlatform, expansionSourceStatus: existing.expansionSourceStatus, expansionNeed: existing.expansionNeed, expansionSignal: existing.expansionSignal, discoveryLane: existing.discoveryLane, radarSourceScore: existing.radarSourceScore, radarSourceRole: existing.radarSourceRole, radarCommentIntentScore: existing.radarCommentIntentScore, radarPurchaseIntentRate: existing.radarPurchaseIntentRate, radarDissemination: existing.radarDissemination, identification: existing.identification, listingComparison: existing.listingComparison }, state, now);
+            videoCreators: existing.videoCreators, expansionSourceId: existing.expansionSourceId, expansionPlatform: existing.expansionPlatform, expansionSourceStatus: existing.expansionSourceStatus, expansionNeed: existing.expansionNeed, expansionSignal: existing.expansionSignal, discoveryLane: existing.discoveryLane, radarSourceScore: existing.radarSourceScore, radarSourceRole: existing.radarSourceRole, radarCommentIntentScore: existing.radarCommentIntentScore, radarPurchaseIntentRate: existing.radarPurchaseIntentRate, radarDissemination: existing.radarDissemination, competition: existing.competition, metaAdSignal: existing.metaAdSignal, identification: existing.identification, listingComparison: existing.listingComparison }, state, now);
           if (filterReason(refreshed,cfg,priceHistoryFor(state,refreshed)) || refreshed.score < minScoreFor(refreshed,cfg)) {
             state.queue = state.queue.filter(o=>o.itemId!==raw.itemId); queuedItemIds.delete(raw.itemId);
             log(`[piloto] Revalidação removeu da fila: "${existing.title.slice(0,50)}".`);
@@ -1101,6 +1102,8 @@ export async function runCycle(opts: RunCycleOptions = {}): Promise<RunCycleResu
             radarCommentIntentScore: summarizeCommentIntent(cfg.validatedCommentSamples).sample ? summarizeCommentIntent(cfg.validatedCommentSamples).score : undefined,
             radarPurchaseIntentRate: summarizeCommentIntent(cfg.validatedCommentSamples).sample ? summarizeCommentIntent(cfg.validatedCommentSamples).purchaseIntentRate : undefined,
             radarDissemination: cfg.validatedProductKey ? analyzeDissemination(cfg.validatedProductKey, parseRadarObservations(cfg.validatedObservationsJson), now) ?? undefined : undefined,
+            competition: parseCompetitionMeasurement(cfg.validatedCompetitionJson) ? assessCompetition(parseCompetitionMeasurement(cfg.validatedCompetitionJson)!, now) : undefined,
+            metaAdSignal: parseMetaAdMeasurement(cfg.validatedMetaAdJson) ? assessMetaAdSignal(parseMetaAdMeasurement(cfg.validatedMetaAdJson)!, now) : undefined,
             discoverySource: cfg.validatedSource, videoDemonstrated: cfg.videoDemonstrated,
             videoSales: cfg.videoSales || undefined, videoCreators: cfg.videoCreators || undefined,
             expansionSourceId: expansionSource?.id ?? (cfg.validatedExpansionSourceId || undefined),
@@ -1331,7 +1334,7 @@ async function tryPostOffer(
       validatedImpulseRatio: offer.validatedImpulseRatio, validatedMomentumScore: offer.validatedMomentumScore,
       fidelity: offer.fidelity, discoverySource: offer.discoverySource,
       videoDemonstrated: offer.videoDemonstrated, videoSales: offer.videoSales,
-      videoCreators: offer.videoCreators, expansionSourceId: offer.expansionSourceId, expansionPlatform: offer.expansionPlatform, expansionSourceStatus: offer.expansionSourceStatus, expansionNeed: offer.expansionNeed, expansionSignal: offer.expansionSignal, discoveryLane: offer.discoveryLane, radarSourceScore: offer.radarSourceScore, radarSourceRole: offer.radarSourceRole, radarCommentIntentScore: offer.radarCommentIntentScore, radarPurchaseIntentRate: offer.radarPurchaseIntentRate, radarDissemination: offer.radarDissemination, identification: offer.identification, listingComparison: offer.listingComparison }, state, now);
+      videoCreators: offer.videoCreators, expansionSourceId: offer.expansionSourceId, expansionPlatform: offer.expansionPlatform, expansionSourceStatus: offer.expansionSourceStatus, expansionNeed: offer.expansionNeed, expansionSignal: offer.expansionSignal, discoveryLane: offer.discoveryLane, radarSourceScore: offer.radarSourceScore, radarSourceRole: offer.radarSourceRole, radarCommentIntentScore: offer.radarCommentIntentScore, radarPurchaseIntentRate: offer.radarPurchaseIntentRate, radarDissemination: offer.radarDissemination, competition: offer.competition, metaAdSignal: offer.metaAdSignal, identification: offer.identification, listingComparison: offer.listingComparison }, state, now);
     const freshReason = filterReason(offer, cfg, priceHistoryFor(state,offer));
     if (telegramApprovalBlocks(offer)) {
       log(`[piloto] Descartada "${offer.title.slice(0,60)}" na revalidação: aprovação de Telegram rejeitada pelo motor de oportunidade.`);
