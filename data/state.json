@@ -5552,47 +5552,32 @@
         "learning": 0,
         "total": 77
       }
-    }
-  },
-  "queue": [
-    {
-      "id": "shopee:45615367174",
-      "source": "shopee",
-      "itemId": "45615367174",
-      "title": "Câmera De Segurança Com Lâmpada Externa À Prova D'água , 360 ° Visão Noturna Infravermelha Giratória 2.4G Wifi , Vigilân",
-      "imageUrl": "https://cf.shopee.com.br/file/cn-11134207-820l4-mrfri68d9mo24a",
+    },
+    "45615367174": {
+      "postedAt": "2026-12-23T13:40:12.143Z",
+      "telegramMessageId": 223,
       "price": 51.99,
+      "title": "Câmera De Segurança Com Lâmpada Externa À Prova D'água , 360 ° Visão Noturna Infravermelha Giratória 2.4G Wifi , Vigilân",
+      "category": "câmera wifi giratória segurança",
+      "mechanism": "camera-seguranca",
+      "broadCategory": "seguranca",
+      "shopName": "FlyNova.br",
+      "shopId": "1823478520",
+      "channel": "telegram",
+      "subIds": [
+        "zappa",
+        "telegram",
+        "camera-seguranca",
+        "core"
+      ],
+      "shortUrl": "https://s.shopee.com.br/9V41RPE71W",
+      "imageUrl": "https://cf.shopee.com.br/file/cn-11134207-820l4-mrfri68d9mo24a",
+      "affiliateUrl": "https://s.shopee.com.br/9V41RPE71W",
       "originalPrice": 51.99,
       "discountPct": 56,
       "rating": 4.8,
       "sold": 426,
-      "commissionRate": 8,
-      "commission": 4.1592,
-      "affiliateUrl": "https://s.shopee.com.br/9V41RPE71W",
-      "keyword": "câmera wifi giratória segurança",
-      "category": "câmera wifi giratória segurança",
-      "score": 80,
-      "firstSeenAt": "2026-12-22T21:56:14.929Z",
-      "lastPrice": 51.99,
-      "lastCheckedAt": "2026-12-23T10:55:23.806Z",
-      "sourceDetail": "api",
-      "shopName": "FlyNova.br",
-      "shopId": "1823478520",
-      "sellerCommissionRate": 5,
-      "shopeeCommissionRate": 3,
-      "variantPriceMin": 51.99,
-      "variantPriceMax": 51.99,
-      "offerPeriodStart": "1787713200",
-      "offerPeriodEnd": "32503651199",
       "discoveryLane": "core",
-      "scoreComponents": {
-        "desire": 31,
-        "proof": 17.863997439706893,
-        "commercial": 16.125823639292854,
-        "freshnessRisk": 15,
-        "learning": 0,
-        "total": 80
-      },
       "opportunity": {
         "total": 64.8,
         "dimensions": {
@@ -5660,9 +5645,19 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-23T13:25:10.876Z"
+        "assessedAt": "2026-12-23T13:40:12.143Z"
+      },
+      "scoreComponents": {
+        "desire": 31,
+        "proof": 17.863997439706893,
+        "commercial": 16.125823639292854,
+        "freshnessRisk": 15,
+        "learning": 0,
+        "total": 80
       }
-    },
+    }
+  },
+  "queue": [
     {
       "id": "shopee:23893383792",
       "source": "shopee",
@@ -5768,7 +5763,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-23T13:25:10.876Z"
+        "assessedAt": "2026-12-23T13:40:12.143Z"
       }
     },
     {
@@ -5876,7 +5871,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-23T13:25:10.876Z"
+        "assessedAt": "2026-12-23T13:40:12.143Z"
       }
     },
     {
@@ -5984,7 +5979,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-23T13:25:10.876Z"
+        "assessedAt": "2026-12-23T13:40:12.143Z"
       }
     },
     {
@@ -6092,7 +6087,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-23T13:25:10.876Z"
+        "assessedAt": "2026-12-23T13:40:12.143Z"
       }
     },
     {
@@ -6200,7 +6195,7 @@
           "targetExplorePct": 25,
           "reason": "explorar ocasião/emoção/identidade dentro da cota de 10%"
         },
-        "assessedAt": "2026-12-23T13:25:10.876Z"
+        "assessedAt": "2026-12-23T13:40:12.143Z"
       }
     },
     {
@@ -6308,7 +6303,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-23T13:25:10.876Z"
+        "assessedAt": "2026-12-23T13:40:12.143Z"
       }
     },
     {
@@ -6416,7 +6411,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-23T13:25:10.876Z"
+        "assessedAt": "2026-12-23T13:40:12.143Z"
       }
     },
     {
@@ -6517,7 +6512,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-23T13:25:10.876Z"
+        "assessedAt": "2026-12-23T13:40:12.143Z"
       }
     },
     {
@@ -6625,7 +6620,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-23T13:25:10.876Z"
+        "assessedAt": "2026-12-23T13:40:12.143Z"
       }
     }
   ],
@@ -6633,9 +6628,9 @@
   "paused": false,
   "postsToday": {
     "date": "2026-12-23",
-    "count": 9
+    "count": 10
   },
-  "lastRunAt": "2026-12-23T13:25:10.876Z",
+  "lastRunAt": "2026-12-23T13:40:12.143Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -8197,6 +8192,10 @@
       {
         "price": 51.99,
         "at": "2026-12-22T21:56:14.929Z"
+      },
+      {
+        "price": 51.99,
+        "at": "2026-12-23T13:40:12.143Z"
       }
     ],
     "22198119017": [
@@ -8284,7 +8283,7 @@
       }
     ]
   },
-  "nextPostAfter": "2026-12-23T13:26:05.970Z",
+  "nextPostAfter": "2026-12-23T13:58:12.143Z",
   "mechanismResults": {
     "fone": {
       "posts": 10,
@@ -9653,6 +9652,15 @@
       "commission": 0,
       "lastPostedAt": "2026-12-23T13:10:05.970Z",
       "updatedAt": "2026-12-23T13:10:05.970Z"
+    },
+    "camera-seguranca": {
+      "posts": 1,
+      "clicks": 0,
+      "entries": 0,
+      "sales": 0,
+      "commission": 0,
+      "lastPostedAt": "2026-12-23T13:40:12.143Z",
+      "updatedAt": "2026-12-23T13:40:12.143Z"
     }
   },
   "radarObservations": {
@@ -16836,7 +16844,7 @@
   "lastResultImportAt": "2026-12-22T18:15:21.115Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-23T13:25:10.876Z"
+    "checkedAt": "2026-12-23T13:40:12.143Z"
   },
   "channelMembersHistory": [
     {
