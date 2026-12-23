@@ -5156,6 +5156,196 @@
         "learning": 0,
         "total": 81
       }
+    },
+    "22498183565": {
+      "postedAt": "2026-12-23T12:15:46.132Z",
+      "telegramMessageId": 220,
+      "price": 37.9,
+      "title": "Tapete Gelado Refrescante Para Pet Cachorro Gato Grande 50x90 Durável",
+      "category": "tapete gelado refrescante cachorro",
+      "mechanism": "tapete-pet",
+      "broadCategory": "pet",
+      "shopName": "Utility Bazaar",
+      "shopId": "783945492",
+      "channel": "telegram",
+      "subIds": [
+        "zappa",
+        "telegram",
+        "tapete-pet",
+        "achadinhos"
+      ],
+      "shortUrl": "https://s.shopee.com.br/4B2W2WoIeA",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-7r98o-m6nb4u9s3vwn55",
+      "affiliateUrl": "https://s.shopee.com.br/4B2W2WoIeA",
+      "originalPrice": 37.9,
+      "discountPct": 46,
+      "rating": 4.9,
+      "sold": 715,
+      "discoveryLane": "validated",
+      "validatedTier": "outlier",
+      "referenceProfile": "achadinhos",
+      "referencePostUrl": "https://www.instagram.com/reel/DhQpFBnKV12/",
+      "referencePublishedAt": "2026-12-22T10:00:42-03:00",
+      "referenceSnapshotAt": "2026-12-23T12:11:00.000Z",
+      "validatedAgeHours": 23.2,
+      "validatedPlaysPerHour": 11159,
+      "validatedCommentsPerHour": 558.2,
+      "validatedMomentumScore": 90,
+      "radarSourceScore": 69.4,
+      "radarSourceRole": "especialista",
+      "radarCommentIntentScore": 97.5,
+      "radarPurchaseIntentRate": 0.75,
+      "radarDissemination": {
+        "productKey": "tapete-gelado-refrescante-pet-gel-pressao",
+        "firstObservedAt": "2026-12-22T10:00:42-03:00",
+        "firstSource": "achadinhos",
+        "observations": 1,
+        "independentSources": 1,
+        "spanHours": 0,
+        "ageHours": 23.2,
+        "playsPerHour": 11159,
+        "commentsPerHour": 558.2,
+        "saturation": "baixa",
+        "saturationScore": 25,
+        "commentIntent": {
+          "sample": 0,
+          "counts": {},
+          "purchaseIntent": 0,
+          "purchaseIntentRate": 0,
+          "negativeRate": 0,
+          "score": 0
+        },
+        "confidence": "baixa"
+      },
+      "identification": {
+        "level": "confirmado",
+        "score": 96,
+        "eligibleForValidatedPriority": true,
+        "checks": {
+          "category": "match",
+          "form": "match",
+          "mechanism": "match",
+          "imageDescription": "match",
+          "distinctiveFeatures": "match"
+        },
+        "matchedFeatures": [
+          "tapete gelado",
+          "refrescante",
+          "pet"
+        ],
+        "missingFeatures": [
+          "gel"
+        ],
+        "conflictingFeatures": [],
+        "reasons": [
+          "forma+mecanismo+imagem/descrição e 2+ características distintivas conferem",
+          "características não provadas: gel"
+        ]
+      },
+      "listingComparison": {
+        "score": 54.9,
+        "rank": 1,
+        "candidatesConsidered": 28,
+        "finalPrice": 37.9,
+        "finalPriceKnown": false,
+        "dataCompleteness": 50,
+        "components": {
+          "finalPrice": 24.5,
+          "rating": 13.5,
+          "sold": 11.5,
+          "commission": 2.4,
+          "seller": 1,
+          "shippingDelivery": 0,
+          "stockVariantsPresentation": 2
+        },
+        "missingFields": [
+          "frete",
+          "prazo",
+          "estoque"
+        ],
+        "reasons": [
+          "preço final sem frete conhecido R$ 37.90",
+          "nota 4.9; vendidos 715; comissão R$ 1.14",
+          "sem dado real: frete, prazo, estoque"
+        ]
+      },
+      "opportunity": {
+        "total": 59.8,
+        "dimensions": {
+          "demand": 22.9,
+          "discovery": 19.2,
+          "commercial": 11.7,
+          "editorial": 6
+        },
+        "classification": "C",
+        "type": "carona-competitiva",
+        "types": [
+          "carona-competitiva",
+          "aceleracao",
+          "antecipada"
+        ],
+        "confidence": "alta",
+        "justification": [
+          "demanda 22.9/30 (desejo 13/35, prova 25/25, 11159 plays/h, intenção 75%)",
+          "descoberta 19.2/25 (saturação baixa, 1 fonte(s) independente(s))",
+          "comercial 11.7/25; editorial 6/20",
+          "classe C (59.8/100), tipo carona-competitiva, confiança alta",
+          "aprovações: comercial monitorar, editorial rejeitado, Telegram rejeitado, Reel rejeitado"
+        ],
+        "missingEvidence": [
+          "resultado próprio (clique/pedido/comissão)"
+        ],
+        "approvals": {
+          "commercial": {
+            "status": "monitorar",
+            "score": 11.7,
+            "reasons": [
+              "comercial 11.7/25 (desconto oficial provisório 35%, comissão R$ 1.14)",
+              "anúncio 1/28, score 54.9/100"
+            ]
+          },
+          "editorial": {
+            "status": "rejeitado",
+            "score": 6,
+            "reasons": [
+              "editorial 6/20; sinais independentes: especializado, comercial"
+            ]
+          },
+          "distribution": {
+            "telegram": {
+              "status": "rejeitado",
+              "score": 17.7,
+              "reasons": [
+                "classe C; comercial monitorar, editorial rejeitado"
+              ]
+            },
+            "reel": {
+              "status": "rejeitado",
+              "score": 6,
+              "reasons": [
+                "sem demonstração/uau filmável; não priorizar Reel"
+              ]
+            }
+          }
+        },
+        "exploration": {
+          "mode": "confirmar",
+          "targetConfirmPct": 75,
+          "targetExplorePct": 25,
+          "reason": "confirmar/aprofundar: carona fiel de referência"
+        },
+        "assessedAt": "2026-12-23T12:15:46.132Z"
+      },
+      "discoverySource": "reference-profile",
+      "expansionNeed": "pet-cuidado-emocao",
+      "scoreComponents": {
+        "desire": 13,
+        "proof": 25,
+        "commercial": 10.690902364497838,
+        "freshnessRisk": 15,
+        "learning": 0,
+        "total": 64
+      }
     }
   },
   "queue": [
@@ -5264,7 +5454,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-23T12:14:11.527Z"
+        "assessedAt": "2026-12-23T12:15:46.132Z"
       }
     },
     {
@@ -5372,7 +5562,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-23T12:14:11.527Z"
+        "assessedAt": "2026-12-23T12:15:46.132Z"
       }
     },
     {
@@ -5480,7 +5670,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-23T12:14:11.527Z"
+        "assessedAt": "2026-12-23T12:15:46.132Z"
       }
     },
     {
@@ -5588,7 +5778,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-23T12:14:11.527Z"
+        "assessedAt": "2026-12-23T12:15:46.132Z"
       }
     },
     {
@@ -5696,7 +5886,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-23T12:14:11.527Z"
+        "assessedAt": "2026-12-23T12:15:46.132Z"
       }
     },
     {
@@ -5804,7 +5994,7 @@
           "targetExplorePct": 25,
           "reason": "explorar ocasião/emoção/identidade dentro da cota de 10%"
         },
-        "assessedAt": "2026-12-23T12:14:11.527Z"
+        "assessedAt": "2026-12-23T12:15:46.132Z"
       }
     },
     {
@@ -5912,7 +6102,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-23T12:14:11.527Z"
+        "assessedAt": "2026-12-23T12:15:46.132Z"
       }
     },
     {
@@ -6013,7 +6203,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-23T12:14:11.527Z"
+        "assessedAt": "2026-12-23T12:15:46.132Z"
       }
     },
     {
@@ -6121,7 +6311,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-23T12:14:11.527Z"
+        "assessedAt": "2026-12-23T12:15:46.132Z"
       }
     }
   ],
@@ -6129,9 +6319,9 @@
   "paused": false,
   "postsToday": {
     "date": "2026-12-23",
-    "count": 6
+    "count": 7
   },
-  "lastRunAt": "2026-12-23T12:14:11.527Z",
+  "lastRunAt": "2026-12-23T12:15:46.132Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -7742,9 +7932,19 @@
         "price": 20.7,
         "at": "2026-12-23T12:13:52.342Z"
       }
+    ],
+    "22498183565": [
+      {
+        "price": 37.9,
+        "at": "2026-12-23T12:15:50.436Z"
+      },
+      {
+        "price": 37.9,
+        "at": "2026-12-23T12:15:46.132Z"
+      }
     ]
   },
-  "nextPostAfter": "2026-12-23T12:32:11.527Z",
+  "nextPostAfter": "2026-12-23T12:31:46.132Z",
   "mechanismResults": {
     "fone": {
       "posts": 10,
@@ -9086,6 +9286,15 @@
       "commission": 0,
       "lastPostedAt": "2026-12-23T11:55:06.162Z",
       "updatedAt": "2026-12-23T11:55:06.162Z"
+    },
+    "tapete-pet": {
+      "posts": 1,
+      "clicks": 0,
+      "entries": 0,
+      "sales": 0,
+      "commission": 0,
+      "lastPostedAt": "2026-12-23T12:15:46.132Z",
+      "updatedAt": "2026-12-23T12:15:46.132Z"
     }
   },
   "radarObservations": {
@@ -9331,6 +9540,17 @@
         "publishedAt": "2026-12-20T09:59:23-03:00",
         "snapshotAt": "2026-12-21T16:57:51-03:00",
         "comments": 2249
+      }
+    ],
+    "tapete-gelado-refrescante-pet-gel-pressao": [
+      {
+        "source": "achadinhos",
+        "productKey": "tapete-gelado-refrescante-pet-gel-pressao",
+        "publishedAt": "2026-12-22T10:00:42-03:00",
+        "snapshotAt": "2026-12-23T09:11:00-03:00",
+        "plays": 258573,
+        "comments": 12935,
+        "url": "https://www.instagram.com/reel/DhQpFBnKV12/"
       }
     ]
   },
@@ -16258,7 +16478,7 @@
   "lastResultImportAt": "2026-12-22T18:15:21.115Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-23T12:14:11.527Z"
+    "checkedAt": "2026-12-23T12:15:46.132Z"
   },
   "channelMembersHistory": [
     {
