@@ -4847,6 +4847,109 @@
         "learning": 0,
         "total": 82
       }
+    },
+    "58271665085": {
+      "postedAt": "2026-12-23T11:25:11.290Z",
+      "telegramMessageId": 217,
+      "price": 76.9,
+      "title": "Barraca de praia automática para 2 pessoas KINVO, com proteção UV UPF 50+ e revestimento prateado Leve 0,96kg",
+      "category": "barraca praia automatica",
+      "mechanism": "barraca-praia-automatica",
+      "broadCategory": "viagem",
+      "shopName": "Ferramentas Elétrica Manual Brasil",
+      "shopId": "1627066339",
+      "channel": "telegram",
+      "subIds": [
+        "zappa",
+        "telegram",
+        "barraca-praia-automatica",
+        "core"
+      ],
+      "shortUrl": "https://s.shopee.com.br/8fUvLSgP2Y",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820m4-mvlemrz70074ee",
+      "affiliateUrl": "https://s.shopee.com.br/8fUvLSgP2Y",
+      "originalPrice": 76.9,
+      "discountPct": 69,
+      "rating": 4.9,
+      "sold": 318,
+      "discoveryLane": "core",
+      "opportunity": {
+        "total": 73.2,
+        "dimensions": {
+          "demand": 23.4,
+          "discovery": 14.5,
+          "commercial": 17.8,
+          "editorial": 17.5
+        },
+        "classification": "B",
+        "type": "madura",
+        "types": [
+          "madura"
+        ],
+        "confidence": "baixa",
+        "justification": [
+          "demanda 23.4/30 (desejo 35/35, prova 18/25)",
+          "descoberta 14.5/25 (sem disseminação medida; mecanismo com 0 post(s) anterior(es))",
+          "comercial 17.8/25; editorial 17.5/20",
+          "classe B (73.2/100), tipo madura, confiança baixa",
+          "aprovações: comercial aprovado, editorial aprovado, Telegram aprovado, Reel aprovado"
+        ],
+        "missingEvidence": [
+          "score de fonte",
+          "disseminação/saturação de mercado",
+          "amostra de intenção nos comentários",
+          "comparação de anúncios",
+          "resultado próprio (clique/pedido/comissão)"
+        ],
+        "approvals": {
+          "commercial": {
+            "status": "aprovado",
+            "score": 17.8,
+            "reasons": [
+              "comercial 17.8/25 (desconto oficial provisório 52%, comissão R$ 10.00)",
+              "sem comparação de anúncios"
+            ]
+          },
+          "editorial": {
+            "status": "aprovado",
+            "score": 17.5,
+            "reasons": [
+              "editorial 17.5/20; sinais independentes: uau, problema, demonstracao, especializado, comercial"
+            ]
+          },
+          "distribution": {
+            "telegram": {
+              "status": "aprovado",
+              "score": 35.3,
+              "reasons": [
+                "classe B; comercial aprovado, editorial aprovado"
+              ]
+            },
+            "reel": {
+              "status": "aprovado",
+              "score": 17.5,
+              "reasons": [
+                "demonstração/uau filmável presente; Reel review de uso real é o formato"
+              ]
+            }
+          }
+        },
+        "exploration": {
+          "mode": "confirmar",
+          "targetConfirmPct": 75,
+          "targetExplorePct": 25,
+          "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
+        },
+        "assessedAt": "2026-12-23T11:25:11.290Z"
+      },
+      "scoreComponents": {
+        "desire": 35,
+        "proof": 18.389113125560634,
+        "commercial": 21.089285714285715,
+        "freshnessRisk": 15,
+        "learning": 0,
+        "total": 89
+      }
     }
   },
   "queue": [
@@ -4955,7 +5058,7 @@
           "targetExplorePct": 25,
           "reason": "explorar ocasião/emoção/identidade dentro da cota de 10%"
         },
-        "assessedAt": "2026-12-23T11:10:06.139Z"
+        "assessedAt": "2026-12-23T11:25:11.290Z"
       }
     },
     {
@@ -5063,7 +5166,115 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-23T11:10:06.139Z"
+        "assessedAt": "2026-12-23T11:25:11.290Z"
+      }
+    },
+    {
+      "id": "shopee:23893383792",
+      "source": "shopee",
+      "itemId": "23893383792",
+      "title": "Compressor de Ar Portátil Digital Recarregável Inflador Pneu Carro Moto Bike USB LED",
+      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-8261q-mlzi4p05fv2ne1",
+      "price": 176.28,
+      "originalPrice": 176.28,
+      "discountPct": 65,
+      "rating": 4.9,
+      "sold": 298,
+      "commissionRate": 3,
+      "commission": 5.2884,
+      "affiliateUrl": "https://s.shopee.com.br/1LiKc4xAM5",
+      "keyword": "calibrador pneu digital",
+      "category": "calibrador pneu digital",
+      "score": 82,
+      "firstSeenAt": "2026-12-23T11:27:02.455Z",
+      "lastPrice": 176.28,
+      "lastCheckedAt": "2026-12-23T11:27:02.455Z",
+      "sourceDetail": "api",
+      "shopName": "Jorge.store",
+      "shopId": "410705973",
+      "sellerCommissionRate": 0,
+      "shopeeCommissionRate": 3,
+      "variantPriceMin": 176.28,
+      "variantPriceMax": 176.28,
+      "offerPeriodStart": "1787713200",
+      "offerPeriodEnd": "32503651199",
+      "discoveryLane": "core",
+      "scoreComponents": {
+        "desire": 30,
+        "proof": 18.2836661651314,
+        "commercial": 18.431830161709676,
+        "freshnessRisk": 15,
+        "learning": 0,
+        "total": 82
+      },
+      "opportunity": {
+        "total": 64,
+        "dimensions": {
+          "demand": 21,
+          "discovery": 13,
+          "commercial": 16,
+          "editorial": 14
+        },
+        "classification": "B",
+        "type": "madura",
+        "types": [
+          "madura"
+        ],
+        "confidence": "baixa",
+        "justification": [
+          "demanda 21/30 (desejo 30/35, prova 18/25)",
+          "descoberta 13/25 (sem disseminação medida; mecanismo com 1 post(s) anterior(es))",
+          "comercial 16/25; editorial 14/20",
+          "classe B (64/100), tipo madura, confiança baixa",
+          "aprovações: comercial aprovado, editorial aprovado, Telegram aprovado, Reel aprovado"
+        ],
+        "missingEvidence": [
+          "score de fonte",
+          "disseminação/saturação de mercado",
+          "amostra de intenção nos comentários",
+          "comparação de anúncios",
+          "resultado próprio (clique/pedido/comissão)"
+        ],
+        "approvals": {
+          "commercial": {
+            "status": "aprovado",
+            "score": 16,
+            "reasons": [
+              "comercial 16/25 (desconto oficial provisório 49%, comissão R$ 5.29)",
+              "sem comparação de anúncios"
+            ]
+          },
+          "editorial": {
+            "status": "aprovado",
+            "score": 14,
+            "reasons": [
+              "editorial 14/20; sinais independentes: uau, demonstracao, especializado, comercial"
+            ]
+          },
+          "distribution": {
+            "telegram": {
+              "status": "aprovado",
+              "score": 30,
+              "reasons": [
+                "classe B; comercial aprovado, editorial aprovado"
+              ]
+            },
+            "reel": {
+              "status": "aprovado",
+              "score": 14,
+              "reasons": [
+                "demonstração/uau filmável presente; Reel review de uso real é o formato"
+              ]
+            }
+          }
+        },
+        "exploration": {
+          "mode": "confirmar",
+          "targetConfirmPct": 75,
+          "targetExplorePct": 25,
+          "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
+        },
+        "assessedAt": "2026-12-23T11:25:11.290Z"
       }
     },
     {
@@ -5171,7 +5382,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-23T11:10:06.139Z"
+        "assessedAt": "2026-12-23T11:25:11.290Z"
       }
     },
     {
@@ -5279,7 +5490,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-23T11:10:06.139Z"
+        "assessedAt": "2026-12-23T11:25:11.290Z"
       }
     },
     {
@@ -5387,7 +5598,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-23T11:10:06.139Z"
+        "assessedAt": "2026-12-23T11:25:11.290Z"
       }
     },
     {
@@ -5495,7 +5706,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-23T11:10:06.139Z"
+        "assessedAt": "2026-12-23T11:25:11.290Z"
       }
     },
     {
@@ -5596,7 +5807,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-23T11:10:06.139Z"
+        "assessedAt": "2026-12-23T11:25:11.290Z"
       }
     },
     {
@@ -5704,7 +5915,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-23T11:10:06.139Z"
+        "assessedAt": "2026-12-23T11:25:11.290Z"
       }
     }
   ],
@@ -5712,9 +5923,9 @@
   "paused": false,
   "postsToday": {
     "date": "2026-12-23",
-    "count": 3
+    "count": 4
   },
-  "lastRunAt": "2026-12-23T11:10:06.139Z",
+  "lastRunAt": "2026-12-23T11:25:11.290Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -7289,9 +7500,25 @@
         "price": 37.49,
         "at": "2026-12-23T10:26:27.240Z"
       }
+    ],
+    "58271665085": [
+      {
+        "price": 76.9,
+        "at": "2026-12-23T11:25:40.532Z"
+      },
+      {
+        "price": 76.9,
+        "at": "2026-12-23T11:25:11.290Z"
+      }
+    ],
+    "23893383792": [
+      {
+        "price": 176.28,
+        "at": "2026-12-23T11:27:02.455Z"
+      }
     ]
   },
-  "nextPostAfter": "2026-12-23T11:11:09.557Z",
+  "nextPostAfter": "2026-12-23T11:40:11.290Z",
   "mechanismResults": {
     "fone": {
       "posts": 10,
@@ -8615,6 +8842,15 @@
       "commission": 0,
       "lastPostedAt": "2026-12-23T10:55:09.557Z",
       "updatedAt": "2026-12-23T10:55:09.557Z"
+    },
+    "barraca-praia-automatica": {
+      "posts": 1,
+      "clicks": 0,
+      "entries": 0,
+      "sales": 0,
+      "commission": 0,
+      "lastPostedAt": "2026-12-23T11:25:11.290Z",
+      "updatedAt": "2026-12-23T11:25:11.290Z"
     }
   },
   "radarObservations": {
@@ -15787,7 +16023,7 @@
   "lastResultImportAt": "2026-12-22T18:15:21.115Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-23T11:10:06.139Z"
+    "checkedAt": "2026-12-23T11:25:11.290Z"
   },
   "channelMembersHistory": [
     {
