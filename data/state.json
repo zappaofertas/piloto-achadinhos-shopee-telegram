@@ -4744,47 +4744,32 @@
         "learning": 0,
         "total": 79
       }
-    }
-  },
-  "queue": [
-    {
-      "id": "shopee:58208881230",
-      "source": "shopee",
-      "itemId": "58208881230",
-      "title": "Barraca Tenda de camping automática portatil grande impermeável para acampamento de 4-6-8 pessoas",
-      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820ls-mn2ogtinfqpw06",
+    },
+    "58208881230": {
+      "postedAt": "2026-12-23T10:55:09.557Z",
+      "telegramMessageId": 216,
       "price": 179,
+      "title": "Barraca Tenda de camping automática portatil grande impermeável para acampamento de 4-6-8 pessoas",
+      "category": "barraca camping automatica",
+      "mechanism": "barrac-camping",
+      "broadCategory": "barrac-camping",
+      "shopName": "Enssu.oficialstore",
+      "shopId": "1536357143",
+      "channel": "telegram",
+      "subIds": [
+        "zappa",
+        "telegram",
+        "barrac-camping",
+        "core"
+      ],
+      "shortUrl": "https://s.shopee.com.br/115TIALDLV",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820ls-mn2ogtinfqpw06",
+      "affiliateUrl": "https://s.shopee.com.br/115TIALDLV",
       "originalPrice": 179,
       "discountPct": 64,
       "rating": 4.9,
       "sold": 483,
-      "commissionRate": 3,
-      "commission": 5.37,
-      "affiliateUrl": "https://s.shopee.com.br/115TIALDLV",
-      "keyword": "barraca camping automatica",
-      "category": "barraca camping automatica",
-      "score": 82,
-      "firstSeenAt": "2026-12-22T21:32:39.661Z",
-      "lastPrice": 179,
-      "lastCheckedAt": "2026-12-23T10:25:17.467Z",
-      "sourceDetail": "api",
-      "shopName": "Enssu.oficialstore",
-      "shopId": "1536357143",
-      "sellerCommissionRate": 0,
-      "shopeeCommissionRate": 3,
-      "variantPriceMin": 179,
-      "variantPriceMax": 299,
-      "offerPeriodStart": "1787713200",
-      "offerPeriodEnd": "32503651199",
       "discoveryLane": "core",
-      "scoreComponents": {
-        "desire": 30,
-        "proof": 19.068060799050603,
-        "commercial": 18.327108609067793,
-        "freshnessRisk": 15,
-        "learning": 0,
-        "total": 82
-      },
       "opportunity": {
         "total": 65.3,
         "dimensions": {
@@ -4852,9 +4837,19 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-23T10:40:09.203Z"
+        "assessedAt": "2026-12-23T10:55:09.557Z"
+      },
+      "scoreComponents": {
+        "desire": 30,
+        "proof": 19.068060799050603,
+        "commercial": 18.327108609067793,
+        "freshnessRisk": 15,
+        "learning": 0,
+        "total": 82
       }
-    },
+    }
+  },
+  "queue": [
     {
       "id": "shopee:58219854544",
       "source": "shopee",
@@ -4960,7 +4955,7 @@
           "targetExplorePct": 25,
           "reason": "explorar ocasião/emoção/identidade dentro da cota de 10%"
         },
-        "assessedAt": "2026-12-23T10:40:09.203Z"
+        "assessedAt": "2026-12-23T10:55:09.557Z"
       }
     },
     {
@@ -4982,7 +4977,7 @@
       "score": 80,
       "firstSeenAt": "2026-12-22T21:56:14.929Z",
       "lastPrice": 51.99,
-      "lastCheckedAt": "2026-12-22T21:56:14.929Z",
+      "lastCheckedAt": "2026-12-23T10:55:23.806Z",
       "sourceDetail": "api",
       "shopName": "FlyNova.br",
       "shopId": "1823478520",
@@ -5068,7 +5063,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-23T10:40:09.203Z"
+        "assessedAt": "2026-12-23T10:55:09.557Z"
       }
     },
     {
@@ -5084,13 +5079,13 @@
       "sold": 898,
       "commissionRate": 3,
       "commission": 3.8997,
-      "affiliateUrl": "https://s.shopee.com.br/5qAj4hRfy0",
+      "affiliateUrl": "https://s.shopee.com.br/4fymY4TKkp",
       "keyword": "lava seca portatil",
       "category": "lava seca portatil",
       "score": 78,
       "firstSeenAt": "2026-12-22T21:56:42.705Z",
       "lastPrice": 129.99,
-      "lastCheckedAt": "2026-12-22T21:56:42.705Z",
+      "lastCheckedAt": "2026-12-23T10:55:58.890Z",
       "sourceDetail": "api",
       "shopName": "NOVA GERACAO MOVEIS E ELETRONICOS",
       "shopId": "1249020836",
@@ -5176,7 +5171,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-23T10:40:09.203Z"
+        "assessedAt": "2026-12-23T10:55:09.557Z"
       }
     },
     {
@@ -5284,7 +5279,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-23T10:40:09.203Z"
+        "assessedAt": "2026-12-23T10:55:09.557Z"
       }
     },
     {
@@ -5392,7 +5387,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-23T10:40:09.203Z"
+        "assessedAt": "2026-12-23T10:55:09.557Z"
       }
     },
     {
@@ -5500,7 +5495,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-23T10:40:09.203Z"
+        "assessedAt": "2026-12-23T10:55:09.557Z"
       }
     },
     {
@@ -5601,7 +5596,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-23T10:40:09.203Z"
+        "assessedAt": "2026-12-23T10:55:09.557Z"
       }
     },
     {
@@ -5709,7 +5704,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-23T10:40:09.203Z"
+        "assessedAt": "2026-12-23T10:55:09.557Z"
       }
     }
   ],
@@ -5717,9 +5712,9 @@
   "paused": false,
   "postsToday": {
     "date": "2026-12-23",
-    "count": 2
+    "count": 3
   },
-  "lastRunAt": "2026-12-23T10:40:09.203Z",
+  "lastRunAt": "2026-12-23T10:55:09.557Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -7271,6 +7266,10 @@
       {
         "price": 179,
         "at": "2026-12-22T21:32:39.661Z"
+      },
+      {
+        "price": 179,
+        "at": "2026-12-23T10:55:09.557Z"
       }
     ],
     "45615367174": [
@@ -7292,7 +7291,7 @@
       }
     ]
   },
-  "nextPostAfter": "2026-12-23T10:54:09.203Z",
+  "nextPostAfter": "2026-12-23T11:11:09.557Z",
   "mechanismResults": {
     "fone": {
       "posts": 10,
@@ -8607,6 +8606,15 @@
       "commission": 0,
       "lastPostedAt": "2026-12-22T18:55:13.646Z",
       "updatedAt": "2026-12-22T18:55:13.646Z"
+    },
+    "barrac-camping": {
+      "posts": 1,
+      "clicks": 0,
+      "entries": 0,
+      "sales": 0,
+      "commission": 0,
+      "lastPostedAt": "2026-12-23T10:55:09.557Z",
+      "updatedAt": "2026-12-23T10:55:09.557Z"
     }
   },
   "radarObservations": {
@@ -15779,7 +15787,7 @@
   "lastResultImportAt": "2026-12-22T18:15:21.115Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-23T10:40:09.203Z"
+    "checkedAt": "2026-12-23T10:55:09.557Z"
   },
   "channelMembersHistory": [
     {
