@@ -6170,6 +6170,109 @@
         "learning": 0,
         "total": 78
       }
+    },
+    "22497773735": {
+      "postedAt": "2026-12-23T16:22:02.179Z",
+      "telegramMessageId": 229,
+      "price": 109.99,
+      "title": "ROMANTIC CROWN Mochila Viagem Feminina Masculina Multifuncional Reforçada Impermeável Expansível, Notebook Antifurto USB",
+      "category": "mochila antifurto usb",
+      "mechanism": "mochil-antifurt",
+      "broadCategory": "mochil-antifurt",
+      "shopName": "Romantic Crown 02",
+      "shopId": "1345043704",
+      "channel": "telegram",
+      "subIds": [
+        "zappa",
+        "telegram",
+        "mochil-antifurt",
+        "core"
+      ],
+      "shortUrl": "https://s.shopee.com.br/20y1jhXrlD",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820lv-mt38wyvxh81x6a",
+      "affiliateUrl": "https://s.shopee.com.br/20y1jhXrlD",
+      "originalPrice": 109.99,
+      "discountPct": 63,
+      "rating": 5,
+      "sold": 6104,
+      "discoveryLane": "core",
+      "opportunity": {
+        "total": 74.3,
+        "dimensions": {
+          "demand": 25.2,
+          "discovery": 14.5,
+          "commercial": 17.1,
+          "editorial": 17.5
+        },
+        "classification": "B",
+        "type": "madura",
+        "types": [
+          "madura"
+        ],
+        "confidence": "baixa",
+        "justification": [
+          "demanda 25.2/30 (desejo 34/35, prova 24/25)",
+          "descoberta 14.5/25 (sem disseminação medida; mecanismo com 0 post(s) anterior(es))",
+          "comercial 17.1/25; editorial 17.5/20",
+          "classe B (74.3/100), tipo madura, confiança baixa",
+          "aprovações: comercial aprovado, editorial aprovado, Telegram aprovado, Reel aprovado"
+        ],
+        "missingEvidence": [
+          "score de fonte",
+          "disseminação/saturação de mercado",
+          "amostra de intenção nos comentários",
+          "comparação de anúncios",
+          "resultado próprio (clique/pedido/comissão)"
+        ],
+        "approvals": {
+          "commercial": {
+            "status": "aprovado",
+            "score": 17.1,
+            "reasons": [
+              "comercial 17.1/25 (desconto oficial provisório 47%, comissão R$ 8.80)",
+              "sem comparação de anúncios"
+            ]
+          },
+          "editorial": {
+            "status": "aprovado",
+            "score": 17.5,
+            "reasons": [
+              "editorial 17.5/20; sinais independentes: uau, problema, demonstracao, especializado, comercial"
+            ]
+          },
+          "distribution": {
+            "telegram": {
+              "status": "aprovado",
+              "score": 34.6,
+              "reasons": [
+                "classe B; comercial aprovado, editorial aprovado"
+              ]
+            },
+            "reel": {
+              "status": "aprovado",
+              "score": 17.5,
+              "reasons": [
+                "demonstração/uau filmável presente; Reel review de uso real é o formato"
+              ]
+            }
+          }
+        },
+        "exploration": {
+          "mode": "confirmar",
+          "targetConfirmPct": 75,
+          "targetExplorePct": 25,
+          "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
+        },
+        "assessedAt": "2026-12-23T16:22:02.179Z"
+      },
+      "scoreComponents": {
+        "desire": 34,
+        "proof": 24.196167130833285,
+        "commercial": 20.036906216346033,
+        "freshnessRisk": 15,
+        "learning": 0,
+        "total": 93
+      }
     }
   },
   "queue": [
@@ -6278,7 +6381,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-23T16:10:09.984Z"
+        "assessedAt": "2026-12-23T16:22:02.179Z"
       }
     },
     {
@@ -6386,7 +6489,7 @@
           "targetExplorePct": 25,
           "reason": "explorar ocasião/emoção/identidade dentro da cota de 10%"
         },
-        "assessedAt": "2026-12-23T16:10:09.984Z"
+        "assessedAt": "2026-12-23T16:22:02.179Z"
       }
     },
     {
@@ -6494,7 +6597,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-23T16:10:09.984Z"
+        "assessedAt": "2026-12-23T16:22:02.179Z"
       }
     },
     {
@@ -6602,7 +6705,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-23T16:10:09.984Z"
+        "assessedAt": "2026-12-23T16:22:02.179Z"
       }
     },
     {
@@ -6710,7 +6813,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-23T16:10:09.984Z"
+        "assessedAt": "2026-12-23T16:22:02.179Z"
       }
     },
     {
@@ -6818,7 +6921,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-23T16:10:09.984Z"
+        "assessedAt": "2026-12-23T16:22:02.179Z"
       }
     }
   ],
@@ -6826,9 +6929,9 @@
   "paused": false,
   "postsToday": {
     "date": "2026-12-23",
-    "count": 15
+    "count": 16
   },
-  "lastRunAt": "2026-12-23T16:10:09.984Z",
+  "lastRunAt": "2026-12-23T16:22:02.179Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -8521,9 +8624,19 @@
         "price": 29.99,
         "at": "2026-12-23T15:25:07.353Z"
       }
+    ],
+    "22497773735": [
+      {
+        "price": 109.99,
+        "at": "2026-12-23T16:24:03.650Z"
+      },
+      {
+        "price": 109.99,
+        "at": "2026-12-23T16:22:02.179Z"
+      }
     ]
   },
-  "nextPostAfter": "2026-12-23T16:11:13.505Z",
+  "nextPostAfter": "2026-12-23T16:36:02.179Z",
   "mechanismResults": {
     "fone": {
       "posts": 10,
@@ -9928,6 +10041,15 @@
       "commission": 0,
       "lastPostedAt": "2026-12-23T15:55:13.505Z",
       "updatedAt": "2026-12-23T15:55:13.505Z"
+    },
+    "mochil-antifurt": {
+      "posts": 1,
+      "clicks": 0,
+      "entries": 0,
+      "sales": 0,
+      "commission": 0,
+      "lastPostedAt": "2026-12-23T16:22:02.179Z",
+      "updatedAt": "2026-12-23T16:22:02.179Z"
     }
   },
   "radarObservations": {
@@ -17111,7 +17233,7 @@
   "lastResultImportAt": "2026-12-22T18:15:21.115Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-23T16:10:09.984Z"
+    "checkedAt": "2026-12-23T16:22:02.179Z"
   },
   "channelMembersHistory": [
     {
