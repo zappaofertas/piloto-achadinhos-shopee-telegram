@@ -6376,47 +6376,32 @@
         "learning": 0,
         "total": 79
       }
-    }
-  },
-  "queue": [
-    {
-      "id": "shopee:58267389333",
-      "source": "shopee",
-      "itemId": "58267389333",
-      "title": "Máquina Fazer Bolhas Sabão Automática Elétrica LED Colorido Brinquedo Menino Menina Presente",
-      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820ln-mwf1fphcr28207",
+    },
+    "58267389333": {
+      "postedAt": "2026-12-23T17:10:07.077Z",
+      "telegramMessageId": 231,
       "price": 20.7,
+      "title": "Máquina Fazer Bolhas Sabão Automática Elétrica LED Colorido Brinquedo Menino Menina Presente",
+      "category": "maquina bolhas sabao",
+      "mechanism": "bolhas-sabao",
+      "broadCategory": "infantil",
+      "shopName": "Xadem",
+      "shopId": "1869973924",
+      "channel": "telegram",
+      "subIds": [
+        "zappa",
+        "telegram",
+        "bolhas-sabao",
+        "occasion"
+      ],
+      "shortUrl": "https://s.shopee.com.br/7VIy0cypSF",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820ln-mwf1fphcr28207",
+      "affiliateUrl": "https://s.shopee.com.br/7VIy0cypSF",
       "originalPrice": 20.7,
       "discountPct": 41,
       "rating": 4.9,
       "sold": 2421,
-      "commissionRate": 3,
-      "commission": 0.621,
-      "affiliateUrl": "https://s.shopee.com.br/7VIy0cypSF",
-      "keyword": "maquina bolhas sabao",
-      "category": "maquina bolhas sabao",
-      "score": 74,
-      "firstSeenAt": "2026-12-23T12:13:52.342Z",
-      "lastPrice": 20.7,
-      "lastCheckedAt": "2026-12-23T12:13:52.342Z",
-      "sourceDetail": "api",
-      "shopName": "Xadem",
-      "shopId": "1869973924",
-      "sellerCommissionRate": 0,
-      "shopeeCommissionRate": 3,
-      "variantPriceMin": 20.7,
-      "variantPriceMax": 49.97,
-      "offerPeriodStart": "1787713200",
-      "offerPeriodEnd": "32503651199",
       "discoveryLane": "occasion",
-      "scoreComponents": {
-        "desire": 29,
-        "proof": 21.69051524189664,
-        "commercial": 8.687115862770863,
-        "freshnessRisk": 15,
-        "learning": 0,
-        "total": 74
-      },
       "opportunity": {
         "total": 62.3,
         "dimensions": {
@@ -6484,9 +6469,19 @@
           "targetExplorePct": 25,
           "reason": "explorar ocasião/emoção/identidade dentro da cota de 10%"
         },
-        "assessedAt": "2026-12-23T16:55:14.711Z"
+        "assessedAt": "2026-12-23T17:10:07.077Z"
+      },
+      "scoreComponents": {
+        "desire": 29,
+        "proof": 21.69051524189664,
+        "commercial": 8.687115862770863,
+        "freshnessRisk": 15,
+        "learning": 0,
+        "total": 70
       }
-    },
+    }
+  },
+  "queue": [
     {
       "id": "shopee:58272413972",
       "source": "shopee",
@@ -6503,7 +6498,7 @@
       "affiliateUrl": "https://s.shopee.com.br/30qVyHi4a7",
       "keyword": "espelho led maquiagem",
       "category": "espelho led maquiagem",
-      "score": 79,
+      "score": 75,
       "firstSeenAt": "2026-12-23T13:27:03.376Z",
       "lastPrice": 39.9,
       "lastCheckedAt": "2026-12-23T13:27:03.376Z",
@@ -6523,7 +6518,7 @@
         "commercial": 22.218372588771437,
         "freshnessRisk": 15,
         "learning": 0,
-        "total": 79
+        "total": 75
       },
       "opportunity": {
         "total": 62.1,
@@ -6592,7 +6587,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-23T16:55:14.711Z"
+        "assessedAt": "2026-12-23T17:10:07.077Z"
       }
     },
     {
@@ -6611,7 +6606,7 @@
       "affiliateUrl": "https://s.shopee.com.br/6L6yXUZ2EJ",
       "keyword": "lavadora alta pressao portatil",
       "category": "lavadora alta pressao portatil",
-      "score": 67,
+      "score": 66,
       "firstSeenAt": "2026-12-21T23:55:31.668Z",
       "lastPrice": 124.49,
       "lastCheckedAt": "2026-12-22T20:30:58.926Z",
@@ -6631,7 +6626,7 @@
         "commercial": 14.339285714285715,
         "freshnessRisk": 11,
         "learning": 0,
-        "total": 67
+        "total": 66
       },
       "opportunity": {
         "total": 53.5,
@@ -6700,115 +6695,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-23T16:55:14.711Z"
-      }
-    },
-    {
-      "id": "shopee:22594222138",
-      "source": "shopee",
-      "itemId": "22594222138",
-      "title": "Bolsa de viagem à prova d'água com grande capacidade",
-      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-7r98o-mc33saq1qu93e7",
-      "price": 35.9,
-      "originalPrice": 35.9,
-      "discountPct": 40,
-      "rating": 4.9,
-      "sold": 1371,
-      "commissionRate": 8,
-      "commission": 2.872,
-      "affiliateUrl": "https://s.shopee.com.br/70MhazQQFj",
-      "keyword": "mala viagem dobravel",
-      "category": "mala viagem dobravel",
-      "score": 67,
-      "firstSeenAt": "2026-12-21T19:15:08.652Z",
-      "lastPrice": 35.9,
-      "lastCheckedAt": "2026-12-23T14:58:08.965Z",
-      "sourceDetail": "api",
-      "shopName": "Novelty Department Store",
-      "shopId": "1087983137",
-      "sellerCommissionRate": 5,
-      "shopeeCommissionRate": 3,
-      "variantPriceMin": 35.9,
-      "variantPriceMax": 35.9,
-      "offerPeriodStart": "1787713200",
-      "offerPeriodEnd": "32503651199",
-      "discoveryLane": "core",
-      "scoreComponents": {
-        "desire": 23,
-        "proof": 20.764950187702983,
-        "commercial": 12.30792491493499,
-        "freshnessRisk": 11,
-        "learning": 0,
-        "total": 67
-      },
-      "opportunity": {
-        "total": 52.4,
-        "dimensions": {
-          "demand": 18.8,
-          "discovery": 13.2,
-          "commercial": 11.9,
-          "editorial": 8.5
-        },
-        "classification": "C",
-        "type": "madura",
-        "types": [
-          "madura"
-        ],
-        "confidence": "baixa",
-        "justification": [
-          "demanda 18.8/30 (desejo 23/35, prova 21/25)",
-          "descoberta 13.2/25 (sem disseminação medida; mecanismo com 0 post(s) anterior(es))",
-          "comercial 11.9/25; editorial 8.5/20",
-          "classe C (52.4/100), tipo madura, confiança baixa",
-          "aprovações: comercial monitorar, editorial monitorar, Telegram monitorar, Reel rejeitado"
-        ],
-        "missingEvidence": [
-          "score de fonte",
-          "disseminação/saturação de mercado",
-          "amostra de intenção nos comentários",
-          "comparação de anúncios",
-          "resultado próprio (clique/pedido/comissão)"
-        ],
-        "approvals": {
-          "commercial": {
-            "status": "monitorar",
-            "score": 11.9,
-            "reasons": [
-              "comercial 11.9/25 (desconto oficial provisório 30%, comissão R$ 2.87)",
-              "sem comparação de anúncios"
-            ]
-          },
-          "editorial": {
-            "status": "monitorar",
-            "score": 8.5,
-            "reasons": [
-              "editorial 8.5/20; sinais independentes: problema, especializado, comercial"
-            ]
-          },
-          "distribution": {
-            "telegram": {
-              "status": "monitorar",
-              "score": 20.4,
-              "reasons": [
-                "classe C; comercial monitorar, editorial monitorar"
-              ]
-            },
-            "reel": {
-              "status": "rejeitado",
-              "score": 8.5,
-              "reasons": [
-                "sem demonstração/uau filmável; não priorizar Reel"
-              ]
-            }
-          }
-        },
-        "exploration": {
-          "mode": "confirmar",
-          "targetConfirmPct": 75,
-          "targetExplorePct": 25,
-          "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
-        },
-        "assessedAt": "2026-12-23T16:55:14.711Z"
+        "assessedAt": "2026-12-23T17:10:07.077Z"
       }
     },
     {
@@ -6827,7 +6714,7 @@
       "affiliateUrl": "https://s.shopee.com.br/5LERpYGI2f",
       "keyword": "feed top performance relevancia",
       "category": "feed top performance relevancia",
-      "score": 71,
+      "score": 70,
       "firstSeenAt": "2026-12-21T23:10:21.270Z",
       "lastPrice": 68.4,
       "lastCheckedAt": "2026-12-23T15:40:32.088Z",
@@ -6847,7 +6734,7 @@
         "commercial": 14.327988149971286,
         "freshnessRisk": 11,
         "learning": 0,
-        "total": 71
+        "total": 70
       },
       "opportunity": {
         "total": 52.3,
@@ -6916,7 +6803,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-23T16:55:14.711Z"
+        "assessedAt": "2026-12-23T17:10:07.077Z"
       }
     }
   ],
@@ -6924,9 +6811,9 @@
   "paused": false,
   "postsToday": {
     "date": "2026-12-23",
-    "count": 17
+    "count": 18
   },
-  "lastRunAt": "2026-12-23T16:55:14.711Z",
+  "lastRunAt": "2026-12-23T17:10:07.077Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -8556,6 +8443,10 @@
       {
         "price": 20.7,
         "at": "2026-12-23T12:13:52.342Z"
+      },
+      {
+        "price": 20.7,
+        "at": "2026-12-23T17:10:07.077Z"
       }
     ],
     "22498183565": [
@@ -8635,7 +8526,7 @@
       }
     ]
   },
-  "nextPostAfter": "2026-12-23T16:55:20.188Z",
+  "nextPostAfter": "2026-12-23T17:29:07.077Z",
   "mechanismResults": {
     "fone": {
       "posts": 10,
@@ -8692,7 +8583,7 @@
       "updatedAt": "2026-12-22T18:15:21.115Z"
     },
     "outros": {
-      "posts": 27,
+      "posts": 34,
       "clicks": 0,
       "entries": 0,
       "sales": 0,
@@ -8706,7 +8597,7 @@
       "approvedCommission": 0,
       "refundAmount": 0,
       "calibration": 0,
-      "lastPostedAt": "2026-12-20T17:56:09.347Z",
+      "lastPostedAt": "2026-12-21T14:56:57.740Z",
       "updatedAt": "2026-12-22T18:15:21.115Z"
     },
     "smartwatch": {
@@ -10058,6 +9949,15 @@
       "commission": 0,
       "lastPostedAt": "2026-12-23T16:40:20.188Z",
       "updatedAt": "2026-12-23T16:40:20.188Z"
+    },
+    "bolhas-sabao": {
+      "posts": 1,
+      "clicks": 0,
+      "entries": 0,
+      "sales": 0,
+      "commission": 0,
+      "lastPostedAt": "2026-12-23T17:10:07.077Z",
+      "updatedAt": "2026-12-23T17:10:07.077Z"
     }
   },
   "radarObservations": {
@@ -17241,7 +17141,7 @@
   "lastResultImportAt": "2026-12-22T18:15:21.115Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-23T16:55:14.711Z"
+    "checkedAt": "2026-12-23T17:10:07.077Z"
   },
   "channelMembersHistory": [
     {
