@@ -6801,7 +6801,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-23T23:10:11.417Z"
+        "assessedAt": "2026-12-23T23:25:26.377Z"
       }
     },
     {
@@ -6838,15 +6838,15 @@
         "desire": 23,
         "proof": 22.198227337533744,
         "commercial": 14.327988149971286,
-        "freshnessRisk": 11,
+        "freshnessRisk": 6,
         "learning": 0,
         "total": 70
       },
       "opportunity": {
-        "total": 52.3,
+        "total": 50.6,
         "dimensions": {
           "demand": 19.4,
-          "discovery": 9.7,
+          "discovery": 8,
           "commercial": 13.2,
           "editorial": 10
         },
@@ -6858,11 +6858,11 @@
         "confidence": "baixa",
         "justification": [
           "demanda 19.4/30 (desejo 23/35, prova 22/25)",
-          "descoberta 9.7/25 (sem disseminação medida; mecanismo com 2 post(s) anterior(es))",
+          "descoberta 8/25 (sem disseminação medida; mecanismo com 2 post(s) anterior(es))",
           "concorrência: ShôRadar não medido",
           "Meta Ads: tempo no ar não medido",
           "comercial 13.2/25; editorial 10/20",
-          "classe C (52.3/100), tipo madura, confiança baixa",
+          "classe C (50.6/100), tipo madura, confiança baixa",
           "aprovações: comercial monitorar, editorial monitorar, Telegram monitorar, Reel monitorar"
         ],
         "missingEvidence": [
@@ -6913,7 +6913,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-23T23:10:11.417Z"
+        "assessedAt": "2026-12-23T23:25:26.377Z"
       }
     }
   ],
@@ -6923,7 +6923,7 @@
     "date": "2026-12-23",
     "count": 20
   },
-  "lastRunAt": "2026-12-23T23:10:11.417Z",
+  "lastRunAt": "2026-12-23T23:25:26.377Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -18140,7 +18140,7 @@
   "lastResultImportAt": "2026-12-23T18:14:14.368Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-23T23:10:11.417Z"
+    "checkedAt": "2026-12-23T23:25:26.377Z"
   },
   "channelMembersHistory": [
     {
