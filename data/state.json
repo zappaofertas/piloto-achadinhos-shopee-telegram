@@ -6693,6 +6693,118 @@
   },
   "queue": [
     {
+      "id": "shopee:55509343731",
+      "source": "shopee",
+      "itemId": "55509343731",
+      "title": "Lanterna para Bicicleta, Luz Traseira LED, Lâmpada de Advertência com Linha Laser, Luz LED à Prova d'Água, Recarregável ",
+      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-824i0-megx1a78x7gna7",
+      "price": 66.57,
+      "originalPrice": 66.57,
+      "discountPct": 54,
+      "rating": 4.9,
+      "sold": 104,
+      "commissionRate": 7.000000000000001,
+      "commission": 4.6599,
+      "affiliateUrl": "https://s.shopee.com.br/2gDiS2zOlL",
+      "keyword": "lanterna bicicleta recarregavel",
+      "category": "lanterna bicicleta recarregavel",
+      "score": 79,
+      "firstSeenAt": "2026-12-23T20:02:20.149Z",
+      "lastPrice": 66.57,
+      "lastCheckedAt": "2026-12-23T20:02:20.149Z",
+      "sourceDetail": "api",
+      "shopName": "qianghuanc.br",
+      "shopId": "805294657",
+      "sellerCommissionRate": 4,
+      "shopeeCommissionRate": 3,
+      "variantPriceMin": 66.57,
+      "variantPriceMax": 66.57,
+      "offerPeriodStart": "1790820963",
+      "offerPeriodEnd": "32503651199",
+      "discoveryLane": "core",
+      "scoreComponents": {
+        "desire": 35,
+        "proof": 16.57937758358008,
+        "commercial": 16.20665900930247,
+        "freshnessRisk": 15,
+        "learning": 0,
+        "total": 79
+      },
+      "opportunity": {
+        "total": 65.6,
+        "dimensions": {
+          "demand": 22.6,
+          "discovery": 11,
+          "commercial": 14.5,
+          "editorial": 17.5
+        },
+        "classification": "B",
+        "type": "madura",
+        "types": [
+          "madura"
+        ],
+        "confidence": "baixa",
+        "justification": [
+          "demanda 22.6/30 (desejo 35/35, prova 17/25)",
+          "descoberta 11/25 (sem disseminação medida; mecanismo com 3 post(s) anterior(es))",
+          "concorrência: ShôRadar não medido",
+          "Meta Ads: tempo no ar não medido",
+          "comercial 14.5/25; editorial 17.5/20",
+          "classe B (65.6/100), tipo madura, confiança baixa",
+          "aprovações: comercial monitorar, editorial aprovado, Telegram monitorar, Reel aprovado"
+        ],
+        "missingEvidence": [
+          "score de fonte",
+          "disseminação/saturação de mercado",
+          "amostra de intenção nos comentários",
+          "comparação de anúncios",
+          "resultado próprio (clique/pedido/comissão)",
+          "concorrência/saturação ShôRadar (não medido)",
+          "tempo no ar de anúncio Meta (não medido)"
+        ],
+        "approvals": {
+          "commercial": {
+            "status": "monitorar",
+            "score": 14.5,
+            "reasons": [
+              "comercial 14.5/25 (desconto oficial provisório 41%, comissão R$ 4.66)",
+              "sem comparação de anúncios"
+            ]
+          },
+          "editorial": {
+            "status": "aprovado",
+            "score": 17.5,
+            "reasons": [
+              "editorial 17.5/20; sinais independentes: uau, problema, demonstracao, especializado, comercial"
+            ]
+          },
+          "distribution": {
+            "telegram": {
+              "status": "monitorar",
+              "score": 32,
+              "reasons": [
+                "classe B; comercial monitorar, editorial aprovado"
+              ]
+            },
+            "reel": {
+              "status": "aprovado",
+              "score": 17.5,
+              "reasons": [
+                "demonstração/uau filmável presente; Reel review de uso real é o formato"
+              ]
+            }
+          }
+        },
+        "exploration": {
+          "mode": "confirmar",
+          "targetConfirmPct": 75,
+          "targetExplorePct": 25,
+          "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
+        },
+        "assessedAt": "2026-12-23T19:55:07.433Z"
+      }
+    },
+    {
       "id": "shopee:23095162038",
       "source": "shopee",
       "itemId": "23095162038",
@@ -6801,7 +6913,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-23T19:40:05.783Z"
+        "assessedAt": "2026-12-23T19:55:07.433Z"
       }
     }
   ],
@@ -6811,7 +6923,7 @@
     "date": "2026-12-23",
     "count": 20
   },
-  "lastRunAt": "2026-12-23T19:40:05.783Z",
+  "lastRunAt": "2026-12-23T19:55:07.433Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -8529,6 +8641,12 @@
       {
         "price": 109.99,
         "at": "2026-12-23T16:24:03.650Z"
+      }
+    ],
+    "55509343731": [
+      {
+        "price": 66.57,
+        "at": "2026-12-23T20:02:20.149Z"
       }
     ]
   },
@@ -18022,7 +18140,7 @@
   "lastResultImportAt": "2026-12-23T18:14:14.368Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-23T19:40:05.783Z"
+    "checkedAt": "2026-12-23T19:55:07.433Z"
   },
   "channelMembersHistory": [
     {
