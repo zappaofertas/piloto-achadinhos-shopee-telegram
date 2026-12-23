@@ -5655,47 +5655,32 @@
         "learning": 0,
         "total": 80
       }
-    }
-  },
-  "queue": [
-    {
-      "id": "shopee:23893383792",
-      "source": "shopee",
-      "itemId": "23893383792",
-      "title": "Compressor de Ar Portátil Digital Recarregável Inflador Pneu Carro Moto Bike USB LED",
-      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-8261q-mlzi4p05fv2ne1",
+    },
+    "23893383792": {
+      "postedAt": "2026-12-23T14:10:07.771Z",
+      "telegramMessageId": 224,
       "price": 176.28,
+      "title": "Compressor de Ar Portátil Digital Recarregável Inflador Pneu Carro Moto Bike USB LED",
+      "category": "calibrador pneu digital",
+      "mechanism": "compressor-pneu",
+      "broadCategory": "automotivo",
+      "shopName": "Jorge.store",
+      "shopId": "410705973",
+      "channel": "telegram",
+      "subIds": [
+        "zappa",
+        "telegram",
+        "compressor-pneu",
+        "core"
+      ],
+      "shortUrl": "https://s.shopee.com.br/1LiKc4xAM5",
+      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-8261q-mlzi4p05fv2ne1",
+      "affiliateUrl": "https://s.shopee.com.br/1LiKc4xAM5",
       "originalPrice": 176.28,
       "discountPct": 65,
       "rating": 4.9,
       "sold": 298,
-      "commissionRate": 3,
-      "commission": 5.2884,
-      "affiliateUrl": "https://s.shopee.com.br/1LiKc4xAM5",
-      "keyword": "calibrador pneu digital",
-      "category": "calibrador pneu digital",
-      "score": 82,
-      "firstSeenAt": "2026-12-23T11:27:02.455Z",
-      "lastPrice": 176.28,
-      "lastCheckedAt": "2026-12-23T12:11:10.624Z",
-      "sourceDetail": "api",
-      "shopName": "Jorge.store",
-      "shopId": "410705973",
-      "sellerCommissionRate": 0,
-      "shopeeCommissionRate": 3,
-      "variantPriceMin": 176.28,
-      "variantPriceMax": 176.28,
-      "offerPeriodStart": "1787713200",
-      "offerPeriodEnd": "32503651199",
       "discoveryLane": "core",
-      "scoreComponents": {
-        "desire": 30,
-        "proof": 18.2836661651314,
-        "commercial": 18.431830161709676,
-        "freshnessRisk": 15,
-        "learning": 0,
-        "total": 82
-      },
       "opportunity": {
         "total": 64,
         "dimensions": {
@@ -5763,7 +5748,125 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-23T13:55:08.378Z"
+        "assessedAt": "2026-12-23T14:10:07.771Z"
+      },
+      "scoreComponents": {
+        "desire": 30,
+        "proof": 18.2836661651314,
+        "commercial": 18.431830161709676,
+        "freshnessRisk": 15,
+        "learning": 0,
+        "total": 82
+      }
+    }
+  },
+  "queue": [
+    {
+      "id": "shopee:15757438501",
+      "source": "shopee",
+      "itemId": "15757438501",
+      "title": "Tenis Calcado Sapato Led Infantil Juvenil Menina Com Luzinha Luz Automatica",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-7r98o-m2035zwsbwbj94",
+      "price": 52.98,
+      "originalPrice": 52.98,
+      "discountPct": 30,
+      "rating": 4.9,
+      "sold": 897,
+      "commissionRate": 21,
+      "commission": 11.1258,
+      "affiliateUrl": "https://s.shopee.com.br/1CxCv13p5",
+      "keyword": "tenis led infantil",
+      "category": "tenis led infantil",
+      "score": 81,
+      "firstSeenAt": "2026-12-23T14:11:26.311Z",
+      "lastPrice": 52.98,
+      "lastCheckedAt": "2026-12-23T14:11:26.311Z",
+      "sourceDetail": "api",
+      "shopName": "Pemania",
+      "shopId": "448188642",
+      "sellerCommissionRate": 18,
+      "shopeeCommissionRate": 3,
+      "variantPriceMin": 52.98,
+      "variantPriceMax": 57.54,
+      "offerPeriodStart": "1787713200",
+      "offerPeriodEnd": "32503651199",
+      "discoveryLane": "core",
+      "scoreComponents": {
+        "desire": 31,
+        "proof": 20.074666026855468,
+        "commercial": 14.821428571428573,
+        "freshnessRisk": 15,
+        "learning": 0,
+        "total": 81
+      },
+      "opportunity": {
+        "total": 63.3,
+        "dimensions": {
+          "demand": 22.2,
+          "discovery": 14.5,
+          "commercial": 13.6,
+          "editorial": 13
+        },
+        "classification": "B",
+        "type": "madura",
+        "types": [
+          "madura"
+        ],
+        "confidence": "baixa",
+        "justification": [
+          "demanda 22.2/30 (desejo 31/35, prova 20/25)",
+          "descoberta 14.5/25 (sem disseminação medida; mecanismo com 0 post(s) anterior(es))",
+          "comercial 13.6/25; editorial 13/20",
+          "classe B (63.3/100), tipo madura, confiança baixa",
+          "aprovações: comercial monitorar, editorial aprovado, Telegram monitorar, Reel monitorar"
+        ],
+        "missingEvidence": [
+          "score de fonte",
+          "disseminação/saturação de mercado",
+          "amostra de intenção nos comentários",
+          "comparação de anúncios",
+          "resultado próprio (clique/pedido/comissão)"
+        ],
+        "approvals": {
+          "commercial": {
+            "status": "monitorar",
+            "score": 13.6,
+            "reasons": [
+              "comercial 13.6/25 (desconto oficial provisório 23%, comissão R$ 11.13)",
+              "sem comparação de anúncios"
+            ]
+          },
+          "editorial": {
+            "status": "aprovado",
+            "score": 13,
+            "reasons": [
+              "editorial 13/20; sinais independentes: uau, demonstracao, especializado"
+            ]
+          },
+          "distribution": {
+            "telegram": {
+              "status": "monitorar",
+              "score": 26.6,
+              "reasons": [
+                "classe B; comercial monitorar, editorial aprovado"
+              ]
+            },
+            "reel": {
+              "status": "monitorar",
+              "score": 13,
+              "reasons": [
+                "demonstração/uau filmável presente; Reel review de uso real é o formato"
+              ]
+            }
+          }
+        },
+        "exploration": {
+          "mode": "confirmar",
+          "targetConfirmPct": 75,
+          "targetExplorePct": 25,
+          "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
+        },
+        "assessedAt": "2026-12-23T14:10:07.771Z"
       }
     },
     {
@@ -5871,7 +5974,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-23T13:55:08.378Z"
+        "assessedAt": "2026-12-23T14:10:07.771Z"
       }
     },
     {
@@ -5979,7 +6082,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-23T13:55:08.378Z"
+        "assessedAt": "2026-12-23T14:10:07.771Z"
       }
     },
     {
@@ -6087,7 +6190,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-23T13:55:08.378Z"
+        "assessedAt": "2026-12-23T14:10:07.771Z"
       }
     },
     {
@@ -6195,7 +6298,7 @@
           "targetExplorePct": 25,
           "reason": "explorar ocasião/emoção/identidade dentro da cota de 10%"
         },
-        "assessedAt": "2026-12-23T13:55:08.378Z"
+        "assessedAt": "2026-12-23T14:10:07.771Z"
       }
     },
     {
@@ -6303,7 +6406,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-23T13:55:08.378Z"
+        "assessedAt": "2026-12-23T14:10:07.771Z"
       }
     },
     {
@@ -6411,7 +6514,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-23T13:55:08.378Z"
+        "assessedAt": "2026-12-23T14:10:07.771Z"
       }
     },
     {
@@ -6512,7 +6615,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-23T13:55:08.378Z"
+        "assessedAt": "2026-12-23T14:10:07.771Z"
       }
     },
     {
@@ -6620,7 +6723,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-23T13:55:08.378Z"
+        "assessedAt": "2026-12-23T14:10:07.771Z"
       }
     }
   ],
@@ -6628,9 +6731,9 @@
   "paused": false,
   "postsToday": {
     "date": "2026-12-23",
-    "count": 10
+    "count": 11
   },
-  "lastRunAt": "2026-12-23T13:55:08.378Z",
+  "lastRunAt": "2026-12-23T14:10:07.771Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -8228,6 +8331,10 @@
       {
         "price": 176.28,
         "at": "2026-12-23T11:27:02.455Z"
+      },
+      {
+        "price": 176.28,
+        "at": "2026-12-23T14:10:07.771Z"
       }
     ],
     "42623430366": [
@@ -8281,9 +8388,15 @@
         "price": 39.9,
         "at": "2026-12-23T13:27:03.376Z"
       }
+    ],
+    "15757438501": [
+      {
+        "price": 52.98,
+        "at": "2026-12-23T14:11:26.311Z"
+      }
     ]
   },
-  "nextPostAfter": "2026-12-23T13:58:12.143Z",
+  "nextPostAfter": "2026-12-23T14:30:07.771Z",
   "mechanismResults": {
     "fone": {
       "posts": 10,
@@ -8790,7 +8903,7 @@
       "updatedAt": "2026-12-22T18:15:21.115Z"
     },
     "compressor-pneu": {
-      "posts": 1,
+      "posts": 2,
       "clicks": 0,
       "entries": 0,
       "sales": 0,
@@ -8804,8 +8917,8 @@
       "approvedCommission": 0,
       "refundAmount": 0,
       "calibration": 0,
-      "lastPostedAt": "2026-12-15T12:39:58.374Z",
-      "updatedAt": "2026-12-22T18:15:21.115Z"
+      "lastPostedAt": "2026-12-23T14:10:07.771Z",
+      "updatedAt": "2026-12-23T14:10:07.771Z"
     },
     "escova-limpeza": {
       "posts": 2,
@@ -16844,7 +16957,7 @@
   "lastResultImportAt": "2026-12-22T18:15:21.115Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-23T13:55:08.378Z"
+    "checkedAt": "2026-12-23T14:10:07.771Z"
   },
   "channelMembersHistory": [
     {
