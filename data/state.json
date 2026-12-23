@@ -6273,47 +6273,32 @@
         "learning": 0,
         "total": 93
       }
-    }
-  },
-  "queue": [
-    {
-      "id": "shopee:58266564736",
-      "source": "shopee",
-      "itemId": "58266564736",
-      "title": "Limpador a Vapor Doméstico Multifuncional Portátil – Cozinha Banheiro Piso Sofá-110V/220V",
-      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820ls-ms46eio0l3bb1a",
+    },
+    "58266564736": {
+      "postedAt": "2026-12-23T16:40:20.188Z",
+      "telegramMessageId": 230,
       "price": 145.99,
+      "title": "Limpador a Vapor Doméstico Multifuncional Portátil – Cozinha Banheiro Piso Sofá-110V/220V",
+      "category": "limpador vapor portatil",
+      "mechanism": "limpador-vapor",
+      "broadCategory": "limpador-vapor",
+      "shopName": "MetaLabs‌",
+      "shopId": "1783863681",
+      "channel": "telegram",
+      "subIds": [
+        "zappa",
+        "telegram",
+        "limpador-vapor",
+        "core"
+      ],
+      "shortUrl": "https://s.shopee.com.br/A00HyUC2GU",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820ls-ms46eio0l3bb1a",
+      "affiliateUrl": "https://s.shopee.com.br/A00HyUC2GU",
       "originalPrice": 145.99,
       "discountPct": 27,
       "rating": 4.8,
       "sold": 1169,
-      "commissionRate": 11,
-      "commission": 16.0589,
-      "affiliateUrl": "https://s.shopee.com.br/A00HyUC2GU",
-      "keyword": "limpador vapor portatil",
-      "category": "limpador vapor portatil",
-      "score": 79,
-      "firstSeenAt": "2026-12-22T21:00:20.139Z",
-      "lastPrice": 145.99,
-      "lastCheckedAt": "2026-12-22T21:00:20.139Z",
-      "sourceDetail": "api",
-      "shopName": "MetaLabs‌",
-      "shopId": "1783863681",
-      "sellerCommissionRate": 8,
-      "shopeeCommissionRate": 3,
-      "variantPriceMin": 145.99,
-      "variantPriceMax": 149.99,
-      "offerPeriodStart": "1787713200",
-      "offerPeriodEnd": "32503651199",
       "discoveryLane": "core",
-      "scoreComponents": {
-        "desire": 30,
-        "proof": 19.505572067632194,
-        "commercial": 14.339285714285715,
-        "freshnessRisk": 15,
-        "learning": 0,
-        "total": 79
-      },
       "opportunity": {
         "total": 62.3,
         "dimensions": {
@@ -6381,9 +6366,19 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-23T16:22:02.179Z"
+        "assessedAt": "2026-12-23T16:40:20.188Z"
+      },
+      "scoreComponents": {
+        "desire": 30,
+        "proof": 19.505572067632194,
+        "commercial": 14.339285714285715,
+        "freshnessRisk": 15,
+        "learning": 0,
+        "total": 79
       }
-    },
+    }
+  },
+  "queue": [
     {
       "id": "shopee:58267389333",
       "source": "shopee",
@@ -6489,7 +6484,7 @@
           "targetExplorePct": 25,
           "reason": "explorar ocasião/emoção/identidade dentro da cota de 10%"
         },
-        "assessedAt": "2026-12-23T16:22:02.179Z"
+        "assessedAt": "2026-12-23T16:40:20.188Z"
       }
     },
     {
@@ -6597,7 +6592,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-23T16:22:02.179Z"
+        "assessedAt": "2026-12-23T16:40:20.188Z"
       }
     },
     {
@@ -6705,7 +6700,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-23T16:22:02.179Z"
+        "assessedAt": "2026-12-23T16:40:20.188Z"
       }
     },
     {
@@ -6813,7 +6808,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-23T16:22:02.179Z"
+        "assessedAt": "2026-12-23T16:40:20.188Z"
       }
     },
     {
@@ -6921,7 +6916,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-23T16:22:02.179Z"
+        "assessedAt": "2026-12-23T16:40:20.188Z"
       }
     }
   ],
@@ -6929,9 +6924,9 @@
   "paused": false,
   "postsToday": {
     "date": "2026-12-23",
-    "count": 16
+    "count": 17
   },
-  "lastRunAt": "2026-12-23T16:22:02.179Z",
+  "lastRunAt": "2026-12-23T16:40:20.188Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -8461,6 +8456,10 @@
       {
         "price": 145.99,
         "at": "2026-12-22T21:00:20.139Z"
+      },
+      {
+        "price": 145.99,
+        "at": "2026-12-23T16:40:20.188Z"
       }
     ],
     "22198913132": [
@@ -8636,7 +8635,7 @@
       }
     ]
   },
-  "nextPostAfter": "2026-12-23T16:36:02.179Z",
+  "nextPostAfter": "2026-12-23T16:55:20.188Z",
   "mechanismResults": {
     "fone": {
       "posts": 10,
@@ -10050,6 +10049,15 @@
       "commission": 0,
       "lastPostedAt": "2026-12-23T16:22:02.179Z",
       "updatedAt": "2026-12-23T16:22:02.179Z"
+    },
+    "limpador-vapor": {
+      "posts": 1,
+      "clicks": 0,
+      "entries": 0,
+      "sales": 0,
+      "commission": 0,
+      "lastPostedAt": "2026-12-23T16:40:20.188Z",
+      "updatedAt": "2026-12-23T16:40:20.188Z"
     }
   },
   "radarObservations": {
@@ -17233,7 +17241,7 @@
   "lastResultImportAt": "2026-12-22T18:15:21.115Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-23T16:22:02.179Z"
+    "checkedAt": "2026-12-23T16:40:20.188Z"
   },
   "channelMembersHistory": [
     {
