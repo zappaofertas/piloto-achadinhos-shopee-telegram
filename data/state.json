@@ -4950,6 +4950,109 @@
         "learning": 0,
         "total": 89
       }
+    },
+    "42623430366": {
+      "postedAt": "2026-12-23T11:55:06.162Z",
+      "telegramMessageId": 218,
+      "price": 39.98,
+      "title": "Ralador Giratório 3 em 1 Fatiador Cortador de Legumes Manual Inox Multiuso 3 Lâminas Queijo Verduras",
+      "category": "ralador giratorio queijo",
+      "mechanism": "ralador-giratorio",
+      "broadCategory": "cozinha",
+      "shopName": "baruchcommerce",
+      "shopId": "1509818453",
+      "channel": "telegram",
+      "subIds": [
+        "zappa",
+        "telegram",
+        "ralador-giratorio",
+        "core"
+      ],
+      "shortUrl": "https://s.shopee.com.br/2VuI2DHlX6",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-81z1k-mfn10pcv4lc7c7",
+      "affiliateUrl": "https://s.shopee.com.br/2VuI2DHlX6",
+      "originalPrice": 39.98,
+      "discountPct": 50,
+      "rating": 4.8,
+      "sold": 1244,
+      "discoveryLane": "core",
+      "opportunity": {
+        "total": 66.3,
+        "dimensions": {
+          "demand": 22,
+          "discovery": 14.5,
+          "commercial": 15.3,
+          "editorial": 14.5
+        },
+        "classification": "B",
+        "type": "madura",
+        "types": [
+          "madura"
+        ],
+        "confidence": "baixa",
+        "justification": [
+          "demanda 22/30 (desejo 31/35, prova 20/25)",
+          "descoberta 14.5/25 (sem disseminação medida; mecanismo com 0 post(s) anterior(es))",
+          "comercial 15.3/25; editorial 14.5/20",
+          "classe B (66.3/100), tipo madura, confiança baixa",
+          "aprovações: comercial aprovado, editorial aprovado, Telegram aprovado, Reel aprovado"
+        ],
+        "missingEvidence": [
+          "score de fonte",
+          "disseminação/saturação de mercado",
+          "amostra de intenção nos comentários",
+          "comparação de anúncios",
+          "resultado próprio (clique/pedido/comissão)"
+        ],
+        "approvals": {
+          "commercial": {
+            "status": "aprovado",
+            "score": 15.3,
+            "reasons": [
+              "comercial 15.3/25 (desconto oficial provisório 38%, comissão R$ 7.60)",
+              "sem comparação de anúncios"
+            ]
+          },
+          "editorial": {
+            "status": "aprovado",
+            "score": 14.5,
+            "reasons": [
+              "editorial 14.5/20; sinais independentes: uau, problema, demonstracao, comercial"
+            ]
+          },
+          "distribution": {
+            "telegram": {
+              "status": "aprovado",
+              "score": 29.8,
+              "reasons": [
+                "classe B; comercial aprovado, editorial aprovado"
+              ]
+            },
+            "reel": {
+              "status": "aprovado",
+              "score": 14.5,
+              "reasons": [
+                "demonstração/uau filmável presente; Reel review de uso real é o formato"
+              ]
+            }
+          }
+        },
+        "exploration": {
+          "mode": "confirmar",
+          "targetConfirmPct": 75,
+          "targetExplorePct": 25,
+          "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
+        },
+        "assessedAt": "2026-12-23T11:55:06.162Z"
+      },
+      "scoreComponents": {
+        "desire": 31,
+        "proof": 19.606759055384337,
+        "commercial": 17.37877939844759,
+        "freshnessRisk": 15,
+        "learning": 0,
+        "total": 83
+      }
     }
   },
   "queue": [
@@ -5058,7 +5161,7 @@
           "targetExplorePct": 25,
           "reason": "explorar ocasião/emoção/identidade dentro da cota de 10%"
         },
-        "assessedAt": "2026-12-23T11:40:07.822Z"
+        "assessedAt": "2026-12-23T11:55:06.162Z"
       }
     },
     {
@@ -5166,7 +5269,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-23T11:40:07.822Z"
+        "assessedAt": "2026-12-23T11:55:06.162Z"
       }
     },
     {
@@ -5274,7 +5377,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-23T11:40:07.822Z"
+        "assessedAt": "2026-12-23T11:55:06.162Z"
       }
     },
     {
@@ -5382,7 +5485,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-23T11:40:07.822Z"
+        "assessedAt": "2026-12-23T11:55:06.162Z"
       }
     },
     {
@@ -5490,7 +5593,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-23T11:40:07.822Z"
+        "assessedAt": "2026-12-23T11:55:06.162Z"
       }
     },
     {
@@ -5598,7 +5701,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-23T11:40:07.822Z"
+        "assessedAt": "2026-12-23T11:55:06.162Z"
       }
     },
     {
@@ -5706,7 +5809,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-23T11:40:07.822Z"
+        "assessedAt": "2026-12-23T11:55:06.162Z"
       }
     },
     {
@@ -5807,7 +5910,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-23T11:40:07.822Z"
+        "assessedAt": "2026-12-23T11:55:06.162Z"
       }
     },
     {
@@ -5915,7 +6018,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-23T11:40:07.822Z"
+        "assessedAt": "2026-12-23T11:55:06.162Z"
       }
     }
   ],
@@ -5923,9 +6026,9 @@
   "paused": false,
   "postsToday": {
     "date": "2026-12-23",
-    "count": 4
+    "count": 5
   },
-  "lastRunAt": "2026-12-23T11:40:07.822Z",
+  "lastRunAt": "2026-12-23T11:55:06.162Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -7516,9 +7619,19 @@
         "price": 176.28,
         "at": "2026-12-23T11:27:02.455Z"
       }
+    ],
+    "42623430366": [
+      {
+        "price": 39.98,
+        "at": "2026-12-23T11:56:01.507Z"
+      },
+      {
+        "price": 39.98,
+        "at": "2026-12-23T11:55:06.162Z"
+      }
     ]
   },
-  "nextPostAfter": "2026-12-23T11:40:11.290Z",
+  "nextPostAfter": "2026-12-23T12:11:06.162Z",
   "mechanismResults": {
     "fone": {
       "posts": 10,
@@ -8851,6 +8964,15 @@
       "commission": 0,
       "lastPostedAt": "2026-12-23T11:25:11.290Z",
       "updatedAt": "2026-12-23T11:25:11.290Z"
+    },
+    "ralador-giratorio": {
+      "posts": 1,
+      "clicks": 0,
+      "entries": 0,
+      "sales": 0,
+      "commission": 0,
+      "lastPostedAt": "2026-12-23T11:55:06.162Z",
+      "updatedAt": "2026-12-23T11:55:06.162Z"
     }
   },
   "radarObservations": {
@@ -16023,7 +16145,7 @@
   "lastResultImportAt": "2026-12-22T18:15:21.115Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-23T11:40:07.822Z"
+    "checkedAt": "2026-12-23T11:55:06.162Z"
   },
   "channelMembersHistory": [
     {
