@@ -6175,7 +6175,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-23T15:25:07.353Z"
+        "assessedAt": "2026-12-23T15:40:29.021Z"
       }
     },
     {
@@ -6283,7 +6283,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-23T15:25:07.353Z"
+        "assessedAt": "2026-12-23T15:40:29.021Z"
       }
     },
     {
@@ -6391,7 +6391,7 @@
           "targetExplorePct": 25,
           "reason": "explorar ocasião/emoção/identidade dentro da cota de 10%"
         },
-        "assessedAt": "2026-12-23T15:25:07.353Z"
+        "assessedAt": "2026-12-23T15:40:29.021Z"
       }
     },
     {
@@ -6499,7 +6499,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-23T15:25:07.353Z"
+        "assessedAt": "2026-12-23T15:40:29.021Z"
       }
     },
     {
@@ -6607,7 +6607,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-23T15:25:07.353Z"
+        "assessedAt": "2026-12-23T15:40:29.021Z"
       }
     },
     {
@@ -6715,7 +6715,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-23T15:25:07.353Z"
+        "assessedAt": "2026-12-23T15:40:29.021Z"
       }
     },
     {
@@ -6737,7 +6737,7 @@
       "score": 71,
       "firstSeenAt": "2026-12-21T23:10:21.270Z",
       "lastPrice": 68.4,
-      "lastCheckedAt": "2026-12-23T13:26:28.164Z",
+      "lastCheckedAt": "2026-12-23T15:40:32.088Z",
       "sourceDetail": "api",
       "shopName": "Loja Oficial N&M 2",
       "shopId": "1860453834",
@@ -6823,7 +6823,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-23T15:25:07.353Z"
+        "assessedAt": "2026-12-23T15:40:29.021Z"
       }
     }
   ],
@@ -6833,7 +6833,7 @@
     "date": "2026-12-23",
     "count": 14
   },
-  "lastRunAt": "2026-12-23T15:25:07.353Z",
+  "lastRunAt": "2026-12-23T15:40:29.021Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -17103,7 +17103,7 @@
   "lastResultImportAt": "2026-12-22T18:15:21.115Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-23T15:25:07.353Z"
+    "checkedAt": "2026-12-23T15:40:29.021Z"
   },
   "channelMembersHistory": [
     {
