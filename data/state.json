@@ -6801,7 +6801,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-24T05:25:12.958Z"
+        "assessedAt": "2026-12-24T05:40:07.253Z"
       }
     },
     {
@@ -6913,7 +6913,119 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-24T05:25:12.958Z"
+        "assessedAt": "2026-12-24T05:40:07.253Z"
+      }
+    },
+    {
+      "id": "shopee:58220335791",
+      "source": "shopee",
+      "itemId": "58220335791",
+      "title": "Barraca Trocador de Roupas Banheiro Banho Camping Tenda Portátil Automática Dobrável 2 Janelas",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820ls-mw9pp5dogwebce",
+      "price": 142,
+      "originalPrice": 142,
+      "discountPct": 62,
+      "rating": 4.9,
+      "sold": 131,
+      "commissionRate": 9,
+      "commission": 12.78,
+      "affiliateUrl": "https://s.shopee.com.br/AKdAXhejov",
+      "keyword": "barraca camping automatica",
+      "category": "barraca camping automatica",
+      "score": 78,
+      "firstSeenAt": "2026-12-24T05:40:23.271Z",
+      "lastPrice": 142,
+      "lastCheckedAt": "2026-12-24T05:40:23.271Z",
+      "sourceDetail": "api",
+      "shopName": "Terra Força",
+      "shopId": "1927398062",
+      "sellerCommissionRate": 6,
+      "shopeeCommissionRate": 3,
+      "variantPriceMin": 142,
+      "variantPriceMax": 152,
+      "offerPeriodStart": "1797612120",
+      "offerPeriodEnd": "32503651199",
+      "discoveryLane": "core",
+      "scoreComponents": {
+        "desire": 30,
+        "proof": 16.95206590787999,
+        "commercial": 19.964285714285715,
+        "freshnessRisk": 15,
+        "learning": 0,
+        "total": 78
+      },
+      "opportunity": {
+        "total": 62.6,
+        "dimensions": {
+          "demand": 20.5,
+          "discovery": 11,
+          "commercial": 17.1,
+          "editorial": 14
+        },
+        "classification": "B",
+        "type": "madura",
+        "types": [
+          "madura"
+        ],
+        "confidence": "baixa",
+        "justification": [
+          "demanda 20.5/30 (desejo 30/35, prova 17/25)",
+          "descoberta 11/25 (sem disseminação medida; mecanismo com 34 post(s) anterior(es))",
+          "concorrência: ShôRadar não medido",
+          "Meta Ads: tempo no ar não medido",
+          "comercial 17.1/25; editorial 14/20",
+          "classe B (62.6/100), tipo madura, confiança baixa",
+          "aprovações: comercial aprovado, editorial aprovado, Telegram aprovado, Reel aprovado"
+        ],
+        "missingEvidence": [
+          "score de fonte",
+          "disseminação/saturação de mercado",
+          "amostra de intenção nos comentários",
+          "comparação de anúncios",
+          "resultado próprio (clique/pedido/comissão)",
+          "concorrência/saturação ShôRadar (não medido)",
+          "tempo no ar de anúncio Meta (não medido)"
+        ],
+        "approvals": {
+          "commercial": {
+            "status": "aprovado",
+            "score": 17.1,
+            "reasons": [
+              "comercial 17.1/25 (desconto oficial provisório 47%, comissão R$ 12.78)",
+              "sem comparação de anúncios"
+            ]
+          },
+          "editorial": {
+            "status": "aprovado",
+            "score": 14,
+            "reasons": [
+              "editorial 14/20; sinais independentes: uau, demonstracao, especializado, comercial"
+            ]
+          },
+          "distribution": {
+            "telegram": {
+              "status": "aprovado",
+              "score": 31.1,
+              "reasons": [
+                "classe B; comercial aprovado, editorial aprovado"
+              ]
+            },
+            "reel": {
+              "status": "aprovado",
+              "score": 14,
+              "reasons": [
+                "demonstração/uau filmável presente; Reel review de uso real é o formato"
+              ]
+            }
+          }
+        },
+        "exploration": {
+          "mode": "confirmar",
+          "targetConfirmPct": 75,
+          "targetExplorePct": 25,
+          "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
+        },
+        "assessedAt": "2026-12-24T05:40:07.253Z"
       }
     },
     {
@@ -6930,12 +7042,12 @@
       "commissionRate": 3,
       "commission": 2.052,
       "affiliateUrl": "https://s.shopee.com.br/8poMcnhehQ",
-      "keyword": "feed top performance vendidos",
-      "category": "feed top performance vendidos",
+      "keyword": "feed top performance relevancia",
+      "category": "feed top performance relevancia",
       "score": 70,
       "firstSeenAt": "2026-12-21T23:10:21.270Z",
       "lastPrice": 68.4,
-      "lastCheckedAt": "2026-12-24T05:26:02.974Z",
+      "lastCheckedAt": "2026-12-24T05:41:12.507Z",
       "sourceDetail": "api",
       "shopName": "Loja Oficial N&M 2",
       "shopId": "1860453834",
@@ -7025,7 +7137,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-24T05:25:12.958Z"
+        "assessedAt": "2026-12-24T05:40:07.253Z"
       }
     }
   ],
@@ -7035,7 +7147,7 @@
     "date": "2026-12-24",
     "count": 0
   },
-  "lastRunAt": "2026-12-24T05:25:12.958Z",
+  "lastRunAt": "2026-12-24T05:40:07.253Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -8765,6 +8877,12 @@
       {
         "price": 49.99,
         "at": "2026-12-24T03:41:16.433Z"
+      }
+    ],
+    "58220335791": [
+      {
+        "price": 142,
+        "at": "2026-12-24T05:40:23.271Z"
       }
     ]
   },
@@ -18258,7 +18376,7 @@
   "lastResultImportAt": "2026-12-23T18:14:14.368Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-24T05:25:12.958Z"
+    "checkedAt": "2026-12-24T05:40:07.253Z"
   },
   "channelMembersHistory": [
     {
