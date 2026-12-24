@@ -6796,47 +6796,32 @@
         "learning": 0,
         "total": 79
       }
-    }
-  },
-  "queue": [
-    {
-      "id": "shopee:58253167237",
-      "source": "shopee",
-      "itemId": "58253167237",
-      "title": "Mini Triturador Elétrico Duplo Recarregável USB – Processador de Alimentos Multifuncional para Carne, Alho e Legumes",
-      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-825ao-mv2arkdryolib0",
+    },
+    "58253167237": {
+      "postedAt": "2026-12-24T10:40:02.505Z",
+      "telegramMessageId": 235,
       "price": 25.99,
+      "title": "Mini Triturador Elétrico Duplo Recarregável USB – Processador de Alimentos Multifuncional para Carne, Alho e Legumes",
+      "category": "triturador elétrico alho usb",
+      "mechanism": "processador",
+      "broadCategory": "cozinha",
+      "shopName": "Dong Sheng Presente LTDA",
+      "shopId": "794850458",
+      "channel": "telegram",
+      "subIds": [
+        "zappa",
+        "telegram",
+        "processador",
+        "core"
+      ],
+      "shortUrl": "https://s.shopee.com.br/W9F8FXZgu",
+      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-825ao-mv2arkdryolib0",
+      "affiliateUrl": "https://s.shopee.com.br/W9F8FXZgu",
       "originalPrice": 25.99,
       "discountPct": 91,
       "rating": 4.7,
       "sold": 3516,
-      "commissionRate": 3,
-      "commission": 0.7797,
-      "affiliateUrl": "https://s.shopee.com.br/W9F8FXZgu",
-      "keyword": "triturador elétrico alho usb",
-      "category": "triturador elétrico alho usb",
-      "score": 80,
-      "firstSeenAt": "2026-12-24T10:11:29.798Z",
-      "lastPrice": 25.99,
-      "lastCheckedAt": "2026-12-24T10:11:29.798Z",
-      "sourceDetail": "api",
-      "shopName": "Dong Sheng Presente LTDA",
-      "shopId": "794850458",
-      "sellerCommissionRate": 0,
-      "shopeeCommissionRate": 3,
-      "variantPriceMin": 25.99,
-      "variantPriceMax": 25.99,
-      "offerPeriodStart": "1787713200",
-      "offerPeriodEnd": "32503651199",
       "discoveryLane": "core",
-      "scoreComponents": {
-        "desire": 31,
-        "proof": 20.298002007184817,
-        "commercial": 17.12846800440827,
-        "freshnessRisk": 15,
-        "learning": 0,
-        "total": 80
-      },
       "opportunity": {
         "total": 62.9,
         "dimensions": {
@@ -6908,9 +6893,19 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-24T10:25:07.266Z"
+        "assessedAt": "2026-12-24T10:40:02.505Z"
+      },
+      "scoreComponents": {
+        "desire": 31,
+        "proof": 20.298002007184817,
+        "commercial": 17.12846800440827,
+        "freshnessRisk": 15,
+        "learning": 0,
+        "total": 80
       }
-    },
+    }
+  },
+  "queue": [
     {
       "id": "shopee:23293631183",
       "source": "shopee",
@@ -6930,7 +6925,7 @@
       "score": 77,
       "firstSeenAt": "2026-12-24T03:41:16.433Z",
       "lastPrice": 49.99,
-      "lastCheckedAt": "2026-12-24T06:12:35.821Z",
+      "lastCheckedAt": "2026-12-24T10:41:38.282Z",
       "sourceDetail": "api",
       "shopName": "Supreo",
       "shopId": "379994163",
@@ -7020,7 +7015,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-24T10:25:07.266Z"
+        "assessedAt": "2026-12-24T10:40:02.505Z"
       }
     },
     {
@@ -7132,7 +7127,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-24T10:25:07.266Z"
+        "assessedAt": "2026-12-24T10:40:02.505Z"
       }
     },
     {
@@ -7149,12 +7144,12 @@
       "commissionRate": 3,
       "commission": 2.052,
       "affiliateUrl": "https://s.shopee.com.br/8poMcnhehQ",
-      "keyword": "feed top performance vendidos",
-      "category": "feed top performance vendidos",
+      "keyword": "feed top performance relevancia",
+      "category": "feed top performance relevancia",
       "score": 70,
       "firstSeenAt": "2026-12-21T23:10:21.270Z",
       "lastPrice": 68.4,
-      "lastCheckedAt": "2026-12-24T10:26:16.217Z",
+      "lastCheckedAt": "2026-12-24T10:41:43.411Z",
       "sourceDetail": "api",
       "shopName": "Loja Oficial N&M 2",
       "shopId": "1860453834",
@@ -7244,7 +7239,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-24T10:25:07.266Z"
+        "assessedAt": "2026-12-24T10:40:02.505Z"
       }
     }
   ],
@@ -7252,9 +7247,9 @@
   "paused": false,
   "postsToday": {
     "date": "2026-12-24",
-    "count": 1
+    "count": 2
   },
-  "lastRunAt": "2026-12-24T10:25:07.266Z",
+  "lastRunAt": "2026-12-24T10:40:02.505Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -9000,10 +8995,14 @@
       {
         "price": 25.99,
         "at": "2026-12-24T10:11:29.798Z"
+      },
+      {
+        "price": 25.99,
+        "at": "2026-12-24T10:40:02.505Z"
       }
     ]
   },
-  "nextPostAfter": "2026-12-24T10:27:12.731Z",
+  "nextPostAfter": "2026-12-24T10:55:02.505Z",
   "mechanismResults": {
     "fone": {
       "posts": 10,
@@ -9474,7 +9473,7 @@
       "updatedAt": "2026-12-23T18:14:14.368Z"
     },
     "processador": {
-      "posts": 4,
+      "posts": 5,
       "clicks": 0,
       "entries": 0,
       "sales": 0,
@@ -9488,8 +9487,8 @@
       "approvedCommission": 0,
       "refundAmount": 0,
       "calibration": 0,
-      "lastPostedAt": "2026-12-18T14:23:58.547Z",
-      "updatedAt": "2026-12-23T18:14:14.368Z"
+      "lastPostedAt": "2026-12-24T10:40:02.505Z",
+      "updatedAt": "2026-12-24T10:40:02.505Z"
     },
     "chuveiro": {
       "posts": 3,
@@ -18493,7 +18492,7 @@
   "lastResultImportAt": "2026-12-23T18:14:14.368Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-24T10:25:07.266Z"
+    "checkedAt": "2026-12-24T10:40:02.505Z"
   },
   "channelMembersHistory": [
     {
