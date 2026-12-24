@@ -7117,6 +7117,113 @@
         "learning": 0,
         "total": 70
       }
+    },
+    "58260256968": {
+      "postedAt": "2026-12-24T12:10:07.290Z",
+      "telegramMessageId": 238,
+      "price": 239,
+      "title": "20000mah/12000mAh Bomba de Ar Portátil Compressor 4 em 1 com PowerBank  LED e Calibrador para Carro Auto Pneu",
+      "category": "compressor ar portatil pneu",
+      "mechanism": "compressor-pneu",
+      "broadCategory": "automotivo",
+      "shopName": "War Shark Tool",
+      "shopId": "1815817124",
+      "channel": "telegram",
+      "subIds": [
+        "zappa",
+        "telegram",
+        "compressor-pneu",
+        "core"
+      ],
+      "shortUrl": "https://s.shopee.com.br/4B2XdQNwDE",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820mg-mswg3341qj2ee4",
+      "affiliateUrl": "https://s.shopee.com.br/4B2XdQNwDE",
+      "originalPrice": 239,
+      "discountPct": 60,
+      "rating": 4.9,
+      "sold": 175,
+      "discoveryLane": "core",
+      "opportunity": {
+        "total": 62.1,
+        "dimensions": {
+          "demand": 20.2,
+          "discovery": 11,
+          "commercial": 16.9,
+          "editorial": 14
+        },
+        "classification": "B",
+        "type": "madura",
+        "types": [
+          "madura"
+        ],
+        "confidence": "baixa",
+        "justification": [
+          "demanda 20.2/30 (desejo 29/35, prova 17/25)",
+          "descoberta 11/25 (sem disseminação medida; mecanismo com 2 post(s) anterior(es))",
+          "concorrência: ShôRadar não medido",
+          "Meta Ads: tempo no ar não medido",
+          "comercial 16.9/25; editorial 14/20",
+          "classe B (62.1/100), tipo madura, confiança baixa",
+          "aprovações: comercial aprovado, editorial aprovado, Telegram aprovado, Reel aprovado"
+        ],
+        "missingEvidence": [
+          "score de fonte",
+          "disseminação/saturação de mercado",
+          "amostra de intenção nos comentários",
+          "comparação de anúncios",
+          "resultado próprio (clique/pedido/comissão)",
+          "concorrência/saturação ShôRadar (não medido)",
+          "tempo no ar de anúncio Meta (não medido)"
+        ],
+        "approvals": {
+          "commercial": {
+            "status": "aprovado",
+            "score": 16.9,
+            "reasons": [
+              "comercial 16.9/25 (desconto oficial provisório 45%, comissão R$ 16.73)",
+              "sem comparação de anúncios"
+            ]
+          },
+          "editorial": {
+            "status": "aprovado",
+            "score": 14,
+            "reasons": [
+              "editorial 14/20; sinais independentes: uau, demonstracao, especializado, comercial"
+            ]
+          },
+          "distribution": {
+            "telegram": {
+              "status": "aprovado",
+              "score": 30.9,
+              "reasons": [
+                "classe B; comercial aprovado, editorial aprovado"
+              ]
+            },
+            "reel": {
+              "status": "aprovado",
+              "score": 14,
+              "reasons": [
+                "demonstração/uau filmável presente; Reel review de uso real é o formato"
+              ]
+            }
+          }
+        },
+        "exploration": {
+          "mode": "confirmar",
+          "targetConfirmPct": 75,
+          "targetExplorePct": 25,
+          "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
+        },
+        "assessedAt": "2026-12-24T12:10:07.290Z"
+      },
+      "scoreComponents": {
+        "desire": 29,
+        "proof": 17.42058108357655,
+        "commercial": 19.642857142857146,
+        "freshnessRisk": 15,
+        "learning": 0,
+        "total": 78
+      }
     }
   },
   "queue": [
@@ -7229,7 +7336,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-24T11:55:05.912Z"
+        "assessedAt": "2026-12-24T12:10:07.290Z"
       }
     },
     {
@@ -7341,7 +7448,7 @@
           "targetExplorePct": 25,
           "reason": "explorar ocasião/emoção/identidade dentro da cota de 10%"
         },
-        "assessedAt": "2026-12-24T11:55:05.912Z"
+        "assessedAt": "2026-12-24T12:10:07.290Z"
       }
     }
   ],
@@ -7349,9 +7456,9 @@
   "paused": false,
   "postsToday": {
     "date": "2026-12-24",
-    "count": 4
+    "count": 5
   },
-  "lastRunAt": "2026-12-24T11:55:05.912Z",
+  "lastRunAt": "2026-12-24T12:10:07.290Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -9116,9 +9223,19 @@
         "price": 47.77,
         "at": "2026-12-24T11:40:33.876Z"
       }
+    ],
+    "58260256968": [
+      {
+        "price": 239,
+        "at": "2026-12-24T12:14:21.015Z"
+      },
+      {
+        "price": 239,
+        "at": "2026-12-24T12:10:07.290Z"
+      }
     ]
   },
-  "nextPostAfter": "2026-12-24T11:41:09.542Z",
+  "nextPostAfter": "2026-12-24T12:25:07.290Z",
   "mechanismResults": {
     "fone": {
       "posts": 10,
@@ -9517,7 +9634,7 @@
       "updatedAt": "2026-12-24T10:10:12.731Z"
     },
     "compressor-pneu": {
-      "posts": 2,
+      "posts": 3,
       "clicks": 0,
       "entries": 0,
       "sales": 0,
@@ -9531,8 +9648,8 @@
       "approvedCommission": 0,
       "refundAmount": 0,
       "calibration": 0,
-      "lastPostedAt": "2026-12-23T14:10:07.771Z",
-      "updatedAt": "2026-12-23T18:14:14.368Z"
+      "lastPostedAt": "2026-12-24T12:10:07.290Z",
+      "updatedAt": "2026-12-24T12:10:07.290Z"
     },
     "escova-limpeza": {
       "posts": 2,
@@ -18608,7 +18725,7 @@
   "lastResultImportAt": "2026-12-23T18:14:14.368Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-24T11:55:05.912Z"
+    "checkedAt": "2026-12-24T12:10:07.290Z"
   },
   "channelMembersHistory": [
     {
