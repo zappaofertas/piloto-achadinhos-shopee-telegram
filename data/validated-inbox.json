@@ -579,7 +579,7 @@
   },
   {
     "id": "impressora-inkjet-mao-2026-12-24",
-    "status": "pending",
+    "status": "consumed",
     "searchKeyword": "impressora portátil de mão inkjet",
     "terms": [
       "impressora portátil de mão",
@@ -633,6 +633,8 @@
     "expansionSourceId": "",
     "expansionSourceStatus": "",
     "expansionNeed": "",
-    "evidenceKind": "referencia-enviada-pelo-fabio"
+    "evidenceKind": "referencia-enviada-pelo-fabio",
+    "consumedAt": "2026-12-24T15:07:27-03:00",
+    "outcome": "VALIDADO E POSTADO no Telegram (msg 245, 24/12 15:07 SP): item 40866781986, Impressora Portátil de Mão 12.7mm Inkjet, R$ 369,99, desconto 44%, nota 4,8, comissão R$ 18,50, loja GZQIANJI.br, link https://s.shopee.com.br/8fUxMBtfyM (ciclo dedicado run 51640572947, após correções de taxonomia impressora-inkjet-mao e da isenção de carona fiel no telegramApprovalBlocks). Candidato fortíssimo a Reel de demonstração (arte própria/texto, sem logos de marcas)."
   }
 ]
