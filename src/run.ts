@@ -643,6 +643,31 @@ export function isValidatedTitle(title: string, terms: string[]): boolean {
   });
 }
 
+/**
+ * Grupos de termos OBRIGATÓRIOS combinados (Fábio, 2026-12-24): cada
+ * grupo é uma string com alternativas separadas por '|' e o título
+ * precisa casar com TODOS os grupos. Caso real: o validado do
+ * aquecedor de caneca aceitou a base de silicone sozinha (3 vendas)
+ * porque "aquecedor de caneca" casava no título dela — com os grupos
+ * ["caneca", "aquecedor|base"] exigidos em conjunto E o kit sendo
+ * caneca+base, item parcial não passa mais.
+ */
+export function matchesRequiredTermGroups(title: string, groups: string[]): boolean {
+  if (!groups || groups.length === 0) return true;
+  const t = normalizeTitle(title);
+  return groups.every((group) => {
+    const alternatives = group.split('|').map((a) => normalizeTitle(a).trim()).filter(Boolean);
+    if (alternatives.length === 0) return true;
+    return alternatives.some((a) => t.includes(a));
+  });
+}
+
+/** Título candidato de validado: termos de fidelidade (algum) E todos
+ * os grupos obrigatórios combinados, quando configurados. */
+export function isValidatedCandidateTitle(title: string, terms: string[], requiredGroups: string[]): boolean {
+  return isValidatedTitle(title, terms) && matchesRequiredTermGroups(title, requiredGroups);
+}
+
 export function filterReason(offer: Offer, cfg: PilotConfig, priceHistory: number[] = []): string | null {
   if (BLOCKED_ITEM_IDS.has(offer.itemId)) return 'item retirado por ordem de Fábio (bloqueado)';
   if (offer.price < cfg.minPrice || offer.price > cfg.maxPrice) {
@@ -663,6 +688,13 @@ export function filterReason(offer: Offer, cfg: PilotConfig, priceHistory: numbe
   }
   if (!outlier && !recent && offer.rating < cfg.minRating) return `avaliação ${offer.rating} abaixo de ${cfg.minRating}`;
   if (!outlier && !recent && offer.sold < effectiveMinSold(offer, cfg)) return `vendas ${offer.sold} abaixo de ${effectiveMinSold(offer, cfg)}`;
+  // Piso de vendas PRÓPRIO do validado (Fábio, 2026-12-24): quando a
+  // entrada/dispatch declara validatedMinSold > 0, nem a camada
+  // outlier/recente dispensa — foi assim que a base de silicone de
+  // 3 vendas postou no lugar do kit fiel de 156 vendas.
+  if (offer.validated && cfg.validatedMinSold > 0 && offer.sold < cfg.validatedMinSold) {
+    return `vendas ${offer.sold} abaixo do mínimo do validado ${cfg.validatedMinSold}`;
+  }
   if (!offer.affiliateUrl) return 'sem URL de afiliado';
   // Anti-lojinha (2026-12-14, Fábio): commodity de reposição genérica
   // (saco de lixo, tira-manchas, faixa de cabelo, pasta, tampa...) não
@@ -774,7 +806,7 @@ export async function processValidatedInbox(args: {
     let outcome = '';
     try {
       const offers = await client.searchOffers(entry.searchKeyword, 1, 50);
-      const candidates = offers.filter((o) => isValidatedTitle(o.title, vcfg.validatedTerms));
+      const candidates = offers.filter((o) => isValidatedCandidateTitle(o.title, vcfg.validatedTerms, vcfg.validatedRequiredTerms));
       if (candidates.length === 0) {
         outcome = 'sem anúncio com termos de fidelidade na busca';
       } else {
@@ -1075,7 +1107,7 @@ export async function runCycle(opts: RunCycleOptions = {}): Promise<RunCycleResu
     const validatedAssessments = new Map<string, IdentificationAssessment>();
     const validatedListings = new Map<string, ReturnType<typeof compareListings> extends Map<string, infer T> ? T : never>();
     if (cfg.validatedProduct) {
-      const candidates = offers.filter((o) => isValidatedTitle(o.title, cfg.validatedTerms));
+      const candidates = offers.filter((o) => isValidatedCandidateTitle(o.title, cfg.validatedTerms, cfg.validatedRequiredTerms));
       for (const o of candidates) validatedAssessments.set(o.itemId, assessValidatedCandidate(cfg, o));
       const faithful = candidates.filter(o => validatedAssessments.get(o.itemId)?.eligibleForValidatedPriority);
       // Anúncio superior só compara fiéis entre si; se nenhum é fiel,
@@ -1095,7 +1127,7 @@ export async function runCycle(opts: RunCycleOptions = {}): Promise<RunCycleResu
     }
     const orderedOffers = cfg.validatedProduct
       ? [...offers]
-          .filter((o) => isValidatedTitle(o.title, cfg.validatedTerms))
+          .filter((o) => isValidatedCandidateTitle(o.title, cfg.validatedTerms, cfg.validatedRequiredTerms))
           .sort((a, b) =>
             Number(validatedAssessments.get(b.itemId)?.eligibleForValidatedPriority ?? false) -
             Number(validatedAssessments.get(a.itemId)?.eligibleForValidatedPriority ?? false) ||

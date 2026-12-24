@@ -47,6 +47,12 @@ export interface ValidatedInboxEntry {
   status: 'pending' | 'queued' | 'discarded';
   searchKeyword: string;
   terms: string[];
+  /** Grupos obrigatórios combinados (cada string = grupo, alternativas
+   * com '|'): o título precisa casar com TODOS. Ver run.ts. */
+  requiredTerms?: string[];
+  /** Vendas mínimas exigidas DESTA entrada (>0 vence a dispensa da
+   * camada outlier/recente em filterReason). */
+  minSold?: number;
   tier?: string;
   plays?: number;
   comments?: number;
@@ -115,6 +121,8 @@ export function inboxEntryToConfig(base: PilotConfig, e: ValidatedInboxEntry): P
     ...base,
     validatedProduct: true,
     validatedTerms: e.terms ?? [],
+    validatedRequiredTerms: e.requiredTerms ?? [],
+    validatedMinSold: e.minSold ?? 0,
     validatedTier: (['outlier', 'recent', 'adjacent'].includes(e.tier ?? '')
       ? e.tier : 'recent') as PilotConfig['validatedTier'],
     validatedPlays: e.plays ?? 0,

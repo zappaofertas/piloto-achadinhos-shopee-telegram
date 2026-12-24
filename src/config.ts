@@ -58,6 +58,17 @@ export interface PilotConfig {
   validatedProduct: boolean;
   /** Termos de fidelidade do título (vírgula) para a carona validada. */
   validatedTerms: string[];
+  /** Grupos de termos OBRIGATÓRIOS combinados (Fábio, 2026-12-24):
+   * cada grupo é uma string com alternativas separadas por '|'
+   * (ex.: "caneca" e "aquecedor|base") e o título precisa casar com
+   * TODOS os grupos — não basta um termo solto. Caso real: a base de
+   * silicone sozinha (R$ 22,99, 3 vendas) passou por "aquecedor de
+   * caneca" e postou no lugar do kit caneca+base fiel. */
+  validatedRequiredTerms: string[];
+  /** Vendas mínimas EXIGIDAS deste validado específico (0 = sem piso
+   * próprio, vale a regra geral da camada). Com piso > 0, nem a
+   * camada outlier/recente dispensa: anúncio fiel fraco não posta. */
+  validatedMinSold: number;
   validatedTier: ValidatedTier;
   validatedPlays: number;
   validatedFidelity: 'faithful' | 'adjacent';
@@ -180,6 +191,20 @@ function payloadList(payload: Payload, separator: string, ...keys: string[]): st
   return [];
 }
 
+/** Grupos de termos obrigatórios: array de strings (cada item é um
+ * grupo, alternativas dentro dele separadas por '|') ou uma string
+ * única com grupos separados por ';'. */
+function payloadGroups(payload: Payload, ...keys: string[]): string[] {
+  const value = payloadValue(payload, ...keys);
+  if (Array.isArray(value)) {
+    return value.map((item) => String(item).trim()).filter(Boolean);
+  }
+  if (typeof value === 'string') {
+    return value.split(';').map((item) => item.trim()).filter(Boolean);
+  }
+  return [];
+}
+
 function payloadJson(payload: Payload, ...keys: string[]): string {
   const value = payloadValue(payload, ...keys);
   if (typeof value === 'string') return value;
@@ -259,6 +284,12 @@ export function loadConfig(envObj: Record<string, string | undefined> = process.
     validatedTerms: get('VALIDATED_TERMS')
       ? parseAdminIds(get('VALIDATED_TERMS'))
       : payloadList(payload, ',', 'terms', 'validatedTerms', 'validated_terms'),
+    validatedRequiredTerms: get('VALIDATED_REQUIRED_TERMS')
+      ? get('VALIDATED_REQUIRED_TERMS').split(';').map((s) => s.trim()).filter(Boolean)
+      : payloadGroups(payload, 'requiredTerms', 'validatedRequiredTerms', 'validated_required_terms'),
+    validatedMinSold: envObj['VALIDATED_MIN_SOLD']
+      ? getInt('VALIDATED_MIN_SOLD', 0)
+      : pInt(0, 'minSold', 'validatedMinSold', 'validated_min_sold'),
     validatedTier: (['outlier','recent','adjacent'].includes(get('VALIDATED_TIER') || pString('tier', 'validatedTier', 'validated_tier'))
       ? (get('VALIDATED_TIER') || pString('tier', 'validatedTier', 'validated_tier'))
       : 'recent') as ValidatedTier,
