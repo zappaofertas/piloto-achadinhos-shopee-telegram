@@ -7550,7 +7550,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-24T16:10:12.691Z"
+        "assessedAt": "2026-12-24T16:25:10.426Z"
       }
     },
     {
@@ -7662,7 +7662,7 @@
           "targetExplorePct": 25,
           "reason": "explorar ocasião/emoção/identidade dentro da cota de 10%"
         },
-        "assessedAt": "2026-12-24T16:10:12.691Z"
+        "assessedAt": "2026-12-24T16:25:10.426Z"
       }
     }
   ],
@@ -7672,7 +7672,7 @@
     "date": "2026-12-24",
     "count": 7
   },
-  "lastRunAt": "2026-12-24T16:10:12.691Z",
+  "lastRunAt": "2026-12-24T16:25:10.426Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -9441,21 +9441,21 @@
     "58260256968": [
       {
         "price": 239,
-        "at": "2026-12-24T12:14:21.015Z"
+        "at": "2026-12-24T12:10:07.290Z"
       },
       {
         "price": 239,
-        "at": "2026-12-24T12:10:07.290Z"
+        "at": "2026-12-24T12:14:21.015Z"
       }
     ],
     "58267597615": [
       {
         "price": 95.98,
-        "at": "2026-12-24T12:46:18.511Z"
+        "at": "2026-12-24T12:46:14.152Z"
       },
       {
         "price": 95.98,
-        "at": "2026-12-24T12:46:14.152Z"
+        "at": "2026-12-24T12:46:18.511Z"
       }
     ],
     "23393954691": [
@@ -18959,7 +18959,7 @@
   "lastResultImportAt": "2026-12-23T18:14:14.368Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-24T16:10:12.691Z"
+    "checkedAt": "2026-12-24T16:25:10.426Z"
   },
   "channelMembersHistory": [
     {
