@@ -92,6 +92,13 @@ export const COMMODITY_TERMS = [
  */
 export const COMMODITY_MECHANISMS = new Set([
   'moedor-cafe', 'depilador', 'irrigador-oral', 'cabelo-barba',
+  // Auditoria 2026-12-24 (Fábio: "caindo nas commodities de loja de
+  // esquina"): mecanismos genéricos que POSTARAM mesmo depois da
+  // auditoria de 23/12 porque não estavam nesta lista — o mini
+  // triturador/processador elétrico USB (24/12, -91%), a ducha
+  // higiênica comum (22/12), o mop/rodo giratório (22/12, item que o
+  // Fábio mandou apagar do Telegram) e o para-sol automotivo comum.
+  'processador', 'ducha-higienica', 'mop-giratorio', 'para-sol-automotivo',
 ]);
 
 export function isCommodityMechanism(input: { title?: string; category?: string; keyword?: string }): boolean {

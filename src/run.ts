@@ -570,7 +570,7 @@ const GENERIC_VALIDATED_TERMS = new Set([
  */
 const DEEP_NICHE_TERMS = [
   // brinquedos
-  'brinquedo', 'montessori', 'quebra-cabeca', 'quebra cabeca', 'pelucia',
+  'brinquedo', 'brinquedos', 'montessori', 'quebra-cabeca', 'quebra cabeca', 'pelucia',
   'massinha', 'tabuleiro', 'blocos de montar', 'bloco magnetico',
   // bebês / criança
   'bebe', 'infantil', 'crianca', 'mamadeira', 'fralda', 'banheira bebe',
@@ -584,13 +584,13 @@ const DEEP_NICHE_TERMS = [
   'colchao', 'travesseiro', 'utensilios',
   // materiais de construção / ferramentas
   'ferramenta', 'ferramentas', 'furadeira', 'parafusadeira', 'trena', 'nivel laser',
-  'medidor de distancia', 'soquete', 'alicate', 'lixadeira', 'construcao',
-  'reforma', 'encanamento', 'cola quente',
+  'medidor de distancia', 'soquete', 'soquetes', 'alicate', 'lixadeira', 'construcao',
+  'reforma', 'encanamento', 'desentupidor', 'cola quente',
   // automotivo
   'carro', 'automotivo', 'veicular', 'veiculo', 'pneu', 'retrovisor', 'moto',
   // casa e jardim (+ vizinho churrasco)
   'jardim', 'poda', 'mangueira', 'grama', 'irrigacao', 'vaso de planta',
-  'jardinagem', 'churrasq', 'rede de descanso',
+  'jardinagem', 'churrasqueira', 'churrasco', 'rede de descanso',
 ];
 
 export function isDeepNicheKeyword(keyword: string | undefined): boolean {

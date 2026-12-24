@@ -189,6 +189,25 @@ const MECHANISM_RULES: [RegExp, string][] = [
   [/varal.*(chao|dobravel|3 andares)/, 'varal-dobravel'],
   [/capa.*celular.*impermeavel|bolsa.*celular.*agua/, 'capa-celular-impermeavel'],
   [/barraca.*praia.*automatica|tenda.*praia.*automatica/, 'barraca-praia-automatica'],
+  // Taxonomia anti-'outros' (auditoria 2026-12-24, Fábio: "está
+  // repetindo ofertas e caindo nas commodities"): 17 das últimas 40
+  // postagens caíam em 'outros' — sem mecanismo, escapavam de teto,
+  // cooldown e família. Cada mecanismo que POSTOU ganha regra própria.
+  [/barraca|tenda.*camping/, 'barraca-camping'],
+  [/projetor/, 'projetor'],
+  [/mop|rodo.*(magico|giratorio)/, 'mop-giratorio'],
+  [/ducha higienica/, 'ducha-higienica'],
+  [/mini maquina de lavar|maquina de lavar.*(dobravel|portatil)|lavadora portatil/, 'mini-lavadora'],
+  [/limpador a vapor|limpador.*vapor/, 'limpador-vapor'],
+  [/fogareiro|fogao a gas.*camping/, 'fogareiro-camping'],
+  [/mochila/, 'mochila'],
+  [/termometro/, 'termometro'],
+  [/para[- ]?sol (automotivo|.*carro)/, 'para-sol-automotivo'],
+  [/secador.*sapatos|aquecedor.*sapatos/, 'secador-sapatos'],
+  [/cama pet|cama.*(cachorro|gato)/, 'cama-pet'],
+  [/moto ?serra/, 'motosserra'],
+  [/bomba.*aquario|bombinha de agua/, 'bomba-aquario'],
+  [/bermuda|short.*(esportivo|masculino)/, 'roupa-esportiva'],
   [/bomba.*inflar|inflador.*eletrico/, 'bomba-inflar'],
   [/colchao inflavel/, 'colchao-inflavel'],
   [/escova.*vapor.*pet|escova.*pet.*vapor/, 'escova-vapor-pet'],
@@ -302,7 +321,7 @@ const BROAD: Record<string,string> = {
   organizador:'casa',aspirador:'casa','escova-limpeza':'casa',umidificador:'casa','ventilador-climatizador-portatil':'casa','ar-condicionado-portatil':'casa','ventilador-portatil':'casa','guarda-chuva':'utilidades',travesseiro:'sono',
   luminaria:'iluminacao',led:'iluminacao',massageador:'bem-estar','garrafa-termica':'utilidades','escova-dental':'higiene',
   carregador:'eletronicos','suporte-celular':'eletronicos',drone:'eletronicos',chuveiro:'banho',torneira:'banho',
-  'descascador-abacaxi':'cozinha','espremedor-alho-tambor':'cozinha','cortina-pia':'casa','porta-ovos-andares':'cozinha','raquete-mosquito':'casa','varal-dobravel':'casa','capa-celular-impermeavel':'viagem','barraca-praia-automatica':'viagem','bomba-inflar':'viagem','colchao-inflavel':'viagem','escova-vapor-pet':'pet','pipoqueira':'cozinha','acendedor-churrasqueira':'churrasco','saca-rolhas-eletrico':'cozinha','peneira-tapioca':'cozinha','mop-agua-separada':'casa','limpador-cravos':'beleza','camera-seguranca':'seguranca','lixeira-sensor':'casa',lanterna:'utilidades','irrigador-oral':'higiene',depilador:'beleza','cabelo-barba':'beleza','escova-secadora':'beleza','modelador-cachos':'beleza','compressor-pneu':'automotivo','lavadora-pressao':'casa','furadeira-parafusadeira':'ferramentas','trena-laser':'ferramentas','casa-inteligente':'eletronicos','fechadura-digital':'seguranca','campainha-video':'seguranca','maquina-algodao-doce':'cozinha',crepeira:'cozinha','grill-eletrico':'cozinha',cafeteira:'cozinha','moedor-cafe':'cozinha','espumador-leite':'cozinha','abridor-eletrico':'cozinha','ralador-giratorio':'cozinha','balanca-cozinha':'cozinha','lousa-magica':'infantil','bolhas-sabao':'infantil','bolsa-praia-termica':'viagem','mosquiteiro-dobravel':'casa','anti-mofo':'casa','rocadeira-eletrica':'jardim','pato-pelucia-pet':'pet','almofada-giratoria':'bem-estar','capa-tenis-chuva':'utilidades','cinto-termico-colica':'bem-estar','bide-portatil':'higiene','protetor-auricular-pet':'pet','colher-medidora-digital':'cozinha','porta-sanfonada':'casa','brinquedo-construcao-magnetico':'infantil','escova-pet':'pet','tapete-pet':'pet','cortador-unha-pet':'pet','secador-pet':'pet','aspirador-nasal':'saude','massageador-olhos':'bem-estar','aquecedor-pes':'bem-estar','tenis-led':'infantil','espelho-led':'beleza','globo-levitante':'decoracao','fonte-chocolate':'cozinha','mini-impressora':'papelaria','caneta-3d':'papelaria',
+  'descascador-abacaxi':'cozinha','espremedor-alho-tambor':'cozinha','cortina-pia':'casa','porta-ovos-andares':'cozinha','raquete-mosquito':'casa','varal-dobravel':'casa','capa-celular-impermeavel':'viagem','barraca-praia-automatica':'viagem','bomba-inflar':'viagem','colchao-inflavel':'viagem','escova-vapor-pet':'pet','pipoqueira':'cozinha','acendedor-churrasqueira':'churrasco','saca-rolhas-eletrico':'cozinha','peneira-tapioca':'cozinha','mop-agua-separada':'casa','limpador-cravos':'beleza','camera-seguranca':'seguranca','lixeira-sensor':'casa',lanterna:'utilidades','irrigador-oral':'higiene',depilador:'beleza','cabelo-barba':'beleza','escova-secadora':'beleza','modelador-cachos':'beleza','compressor-pneu':'automotivo','lavadora-pressao':'casa','furadeira-parafusadeira':'ferramentas','trena-laser':'ferramentas','casa-inteligente':'eletronicos','fechadura-digital':'seguranca','campainha-video':'seguranca','maquina-algodao-doce':'cozinha',crepeira:'cozinha','grill-eletrico':'cozinha',cafeteira:'cozinha','moedor-cafe':'cozinha','espumador-leite':'cozinha','abridor-eletrico':'cozinha','ralador-giratorio':'cozinha','balanca-cozinha':'cozinha','lousa-magica':'infantil','bolhas-sabao':'infantil','bolsa-praia-termica':'viagem','mosquiteiro-dobravel':'casa','anti-mofo':'casa','rocadeira-eletrica':'jardim','pato-pelucia-pet':'pet','almofada-giratoria':'bem-estar','barraca-camping':'viagem',projetor:'decoracao','mop-giratorio':'casa','ducha-higienica':'banho','mini-lavadora':'casa','limpador-vapor':'casa','fogareiro-camping':'viagem',mochila:'viagem',termometro:'utilidades','para-sol-automotivo':'automotivo','secador-sapatos':'casa','cama-pet':'pet',motosserra:'ferramentas','bomba-aquario':'pet','roupa-esportiva':'moda','capa-tenis-chuva':'utilidades','cinto-termico-colica':'bem-estar','bide-portatil':'higiene','protetor-auricular-pet':'pet','colher-medidora-digital':'cozinha','porta-sanfonada':'casa','brinquedo-construcao-magnetico':'infantil','escova-pet':'pet','tapete-pet':'pet','cortador-unha-pet':'pet','secador-pet':'pet','aspirador-nasal':'saude','massageador-olhos':'bem-estar','aquecedor-pes':'bem-estar','tenis-led':'infantil','espelho-led':'beleza','globo-levitante':'decoracao','fonte-chocolate':'cozinha','mini-impressora':'papelaria','caneta-3d':'papelaria',
 };
 const GENERIC_CATEGORY = new Set(['','outros','achadinhos','eletronicos','cozinha','casa','utilidades','fitness','beleza','sono','cabelo','papelaria','decoracao','livros']);
 function plain(s=''): string { return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''); }
@@ -332,6 +351,15 @@ export function broadCategoryOf(input: MechanismInput): string {
 }
 export const MAX_MECHANISM_PER_DAY = 1;
 export const MAX_MECHANISM_PER_7_DAYS = 3;
+/**
+ * Intervalo mínimo entre posts do MESMO mecanismo (auditoria
+ * 2026-12-24): 1/dia + 3/7d permitia o mesmo mecanismo em dias
+ * seguidos — moedor-cafe 22+23/12, cabelo-barba 22+23/12,
+ * compressor-pneu 23+24/12, espelho-led 23+24/12 — e no canal isso
+ * É repetição (reclamação do Fábio em 24/12). Mesmo mecanismo só
+ * volta após 48h do último post.
+ */
+export const MECHANISM_MIN_GAP_HOURS = 48;
 export const MAX_BROAD_PER_DAY = 3;
 export const MAX_BROAD_LAST_40 = 8;
 export const MAX_MECHANISM_IN_QUEUE = 1;
@@ -360,6 +388,11 @@ export function mechanismCapReason(offer: MechanismInput, state: PilotState, now
   }
   const mechToday = entries.filter(x=>x.mech===mech && spDay(new Date(x.at))===today).length;
   if (mechToday >= MAX_MECHANISM_PER_DAY) return `teto mecanismo ${mech}: ${mechToday} post(s) hoje (máx ${MAX_MECHANISM_PER_DAY}/dia)`;
+  const lastSameMech = entries.find(x=>x.mech===mech && x.at<=now.getTime());
+  if (lastSameMech && now.getTime()-lastSameMech.at < MECHANISM_MIN_GAP_HOURS*3600000) {
+    const hours = Math.floor((now.getTime()-lastSameMech.at)/3600000);
+    return `cooldown mecanismo ${mech}: último post há ${hours}h (mínimo ${MECHANISM_MIN_GAP_HOURS}h entre posts do mesmo mecanismo)`;
+  }
   const mech7 = entries.filter(x=>x.mech===mech && now.getTime()-x.at < 7*86400000 && x.at<=now.getTime()).length;
   if (mech7 >= MAX_MECHANISM_PER_7_DAYS) return `cooldown mecanismo ${mech}: ${mech7} posts em 7 dias (máx ${MAX_MECHANISM_PER_7_DAYS})`;
   const broadToday = entries.filter(x=>x.broad===broad && spDay(new Date(x.at))===today).length;
