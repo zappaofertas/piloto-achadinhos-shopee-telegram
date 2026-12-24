@@ -6801,7 +6801,119 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-24T03:25:09.532Z"
+        "assessedAt": "2026-12-24T03:40:08.758Z"
+      }
+    },
+    {
+      "id": "shopee:23293631183",
+      "source": "shopee",
+      "itemId": "23293631183",
+      "title": "Espelho com led para carro para maquiagem recarregável retrovisor visor com luz 3 tonalidades",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820lb-mo5ga7pn3ncyab",
+      "price": 49.99,
+      "originalPrice": 49.99,
+      "discountPct": 50,
+      "rating": 4.9,
+      "sold": 337,
+      "commissionRate": 10,
+      "commission": 4.999,
+      "affiliateUrl": "https://s.shopee.com.br/3B9zsLvARr",
+      "keyword": "espelho led maquiagem",
+      "category": "espelho led maquiagem",
+      "score": 77,
+      "firstSeenAt": "2026-12-24T03:41:16.433Z",
+      "lastPrice": 49.99,
+      "lastCheckedAt": "2026-12-24T03:41:16.433Z",
+      "sourceDetail": "api",
+      "shopName": "Supreo",
+      "shopId": "379994163",
+      "sellerCommissionRate": 7.000000000000001,
+      "shopeeCommissionRate": 3,
+      "variantPriceMin": 49.99,
+      "variantPriceMax": 49.99,
+      "offerPeriodStart": "1787713200",
+      "offerPeriodEnd": "32503651199",
+      "discoveryLane": "core",
+      "scoreComponents": {
+        "desire": 31,
+        "proof": 18.483334667191166,
+        "commercial": 15.816502905088836,
+        "freshnessRisk": 15,
+        "learning": 0,
+        "total": 77
+      },
+      "opportunity": {
+        "total": 62.9,
+        "dimensions": {
+          "demand": 21.6,
+          "discovery": 13,
+          "commercial": 14.3,
+          "editorial": 14
+        },
+        "classification": "B",
+        "type": "madura",
+        "types": [
+          "madura"
+        ],
+        "confidence": "baixa",
+        "justification": [
+          "demanda 21.6/30 (desejo 31/35, prova 18/25)",
+          "descoberta 13/25 (sem disseminação medida; mecanismo com 1 post(s) anterior(es))",
+          "concorrência: ShôRadar não medido",
+          "Meta Ads: tempo no ar não medido",
+          "comercial 14.3/25; editorial 14/20",
+          "classe B (62.9/100), tipo madura, confiança baixa",
+          "aprovações: comercial monitorar, editorial aprovado, Telegram monitorar, Reel aprovado"
+        ],
+        "missingEvidence": [
+          "score de fonte",
+          "disseminação/saturação de mercado",
+          "amostra de intenção nos comentários",
+          "comparação de anúncios",
+          "resultado próprio (clique/pedido/comissão)",
+          "concorrência/saturação ShôRadar (não medido)",
+          "tempo no ar de anúncio Meta (não medido)"
+        ],
+        "approvals": {
+          "commercial": {
+            "status": "monitorar",
+            "score": 14.3,
+            "reasons": [
+              "comercial 14.3/25 (desconto oficial provisório 38%, comissão R$ 5.00)",
+              "sem comparação de anúncios"
+            ]
+          },
+          "editorial": {
+            "status": "aprovado",
+            "score": 14,
+            "reasons": [
+              "editorial 14/20; sinais independentes: uau, demonstracao, especializado, comercial"
+            ]
+          },
+          "distribution": {
+            "telegram": {
+              "status": "monitorar",
+              "score": 28.3,
+              "reasons": [
+                "classe B; comercial monitorar, editorial aprovado"
+              ]
+            },
+            "reel": {
+              "status": "aprovado",
+              "score": 14,
+              "reasons": [
+                "demonstração/uau filmável presente; Reel review de uso real é o formato"
+              ]
+            }
+          }
+        },
+        "exploration": {
+          "mode": "confirmar",
+          "targetConfirmPct": 75,
+          "targetExplorePct": 25,
+          "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
+        },
+        "assessedAt": "2026-12-24T03:40:08.758Z"
       }
     },
     {
@@ -6817,13 +6929,13 @@
       "sold": 3307,
       "commissionRate": 3,
       "commission": 2.052,
-      "affiliateUrl": "https://s.shopee.com.br/LpoT4ebPo",
-      "keyword": "feed top performance relevancia",
-      "category": "feed top performance relevancia",
+      "affiliateUrl": "https://s.shopee.com.br/8poMcnhehQ",
+      "keyword": "lixeira sensor automatica",
+      "category": "lixeira sensor automatica",
       "score": 70,
       "firstSeenAt": "2026-12-21T23:10:21.270Z",
       "lastPrice": 68.4,
-      "lastCheckedAt": "2026-12-24T03:26:00.255Z",
+      "lastCheckedAt": "2026-12-24T03:41:46.761Z",
       "sourceDetail": "api",
       "shopName": "Loja Oficial N&M 2",
       "shopId": "1860453834",
@@ -6913,7 +7025,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-24T03:25:09.532Z"
+        "assessedAt": "2026-12-24T03:40:08.758Z"
       }
     }
   ],
@@ -6923,7 +7035,7 @@
     "date": "2026-12-24",
     "count": 0
   },
-  "lastRunAt": "2026-12-24T03:25:09.532Z",
+  "lastRunAt": "2026-12-24T03:40:08.758Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -8647,6 +8759,12 @@
       {
         "price": 66.57,
         "at": "2026-12-23T20:02:20.149Z"
+      }
+    ],
+    "23293631183": [
+      {
+        "price": 49.99,
+        "at": "2026-12-24T03:41:16.433Z"
       }
     ]
   },
@@ -18140,7 +18258,7 @@
   "lastResultImportAt": "2026-12-23T18:14:14.368Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-24T03:25:09.532Z"
+    "checkedAt": "2026-12-24T03:40:08.758Z"
   },
   "channelMembersHistory": [
     {
