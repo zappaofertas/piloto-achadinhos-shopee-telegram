@@ -7122,7 +7122,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-24T10:55:17.679Z"
+        "assessedAt": "2026-12-24T11:10:07.076Z"
       }
     },
     {
@@ -7144,7 +7144,7 @@
       "score": 70,
       "firstSeenAt": "2026-12-21T23:10:21.270Z",
       "lastPrice": 68.4,
-      "lastCheckedAt": "2026-12-24T10:56:33.839Z",
+      "lastCheckedAt": "2026-12-24T11:11:35.371Z",
       "sourceDetail": "api",
       "shopName": "Loja Oficial N&M 2",
       "shopId": "1860453834",
@@ -7234,7 +7234,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-24T10:55:17.679Z"
+        "assessedAt": "2026-12-24T11:10:07.076Z"
       }
     }
   ],
@@ -7244,7 +7244,7 @@
     "date": "2026-12-24",
     "count": 3
   },
-  "lastRunAt": "2026-12-24T10:55:17.679Z",
+  "lastRunAt": "2026-12-24T11:10:07.076Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -18491,7 +18491,7 @@
   "lastResultImportAt": "2026-12-23T18:14:14.368Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-24T10:55:17.679Z"
+    "checkedAt": "2026-12-24T11:10:07.076Z"
   },
   "channelMembersHistory": [
     {
