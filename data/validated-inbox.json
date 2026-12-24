@@ -571,5 +571,63 @@
     "videoCreators": 0,
     "videoDemonstrated": true,
     "videoSales": 0
+  },
+  {
+    "id": "impressora-inkjet-mao-2026-12-24",
+    "status": "pending",
+    "searchKeyword": "impressora portátil de mão inkjet",
+    "terms": [
+      "impressora portátil de mão",
+      "impressora portatil de mao",
+      "impressora inkjet",
+      "inkjet 12.7mm",
+      "jato de tinta portátil",
+      "impressora de mao"
+    ],
+    "tier": "outlier",
+    "plays": 739203,
+    "comments": 761,
+    "profileMedianPlays": 0,
+    "form": true,
+    "mechanism": true,
+    "imageDescription": true,
+    "curatedProfile": true,
+    "publishedAt": "2026-12-12T02:14:43-03:00",
+    "snapshotAt": "2026-12-24T14:39:00-03:00",
+    "previousPlays": 0,
+    "previousComments": 0,
+    "previousSnapshotAt": "",
+    "referenceProfile": "gabienaomi_br",
+    "referencePostUrl": "https://www.instagram.com/reel/Dg2D_zkyqq2/",
+    "source": "reference-profile",
+    "videoDemonstrated": true,
+    "videoSales": 0,
+    "videoCreators": 0,
+    "commentSamples": [
+      "quero o link",
+      "manda o link",
+      "eu quero",
+      "link",
+      "onde compra"
+    ],
+    "productKey": "impressora-inkjet-mao-multisuperficies",
+    "observationsJson": "{\"enviadoPor\": \"Fabio\", \"perfil\": \"gabienaomi_br (1.815.959 seguidores)\", \"plays\": 739203, \"comentarios\": 761, \"curtidas\": 751, \"intencao\": \"761 comentários pedindo link (leitura instagram-cli 24/12 14:38)\", \"angulo\": \"negócio de personalização: imprimir logo/texto/QR em segundos em qualquer superfície\", \"alertaCriativo\": \"o vídeo da referência usa logos de marcas famosas; na peça Zappa usar SÓ arte própria/texto (risco de falsificação)\"}",
+    "referenceTitle": "Impressora inkjet de mão para personalização instantânea em múltiplas superfícies — Reel @gabienaomi_br",
+    "referenceCategory": "equipamentos/negócios de personalização",
+    "referenceForm": "impressora inkjet preta de mão, tipo pistola, com tela touchscreen e luz vermelha",
+    "referenceMechanism": "impressão inkjet por deslizamento manual que aplica texto, imagem/logo, QR code e códigos em segundos sobre vidro, tecido, papel, plástico, metal e superfícies curvas",
+    "referenceImageDescription": "mão desliza a impressora preta sobre copo, vidro, tecido, papel e plástico e a arte aparece imediatamente na superfície",
+    "distinctiveFeatures": [
+      "12.7mm",
+      "logotipo",
+      "código de barras",
+      "tela touchscreen",
+      "imprime em vidro tecido papel plástico e superfícies curvas"
+    ],
+    "candidateEvidenceJson": "{\"apiShopeeCicloDedicado\": \"run 51636584900 (24/12): 7 anúncios avaliados, 7 fiéis forte/confirmado; melhor item 40866781986 identificação forte/84; todos passaram nos pisos (preço ≤R$1.000 no teto novo, desconto ≥10%, nota ≥4,6, vendas ≥100) e só caíram no teto da fila de 'outros' — corrigido pelo mecanismo próprio impressora-inkjet-mao\", \"webShopeeBR\": \"mecanismo amplamente vendido: posts de afiliados Shopee a R$629,99 (12,7mm), R$496,80 Pix, R$492,20 c/ cupom Pix / R$559,99 (149 vendidos, print Shopee Vídeo), R$302,77 (post antigo)\", \"foraDaShopee\": \"Mercado Livre R$696,99–788,99\", \"conclusao\": \"fiel ≤R$1.000 confirmado pela API; entra VALIDADO outlier\"}",
+    "expansionSourceId": "",
+    "expansionSourceStatus": "",
+    "expansionNeed": "",
+    "evidenceKind": "referencia-enviada-pelo-fabio"
   }
 ]
