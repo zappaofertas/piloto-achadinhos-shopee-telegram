@@ -253,6 +253,18 @@ export function opportunityEliminates(offer: Offer): boolean {
  */
 export function telegramApprovalBlocks(offer: Offer): boolean {
   if (offer.sourceDetail === 'manual') return false;
+  // Carona fiel (validado outlier/recente/provável com identificação
+  // forte/confirmada) tem a MESMA isenção do opportunityEliminates:
+  // a performance da referência + fidelidade substituem os sinais
+  // fracos do anúncio (vendas/nota) que reprovam a distribuição.
+  // Caso real 2026-12-24: impressora inkjet de mão (@gabienaomi_br,
+  // 739.203 plays) enfileirou validada e foi DESCARTADA na postagem
+  // por este portão (runs 51639612680/51639916468) — a carona nunca
+  // postava. Sem a isenção, validado fiel de anúncio fraco é letra
+  // morta; com ela, o portão segue travando todo o resto.
+  const faithfulRide = Boolean(offer.validated &&
+    (offer.validatedTier === 'outlier' || offer.validatedTier === 'recent' || offer.validatedTier === 'provavel'));
+  if (faithfulRide) return false;
   return offer.opportunity?.approvals.distribution.telegram.status === 'rejeitado';
 }
 
