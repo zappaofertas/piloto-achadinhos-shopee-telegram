@@ -7822,6 +7822,201 @@
         "learning": 0,
         "total": 67
       }
+    },
+    "40866781986": {
+      "postedAt": "2026-12-24T18:07:27.707Z",
+      "telegramMessageId": 245,
+      "price": 369.99,
+      "title": "Impressora Portátil de Mão 12.7mm Inkjet para Texto QR Código de Barras Lote Logotipo Data",
+      "category": "impressora portátil de mão inkjet",
+      "mechanism": "impressora-inkjet-mao",
+      "broadCategory": "ferramentas",
+      "shopName": "GZQIANJI.br",
+      "shopId": "427027955",
+      "channel": "telegram",
+      "subIds": [
+        "zappa",
+        "telegram",
+        "impressora-inkjet-mao",
+        "gabienaomi-br"
+      ],
+      "shortUrl": "https://s.shopee.com.br/8fUxMBtfyM",
+      "imageUrl": "https://cf.shopee.com.br/file/cn-11134207-820l4-me3yzjq3rf2f42",
+      "affiliateUrl": "https://s.shopee.com.br/8fUxMBtfyM",
+      "originalPrice": 369.99,
+      "discountPct": 44,
+      "rating": 4.8,
+      "sold": 1,
+      "discoveryLane": "validated",
+      "validatedTier": "outlier",
+      "referenceProfile": "gabienaomi_br",
+      "referencePostUrl": "https://www.instagram.com/reel/Dg2D_zkyqq2/",
+      "referencePublishedAt": "2026-12-12T02:14:43-03:00",
+      "referenceSnapshotAt": "2026-12-24T17:39:00.000Z",
+      "validatedAgeHours": 300.4,
+      "validatedPlaysPerHour": 2461,
+      "validatedCommentsPerHour": 2.5,
+      "validatedMomentumScore": 45,
+      "radarCommentIntentScore": 100,
+      "radarPurchaseIntentRate": 1,
+      "radarDissemination": {
+        "productKey": "impressora-inkjet-mao-multisuperficies",
+        "firstObservedAt": "2026-12-12T02:14:43-03:00",
+        "firstSource": "gabienaomi_br",
+        "observations": 1,
+        "independentSources": 1,
+        "spanHours": 0,
+        "ageHours": 300.4,
+        "playsPerHour": 2461,
+        "commentsPerHour": 2.5,
+        "saturation": "baixa",
+        "saturationScore": 25,
+        "commentIntent": {
+          "sample": 2,
+          "counts": {
+            "pedido-link": 2
+          },
+          "purchaseIntent": 2,
+          "purchaseIntentRate": 1,
+          "negativeRate": 0,
+          "score": 100
+        },
+        "confidence": "baixa"
+      },
+      "identification": {
+        "level": "forte",
+        "score": 84,
+        "eligibleForValidatedPriority": true,
+        "checks": {
+          "category": "unknown",
+          "form": "match",
+          "mechanism": "match",
+          "imageDescription": "match",
+          "distinctiveFeatures": "match"
+        },
+        "matchedFeatures": [
+          "12.7mm",
+          "logotipo",
+          "código de barras"
+        ],
+        "missingFeatures": [
+          "tela touchscreen",
+          "imprime em vidro tecido papel plástico e superfícies curvas"
+        ],
+        "conflictingFeatures": [],
+        "reasons": [
+          "forma+mecanismo conferem com imagem/descrição ou característica distintiva",
+          "características não provadas: tela touchscreen, imprime em vidro tecido papel plástico e superfícies curvas"
+        ]
+      },
+      "listingComparison": {
+        "score": 55.8,
+        "rank": 1,
+        "candidatesConsidered": 7,
+        "finalPrice": 369.99,
+        "finalPriceKnown": false,
+        "dataCompleteness": 50,
+        "components": {
+          "finalPrice": 30,
+          "rating": 12,
+          "sold": 1.9,
+          "commission": 8.9,
+          "seller": 1,
+          "shippingDelivery": 0,
+          "stockVariantsPresentation": 2
+        },
+        "missingFields": [
+          "frete",
+          "prazo",
+          "estoque"
+        ],
+        "reasons": [
+          "preço final sem frete conhecido R$ 369.99",
+          "nota 4.8; vendidos 1; comissão R$ 18.50",
+          "sem dado real: frete, prazo, estoque"
+        ]
+      },
+      "opportunity": {
+        "total": 49.2,
+        "dimensions": {
+          "demand": 15.1,
+          "discovery": 15,
+          "commercial": 16.1,
+          "editorial": 3
+        },
+        "classification": "C",
+        "type": "oferta-superior",
+        "types": [
+          "oferta-superior",
+          "carona-competitiva",
+          "madura"
+        ],
+        "confidence": "alta",
+        "justification": [
+          "demanda 15.1/30 (desejo 1/35, prova 19/25, 2461 plays/h, intenção 100%)",
+          "descoberta 15/25 (saturação baixa, 1 fonte(s) independente(s))",
+          "concorrência: ShôRadar não medido",
+          "Meta Ads: tempo no ar não medido",
+          "comercial 16.1/25; editorial 3/20",
+          "classe C (49.2/100), tipo oferta-superior, confiança alta",
+          "aprovações: comercial aprovado, editorial rejeitado, Telegram rejeitado, Reel rejeitado"
+        ],
+        "missingEvidence": [
+          "score de fonte",
+          "resultado próprio (clique/pedido/comissão)",
+          "concorrência/saturação ShôRadar (não medido)",
+          "tempo no ar de anúncio Meta (não medido)"
+        ],
+        "approvals": {
+          "commercial": {
+            "status": "aprovado",
+            "score": 16.1,
+            "reasons": [
+              "comercial 16.1/25 (desconto oficial provisório 33%, comissão R$ 18.50)",
+              "anúncio 1/7, score 55.8/100"
+            ]
+          },
+          "editorial": {
+            "status": "rejeitado",
+            "score": 3,
+            "reasons": [
+              "editorial 3/20; sinais independentes: comercial"
+            ]
+          },
+          "distribution": {
+            "telegram": {
+              "status": "rejeitado",
+              "score": 19.1,
+              "reasons": [
+                "classe C; comercial aprovado, editorial rejeitado"
+              ]
+            },
+            "reel": {
+              "status": "rejeitado",
+              "score": 3,
+              "reasons": [
+                "sem demonstração/uau filmável; não priorizar Reel"
+              ]
+            }
+          }
+        },
+        "exploration": {
+          "mode": "confirmar",
+          "targetConfirmPct": 75,
+          "targetExplorePct": 25,
+          "reason": "confirmar/aprofundar: anúncio superior entre fiéis comparados"
+        },
+        "assessedAt": "2026-12-24T18:07:27.707Z"
+      },
+      "discoverySource": "reference-profile",
+      "scoreComponents": {
+        "desire": 1,
+        "proof": 19.12885022801708,
+        "commercial": 17.07142857142857,
+        "freshnessRisk": 15,
+        "learning": 0,
+        "total": 44
+      }
     }
   },
   "queue": [
@@ -8001,7 +8196,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: anúncio superior entre fiéis comparados"
         },
-        "assessedAt": "2026-12-24T18:06:15.636Z"
+        "assessedAt": "2026-12-24T18:07:27.707Z"
       }
     },
     {
@@ -8178,7 +8373,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: carona fiel de referência"
         },
-        "assessedAt": "2026-12-24T18:06:15.636Z"
+        "assessedAt": "2026-12-24T18:07:27.707Z"
       }
     }
   ],
@@ -8186,9 +8381,9 @@
   "paused": false,
   "postsToday": {
     "date": "2026-12-24",
-    "count": 11
+    "count": 12
   },
-  "lastRunAt": "2026-12-24T18:06:15.636Z",
+  "lastRunAt": "2026-12-24T18:07:27.707Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -10024,6 +10219,14 @@
       {
         "price": 369.99,
         "at": "2026-12-24T18:04:07.848Z"
+      },
+      {
+        "price": 369.99,
+        "at": "2026-12-24T18:07:33.904Z"
+      },
+      {
+        "price": 369.99,
+        "at": "2026-12-24T18:07:27.707Z"
       }
     ],
     "58214463579": [
@@ -10037,7 +10240,7 @@
       }
     ]
   },
-  "nextPostAfter": "2026-12-24T18:19:27.301Z",
+  "nextPostAfter": "2026-12-24T18:24:27.707Z",
   "mechanismResults": {
     "fone": {
       "posts": 10,
@@ -11694,6 +11897,15 @@
       "calibration": 0,
       "lastPostedAt": "2026-12-21T14:56:57.740Z",
       "updatedAt": "2026-12-22T18:15:21.115Z"
+    },
+    "impressora-inkjet-mao": {
+      "posts": 1,
+      "clicks": 0,
+      "entries": 0,
+      "sales": 0,
+      "commission": 0,
+      "lastPostedAt": "2026-12-24T18:07:27.707Z",
+      "updatedAt": "2026-12-24T18:07:27.707Z"
     }
   },
   "radarObservations": {
@@ -19904,7 +20116,7 @@
   "lastResultImportAt": "2026-12-24T17:59:46.837Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-24T18:06:15.636Z"
+    "checkedAt": "2026-12-24T18:07:27.707Z"
   },
   "channelMembersHistory": [
     {
