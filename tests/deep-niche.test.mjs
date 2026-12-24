@@ -18,7 +18,7 @@ import assert from 'node:assert/strict';
 import { deepNicheExceptionNote, effectiveMinSold, filterReason, isDeepNicheKeyword } from '../dist/run.js';
 import { makeOffer, testConfig } from './helpers.mjs';
 
-const cfg = testConfig(); // pisos: desconto 10 (desde 2026-12-24 13:31), nota 4.6, vendas 100, preço 15–500
+const cfg = testConfig(); // pisos: desconto 10 (desde 2026-12-24 13:31), nota 4.6, vendas 100, preço 15–1000 (teto desde 2026-12-24 14:39)
 const cfg20 = testConfig({ MIN_DISCOUNT_PCT: '20' }); // piso antigo, p/ travar a exceção dormente
 
 const petForte = (extra = {}) => makeOffer({

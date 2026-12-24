@@ -235,7 +235,9 @@ export function loadConfig(envObj: Record<string, string | undefined> = process.
     // ("pode descer a régua"), supersede o piso original de 20%.
     minDiscountPct: getInt('MIN_DISCOUNT_PCT', 10),
     minPrice: getInt('MIN_PRICE_BRL', 15),
-    maxPrice: getInt('MAX_PRICE_BRL', 500),
+    // Teto de preço R$ 1.000 — ordem expressa do Fábio em 2026-12-24
+    // 14:39, supersede o teto original de R$ 500.
+    maxPrice: getInt('MAX_PRICE_BRL', 1000),
     minRating: Number(envObj['MIN_RATING'] ?? '4.6'),
     minSold: getInt('MIN_SOLD', 100),
     minScore: getInt('MIN_SCORE', 60),
