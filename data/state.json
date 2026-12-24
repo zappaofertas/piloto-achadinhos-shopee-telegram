@@ -7831,7 +7831,184 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: anúncio superior entre fiéis comparados"
         },
-        "assessedAt": "2026-12-24T16:49:06.913Z"
+        "assessedAt": "2026-12-24T16:55:27.374Z"
+      }
+    },
+    {
+      "id": "shopee:44656364905",
+      "source": "shopee",
+      "itemId": "44656364905",
+      "title": "Impressora De Etiquetas Bluetooth Portátil Modelo L12-Inclui 1 Rolo De Papel De Etiqueta Térmica Grátis",
+      "imageUrl": "https://cf.shopee.com.br/file/cn-11134207-820l4-mkhtwna3ppfred",
+      "price": 139.9,
+      "originalPrice": 139.9,
+      "discountPct": 52,
+      "rating": 4.9,
+      "sold": 435,
+      "commissionRate": 13,
+      "commission": 18.187,
+      "affiliateUrl": "https://s.shopee.com.br/8Ks6txX2Ks",
+      "keyword": "impressora de etiquetas termica",
+      "category": "impressora de etiquetas termica",
+      "score": 64,
+      "firstSeenAt": "2026-12-24T16:55:31.979Z",
+      "lastPrice": 139.9,
+      "lastCheckedAt": "2026-12-24T16:55:31.979Z",
+      "sourceDetail": "api",
+      "shopName": "tankix0.br",
+      "shopId": "1582999180",
+      "sellerCommissionRate": 10,
+      "shopeeCommissionRate": 3,
+      "variantPriceMin": 139.9,
+      "variantPriceMax": 180.99,
+      "offerPeriodStart": "1787713200",
+      "offerPeriodEnd": "32503651199",
+      "validated": true,
+      "validatedTier": "outlier",
+      "validatedComments": 1277,
+      "validatedCuratedProfile": true,
+      "referenceProfile": "lolomkt_",
+      "referencePostUrl": "https://www.instagram.com/reel/DhGrowXBHfv/",
+      "fidelity": {
+        "form": true,
+        "mechanism": true,
+        "imageDescription": true
+      },
+      "identification": {
+        "level": "forte",
+        "score": 75,
+        "eligibleForValidatedPriority": true,
+        "checks": {
+          "category": "unknown",
+          "form": "match",
+          "mechanism": "match",
+          "imageDescription": "match",
+          "distinctiveFeatures": "unknown"
+        },
+        "matchedFeatures": [],
+        "missingFeatures": [
+          "imprime etiqueta de envio, adesivo redondo de logo e tag de embalagem",
+          "conecta no celular por bluetooth via app",
+          "térmica, sem tinta",
+          "portátil, cabe na mão"
+        ],
+        "conflictingFeatures": [],
+        "reasons": [
+          "forma+mecanismo conferem com imagem/descrição ou característica distintiva",
+          "características não provadas: imprime etiqueta de envio, adesivo redondo de logo e tag de embalagem, conecta no celular por bluetooth via app, térmica, sem tinta, portátil, cabe na mão"
+        ]
+      },
+      "listingComparison": {
+        "score": 49.9,
+        "rank": 4,
+        "candidatesConsidered": 15,
+        "finalPrice": 139.9,
+        "finalPriceKnown": false,
+        "dataCompleteness": 50,
+        "components": {
+          "finalPrice": 9.3,
+          "rating": 13.5,
+          "sold": 10,
+          "commission": 14.1,
+          "seller": 1,
+          "shippingDelivery": 0,
+          "stockVariantsPresentation": 2
+        },
+        "missingFields": [
+          "frete",
+          "prazo",
+          "estoque"
+        ],
+        "reasons": [
+          "preço final sem frete conhecido R$ 139.90",
+          "nota 4.9; vendidos 435; comissão R$ 18.19",
+          "sem dado real: frete, prazo, estoque"
+        ]
+      },
+      "referenceSnapshotAt": "2026-12-24T16:34:00.000Z",
+      "validatedMomentumScore": 0,
+      "discoverySource": "reference-profile",
+      "videoDemonstrated": true,
+      "discoveryLane": "validated",
+      "scoreComponents": {
+        "desire": 12,
+        "proof": 25,
+        "commercial": 18.357142857142858,
+        "freshnessRisk": 15,
+        "learning": 0,
+        "total": 64
+      },
+      "opportunity": {
+        "total": 47.3,
+        "dimensions": {
+          "demand": 15.5,
+          "discovery": 8.3,
+          "commercial": 16.5,
+          "editorial": 7
+        },
+        "classification": "D",
+        "type": "carona-competitiva",
+        "types": [
+          "carona-competitiva"
+        ],
+        "confidence": "media",
+        "justification": [
+          "demanda 15.5/30 (desejo 12/35, prova 25/25)",
+          "descoberta 8.3/25 (sem disseminação medida; mecanismo com 33 post(s) anterior(es))",
+          "concorrência: ShôRadar não medido",
+          "Meta Ads: tempo no ar não medido",
+          "comercial 16.5/25; editorial 7/20",
+          "classe D (47.3/100), tipo carona-competitiva, confiança media",
+          "aprovações: comercial aprovado, editorial rejeitado, Telegram rejeitado, Reel rejeitado"
+        ],
+        "missingEvidence": [
+          "score de fonte",
+          "disseminação/saturação de mercado",
+          "amostra de intenção nos comentários",
+          "resultado próprio (clique/pedido/comissão)",
+          "concorrência/saturação ShôRadar (não medido)",
+          "tempo no ar de anúncio Meta (não medido)"
+        ],
+        "approvals": {
+          "commercial": {
+            "status": "aprovado",
+            "score": 16.5,
+            "reasons": [
+              "comercial 16.5/25 (desconto oficial provisório 39%, comissão R$ 18.19)",
+              "anúncio 4/15, score 49.9/100"
+            ]
+          },
+          "editorial": {
+            "status": "rejeitado",
+            "score": 7,
+            "reasons": [
+              "editorial 7/20; sinais independentes: uau, comercial"
+            ]
+          },
+          "distribution": {
+            "telegram": {
+              "status": "rejeitado",
+              "score": 23.5,
+              "reasons": [
+                "classe D; comercial aprovado, editorial rejeitado"
+              ]
+            },
+            "reel": {
+              "status": "rejeitado",
+              "score": 7,
+              "reasons": [
+                "demonstração/uau filmável presente; Reel review de uso real é o formato"
+              ]
+            }
+          }
+        },
+        "exploration": {
+          "mode": "confirmar",
+          "targetConfirmPct": 75,
+          "targetExplorePct": 25,
+          "reason": "confirmar/aprofundar: carona fiel de referência"
+        },
+        "assessedAt": "2026-12-24T16:55:27.374Z"
       }
     }
   ],
@@ -7841,7 +8018,7 @@
     "date": "2026-12-24",
     "count": 9
   },
-  "lastRunAt": "2026-12-24T16:49:06.913Z",
+  "lastRunAt": "2026-12-24T16:55:27.374Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -9656,11 +9833,17 @@
     "58214831224": [
       {
         "price": 32.9,
-        "at": "2026-12-24T16:54:51.537Z"
+        "at": "2026-12-24T16:49:06.913Z"
       },
       {
         "price": 32.9,
-        "at": "2026-12-24T16:49:06.913Z"
+        "at": "2026-12-24T16:54:51.537Z"
+      }
+    ],
+    "44656364905": [
+      {
+        "price": 139.9,
+        "at": "2026-12-24T16:55:27.374Z"
       }
     ]
   },
@@ -19181,7 +19364,7 @@
   "lastResultImportAt": "2026-12-23T18:14:14.368Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-24T16:49:06.913Z"
+    "checkedAt": "2026-12-24T16:55:27.374Z"
   },
   "channelMembersHistory": [
     {
