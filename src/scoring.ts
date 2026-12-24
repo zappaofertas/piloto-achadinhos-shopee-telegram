@@ -11,6 +11,9 @@
  * pesam mais que desconto puro; desconto 35 (antes 40), comissão 20
  * (antes 25), avaliação 15. O piso de qualidade NÃO muda: desconto real
  * >= 20% e avaliação >= 4,0 continuam obrigatórios nos filtros.
+ * ATUALIZAÇÃO 2026-12-24 13:31 (ordem expressa do Fábio): o piso de
+ * desconto desceu para >= 10% em toda a seleção (config MIN_DISCOUNT_PCT);
+ * os pesos deste score não mudam.
  *
  * NEUTRALIDADE DE PÚBLICO (Fábio, 2026-12-24): a seleção NÃO pontua nem
  * filtra por público/gênero/persona. O viés "homem 25–54" do destrave de

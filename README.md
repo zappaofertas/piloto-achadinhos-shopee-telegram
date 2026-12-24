@@ -37,7 +37,8 @@ inventar oferta nenhuma.
 Um programa que roda a cada 15 minutos e faz isto, nesta ordem:
 
 1. **Busca** ofertas na Shopee (por palavra-chave: achadinhos, cozinha, sono…).
-2. **Filtra** só as boas: desconto de pelo menos 20%, nota 4,0 ou mais,
+2. **Filtra** só as boas: desconto de pelo menos 10% (régua descida por
+   ordem do Fábio em 2026-12-24; era 20%), nota 4,0 ou mais,
    50 ou mais vendas, preço entre R$ 10 e R$ 500.
 3. **Dá uma nota** de 0 a 100 (desconto + comissão + vendas + avaliação);
    só entra na fila quem tira 60 ou mais.
@@ -312,7 +313,8 @@ E caça também o que está vendendo agora e compra por impulso. Desconto
 real + avaliação boa + vendas comprovadas continuam obrigatórios; nunca se
 baixa o piso de qualidade para perseguir tendência.
 
-**Piso de qualidade (obrigatório, não muda):** desconto real ≥ 20%,
+**Piso de qualidade (obrigatório, não muda):** desconto real ≥ 10%
+(desde 2026-12-24, por ordem expressa do Fábio; antes era ≥ 20%),
 avaliação ≥ 4,0, vendas ≥ 50, score ≥ 60, preço revalidado segundos antes
 de postar. Produto sem venda comprovada não entra, por maior que seja o
 desconto.

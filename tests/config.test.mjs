@@ -12,6 +12,7 @@ test('defaults seguros: dry-run ligado, postagem desligada, janela 07–22, teto
   assert.equal(cfg.windowEndHour, 22);
   assert.equal(cfg.maxPostsPerDay, 20);
   assert.equal(cfg.minScore, 60);
+  assert.equal(cfg.minDiscountPct, 10); // régua descida por ordem do Fábio 2026-12-24 13:31 (era 20)
   assert.equal(cfg.minIntervalMinutes, 25);
   assert.equal(cfg.maxIntervalMinutes, 45);
   assert.equal(cfg.maxConsecutiveFailures, 3);

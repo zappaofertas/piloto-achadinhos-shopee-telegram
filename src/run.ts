@@ -567,6 +567,13 @@ const GENERIC_VALIDATED_TERMS = new Set([
  *    desconto entre 15% e o piso (20%), o item PASSA com a exceção
  *    registrada (deepNicheException). Qualquer outro corte segue valendo.
  * Fora desses nichos, os pisos originais não mudam.
+ *
+ * ATUALIZAÇÃO 2026-12-24 13:31 (ordem expressa do Fábio): o piso geral
+ * de desconto desceu de 20% para 10% em TODA a seleção. Com isso, a
+ * exceção de desconto acima fica dormente no default (a faixa 15–19%
+ * já passa pelo piso geral); o mecanismo segue no código para o caso
+ * de o piso voltar a subir via MIN_DISCOUNT_PCT. O mínimo de vendas
+ * de 300 nestes nichos e a prova forte de 500+ vendas seguem valendo.
  */
 const DEEP_NICHE_TERMS = [
   // brinquedos
@@ -649,7 +656,8 @@ export function filterReason(offer: Offer, cfg: PilotConfig, priceHistory: numbe
   const recent = offer.validated && offer.validatedTier === 'recent';
   // Exceção nichos profundos (Fábio, 2026-12-24): desconto 15%–piso com
   // prova forte (500+ vendas, nota ≥ piso) não corta — ver
-  // deepNicheExceptionNote. Qualquer outro motivo segue cortando.
+  // deepNicheExceptionNote. Dormente enquanto o piso geral for 10%
+  // (ordem do Fábio 2026-12-24 13:31). Qualquer outro motivo corta.
   if (!outlier && offer.discountPct < cfg.minDiscountPct && !deepNicheExceptionNote(offer, cfg)) {
     return `desconto ${offer.discountPct}% abaixo do mínimo ${cfg.minDiscountPct}%`;
   }

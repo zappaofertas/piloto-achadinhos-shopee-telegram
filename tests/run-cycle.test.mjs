@@ -156,8 +156,8 @@ test('repost: queda >= 5% após >= 3 dias posta com priceDropFrom = preço anter
   };
   saveState(state, paths.statePath);
   const oferta = makeOffer({ itemId: '21', title: 'Torneira elétrica visor temperatura giratória 360', price: 90, originalPrice: 100, discountPct: 10 });
-  // Desconto 10% < mínimo 20%: o repost precisa passar no filtro; usa preço
-  // original maior para manter o desconto >= 20%.
+  // O repost precisa passar no filtro com folga; usa preço original
+  // maior para manter o desconto bem acima do piso (10% desde 2026-12-24).
   oferta.originalPrice = 150;
   oferta.discountPct = 40;
   const client = new MockShopeeClient({ search: [oferta] });
