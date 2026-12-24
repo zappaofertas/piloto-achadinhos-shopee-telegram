@@ -57,7 +57,7 @@
   },
   {
     "id": "projetor-interativo-chao-2026-12-24-v4",
-    "status": "pending",
+    "status": "discarded",
     "searchKeyword": "tapete interativo",
     "terms": [
       "projetor interativo",
@@ -117,11 +117,13 @@
     "expansionSourceId": "",
     "expansionSourceStatus": "",
     "expansionNeed": "",
-    "evidenceKind": "referencia-enviada-pelo-fabio"
+    "evidenceKind": "referencia-enviada-pelo-fabio",
+    "outcome": "idem v3 após correção da taxonomia (ordem invertida) — run 51638581468: mesmo bloqueio de fila de \"outros\"; candidato segue não identificado nos logs do motor",
+    "consumedAt": "2026-12-24T18:15:00.000Z"
   },
   {
     "id": "projetor-interativo-chao-2026-12-24-v3",
-    "status": "pending",
+    "status": "discarded",
     "searchKeyword": "tapete interativo",
     "terms": [
       "projetor interativo",
@@ -181,11 +183,13 @@
     "expansionSourceId": "",
     "expansionSourceStatus": "",
     "expansionNeed": "",
-    "evidenceKind": "referencia-enviada-pelo-fabio"
+    "evidenceKind": "referencia-enviada-pelo-fabio",
+    "outcome": "fatia \"tapete interativo\" (nodes=50, run 51636676554): candidato casou termos e avançou até o dedup, mas o motor não expõe o título do rejeitado e a fila de \"outros\" estava cheia (2 validados da impressora) — anúncio fiel NÃO confirmado com título/preço/nota/vendas; vigilância mantida, destino peça de alcance",
+    "consumedAt": "2026-12-24T18:15:00.000Z"
   },
   {
     "id": "projetor-interativo-chao-2026-12-24-v2",
-    "status": "pending",
+    "status": "discarded",
     "searchKeyword": "projetor jogos",
     "terms": [
       "projetor interativo",
@@ -243,11 +247,13 @@
     "expansionSourceId": "",
     "expansionSourceStatus": "",
     "expansionNeed": "",
-    "evidenceKind": "referencia-enviada-pelo-fabio"
+    "evidenceKind": "referencia-enviada-pelo-fabio",
+    "outcome": "sem anúncio com termos de fidelidade na busca — API keyword \"projetor jogos\" nodes=50 (runs 51635966422/51636676554)",
+    "consumedAt": "2026-12-24T18:15:00.000Z"
   },
   {
     "id": "projetor-interativo-chao-2026-12-24",
-    "status": "pending",
+    "status": "discarded",
     "searchKeyword": "projetor interativo",
     "terms": [
       "projetor interativo",
@@ -299,7 +305,9 @@
     "expansionSourceId": "",
     "expansionSourceStatus": "",
     "expansionNeed": "",
-    "evidenceKind": "referencia-enviada-pelo-fabio"
+    "evidenceKind": "referencia-enviada-pelo-fabio",
+    "outcome": "sem anúncio com termos de fidelidade na busca — API keyword \"projetor interativo\" nodes=50 (runs 51635055656/51635966422); ver v3/v4 e log de referências 24/12",
+    "consumedAt": "2026-12-24T18:15:00.000Z"
   },
   {
     "candidateEvidenceJson": "{\"buscaProfundaShopeeWeb\": [{\"anuncio\": \"NIIMBOT D110 Impressora de Etiquetas Inteligente Térmica Bluetooth Impressora sem Tinta para iOS Android\", \"loja\": \"SUPER CHETO (Shopee)\", \"preco\": 130.95, \"nota\": 4.9, \"vendas\": 1293, \"fonte\": \"dailyoffice.com.br, conferido em 28/10/2026\"}, {\"anuncio\": \"NIIMBOT D110 (mesmo título)\", \"loja\": \"Niimbot Official Store (Shopee)\", \"preco\": \"80.99-207.98\", \"nota\": 5.0, \"vendas\": 519, \"fonte\": \"dailyoffice.com.br, conferido em 23/10/2026\"}, {\"anuncio\": \"GENAI Impressora De Etiqueta Térmica Portátil Sem Fio Bluetooth + 1 Rolo Etiqueta\", \"loja\": \"GENAI TRADING (Shopee)\", \"preco\": 79.97, \"nota\": 5.0, \"vendas\": 279, \"fonte\": \"dailyoffice.com.br, conferido em 28/10/2026\"}, {\"anuncio\": \"Impressora de etiquetas Bluetooth portátil modelo L12 com 1 rolo\", \"loja\": \"tankix0.br (Shopee)\", \"preco\": 139.9, \"nota\": 4.9, \"vendas\": 308, \"fonte\": \"dailyoffice.com.br, conferido em 28/10/2026\"}, {\"anuncio\": \"Mecolour mini impressora térmica de etiquetas com 1 rolo\", \"loja\": \"Mecolour loja oficial (Shopee)\", \"preco\": 99.0, \"nota\": 5.0, \"vendas\": 366, \"fonte\": \"dailyoffice.com.br etiquetadora, conferido em 23/10/2026\"}], \"conclusao\": \"mecanismo fiel amplamente vendido na Shopee BR (térmica portátil bluetooth p/ etiquetas/adesivos via app), notas 4.9-5.0 e vendas ate 1.293+\"}",
