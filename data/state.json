@@ -7545,53 +7545,38 @@
         "learning": 0,
         "total": 68
       }
-    }
-  },
-  "queue": [
-    {
-      "id": "shopee:58220335791",
-      "source": "shopee",
-      "itemId": "58220335791",
-      "title": "Barraca Trocador de Roupas Banheiro Banho Camping Tenda Portátil Automática Dobrável 2 Janelas",
-      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820ls-mw9pp5dogwebce",
-      "price": 142,
-      "originalPrice": 142,
-      "discountPct": 62,
+    },
+    "58214831224": {
+      "postedAt": "2026-12-24T16:49:06.913Z",
+      "telegramMessageId": 242,
+      "price": 32.9,
+      "title": "Filtro Interno Para Aquário 3 Em 1 Com Bomba Submersa 400L/h Silenciosa Para Aquário Pequeno Até 40 Litros",
+      "category": "bomba aquario",
+      "mechanism": "bomba-aquario",
+      "broadCategory": "pet",
+      "shopName": "Trilha Viva",
+      "shopId": "1836115036",
+      "channel": "telegram",
+      "subIds": [
+        "zappa",
+        "telegram",
+        "bomba-aquario",
+        "core"
+      ],
+      "shortUrl": "https://s.shopee.com.br/6VQSa1lnIv",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820la-mrh2w13nzwucd9",
+      "affiliateUrl": "https://s.shopee.com.br/6VQSa1lnIv",
+      "originalPrice": 32.9,
+      "discountPct": 59,
       "rating": 4.9,
-      "sold": 131,
-      "commissionRate": 9,
-      "commission": 12.78,
-      "affiliateUrl": "https://s.shopee.com.br/9fNUADrim0",
-      "keyword": "barraca camping automatica",
-      "category": "barraca camping automatica",
-      "score": 78,
-      "firstSeenAt": "2026-12-24T05:40:23.271Z",
-      "lastPrice": 142,
-      "lastCheckedAt": "2026-12-24T16:15:47.724Z",
-      "sourceDetail": "api",
-      "shopName": "Terra Força",
-      "shopId": "1927398062",
-      "sellerCommissionRate": 6,
-      "shopeeCommissionRate": 3,
-      "variantPriceMin": 142,
-      "variantPriceMax": 152,
-      "offerPeriodStart": "1797612120",
-      "offerPeriodEnd": "32503651199",
+      "sold": 858,
       "discoveryLane": "core",
-      "scoreComponents": {
-        "desire": 30,
-        "proof": 16.95206590787999,
-        "commercial": 19.964285714285715,
-        "freshnessRisk": 15,
-        "learning": 0,
-        "total": 78
-      },
       "opportunity": {
-        "total": 62.6,
+        "total": 65.2,
         "dimensions": {
-          "demand": 20.5,
-          "discovery": 11,
-          "commercial": 17.1,
+          "demand": 22.2,
+          "discovery": 14.5,
+          "commercial": 14.5,
           "editorial": 14
         },
         "classification": "B",
@@ -7601,13 +7586,13 @@
         ],
         "confidence": "baixa",
         "justification": [
-          "demanda 20.5/30 (desejo 30/35, prova 17/25)",
-          "descoberta 11/25 (sem disseminação medida; mecanismo com 34 post(s) anterior(es))",
+          "demanda 22.2/30 (desejo 31/35, prova 20/25)",
+          "descoberta 14.5/25 (sem disseminação medida; mecanismo com 0 post(s) anterior(es))",
           "concorrência: ShôRadar não medido",
           "Meta Ads: tempo no ar não medido",
-          "comercial 17.1/25; editorial 14/20",
-          "classe B (62.6/100), tipo madura, confiança baixa",
-          "aprovações: comercial aprovado, editorial aprovado, Telegram aprovado, Reel aprovado"
+          "comercial 14.5/25; editorial 14/20",
+          "classe B (65.2/100), tipo madura, confiança baixa",
+          "aprovações: comercial monitorar, editorial aprovado, Telegram monitorar, Reel aprovado"
         ],
         "missingEvidence": [
           "score de fonte",
@@ -7620,10 +7605,10 @@
         ],
         "approvals": {
           "commercial": {
-            "status": "aprovado",
-            "score": 17.1,
+            "status": "monitorar",
+            "score": 14.5,
             "reasons": [
-              "comercial 17.1/25 (desconto oficial provisório 47%, comissão R$ 12.78)",
+              "comercial 14.5/25 (desconto oficial provisório 44%, comissão R$ 3.62)",
               "sem comparação de anúncios"
             ]
           },
@@ -7636,10 +7621,10 @@
           },
           "distribution": {
             "telegram": {
-              "status": "aprovado",
-              "score": 31.1,
+              "status": "monitorar",
+              "score": 28.5,
               "reasons": [
-                "classe B; comercial aprovado, editorial aprovado"
+                "classe B; comercial monitorar, editorial aprovado"
               ]
             },
             "reel": {
@@ -7657,106 +7642,183 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-24T16:25:10.426Z"
-      }
-    },
-    {
-      "id": "shopee:22098866638",
-      "source": "shopee",
-      "itemId": "22098866638",
-      "title": "Projetor Natalino Refletor Luzes de Natal Com 16 Desenhos 3D A Laser Decorativo Bivolt Portátil",
-      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820m7-msyar5dapqfaf6",
-      "price": 47.77,
-      "originalPrice": 47.77,
-      "discountPct": 52,
-      "rating": 4.8,
-      "sold": 1210,
-      "commissionRate": 3,
-      "commission": 1.4331,
-      "affiliateUrl": "https://s.shopee.com.br/5qAlAPUagz",
-      "keyword": "projetor portatil",
-      "category": "projetor portatil",
-      "score": 64,
-      "firstSeenAt": "2026-12-24T11:40:33.876Z",
-      "lastPrice": 47.77,
-      "lastCheckedAt": "2026-12-24T11:40:33.876Z",
-      "sourceDetail": "api",
-      "shopName": "PrOGaMeR!",
-      "shopId": "1020746654",
-      "sellerCommissionRate": 0,
-      "shopeeCommissionRate": 3,
-      "variantPriceMin": 47.77,
-      "variantPriceMax": 47.77,
-      "offerPeriodStart": "1787713200",
-      "offerPeriodEnd": "32503651199",
-      "discoveryLane": "occasion",
+        "assessedAt": "2026-12-24T16:49:06.913Z"
+      },
       "scoreComponents": {
-        "desire": 23,
-        "proof": 19.56166501387956,
-        "commercial": 12.218742444419423,
+        "desire": 31,
+        "proof": 20.002354913788917,
+        "commercial": 16.127622479608323,
         "freshnessRisk": 15,
         "learning": 0,
-        "total": 64
+        "total": 79
+      }
+    }
+  },
+  "queue": [
+    {
+      "id": "shopee:15550699620",
+      "source": "shopee",
+      "itemId": "15550699620",
+      "title": "Niimbot D110 Impressora de Etiquetas Inteligente Térmica Bluetooth Impressora sem Tinta para iOS Android",
+      "imageUrl": "https://cf.shopee.com.br/file/cn-11134207-820l4-mqqyuei3h6v43a",
+      "price": 80.99,
+      "originalPrice": 80.99,
+      "discountPct": 61,
+      "rating": 5,
+      "sold": 512,
+      "commissionRate": 16,
+      "commission": 12.9584,
+      "affiliateUrl": "https://s.shopee.com.br/9fNUUPRxd0",
+      "keyword": "impressora de etiquetas termica",
+      "category": "impressora de etiquetas termica",
+      "score": 67,
+      "firstSeenAt": "2026-12-24T16:49:13.595Z",
+      "lastPrice": 80.99,
+      "lastCheckedAt": "2026-12-24T16:49:13.595Z",
+      "sourceDetail": "api",
+      "shopName": "Niimbot Official Store",
+      "shopId": "442668510",
+      "sellerCommissionRate": 13,
+      "shopeeCommissionRate": 3,
+      "variantPriceMin": 80.99,
+      "variantPriceMax": 207.98,
+      "offerPeriodStart": "1787713200",
+      "offerPeriodEnd": "32503651199",
+      "validated": true,
+      "validatedTier": "outlier",
+      "validatedComments": 1277,
+      "validatedCuratedProfile": true,
+      "referenceProfile": "lolomkt_",
+      "referencePostUrl": "https://www.instagram.com/reel/DhGrowXBHfv/",
+      "fidelity": {
+        "form": true,
+        "mechanism": true,
+        "imageDescription": true
+      },
+      "identification": {
+        "level": "forte",
+        "score": 79,
+        "eligibleForValidatedPriority": true,
+        "checks": {
+          "category": "unknown",
+          "form": "match",
+          "mechanism": "match",
+          "imageDescription": "match",
+          "distinctiveFeatures": "match"
+        },
+        "matchedFeatures": [
+          "térmica, sem tinta"
+        ],
+        "missingFeatures": [
+          "imprime etiqueta de envio, adesivo redondo de logo e tag de embalagem",
+          "conecta no celular por bluetooth via app",
+          "portátil, cabe na mão"
+        ],
+        "conflictingFeatures": [],
+        "reasons": [
+          "forma+mecanismo conferem com imagem/descrição ou característica distintiva",
+          "características não provadas: imprime etiqueta de envio, adesivo redondo de logo e tag de embalagem, conecta no celular por bluetooth via app, portátil, cabe na mão"
+        ]
+      },
+      "listingComparison": {
+        "score": 55.2,
+        "rank": 1,
+        "candidatesConsidered": 15,
+        "finalPrice": 80.99,
+        "finalPriceKnown": false,
+        "dataCompleteness": 50,
+        "components": {
+          "finalPrice": 14.2,
+          "rating": 15,
+          "sold": 10.5,
+          "commission": 12.5,
+          "seller": 1,
+          "shippingDelivery": 0,
+          "stockVariantsPresentation": 2
+        },
+        "missingFields": [
+          "frete",
+          "prazo",
+          "estoque"
+        ],
+        "reasons": [
+          "preço final sem frete conhecido R$ 80.99",
+          "nota 5; vendidos 512; comissão R$ 12.96",
+          "sem dado real: frete, prazo, estoque"
+        ]
+      },
+      "referenceSnapshotAt": "2026-12-24T16:34:00.000Z",
+      "validatedMomentumScore": 0,
+      "discoverySource": "reference-profile",
+      "videoDemonstrated": true,
+      "discoveryLane": "validated",
+      "scoreComponents": {
+        "desire": 13,
+        "proof": 25,
+        "commercial": 19.80357142857143,
+        "freshnessRisk": 15,
+        "learning": 0,
+        "total": 67
       },
       "opportunity": {
-        "total": 52.6,
+        "total": 49.2,
         "dimensions": {
-          "demand": 18.3,
-          "discovery": 12,
-          "commercial": 11.8,
-          "editorial": 10.5
+          "demand": 15.9,
+          "discovery": 8.4,
+          "commercial": 17.9,
+          "editorial": 7
         },
         "classification": "C",
-        "type": "madura",
+        "type": "oferta-superior",
         "types": [
-          "madura"
+          "oferta-superior",
+          "carona-competitiva"
         ],
-        "confidence": "baixa",
+        "confidence": "media",
         "justification": [
-          "demanda 18.3/30 (desejo 23/35, prova 20/25)",
-          "descoberta 12/25 (sem disseminação medida; mecanismo com 34 post(s) anterior(es))",
+          "demanda 15.9/30 (desejo 13/35, prova 25/25)",
+          "descoberta 8.4/25 (sem disseminação medida; mecanismo com 33 post(s) anterior(es))",
           "concorrência: ShôRadar não medido",
           "Meta Ads: tempo no ar não medido",
-          "comercial 11.8/25; editorial 10.5/20",
-          "classe C (52.6/100), tipo madura, confiança baixa",
-          "aprovações: comercial monitorar, editorial monitorar, Telegram monitorar, Reel monitorar"
+          "comercial 17.9/25; editorial 7/20",
+          "classe C (49.2/100), tipo oferta-superior, confiança media",
+          "aprovações: comercial aprovado, editorial rejeitado, Telegram rejeitado, Reel rejeitado"
         ],
         "missingEvidence": [
           "score de fonte",
           "disseminação/saturação de mercado",
           "amostra de intenção nos comentários",
-          "comparação de anúncios",
           "resultado próprio (clique/pedido/comissão)",
           "concorrência/saturação ShôRadar (não medido)",
           "tempo no ar de anúncio Meta (não medido)"
         ],
         "approvals": {
           "commercial": {
-            "status": "monitorar",
-            "score": 11.8,
+            "status": "aprovado",
+            "score": 17.9,
             "reasons": [
-              "comercial 11.8/25 (desconto oficial provisório 39%, comissão R$ 1.43)",
-              "sem comparação de anúncios"
+              "comercial 17.9/25 (desconto oficial provisório 46%, comissão R$ 12.96)",
+              "anúncio 1/15, score 55.2/100"
             ]
           },
           "editorial": {
-            "status": "monitorar",
-            "score": 10.5,
+            "status": "rejeitado",
+            "score": 7,
             "reasons": [
-              "editorial 10.5/20; sinais independentes: uau, especializado, comercial"
+              "editorial 7/20; sinais independentes: uau, comercial"
             ]
           },
           "distribution": {
             "telegram": {
-              "status": "monitorar",
-              "score": 22.3,
+              "status": "rejeitado",
+              "score": 24.9,
               "reasons": [
-                "classe C; comercial monitorar, editorial monitorar"
+                "classe C; comercial aprovado, editorial rejeitado"
               ]
             },
             "reel": {
-              "status": "monitorar",
-              "score": 10.5,
+              "status": "rejeitado",
+              "score": 7,
               "reasons": [
                 "demonstração/uau filmável presente; Reel review de uso real é o formato"
               ]
@@ -7764,12 +7826,12 @@
           }
         },
         "exploration": {
-          "mode": "explorar",
+          "mode": "confirmar",
           "targetConfirmPct": 75,
           "targetExplorePct": 25,
-          "reason": "explorar ocasião/emoção/identidade dentro da cota de 10%"
+          "reason": "confirmar/aprofundar: anúncio superior entre fiéis comparados"
         },
-        "assessedAt": "2026-12-24T16:25:10.426Z"
+        "assessedAt": "2026-12-24T16:49:06.913Z"
       }
     }
   ],
@@ -7777,9 +7839,9 @@
   "paused": false,
   "postsToday": {
     "date": "2026-12-24",
-    "count": 8
+    "count": 9
   },
-  "lastRunAt": "2026-12-24T16:43:08.908Z",
+  "lastRunAt": "2026-12-24T16:49:06.913Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -9584,9 +9646,25 @@
         "price": 76.99,
         "at": "2026-12-24T16:40:03.675Z"
       }
+    ],
+    "15550699620": [
+      {
+        "price": 80.99,
+        "at": "2026-12-24T16:49:06.913Z"
+      }
+    ],
+    "58214831224": [
+      {
+        "price": 32.9,
+        "at": "2026-12-24T16:54:51.537Z"
+      },
+      {
+        "price": 32.9,
+        "at": "2026-12-24T16:49:06.913Z"
+      }
     ]
   },
-  "nextPostAfter": "2026-12-24T16:50:44.731Z",
+  "nextPostAfter": "2026-12-24T17:09:06.913Z",
   "mechanismResults": {
     "fone": {
       "posts": 10,
@@ -11207,6 +11285,15 @@
       "commission": 0,
       "lastPostedAt": "2026-12-21T15:40:13.484Z",
       "updatedAt": "2026-12-21T15:40:13.484Z"
+    },
+    "bomba-aquario": {
+      "posts": 1,
+      "clicks": 0,
+      "entries": 0,
+      "sales": 0,
+      "commission": 0,
+      "lastPostedAt": "2026-12-24T16:49:06.913Z",
+      "updatedAt": "2026-12-24T16:49:06.913Z"
     }
   },
   "radarObservations": {
@@ -19094,7 +19181,7 @@
   "lastResultImportAt": "2026-12-23T18:14:14.368Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-24T16:43:08.908Z"
+    "checkedAt": "2026-12-24T16:49:06.913Z"
   },
   "channelMembersHistory": [
     {
