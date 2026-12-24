@@ -397,5 +397,59 @@
     "expansionSourceStatus": "",
     "expansionNeed": "",
     "evidenceKind": "referencia-enviada-pelo-fabio"
+  },
+  {
+    "candidateEvidenceJson": "{\"buscaProfundaShopeeWeb\": [{\"anuncio\": \"Caneca Cerâmica E Aquecedor Elétrico Indução Portátil 380ml Base USB Esquentar\", \"preco\": 95.02, \"nota\": 4.6, \"vendas\": 156, \"fonte\": \"curadoria presentepraquem, dados Shopee dez/2026\"}, {\"anuncio\": \"mesmo anúncio, outra captura\", \"preco\": \"98.99 (94.05 no Pix)\", \"nota\": 4.6, \"vendas\": 88, \"avaliacoes\": 36}, {\"fonte\": \"Seleção TechTudo dez/2026\", \"evidencia\": \"kit Aquecedor De Xícaras Elétrico (caneca 400ml + base, mantém 45-55°C) a partir de R$ 82 na Shopee, média 4,7 estrelas\"}], \"conclusao\": \"anúncio fiel confirmado na Shopee BR: kit caneca de cerâmica 380ml + base aquecedora elétrica USB (indução, sensor de gravidade, ~55°C); confirmação final de preço/nota/vendas via API oficial de afiliados no ciclo do robô\"}",
+    "commentSamples": [
+      "EU QUERO",
+      "quero o link",
+      "onde compra"
+    ],
+    "comments": 631,
+    "curatedProfile": true,
+    "distinctiveFeatures": [
+      "base aquecedora elétrica USB mantém a bebida a ~55°C",
+      "derrete chocolate direto na caneca (mini fondue) — efeito visual imediato",
+      "kit caneca de cerâmica 380ml + base com sensor de gravidade",
+      "presente/cozinha: café/chá quente por horas na mesa de trabalho"
+    ],
+    "evidenceKind": "referencia-enviada-pelo-fabio",
+    "expansionNeed": "",
+    "expansionSourceId": "",
+    "expansionSourceStatus": "",
+    "form": true,
+    "id": "aquecedor-caneca-eletrico-2026-12-24",
+    "imageDescription": true,
+    "mechanism": true,
+    "observationsJson": "{\"enviadoPor\": \"Fabio\", \"seguidoresPerfil\": 853000, \"curtidas\": 1200, \"comentarios\": 631, \"intencao\": \"comentários dominados por EU QUERO; mecanismo disseminado em dezenas de perfis BR desde out/2026 (@achadinhodeverdade 1,5K comentários; @ofertiinhastop 4,7K comentários), sempre com intenção de link dominante; minoria relatou que o link da referência abria outra caneca\", \"antiRepeticao\": \"LIVRE — nenhum aquecedor de caneca/base aquecedora nos 218 postados (canecas postadas são mecanismos distintos: misturadora automática USB e mágica termossensível); fila viva vazia na conferência\"}",
+    "plays": 0,
+    "previousComments": 0,
+    "previousPlays": 0,
+    "previousSnapshotAt": "",
+    "productKey": "aquecedor-caneca-eletrico",
+    "profileMedianPlays": 0,
+    "publishedAt": "2026-12-12T00:00:00-03:00",
+    "referenceCategory": "cozinha/casa",
+    "referenceForm": "caneca de cerâmica sobre base aquecedora elétrica fina (disco) conectada por USB (base Cozelle Cup Warmer)",
+    "referenceImageDescription": "caneca de cerâmica cheia de bombons de chocolate sobre a base; ligam a base, o chocolate derrete virando mini fondue e mergulham marshmallow e morango",
+    "referenceMechanism": "base aquecedora elétrica USB (indução, sensor de gravidade) que mantém a caneca a ~55°C — mantém a bebida quente e derrete chocolate direto na caneca",
+    "referencePostUrl": "https://www.instagram.com/p/Dg3TSnNk7cH/",
+    "referenceProfile": "emagrecerpermanente",
+    "referenceTitle": "Aquecedor de caneca elétrico / mini fondue — base Cozelle Cup Warmer + caneca de cerâmica — post @emagrecerpermanente",
+    "searchKeyword": "aquecedor de caneca",
+    "snapshotAt": "2026-12-24T14:43:00-03:00",
+    "source": "reference-profile",
+    "status": "pending",
+    "terms": [
+      "aquecedor de caneca",
+      "base aquecedora",
+      "caneca eletrica",
+      "aquecedor xicara",
+      "base usb esquentar"
+    ],
+    "tier": "outlier",
+    "videoCreators": 0,
+    "videoDemonstrated": true,
+    "videoSales": 0
   }
 ]
