@@ -7550,7 +7550,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-24T14:20:50.990Z"
+        "assessedAt": "2026-12-24T14:40:14.725Z"
       }
     },
     {
@@ -7662,7 +7662,7 @@
           "targetExplorePct": 25,
           "reason": "explorar ocasião/emoção/identidade dentro da cota de 10%"
         },
-        "assessedAt": "2026-12-24T14:20:50.990Z"
+        "assessedAt": "2026-12-24T14:40:14.725Z"
       }
     }
   ],
@@ -7672,7 +7672,7 @@
     "date": "2026-12-24",
     "count": 7
   },
-  "lastRunAt": "2026-12-24T14:20:50.990Z",
+  "lastRunAt": "2026-12-24T14:40:14.725Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -18959,7 +18959,7 @@
   "lastResultImportAt": "2026-12-23T18:14:14.368Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-24T14:20:50.990Z"
+    "checkedAt": "2026-12-24T14:40:14.725Z"
   },
   "channelMembersHistory": [
     {
