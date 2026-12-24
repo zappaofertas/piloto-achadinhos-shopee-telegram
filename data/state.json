@@ -7229,7 +7229,119 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-24T11:25:09.542Z"
+        "assessedAt": "2026-12-24T11:40:14.678Z"
+      }
+    },
+    {
+      "id": "shopee:22098866638",
+      "source": "shopee",
+      "itemId": "22098866638",
+      "title": "Projetor Natalino Refletor Luzes de Natal Com 16 Desenhos 3D A Laser Decorativo Bivolt Portátil",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820m7-msyar5dapqfaf6",
+      "price": 47.77,
+      "originalPrice": 47.77,
+      "discountPct": 52,
+      "rating": 4.8,
+      "sold": 1210,
+      "commissionRate": 3,
+      "commission": 1.4331,
+      "affiliateUrl": "https://s.shopee.com.br/5qAlAPUagz",
+      "keyword": "projetor portatil",
+      "category": "projetor portatil",
+      "score": 64,
+      "firstSeenAt": "2026-12-24T11:40:33.876Z",
+      "lastPrice": 47.77,
+      "lastCheckedAt": "2026-12-24T11:40:33.876Z",
+      "sourceDetail": "api",
+      "shopName": "PrOGaMeR!",
+      "shopId": "1020746654",
+      "sellerCommissionRate": 0,
+      "shopeeCommissionRate": 3,
+      "variantPriceMin": 47.77,
+      "variantPriceMax": 47.77,
+      "offerPeriodStart": "1787713200",
+      "offerPeriodEnd": "32503651199",
+      "discoveryLane": "occasion",
+      "scoreComponents": {
+        "desire": 23,
+        "proof": 19.56166501387956,
+        "commercial": 12.218742444419423,
+        "freshnessRisk": 15,
+        "learning": 0,
+        "total": 64
+      },
+      "opportunity": {
+        "total": 52.6,
+        "dimensions": {
+          "demand": 18.3,
+          "discovery": 12,
+          "commercial": 11.8,
+          "editorial": 10.5
+        },
+        "classification": "C",
+        "type": "madura",
+        "types": [
+          "madura"
+        ],
+        "confidence": "baixa",
+        "justification": [
+          "demanda 18.3/30 (desejo 23/35, prova 20/25)",
+          "descoberta 12/25 (sem disseminação medida; mecanismo com 34 post(s) anterior(es))",
+          "concorrência: ShôRadar não medido",
+          "Meta Ads: tempo no ar não medido",
+          "comercial 11.8/25; editorial 10.5/20",
+          "classe C (52.6/100), tipo madura, confiança baixa",
+          "aprovações: comercial monitorar, editorial monitorar, Telegram monitorar, Reel monitorar"
+        ],
+        "missingEvidence": [
+          "score de fonte",
+          "disseminação/saturação de mercado",
+          "amostra de intenção nos comentários",
+          "comparação de anúncios",
+          "resultado próprio (clique/pedido/comissão)",
+          "concorrência/saturação ShôRadar (não medido)",
+          "tempo no ar de anúncio Meta (não medido)"
+        ],
+        "approvals": {
+          "commercial": {
+            "status": "monitorar",
+            "score": 11.8,
+            "reasons": [
+              "comercial 11.8/25 (desconto oficial provisório 39%, comissão R$ 1.43)",
+              "sem comparação de anúncios"
+            ]
+          },
+          "editorial": {
+            "status": "monitorar",
+            "score": 10.5,
+            "reasons": [
+              "editorial 10.5/20; sinais independentes: uau, especializado, comercial"
+            ]
+          },
+          "distribution": {
+            "telegram": {
+              "status": "monitorar",
+              "score": 22.3,
+              "reasons": [
+                "classe C; comercial monitorar, editorial monitorar"
+              ]
+            },
+            "reel": {
+              "status": "monitorar",
+              "score": 10.5,
+              "reasons": [
+                "demonstração/uau filmável presente; Reel review de uso real é o formato"
+              ]
+            }
+          }
+        },
+        "exploration": {
+          "mode": "explorar",
+          "targetConfirmPct": 75,
+          "targetExplorePct": 25,
+          "reason": "explorar ocasião/emoção/identidade dentro da cota de 10%"
+        },
+        "assessedAt": "2026-12-24T11:40:14.678Z"
       }
     }
   ],
@@ -7239,7 +7351,7 @@
     "date": "2026-12-24",
     "count": 4
   },
-  "lastRunAt": "2026-12-24T11:25:09.542Z",
+  "lastRunAt": "2026-12-24T11:40:14.678Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -8997,6 +9109,12 @@
       {
         "price": 25.99,
         "at": "2026-12-24T10:40:02.505Z"
+      }
+    ],
+    "22098866638": [
+      {
+        "price": 47.77,
+        "at": "2026-12-24T11:40:33.876Z"
       }
     ]
   },
@@ -18490,7 +18608,7 @@
   "lastResultImportAt": "2026-12-23T18:14:14.368Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-24T11:25:09.542Z"
+    "checkedAt": "2026-12-24T11:40:14.678Z"
   },
   "channelMembersHistory": [
     {
