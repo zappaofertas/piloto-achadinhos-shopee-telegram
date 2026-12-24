@@ -205,7 +205,7 @@ const MECHANISM_RULES: [RegExp, string][] = [
   // 1/dia e 3/7d e os tetos de fila valem INTEGRALMENTE dentro de cada
   // sub-mecanismo; a regra genérica abaixo segue colapsando todo
   // projetor de ambiente/estrelas num mecanismo só.
-  [/projetor.*(interativo|jogos|chao|piso|fitness|movimento|volei|futebol)|tapete.*projetor/, 'projetor-interativo'],
+  [/projetor.*(interativo|jogos|chao|piso|fitness|movimento|volei|futebol)|(tapete|interativo|jogos).*(projetor|projecao)/, 'projetor-interativo'],
   [/projetor/, 'projetor'],
   [/mop|rodo.*(magico|giratorio)/, 'mop-giratorio'],
   [/ducha higienica/, 'ducha-higienica'],

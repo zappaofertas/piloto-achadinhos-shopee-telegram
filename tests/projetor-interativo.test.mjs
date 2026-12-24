@@ -20,6 +20,16 @@ test('taxonomia: projetor interativo de chão ganha mecanismo próprio', () => {
   assert.equal(mechanismOf({ title: 'Projetor Interativo Jogos Vôlei De Chão Futebol Família Sem Tela' }), 'projetor-interativo');
 });
 
+test('taxonomia: ordem invertida (tapete/interativo antes de projetor) também é interativo', () => {
+  // Caso real do ciclo 51636676554: o anúncio fiel da fatia "tapete
+  // interativo" casou os termos de fidelidade mas caiu em 'outros'
+  // porque "interativo" vinha ANTES de "projetor" no título.
+  assert.equal(mechanismOf({ title: 'Tapete Interativo Projetor De Jogos Para Crianças Brinquedo De Chão' }), 'projetor-interativo');
+  assert.equal(mechanismOf({ title: 'Brinquedo Interativo Com Projeção No Chão Jogos De Movimento Projetor Infantil' }), 'projetor-interativo');
+  // Tapete interativo SEM projetor/projeção não é este mecanismo:
+  assert.notEqual(mechanismOf({ title: 'Tapete Interativo Musical Para Bebê Com Luzes E Sons' }), 'projetor-interativo');
+});
+
 test('taxonomia: projetor de ambiente segue no mecanismo projetor', () => {
   assert.equal(mechanismOf({ title: '2 em 1 Projetor de Estrelas USB Luz Noturna Ajustável Lâmpada de Atmosfera Galáxia para Interior de Carro, Casa, Quarto' }), 'projetor');
   assert.equal(mechanismOf({ title: 'Projetor Natalino Refletor Luzes de Natal Com 16 Desenhos 3D A Laser Decorativo Bivolt Portátil' }), 'projetor');
