@@ -515,5 +515,61 @@
     "videoCreators": 0,
     "videoDemonstrated": true,
     "videoSales": 0
+  },
+  {
+    "candidateEvidenceJson": "{\"buscaProfundaShopeeWeb\": [{\"anuncio\": \"Mini Impressora Térmica Portátil De Bolso Impressão Sem Fio Fotos Notas Bluetooth Para Android Ios\", \"plataforma\": \"Shopee BR\", \"preco\": 47.99, \"desconto\": \"29%\", \"fonte\": \"posts de afiliados Shopee conferidos em 24/12/2026 (busca web)\"}, {\"anuncio\": \"Mini Impressora Térmica Portátil Desenho Animado Foto Impressora De Impressão Sem Fio\", \"plataforma\": \"Shopee BR\", \"preco\": 49.99, \"menorPrecoRegistrado\": 37.99, \"fonte\": \"mestresdainformatica/Top Ofertas, histórico dez/2026\"}, {\"anuncio\": \"Mini impressora térmica portátil Bluetooth (fotos P&B, adesivos, notas) — faixa de mercado Shopee/Amazon/ML\", \"preco\": \"135-220 (kits) / 41,98 (post de venda Threads @achou.levou585, 17/12/2026)\", \"fonte\": \"busca web 24/12/2026\"}, {\"anuncio\": \"Xiaomi Mi Portable Photo Printer (ZINK, foto colorida adesiva, bluetooth) — vendida no Brasil (ML R$ 631,08; também na Shopee BR)\", \"fonte\": \"busca web 24/12/2026\"}, {\"anuncio\": \"Impressora fotográfica portátil NELKO — Fujioka vende a R$ 499 com comentários 'eu quero'/'qual o valor' dominantes (15/12/2026)\", \"fonte\": \"Instagram/Facebook Fujioka via busca web\"}], \"conclusao\": \"mecanismo fiel amplamente vendido na Shopee BR (impressora portátil de FOTOS via app/bluetooth, sem tinta) dentro dos pisos R$15-1.000 e desconto >=10%; confirmação final de anúncio/preço/nota/vendas pela API oficial de afiliados no ciclo do robô\", \"nuance\": \"a referência é dock rosa de foto colorida (estilo Kodak Dock/ZINK); na Shopee BR os fiéis dominantes são a pocket ZINK colorida (Xiaomi) e a térmica de bolso P&B (Peripage/Phomemo) — ambos imprimem foto do celular via app, sem tinta\"}",
+    "commentSamples": [
+      "link please",
+      "eu quero",
+      "manda o link",
+      "amei, quero",
+      "já mandei pra minha família"
+    ],
+    "comments": 18596,
+    "curatedProfile": true,
+    "distinctiveFeatures": [
+      "imprime FOTOS do celular em papel fotográfico em segundos, sem tinta",
+      "foto sai da impressora na hora (efeito visual imediato)",
+      "portátil, conecta no celular por bluetooth/app",
+      "presente de memória: público nomeável (mães/família, Natal)"
+    ],
+    "evidenceKind": "referencia-enviada-pelo-fabio",
+    "expansionNeed": "",
+    "expansionSourceId": "",
+    "expansionSourceStatus": "",
+    "form": true,
+    "id": "mini-impressora-fotografica-portatil-2026-12-24",
+    "imageDescription": true,
+    "mechanism": true,
+    "observationsJson": "{\"enviadoPor\": \"Fabio\", \"plays\": 2777759, \"curtidas\": 67864, \"comentarios\": 18596, \"intencao\": \"comentários dominados por pedidos de link e 'eu quero'; produto presenteável de Natal\", \"seguidoresPerfil\": 844020, \"antiRepeticao\": \"mecanismo distinto da impressora de ETIQUETAS Niimbot validada hoje (etiqueta x foto); nenhum item de impressora nos 218 postados\"}",
+    "plays": 2777759,
+    "previousComments": 0,
+    "previousPlays": 0,
+    "previousSnapshotAt": "",
+    "productKey": "mini-impressora-fotografica-portatil",
+    "profileMedianPlays": 0,
+    "publishedAt": "2026-11-25T15:44:29-03:00",
+    "referenceCategory": "foto/presente",
+    "referenceForm": "impressora fotográfica portátil rosa com dock de celular, imprime foto em papel fotográfico",
+    "referenceImageDescription": "demonstração em loja Target e em casa: celular encaixado na impressora rosa e fotos de família saindo impressas em papel fotográfico, uma a uma",
+    "referenceMechanism": "impressão portátil de FOTOS do celular via app/bluetooth em papel fotográfico, sem tinta (térmica/ZINK)",
+    "referencePostUrl": "https://www.instagram.com/reel/DgLvOhBN4rc/",
+    "referenceProfile": "achadinhos_imperr",
+    "referenceTitle": "Mini impressora fotográfica portátil (rosa, dock) — demonstração @achadinhos_imperr, 2,77M plays",
+    "searchKeyword": "impressora fotografica portatil",
+    "snapshotAt": "2026-12-24T14:55:00-03:00",
+    "source": "reference-profile",
+    "status": "pending",
+    "terms": [
+      "impressora fotografica",
+      "impressora de fotos",
+      "impressora fotos portatil",
+      "mini impressora fotos",
+      "impressora fotografica bluetooth"
+    ],
+    "tier": "recent",
+    "videoCreators": 0,
+    "videoDemonstrated": true,
+    "videoSales": 0
   }
 ]
