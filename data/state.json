@@ -6689,47 +6689,32 @@
         "learning": 0,
         "total": 66
       }
-    }
-  },
-  "queue": [
-    {
-      "id": "shopee:55509343731",
-      "source": "shopee",
-      "itemId": "55509343731",
-      "title": "Lanterna para Bicicleta, Luz Traseira LED, Lâmpada de Advertência com Linha Laser, Luz LED à Prova d'Água, Recarregável ",
-      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-824i0-megx1a78x7gna7",
+    },
+    "55509343731": {
+      "postedAt": "2026-12-24T10:10:12.731Z",
+      "telegramMessageId": 234,
       "price": 66.57,
+      "title": "Lanterna para Bicicleta, Luz Traseira LED, Lâmpada de Advertência com Linha Laser, Luz LED à Prova d'Água, Recarregável ",
+      "category": "lanterna bicicleta recarregavel",
+      "mechanism": "lanterna",
+      "broadCategory": "utilidades",
+      "shopName": "qianghuanc.br",
+      "shopId": "805294657",
+      "channel": "telegram",
+      "subIds": [
+        "zappa",
+        "telegram",
+        "lanterna",
+        "core"
+      ],
+      "shortUrl": "https://s.shopee.com.br/8fUwRQcOJL",
+      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-824i0-megx1a78x7gna7",
+      "affiliateUrl": "https://s.shopee.com.br/8fUwRQcOJL",
       "originalPrice": 66.57,
       "discountPct": 54,
       "rating": 4.9,
       "sold": 104,
-      "commissionRate": 7.000000000000001,
-      "commission": 4.6599,
-      "affiliateUrl": "https://s.shopee.com.br/8fUwRQcOJL",
-      "keyword": "lanterna bicicleta recarregavel",
-      "category": "lanterna bicicleta recarregavel",
-      "score": 79,
-      "firstSeenAt": "2026-12-23T20:02:20.149Z",
-      "lastPrice": 66.57,
-      "lastCheckedAt": "2026-12-24T07:41:45.683Z",
-      "sourceDetail": "api",
-      "shopName": "qianghuanc.br",
-      "shopId": "805294657",
-      "sellerCommissionRate": 4,
-      "shopeeCommissionRate": 3,
-      "variantPriceMin": 66.57,
-      "variantPriceMax": 66.57,
-      "offerPeriodStart": "1790820963",
-      "offerPeriodEnd": "32503651199",
       "discoveryLane": "core",
-      "scoreComponents": {
-        "desire": 35,
-        "proof": 16.57937758358008,
-        "commercial": 16.20665900930247,
-        "freshnessRisk": 15,
-        "learning": 0,
-        "total": 79
-      },
       "opportunity": {
         "total": 65.6,
         "dimensions": {
@@ -6801,7 +6786,129 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-24T09:55:04.881Z"
+        "assessedAt": "2026-12-24T10:10:12.731Z"
+      },
+      "scoreComponents": {
+        "desire": 35,
+        "proof": 16.57937758358008,
+        "commercial": 16.20665900930247,
+        "freshnessRisk": 15,
+        "learning": 0,
+        "total": 79
+      }
+    }
+  },
+  "queue": [
+    {
+      "id": "shopee:58253167237",
+      "source": "shopee",
+      "itemId": "58253167237",
+      "title": "Mini Triturador Elétrico Duplo Recarregável USB – Processador de Alimentos Multifuncional para Carne, Alho e Legumes",
+      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-825ao-mv2arkdryolib0",
+      "price": 25.99,
+      "originalPrice": 25.99,
+      "discountPct": 91,
+      "rating": 4.7,
+      "sold": 3516,
+      "commissionRate": 3,
+      "commission": 0.7797,
+      "affiliateUrl": "https://s.shopee.com.br/W9F8FXZgu",
+      "keyword": "triturador elétrico alho usb",
+      "category": "triturador elétrico alho usb",
+      "score": 80,
+      "firstSeenAt": "2026-12-24T10:11:29.798Z",
+      "lastPrice": 25.99,
+      "lastCheckedAt": "2026-12-24T10:11:29.798Z",
+      "sourceDetail": "api",
+      "shopName": "Dong Sheng Presente LTDA",
+      "shopId": "794850458",
+      "sellerCommissionRate": 0,
+      "shopeeCommissionRate": 3,
+      "variantPriceMin": 25.99,
+      "variantPriceMax": 25.99,
+      "offerPeriodStart": "1787713200",
+      "offerPeriodEnd": "32503651199",
+      "discoveryLane": "core",
+      "scoreComponents": {
+        "desire": 31,
+        "proof": 20.298002007184817,
+        "commercial": 17.12846800440827,
+        "freshnessRisk": 15,
+        "learning": 0,
+        "total": 80
+      },
+      "opportunity": {
+        "total": 62.9,
+        "dimensions": {
+          "demand": 22.3,
+          "discovery": 11,
+          "commercial": 15.1,
+          "editorial": 14.5
+        },
+        "classification": "B",
+        "type": "madura",
+        "types": [
+          "madura"
+        ],
+        "confidence": "baixa",
+        "justification": [
+          "demanda 22.3/30 (desejo 31/35, prova 20/25)",
+          "descoberta 11/25 (sem disseminação medida; mecanismo com 4 post(s) anterior(es))",
+          "concorrência: ShôRadar não medido",
+          "Meta Ads: tempo no ar não medido",
+          "comercial 15.1/25; editorial 14.5/20",
+          "classe B (62.9/100), tipo madura, confiança baixa",
+          "aprovações: comercial aprovado, editorial aprovado, Telegram aprovado, Reel aprovado"
+        ],
+        "missingEvidence": [
+          "score de fonte",
+          "disseminação/saturação de mercado",
+          "amostra de intenção nos comentários",
+          "comparação de anúncios",
+          "resultado próprio (clique/pedido/comissão)",
+          "concorrência/saturação ShôRadar (não medido)",
+          "tempo no ar de anúncio Meta (não medido)"
+        ],
+        "approvals": {
+          "commercial": {
+            "status": "aprovado",
+            "score": 15.1,
+            "reasons": [
+              "comercial 15.1/25 (desconto oficial provisório 68%, comissão R$ 0.78)",
+              "sem comparação de anúncios"
+            ]
+          },
+          "editorial": {
+            "status": "aprovado",
+            "score": 14.5,
+            "reasons": [
+              "editorial 14.5/20; sinais independentes: uau, problema, demonstracao, comercial"
+            ]
+          },
+          "distribution": {
+            "telegram": {
+              "status": "aprovado",
+              "score": 29.6,
+              "reasons": [
+                "classe B; comercial aprovado, editorial aprovado"
+              ]
+            },
+            "reel": {
+              "status": "aprovado",
+              "score": 14.5,
+              "reasons": [
+                "demonstração/uau filmável presente; Reel review de uso real é o formato"
+              ]
+            }
+          }
+        },
+        "exploration": {
+          "mode": "confirmar",
+          "targetConfirmPct": 75,
+          "targetExplorePct": 25,
+          "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
+        },
+        "assessedAt": "2026-12-24T10:10:12.731Z"
       }
     },
     {
@@ -6913,7 +7020,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-24T09:55:04.881Z"
+        "assessedAt": "2026-12-24T10:10:12.731Z"
       }
     },
     {
@@ -7025,7 +7132,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-24T09:55:04.881Z"
+        "assessedAt": "2026-12-24T10:10:12.731Z"
       }
     },
     {
@@ -7047,7 +7154,7 @@
       "score": 70,
       "firstSeenAt": "2026-12-21T23:10:21.270Z",
       "lastPrice": 68.4,
-      "lastCheckedAt": "2026-12-24T09:55:07.307Z",
+      "lastCheckedAt": "2026-12-24T10:11:41.863Z",
       "sourceDetail": "api",
       "shopName": "Loja Oficial N&M 2",
       "shopId": "1860453834",
@@ -7137,7 +7244,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-24T09:55:04.881Z"
+        "assessedAt": "2026-12-24T10:10:12.731Z"
       }
     }
   ],
@@ -7145,9 +7252,9 @@
   "paused": false,
   "postsToday": {
     "date": "2026-12-24",
-    "count": 0
+    "count": 1
   },
-  "lastRunAt": "2026-12-24T09:55:04.881Z",
+  "lastRunAt": "2026-12-24T10:10:12.731Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -8871,6 +8978,10 @@
       {
         "price": 66.57,
         "at": "2026-12-23T20:02:20.149Z"
+      },
+      {
+        "price": 66.57,
+        "at": "2026-12-24T10:10:12.731Z"
       }
     ],
     "23293631183": [
@@ -8884,9 +8995,15 @@
         "price": 142,
         "at": "2026-12-24T05:40:23.271Z"
       }
+    ],
+    "58253167237": [
+      {
+        "price": 25.99,
+        "at": "2026-12-24T10:11:29.798Z"
+      }
     ]
   },
-  "nextPostAfter": "2026-12-23T18:25:10.220Z",
+  "nextPostAfter": "2026-12-24T10:27:12.731Z",
   "mechanismResults": {
     "fone": {
       "posts": 10,
@@ -9267,7 +9384,7 @@
       "updatedAt": "2026-12-23T18:14:14.368Z"
     },
     "lanterna": {
-      "posts": 3,
+      "posts": 4,
       "clicks": 0,
       "entries": 0,
       "sales": 0,
@@ -9281,8 +9398,8 @@
       "approvedCommission": 0,
       "refundAmount": 0,
       "calibration": 0,
-      "lastPostedAt": "2026-12-18T12:55:13.580Z",
-      "updatedAt": "2026-12-23T18:14:14.368Z"
+      "lastPostedAt": "2026-12-24T10:10:12.731Z",
+      "updatedAt": "2026-12-24T10:10:12.731Z"
     },
     "compressor-pneu": {
       "posts": 2,
@@ -18376,7 +18493,7 @@
   "lastResultImportAt": "2026-12-23T18:14:14.368Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-24T09:55:04.881Z"
+    "checkedAt": "2026-12-24T10:10:12.731Z"
   },
   "channelMembersHistory": [
     {
