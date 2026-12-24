@@ -7133,13 +7133,13 @@
       "sold": 131,
       "commissionRate": 9,
       "commission": 12.78,
-      "affiliateUrl": "https://s.shopee.com.br/AKdAXhejov",
+      "affiliateUrl": "https://s.shopee.com.br/9fNUADrim0",
       "keyword": "barraca camping automatica",
       "category": "barraca camping automatica",
       "score": 78,
       "firstSeenAt": "2026-12-24T05:40:23.271Z",
       "lastPrice": 142,
-      "lastCheckedAt": "2026-12-24T09:27:50.617Z",
+      "lastCheckedAt": "2026-12-24T11:55:16.432Z",
       "sourceDetail": "api",
       "shopName": "Terra Força",
       "shopId": "1927398062",
@@ -7229,7 +7229,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-24T11:40:14.678Z"
+        "assessedAt": "2026-12-24T11:55:05.912Z"
       }
     },
     {
@@ -7341,7 +7341,7 @@
           "targetExplorePct": 25,
           "reason": "explorar ocasião/emoção/identidade dentro da cota de 10%"
         },
-        "assessedAt": "2026-12-24T11:40:14.678Z"
+        "assessedAt": "2026-12-24T11:55:05.912Z"
       }
     }
   ],
@@ -7351,7 +7351,7 @@
     "date": "2026-12-24",
     "count": 4
   },
-  "lastRunAt": "2026-12-24T11:40:14.678Z",
+  "lastRunAt": "2026-12-24T11:55:05.912Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -18608,7 +18608,7 @@
   "lastResultImportAt": "2026-12-23T18:14:14.368Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-24T11:40:14.678Z"
+    "checkedAt": "2026-12-24T11:55:05.912Z"
   },
   "channelMembersHistory": [
     {
