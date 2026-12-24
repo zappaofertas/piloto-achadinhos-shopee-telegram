@@ -162,7 +162,7 @@
   },
   {
     "id": "projetor-interativo-chao-2026-12-24",
-    "status": "discarded",
+    "status": "pending",
     "searchKeyword": "projetor interativo",
     "terms": [
       "projetor interativo",
@@ -214,8 +214,6 @@
     "expansionSourceId": "",
     "expansionSourceStatus": "",
     "expansionNeed": "",
-    "evidenceKind": "referencia-enviada-pelo-fabio",
-    "outcome": "sem anúncio com termos de fidelidade na busca",
-    "consumedAt": "2026-12-10T10:00:00.000Z"
+    "evidenceKind": "referencia-enviada-pelo-fabio"
   }
 ]
