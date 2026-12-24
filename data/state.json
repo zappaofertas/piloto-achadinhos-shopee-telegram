@@ -6801,7 +6801,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-24T06:40:10.123Z"
+        "assessedAt": "2026-12-24T06:55:08.674Z"
       }
     },
     {
@@ -6913,7 +6913,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-24T06:40:10.123Z"
+        "assessedAt": "2026-12-24T06:55:08.674Z"
       }
     },
     {
@@ -7025,7 +7025,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-24T06:40:10.123Z"
+        "assessedAt": "2026-12-24T06:55:08.674Z"
       }
     },
     {
@@ -7042,12 +7042,12 @@
       "commissionRate": 3,
       "commission": 2.052,
       "affiliateUrl": "https://s.shopee.com.br/8poMcnhehQ",
-      "keyword": "feed top performance vendidos",
-      "category": "feed top performance vendidos",
+      "keyword": "feed top performance relevancia",
+      "category": "feed top performance relevancia",
       "score": 70,
       "firstSeenAt": "2026-12-21T23:10:21.270Z",
       "lastPrice": 68.4,
-      "lastCheckedAt": "2026-12-24T06:40:59.908Z",
+      "lastCheckedAt": "2026-12-24T06:56:02.504Z",
       "sourceDetail": "api",
       "shopName": "Loja Oficial N&M 2",
       "shopId": "1860453834",
@@ -7137,7 +7137,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-24T06:40:10.123Z"
+        "assessedAt": "2026-12-24T06:55:08.674Z"
       }
     }
   ],
@@ -7147,7 +7147,7 @@
     "date": "2026-12-24",
     "count": 0
   },
-  "lastRunAt": "2026-12-24T06:40:10.123Z",
+  "lastRunAt": "2026-12-24T06:55:08.674Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -18376,7 +18376,7 @@
   "lastResultImportAt": "2026-12-23T18:14:14.368Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-24T06:40:10.123Z"
+    "checkedAt": "2026-12-24T06:55:08.674Z"
   },
   "channelMembersHistory": [
     {
