@@ -7224,6 +7224,113 @@
         "learning": 0,
         "total": 78
       }
+    },
+    "58267597615": {
+      "postedAt": "2026-12-24T12:46:14.152Z",
+      "telegramMessageId": 239,
+      "price": 95.98,
+      "title": "Mini Drone Quadricóptero 2.4GHz 4CH com Luz LED Giro 360° Bateria Recarregável Controle Remoto Infantil",
+      "category": "drone com camera controle remoto",
+      "mechanism": "drone",
+      "broadCategory": "eletronicos",
+      "shopName": "ROBT003",
+      "shopId": "1912940842",
+      "channel": "telegram",
+      "subIds": [
+        "zappa",
+        "telegram",
+        "drone",
+        "core"
+      ],
+      "shortUrl": "https://s.shopee.com.br/6fjseDL4wR",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820m2-mv4hpwomvojlc3",
+      "affiliateUrl": "https://s.shopee.com.br/6fjseDL4wR",
+      "originalPrice": 95.98,
+      "discountPct": 58,
+      "rating": 4.9,
+      "sold": 317,
+      "discoveryLane": "core",
+      "opportunity": {
+        "total": 64.3,
+        "dimensions": {
+          "demand": 21.1,
+          "discovery": 13,
+          "commercial": 16.2,
+          "editorial": 14
+        },
+        "classification": "B",
+        "type": "madura",
+        "types": [
+          "madura"
+        ],
+        "confidence": "baixa",
+        "justification": [
+          "demanda 21.1/30 (desejo 30/35, prova 18/25)",
+          "descoberta 13/25 (sem disseminação medida; mecanismo com 1 post(s) anterior(es))",
+          "concorrência: ShôRadar não medido",
+          "Meta Ads: tempo no ar não medido",
+          "comercial 16.2/25; editorial 14/20",
+          "classe B (64.3/100), tipo madura, confiança baixa",
+          "aprovações: comercial aprovado, editorial aprovado, Telegram aprovado, Reel aprovado"
+        ],
+        "missingEvidence": [
+          "score de fonte",
+          "disseminação/saturação de mercado",
+          "amostra de intenção nos comentários",
+          "comparação de anúncios",
+          "resultado próprio (clique/pedido/comissão)",
+          "concorrência/saturação ShôRadar (não medido)",
+          "tempo no ar de anúncio Meta (não medido)"
+        ],
+        "approvals": {
+          "commercial": {
+            "status": "aprovado",
+            "score": 16.2,
+            "reasons": [
+              "comercial 16.2/25 (desconto oficial provisório 44%, comissão R$ 7.68)",
+              "sem comparação de anúncios"
+            ]
+          },
+          "editorial": {
+            "status": "aprovado",
+            "score": 14,
+            "reasons": [
+              "editorial 14/20; sinais independentes: uau, demonstracao, especializado, comercial"
+            ]
+          },
+          "distribution": {
+            "telegram": {
+              "status": "aprovado",
+              "score": 30.2,
+              "reasons": [
+                "classe B; comercial aprovado, editorial aprovado"
+              ]
+            },
+            "reel": {
+              "status": "aprovado",
+              "score": 14,
+              "reasons": [
+                "demonstração/uau filmável presente; Reel review de uso real é o formato"
+              ]
+            }
+          }
+        },
+        "exploration": {
+          "mode": "confirmar",
+          "targetConfirmPct": 75,
+          "targetExplorePct": 25,
+          "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
+        },
+        "assessedAt": "2026-12-24T12:46:14.152Z"
+      },
+      "scoreComponents": {
+        "desire": 30,
+        "proof": 18.383999819552066,
+        "commercial": 18.705825206577888,
+        "freshnessRisk": 15,
+        "learning": 0,
+        "total": 79
+      }
     }
   },
   "queue": [
@@ -7336,7 +7443,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-24T12:44:57.691Z"
+        "assessedAt": "2026-12-24T12:46:14.152Z"
       }
     },
     {
@@ -7448,7 +7555,7 @@
           "targetExplorePct": 25,
           "reason": "explorar ocasião/emoção/identidade dentro da cota de 10%"
         },
-        "assessedAt": "2026-12-24T12:44:57.691Z"
+        "assessedAt": "2026-12-24T12:46:14.152Z"
       }
     }
   ],
@@ -7456,9 +7563,9 @@
   "paused": false,
   "postsToday": {
     "date": "2026-12-24",
-    "count": 5
+    "count": 6
   },
-  "lastRunAt": "2026-12-24T12:44:57.691Z",
+  "lastRunAt": "2026-12-24T12:46:14.152Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -9233,9 +9340,19 @@
         "price": 239,
         "at": "2026-12-24T12:10:07.290Z"
       }
+    ],
+    "58267597615": [
+      {
+        "price": 95.98,
+        "at": "2026-12-24T12:46:18.511Z"
+      },
+      {
+        "price": 95.98,
+        "at": "2026-12-24T12:46:14.152Z"
+      }
     ]
   },
-  "nextPostAfter": "2026-12-24T12:25:07.290Z",
+  "nextPostAfter": "2026-12-24T13:01:14.152Z",
   "mechanismResults": {
     "fone": {
       "posts": 10,
@@ -9796,7 +9913,7 @@
       "updatedAt": "2026-12-23T18:14:14.368Z"
     },
     "drone": {
-      "posts": 1,
+      "posts": 2,
       "clicks": 0,
       "entries": 0,
       "sales": 0,
@@ -9810,8 +9927,8 @@
       "approvedCommission": 0,
       "refundAmount": 0,
       "calibration": 0,
-      "lastPostedAt": "2026-12-18T10:55:20.291Z",
-      "updatedAt": "2026-12-23T18:14:14.368Z"
+      "lastPostedAt": "2026-12-24T12:46:14.152Z",
+      "updatedAt": "2026-12-24T12:46:14.152Z"
     },
     "umidificador": {
       "posts": 3,
@@ -18725,7 +18842,7 @@
   "lastResultImportAt": "2026-12-23T18:14:14.368Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-24T12:44:57.691Z"
+    "checkedAt": "2026-12-24T12:46:14.152Z"
   },
   "channelMembersHistory": [
     {
