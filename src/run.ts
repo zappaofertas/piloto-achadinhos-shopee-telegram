@@ -556,6 +556,71 @@ const GENERIC_VALIDATED_TERMS = new Set([
 ]);
 
 /**
+ * NICHOS PROFUNDOS (Fábio, 2026-12-24 — simplificação da varredura):
+ * brinquedos, bebês/criança, pet, casa e acessórios, materiais de
+ * construção/ferramentas, automotivo, casa e jardim (+ vizinhos diretos:
+ * cozinha, organização, limpeza doméstica, decoração, iluminação,
+ * cama/banho, churrasco). Identificação pela keyword de origem da oferta
+ * (a categoria da oferta é a própria keyword). Regras nesses nichos:
+ *  - mínimo de vendas sobe de 100 para 300;
+ *  - 500+ vendas com nota ≥ piso é PROVA FORTE: se o ÚNICO corte for o
+ *    desconto entre 15% e o piso (20%), o item PASSA com a exceção
+ *    registrada (deepNicheException). Qualquer outro corte segue valendo.
+ * Fora desses nichos, os pisos originais não mudam.
+ */
+const DEEP_NICHE_TERMS = [
+  // brinquedos
+  'brinquedo', 'montessori', 'quebra-cabeca', 'quebra cabeca', 'pelucia',
+  'massinha', 'tabuleiro', 'blocos de montar', 'bloco magnetico',
+  // bebês / criança
+  'bebe', 'infantil', 'crianca', 'mamadeira', 'fralda', 'banheira bebe',
+  'tapete atividades', 'mordedor', 'babador',
+  // pet
+  'pet', 'gato', 'cachorro', 'comedouro', 'coleira', 'aquario',
+  // casa e acessórios (+ vizinhos: cozinha, organização, limpeza, decoração)
+  'casa', 'cozinha', 'banheiro', 'organizador', 'organizadora', 'decoracao',
+  'luminaria', 'cortina', 'chuveiro', 'torneira', 'esfregao', 'mop',
+  'limpeza', 'airfryer', 'seladora', 'lixeira', 'cabide', 'varal',
+  'colchao', 'travesseiro', 'utensilios',
+  // materiais de construção / ferramentas
+  'ferramenta', 'ferramentas', 'furadeira', 'parafusadeira', 'trena', 'nivel laser',
+  'medidor de distancia', 'soquete', 'alicate', 'lixadeira', 'construcao',
+  'reforma', 'encanamento', 'cola quente',
+  // automotivo
+  'carro', 'automotivo', 'veicular', 'veiculo', 'pneu', 'retrovisor', 'moto',
+  // casa e jardim (+ vizinho churrasco)
+  'jardim', 'poda', 'mangueira', 'grama', 'irrigacao', 'vaso de planta',
+  'jardinagem', 'churrasq', 'rede de descanso',
+];
+
+export function isDeepNicheKeyword(keyword: string | undefined): boolean {
+  if (!keyword) return false;
+  const normalized = normalizeTitle(keyword).trim();
+  const tokens = new Set(normalized.split(/\s+/));
+  return DEEP_NICHE_TERMS.some((t) =>
+    t.includes(' ') ? normalized.includes(t) : tokens.has(t));
+}
+
+/** Piso de vendas efetivo: 300 nos nichos profundos, cfg.minSold nos demais. */
+export function effectiveMinSold(offer: Offer, cfg: PilotConfig): number {
+  return isDeepNicheKeyword(offer.keyword) ? Math.max(cfg.minSold, 300) : cfg.minSold;
+}
+
+/**
+ * Exceção de desconto dos nichos profundos: devolve o registro da
+ * exceção quando ela se aplica (desconto 15%–piso, 500+ vendas, nota ≥
+ * piso, nicho profundo), ou null. O desconto continua sendo o único
+ * piso afrouxado: quem passa por aqui ainda enfrenta nota, vendas,
+ * preço, diferencial, score e anti-repetição normalmente.
+ */
+export function deepNicheExceptionNote(offer: Offer, cfg: PilotConfig): string | null {
+  if (!isDeepNicheKeyword(offer.keyword)) return null;
+  if (offer.discountPct < 15 || offer.discountPct >= cfg.minDiscountPct) return null;
+  if (offer.sold < 500 || offer.rating < cfg.minRating) return null;
+  return `exceção nichos profundos (Fábio 2026-12-24): desconto ${offer.discountPct}% (15–${cfg.minDiscountPct}%) aceito por prova forte — ${offer.sold} vendas, nota ${offer.rating}`;
+}
+
+/**
  * Título fiel ao produto validado? Termo genérico solto nunca basta:
  * em 21/12, "sincero" sozinho postou um broche anime errado. Fidelidade
  * exige frase distintiva (2+ palavras) presente no título, ou termo único
@@ -582,11 +647,14 @@ export function filterReason(offer: Offer, cfg: PilotConfig, priceHistory: numbe
   // segurança continuam valendo.
   const outlier = offer.validated && (offer.validatedTier === 'outlier' || offer.validatedTier === 'provavel');
   const recent = offer.validated && offer.validatedTier === 'recent';
-  if (!outlier && offer.discountPct < cfg.minDiscountPct) {
+  // Exceção nichos profundos (Fábio, 2026-12-24): desconto 15%–piso com
+  // prova forte (500+ vendas, nota ≥ piso) não corta — ver
+  // deepNicheExceptionNote. Qualquer outro motivo segue cortando.
+  if (!outlier && offer.discountPct < cfg.minDiscountPct && !deepNicheExceptionNote(offer, cfg)) {
     return `desconto ${offer.discountPct}% abaixo do mínimo ${cfg.minDiscountPct}%`;
   }
   if (!outlier && !recent && offer.rating < cfg.minRating) return `avaliação ${offer.rating} abaixo de ${cfg.minRating}`;
-  if (!outlier && !recent && offer.sold < cfg.minSold) return `vendas ${offer.sold} abaixo de ${cfg.minSold}`;
+  if (!outlier && !recent && offer.sold < effectiveMinSold(offer, cfg)) return `vendas ${offer.sold} abaixo de ${effectiveMinSold(offer, cfg)}`;
   if (!offer.affiliateUrl) return 'sem URL de afiliado';
   // Anti-lojinha (2026-12-14, Fábio): commodity de reposição genérica
   // (saco de lixo, tira-manchas, faixa de cabelo, pasta, tampa...) não
@@ -1182,10 +1250,16 @@ export async function runCycle(opts: RunCycleOptions = {}): Promise<RunCycleResu
     }
 
     if (rejection.size) log(`[piloto] Rejeições "${kw}": ${[...rejection.entries()].sort((a,b)=>b[1]-a[1]).map(([r,n])=>`${r}=${n}`).join('; ')}.`);
+    // Exceção nichos profundos: registra no item (persiste na fila/estado)
+    // e no log, para auditoria — ordem de Fábio, 2026-12-24.
+    for (const q of toQueue) {
+      const note = deepNicheExceptionNote(q, cfg);
+      if (note) q.deepNicheException = note;
+    }
     state.queue = enqueue(state.queue, toQueue);
     result.queued += toQueue.length;
     for (const q of toQueue) {
-      log(`[piloto] Enfileirada: "${q.title.slice(0, 80)}" | R$ ${q.price.toFixed(2)} | desconto ${q.discountPct}% | nota ${q.rating} | vendidos ${q.sold} | score ${q.score} | oportunidade ${q.opportunity ? `${q.opportunity.classification}/${Math.round(q.opportunity.total)} ${q.opportunity.type} ${q.opportunity.exploration.mode}` : 'sem'} | mecanismo ${mechanismOf(q)} | item ${q.itemId} | fonte "${kw}".`);
+      log(`[piloto] Enfileirada: "${q.title.slice(0, 80)}" | R$ ${q.price.toFixed(2)} | desconto ${q.discountPct}% | nota ${q.rating} | vendidos ${q.sold} | score ${q.score} | oportunidade ${q.opportunity ? `${q.opportunity.classification}/${Math.round(q.opportunity.total)} ${q.opportunity.type} ${q.opportunity.exploration.mode}` : 'sem'} | mecanismo ${mechanismOf(q)} | item ${q.itemId} | fonte "${kw}"${q.deepNicheException ? ` | ${q.deepNicheException}` : ''}.`);
     }
     log(`[piloto] Fila: ${state.queue.length} oferta(s) (${postableCount()} postável(is)); ${toQueue.length} nova(s) de "${kw}".`);
 

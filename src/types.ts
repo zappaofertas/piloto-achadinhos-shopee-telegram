@@ -61,6 +61,12 @@ export interface Offer {
   sourceDetail?: 'api' | 'manual';
   /** Produto validado por perfil grande: nota/vendas não travam a carona. */
   validated?: boolean;
+  /**
+   * Exceção dos nichos profundos (Fábio, 2026-12-24): item aprovado com
+   * desconto 15–19% por prova forte (500+ vendas, nota ≥ piso). Guarda o
+   * registro da exceção aplicada, para auditoria no estado/fila.
+   */
+  deepNicheException?: string;
   /** Camada da carona: outlier fiel, recente fiel ou adjacente comum. */
   validatedTier?: ValidatedTier;
   /** Plays externos informados na carona (prova, nunca inventado). */

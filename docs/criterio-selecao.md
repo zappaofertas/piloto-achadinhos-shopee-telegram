@@ -549,3 +549,15 @@ Ordem expressa do Fábio em 2026-12-24 09:50, durante a varredura ampliada rodad
 - O que **não** muda: pisos originais intactos (preço R$15–500, desconto ≥20%, nota ≥4,6, vendas ≥100, score ≥60), diferencial, anti-lojinha/commodity, fidelidade, anti-repetição, tetos/cooldown por mecanismo/categoria, trava classe B+ na lane comum, ShôRadar e demais portões das seções anteriores. A mudança é só de PÚBLICO-ALVO da descoberta/seleção, não de qualidade.
 - O destrave de perfil (grade, posicionamento editorial do Instagram) é frente separada e não é alterado por esta seção; esta regra vale para o que o robô DESCOBRE e SELECIONA.
 - Critérios originais nunca são apagados: esta seção agrega a remoção do filtro de público, preservado o histórico acima.
+
+## Nichos profundos — julgamento de vendas simplificado + exceção de desconto por prova forte (Fábio, 2026-12-24)
+
+Ordem expressa do Fábio em 2026-12-24 13:24, após as varreduras rodadas 1–2 (6.217 ofertas, 1 aprovado): **"Simplifique isso. Aprofunde mais em brinquedos, bebês, pet, casa e acessórios, materiais de construção, itens automotivos, casa e jardim — nesses nichos tem muitas coisas surpreendentes. Se tiver mais de 500 vendas (julgue o mínimo adequado) não pode valer [descartar por margem pequena]."**
+
+Vale SOMENTE nestes nichos (identificados pela keyword de origem da oferta): **brinquedos, bebês/criança, pet, casa e acessórios, materiais de construção/ferramentas, automotivo, casa e jardim** — e vizinhos diretos (cozinha, organização, limpeza doméstica, decoração, iluminação, cama/banho, churrasco).
+
+- **Mínimo de vendas = 300 nesses nichos** (nos demais nichos segue o piso original de 100). Julgamento do mínimo adequado: 300 filtra listagem fria sem estrangular nicho de ticket menor, onde 500 seria alto demais como piso geral.
+- **500+ vendas com nota ≥4,6 é PROVA FORTE**: produto com essa prova não pode ser descartado por margem pequena de desconto.
+- **Exceção registrada**: se o ÚNICO corte do item for o desconto entre **15% e 19%** (piso geral 20%) e ele tiver **500+ vendas e nota ≥4,6**, ele **PASSA para a fila** com a exceção registrada no item (`deepNicheException`, visível no log de enfileiramento e no estado). Qualquer outro corte (preço fora de R$15–500, nota <4,6, vendas <300, sem diferencial, commodity, score, classe, anti-repetição/tetos) continua cortando normalmente — a exceção afrouxa UM piso só, e só com prova forte.
+- Fora desses nichos, nada muda: pisos originais (preço R$15–500, desconto ≥20%, nota ≥4,6, vendas ≥100, score ≥60) intactos.
+- Implementação: `src/run.ts` (`isDeepNicheKeyword`, `effectiveMinSold`, `deepNicheExceptionNote` em `filterReason`), testes em `tests/deep-niche.test.mjs`. Critérios originais agregados, nunca apagados — esta seção é a exceção expressa do Fábio para os nichos profundos.
