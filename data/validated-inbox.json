@@ -1,1 +1,58 @@
-[]
+[
+  {
+    "candidateEvidenceJson": "{\"buscaProfundaShopeeWeb\": [{\"anuncio\": \"NIIMBOT D110 Impressora de Etiquetas Inteligente Térmica Bluetooth Impressora sem Tinta para iOS Android\", \"loja\": \"SUPER CHETO (Shopee)\", \"preco\": 130.95, \"nota\": 4.9, \"vendas\": 1293, \"fonte\": \"dailyoffice.com.br, conferido em 28/10/2026\"}, {\"anuncio\": \"NIIMBOT D110 (mesmo título)\", \"loja\": \"Niimbot Official Store (Shopee)\", \"preco\": \"80.99-207.98\", \"nota\": 5.0, \"vendas\": 519, \"fonte\": \"dailyoffice.com.br, conferido em 23/10/2026\"}, {\"anuncio\": \"GENAI Impressora De Etiqueta Térmica Portátil Sem Fio Bluetooth + 1 Rolo Etiqueta\", \"loja\": \"GENAI TRADING (Shopee)\", \"preco\": 79.97, \"nota\": 5.0, \"vendas\": 279, \"fonte\": \"dailyoffice.com.br, conferido em 28/10/2026\"}, {\"anuncio\": \"Impressora de etiquetas Bluetooth portátil modelo L12 com 1 rolo\", \"loja\": \"tankix0.br (Shopee)\", \"preco\": 139.9, \"nota\": 4.9, \"vendas\": 308, \"fonte\": \"dailyoffice.com.br, conferido em 28/10/2026\"}, {\"anuncio\": \"Mecolour mini impressora térmica de etiquetas com 1 rolo\", \"loja\": \"Mecolour loja oficial (Shopee)\", \"preco\": 99.0, \"nota\": 5.0, \"vendas\": 366, \"fonte\": \"dailyoffice.com.br etiquetadora, conferido em 23/10/2026\"}], \"conclusao\": \"mecanismo fiel amplamente vendido na Shopee BR (térmica portátil bluetooth p/ etiquetas/adesivos via app), notas 4.9-5.0 e vendas ate 1.293+\"}",
+    "commentSamples": [
+      "eu quero",
+      "manda o link"
+    ],
+    "comments": 1277,
+    "curatedProfile": true,
+    "distinctiveFeatures": [
+      "imprime etiqueta de envio, adesivo redondo de logo e tag de embalagem",
+      "conecta no celular por bluetooth via app",
+      "térmica, sem tinta",
+      "portátil, cabe na mão"
+    ],
+    "evidenceKind": "referencia-enviada-pelo-fabio",
+    "expansionNeed": "",
+    "expansionSourceId": "",
+    "expansionSourceStatus": "",
+    "form": true,
+    "id": "mini-impressora-termica-etiquetas-2026-12-24",
+    "imageDescription": true,
+    "mechanism": true,
+    "observationsJson": "{\"enviadoPor\": \"Fabio\", \"curtidas\": 3616, \"comentarios\": 1277, \"intencao\": \"comentarios dominados por eu quero/manda o link; publico = pequenos vendedores e lojistas\", \"seguidoresPerfil\": 33200}",
+    "plays": 0,
+    "previousComments": 0,
+    "previousPlays": 0,
+    "previousSnapshotAt": "",
+    "productKey": "mini-impressora-termica-etiquetas",
+    "profileMedianPlays": 0,
+    "publishedAt": "",
+    "referenceCategory": "escritorio/embalagem",
+    "referenceForm": "mini impressora portátil rosa, formato compacto de mão",
+    "referenceImageDescription": "criadora imprime etiquetas de envio, adesivos redondos de logo e tags de embalagem direto do celular numa mini impressora térmica rosa (Phomemo)",
+    "referenceMechanism": "impressão térmica portátil bluetooth de etiquetas/adesivos via app do celular, sem tinta",
+    "referencePostUrl": "https://www.instagram.com/reel/DhGrowXBHfv/",
+    "referenceProfile": "lolomkt_",
+    "referenceTitle": "Mini impressora térmica de etiquetas portátil (Phomemo rosa) — demonstração @lolomkt_",
+    "searchKeyword": "impressora etiquetas térmica bluetooth",
+    "snapshotAt": "2026-12-24T13:34:00-03:00",
+    "source": "reference-profile",
+    "status": "discarded",
+    "terms": [
+      "impressora térmica etiquetas portátil bluetooth",
+      "phomemo",
+      "niimbot",
+      "mini impressora adesivos",
+      "impressora etiquetas envio",
+      "etiquetadora bluetooth"
+    ],
+    "tier": "recent",
+    "videoCreators": 0,
+    "videoDemonstrated": true,
+    "videoSales": 0,
+    "outcome": "sem anúncio com termos de fidelidade na busca",
+    "consumedAt": "2026-12-10T21:00:00.000Z"
+  }
+]
