@@ -7438,6 +7438,113 @@
         "learning": 0,
         "total": 69
       }
+    },
+    "58212391709": {
+      "postedAt": "2026-12-24T16:36:44.731Z",
+      "telegramMessageId": 241,
+      "price": 76.99,
+      "title": "HiGooGoo Fita LED Neon RGB 10 Metros IP65 Fita de LED Flexível Decoração de Natal",
+      "category": "fita led rgb",
+      "mechanism": "led",
+      "broadCategory": "iluminacao",
+      "shopName": "HIGOOGOO666",
+      "shopId": "1748099581",
+      "channel": "telegram",
+      "subIds": [
+        "zappa",
+        "telegram",
+        "led",
+        "occasion"
+      ],
+      "shortUrl": "https://s.shopee.com.br/5qAlujemHV",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820m4-mwzfipbpmqdd4b",
+      "affiliateUrl": "https://s.shopee.com.br/5qAlujemHV",
+      "originalPrice": 76.99,
+      "discountPct": 53,
+      "rating": 4.9,
+      "sold": 148,
+      "discoveryLane": "occasion",
+      "opportunity": {
+        "total": 56,
+        "dimensions": {
+          "demand": 17.4,
+          "discovery": 12,
+          "commercial": 16.1,
+          "editorial": 10.5
+        },
+        "classification": "C",
+        "type": "madura",
+        "types": [
+          "madura"
+        ],
+        "confidence": "baixa",
+        "justification": [
+          "demanda 17.4/30 (desejo 23/35, prova 17/25)",
+          "descoberta 12/25 (sem disseminação medida; mecanismo com 7 post(s) anterior(es))",
+          "concorrência: ShôRadar não medido",
+          "Meta Ads: tempo no ar não medido",
+          "comercial 16.1/25; editorial 10.5/20",
+          "classe C (56/100), tipo madura, confiança baixa",
+          "aprovações: comercial aprovado, editorial monitorar, Telegram monitorar, Reel monitorar"
+        ],
+        "missingEvidence": [
+          "score de fonte",
+          "disseminação/saturação de mercado",
+          "amostra de intenção nos comentários",
+          "comparação de anúncios",
+          "resultado próprio (clique/pedido/comissão)",
+          "concorrência/saturação ShôRadar (não medido)",
+          "tempo no ar de anúncio Meta (não medido)"
+        ],
+        "approvals": {
+          "commercial": {
+            "status": "aprovado",
+            "score": 16.1,
+            "reasons": [
+              "comercial 16.1/25 (desconto oficial provisório 40%, comissão R$ 11.55)",
+              "sem comparação de anúncios"
+            ]
+          },
+          "editorial": {
+            "status": "monitorar",
+            "score": 10.5,
+            "reasons": [
+              "editorial 10.5/20; sinais independentes: uau, especializado, comercial"
+            ]
+          },
+          "distribution": {
+            "telegram": {
+              "status": "monitorar",
+              "score": 26.6,
+              "reasons": [
+                "classe C; comercial aprovado, editorial monitorar"
+              ]
+            },
+            "reel": {
+              "status": "monitorar",
+              "score": 10.5,
+              "reasons": [
+                "demonstração/uau filmável presente; Reel review de uso real é o formato"
+              ]
+            }
+          }
+        },
+        "exploration": {
+          "mode": "explorar",
+          "targetConfirmPct": 75,
+          "targetExplorePct": 25,
+          "reason": "explorar ocasião/emoção/identidade dentro da cota de 10%"
+        },
+        "assessedAt": "2026-12-24T16:36:44.731Z"
+      },
+      "scoreComponents": {
+        "desire": 23,
+        "proof": 17.14936003041746,
+        "commercial": 18.517857142857142,
+        "freshnessRisk": 15,
+        "learning": 0,
+        "total": 68
+      }
     }
   },
   "queue": [
@@ -7670,9 +7777,9 @@
   "paused": false,
   "postsToday": {
     "date": "2026-12-24",
-    "count": 7
+    "count": 8
   },
-  "lastRunAt": "2026-12-24T16:25:10.426Z",
+  "lastRunAt": "2026-12-24T16:36:44.731Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -9467,9 +9574,19 @@
         "price": 16.95,
         "at": "2026-12-24T13:06:23.293Z"
       }
+    ],
+    "58212391709": [
+      {
+        "price": 76.99,
+        "at": "2026-12-24T16:36:44.731Z"
+      },
+      {
+        "price": 76.99,
+        "at": "2026-12-24T16:40:03.675Z"
+      }
     ]
   },
-  "nextPostAfter": "2026-12-24T13:22:23.293Z",
+  "nextPostAfter": "2026-12-24T16:50:44.731Z",
   "mechanismResults": {
     "fone": {
       "posts": 10,
@@ -9508,7 +9625,7 @@
       "updatedAt": "2026-12-23T18:14:14.368Z"
     },
     "led": {
-      "posts": 12,
+      "posts": 13,
       "clicks": 0,
       "entries": 0,
       "sales": 0,
@@ -9522,8 +9639,8 @@
       "approvedCommission": 0,
       "refundAmount": 0,
       "calibration": 0,
-      "lastPostedAt": "2026-12-21T15:40:13.484Z",
-      "updatedAt": "2026-12-23T18:14:14.368Z"
+      "lastPostedAt": "2026-12-24T16:36:44.731Z",
+      "updatedAt": "2026-12-24T16:36:44.731Z"
     },
     "outros": {
       "posts": 34,
@@ -11072,6 +11189,24 @@
       "calibration": 0,
       "lastPostedAt": "2026-12-21T14:56:57.740Z",
       "updatedAt": "2026-12-22T18:15:21.115Z"
+    },
+    "mochila": {
+      "posts": 1,
+      "clicks": 0,
+      "entries": 0,
+      "sales": 0,
+      "commission": 0,
+      "lastPostedAt": "2026-12-10T16:05:51.855Z",
+      "updatedAt": "2026-12-10T16:05:51.855Z"
+    },
+    "barraca-camping": {
+      "posts": 1,
+      "clicks": 0,
+      "entries": 0,
+      "sales": 0,
+      "commission": 0,
+      "lastPostedAt": "2026-12-21T15:40:13.484Z",
+      "updatedAt": "2026-12-21T15:40:13.484Z"
     }
   },
   "radarObservations": {
@@ -18959,7 +19094,7 @@
   "lastResultImportAt": "2026-12-23T18:14:14.368Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-24T16:25:10.426Z"
+    "checkedAt": "2026-12-24T16:36:44.731Z"
   },
   "channelMembersHistory": [
     {
