@@ -107,5 +107,57 @@
     "videoCreators": 0,
     "videoDemonstrated": true,
     "videoSales": 0
+  },
+  {
+    "id": "caneta-popcorn-2026-12-24",
+    "status": "pending",
+    "searchKeyword": "caneta popcorn",
+    "terms": [
+      "caneta popcorn",
+      "popcorn pens",
+      "caneta pipoca",
+      "caneta puff",
+      "caneta relevo 3d"
+    ],
+    "tier": "recent",
+    "plays": 0,
+    "comments": 628,
+    "profileMedianPlays": 0,
+    "form": true,
+    "mechanism": true,
+    "imageDescription": true,
+    "curatedProfile": true,
+    "publishedAt": "2026-12-08T00:00:00-03:00",
+    "snapshotAt": "2026-12-24T13:37:00-03:00",
+    "previousPlays": 0,
+    "previousComments": 0,
+    "previousSnapshotAt": "",
+    "referenceProfile": "dicasdisruptivas",
+    "referencePostUrl": "https://www.instagram.com/p/DgrvZCbmvtJ/",
+    "source": "reference-profile",
+    "videoDemonstrated": true,
+    "videoSales": 0,
+    "videoCreators": 0,
+    "commentSamples": [
+      "quero o link"
+    ],
+    "productKey": "caneta-popcorn",
+    "observationsJson": "{\"enviadoPor\": \"Fabio\", \"perfil\": \"dicasdisruptivas (1,25M seguidores)\", \"comentarios\": 628, \"intencao\": \"comentarios dominados por 'quero o link'\", \"analiseMecanismoAntiRepeticao\": \"marca-texto ja postado (item 23197998299, 11/12) = mecanismo TROCA DE COR por secoes conectaveis/carimbo roller, sem calor; popcorn = mecanismo EXPANSAO TERMICA da tinta (desenha, aplica secador/soprador e a tinta infla em relevo 3D). Mecanismos DISTINTOS: nao bloquear pela categoria ampla papelaria/canetas. No dedup.ts, titulos com 'caneta 3d' colapsam em 'caneta-3d' (mecanismo proprio, nunca postado); marca-texto nao tem sinonimo de mecanismo que colida com popcorn. Cooldown do marca-texto (11/12) tambem ja venceu (>7 dias).\"}",
+    "referenceTitle": "Canetas Popcorn - marcadores cuja tinta infla com calor virando desenho 3D em relevo",
+    "referenceCategory": "papelaria / arte e artesanato infantil",
+    "referenceForm": "kit de marcadores grossos 6 ou 12 cores em caixa 'POPCORN PENS - Add heat to make your art POP!'",
+    "referenceMechanism": "tinta termoexpansivel: desenha normalmente, aplica calor (secador de cabelo/soprador) por alguns segundos e a tinta infla, virando relevo 3D texturizado tipo pipoca",
+    "referenceImageDescription": "video de demonstracao: desenhos planos (arco-iris, estrela, Papai Noel, arvore) inflando em relevo 3D apos o secador",
+    "distinctiveFeatures": [
+      "tinta expande com calor (secador/soprador)",
+      "desenho plano vira relevo 3D tipo pipoca",
+      "kits de 6 ou 12 cores",
+      "efeito visual completo na demonstracao: desenhar -> aquecer -> inflar"
+    ],
+    "candidateEvidenceJson": "{\"buscaWebShopeeBR\": \"produto amplamente vendido na Shopee BR: dezenas de afiliados com 'Achei na Shopee' e link Shopee ativo (brasilofertasachei 3,7K likes/7,7K comentarios 01/12; lilika_shopee ShopeeVideo 05/12; rafa_shop_tips 06/12; caioeovovoanesio vendendo a R$32,99/R$28,45 via link Shopee 03-09/12; achadinhosexpress.br R$45,37/R$28,99 na Shopee 15/12; marcelofontaine999 'COMPRE NA SHOPEE AGORA' 17/12; laura.indica_ ID de busca Shopee CKG-GMR-XUQ)\", \"shortLinkShopeeTerceiro\": \"s.shopee.com.br/6VQ836pmHG citado como link de compra Shopee do kit (Clube das Ofertas/Threads 11/12) - dominio bloqueado para leitura nesta rota; preco/nota/vendas do anuncio especifico ficam para a busca via API oficial\", \"foraDaShopee\": \"Mercado Livre BR: kits 6/12 cores R$58,20-110,34 (varios anuncios ativos); BCL Distribuidora R$32,79 (6 cores); China Atacadista varejo R$16/un\", \"internacional\": \"Shopee PH/SG: LANSEL Puffy Fabric Markers / 3D Popcorn Pens 12 Pack (tinta termoexpansivel, nota 4,79 no PH) - mesmo produto global\", \"conclusao\": \"mecanismo fiel (tinta que expande com calor) amplamente vendido na Shopee BR; anuncio especifico a confirmar pela API oficial de afiliados\"}",
+    "expansionSourceId": "",
+    "expansionSourceStatus": "",
+    "expansionNeed": "",
+    "evidenceKind": "referencia-enviada-pelo-fabio"
   }
 ]
