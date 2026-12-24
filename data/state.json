@@ -7652,6 +7652,176 @@
         "learning": 0,
         "total": 79
       }
+    },
+    "41430907457": {
+      "postedAt": "2026-12-24T17:53:29.958Z",
+      "telegramMessageId": 243,
+      "price": 22.99,
+      "title": "Aquecedor de Caneca USB Silicone Antiderrapante para Mesa",
+      "category": "aquecedor de caneca",
+      "mechanism": "caneca",
+      "broadCategory": "cozinha",
+      "shopName": "WavyBox",
+      "shopId": "1151851241",
+      "channel": "telegram",
+      "subIds": [
+        "zappa",
+        "telegram",
+        "caneca",
+        "emagrecerpermanente"
+      ],
+      "shortUrl": "https://s.shopee.com.br/5frLnU6y6o",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820lw-mo9pc9avrgn9cb",
+      "affiliateUrl": "https://s.shopee.com.br/5frLnU6y6o",
+      "originalPrice": 22.99,
+      "discountPct": 62,
+      "rating": 5,
+      "sold": 3,
+      "discoveryLane": "validated",
+      "validatedTier": "recent",
+      "referenceProfile": "emagrecerpermanente",
+      "referencePostUrl": "https://www.instagram.com/p/Dg3TSnNk7cH/",
+      "referencePublishedAt": "2026-12-12T00:00:00-03:00",
+      "referenceSnapshotAt": "2026-12-24T17:43:00.000Z",
+      "validatedAgeHours": 302.7,
+      "validatedPlaysPerHour": 0,
+      "validatedCommentsPerHour": 2.1,
+      "validatedMomentumScore": 4,
+      "radarCommentIntentScore": 100,
+      "radarPurchaseIntentRate": 1,
+      "identification": {
+        "level": "forte",
+        "score": 75,
+        "eligibleForValidatedPriority": true,
+        "checks": {
+          "category": "unknown",
+          "form": "match",
+          "mechanism": "match",
+          "imageDescription": "match",
+          "distinctiveFeatures": "unknown"
+        },
+        "matchedFeatures": [],
+        "missingFeatures": [
+          "base aquecedora elétrica USB mantém a bebida a ~55°C",
+          "derrete chocolate direto na caneca (mini fondue) — efeito visual imediato",
+          "kit caneca de cerâmica 380ml + base com sensor de gravidade",
+          "presente/cozinha: café/chá quente por horas na mesa de trabalho"
+        ],
+        "conflictingFeatures": [],
+        "reasons": [
+          "forma+mecanismo conferem com imagem/descrição ou característica distintiva",
+          "características não provadas: base aquecedora elétrica USB mantém a bebida a ~55°C, derrete chocolate direto na caneca (mini fondue) — efeito visual imediato, kit caneca de cerâmica 380ml + base com sensor de gravidade, presente/cozinha: café/chá quente por horas na mesa de trabalho"
+        ]
+      },
+      "listingComparison": {
+        "score": 55.7,
+        "rank": 1,
+        "candidatesConsidered": 9,
+        "finalPrice": 22.99,
+        "finalPriceKnown": false,
+        "dataCompleteness": 50,
+        "components": {
+          "finalPrice": 30,
+          "rating": 15,
+          "sold": 3,
+          "commission": 4.2,
+          "seller": 1,
+          "shippingDelivery": 0,
+          "stockVariantsPresentation": 2.5
+        },
+        "missingFields": [
+          "frete",
+          "prazo",
+          "estoque"
+        ],
+        "reasons": [
+          "preço final sem frete conhecido R$ 22.99",
+          "nota 5; vendidos 3; comissão R$ 2.99",
+          "sem dado real: frete, prazo, estoque"
+        ]
+      },
+      "opportunity": {
+        "total": 56.8,
+        "dimensions": {
+          "demand": 19.5,
+          "discovery": 10.5,
+          "commercial": 15.3,
+          "editorial": 11.5
+        },
+        "classification": "C",
+        "type": "oferta-superior",
+        "types": [
+          "oferta-superior",
+          "carona-competitiva",
+          "madura"
+        ],
+        "confidence": "media",
+        "justification": [
+          "demanda 19.5/30 (desejo 21/35, prova 17/25, intenção 100%)",
+          "descoberta 10.5/25 (sem disseminação medida; mecanismo com 1 post(s) anterior(es))",
+          "concorrência: ShôRadar não medido",
+          "Meta Ads: tempo no ar não medido",
+          "comercial 15.3/25; editorial 11.5/20",
+          "classe C (56.8/100), tipo oferta-superior, confiança media",
+          "aprovações: comercial aprovado, editorial monitorar, Telegram monitorar, Reel monitorar"
+        ],
+        "missingEvidence": [
+          "score de fonte",
+          "disseminação/saturação de mercado",
+          "resultado próprio (clique/pedido/comissão)",
+          "concorrência/saturação ShôRadar (não medido)",
+          "tempo no ar de anúncio Meta (não medido)"
+        ],
+        "approvals": {
+          "commercial": {
+            "status": "aprovado",
+            "score": 15.3,
+            "reasons": [
+              "comercial 15.3/25 (desconto oficial provisório 47%, comissão R$ 2.99)",
+              "anúncio 1/9, score 55.7/100"
+            ]
+          },
+          "editorial": {
+            "status": "monitorar",
+            "score": 11.5,
+            "reasons": [
+              "editorial 11.5/20; sinais independentes: problema, demonstracao, comercial"
+            ]
+          },
+          "distribution": {
+            "telegram": {
+              "status": "monitorar",
+              "score": 26.8,
+              "reasons": [
+                "classe C; comercial aprovado, editorial monitorar"
+              ]
+            },
+            "reel": {
+              "status": "monitorar",
+              "score": 11.5,
+              "reasons": [
+                "demonstração/uau filmável presente; Reel review de uso real é o formato"
+              ]
+            }
+          }
+        },
+        "exploration": {
+          "mode": "confirmar",
+          "targetConfirmPct": 75,
+          "targetExplorePct": 25,
+          "reason": "confirmar/aprofundar: anúncio superior entre fiéis comparados"
+        },
+        "assessedAt": "2026-12-24T17:53:29.958Z"
+      },
+      "discoverySource": "reference-profile",
+      "scoreComponents": {
+        "desire": 21,
+        "proof": 17.257700456034165,
+        "commercial": 15.97259944603765,
+        "freshnessRisk": 15,
+        "learning": 0,
+        "total": 64
+      }
     }
   },
   "queue": [
@@ -7831,7 +8001,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: anúncio superior entre fiéis comparados"
         },
-        "assessedAt": "2026-12-24T17:52:58.973Z"
+        "assessedAt": "2026-12-24T17:53:29.958Z"
       }
     },
     {
@@ -8008,7 +8178,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: carona fiel de referência"
         },
-        "assessedAt": "2026-12-24T17:52:58.973Z"
+        "assessedAt": "2026-12-24T17:53:29.958Z"
       }
     }
   ],
@@ -8016,9 +8186,9 @@
   "paused": false,
   "postsToday": {
     "date": "2026-12-24",
-    "count": 9
+    "count": 10
   },
-  "lastRunAt": "2026-12-24T17:52:58.973Z",
+  "lastRunAt": "2026-12-24T17:53:29.958Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -9845,9 +10015,19 @@
         "price": 139.9,
         "at": "2026-12-24T16:55:27.374Z"
       }
+    ],
+    "41430907457": [
+      {
+        "price": 22.99,
+        "at": "2026-12-24T17:53:40.934Z"
+      },
+      {
+        "price": 22.99,
+        "at": "2026-12-24T17:53:29.958Z"
+      }
     ]
   },
-  "nextPostAfter": "2026-12-24T17:09:06.913Z",
+  "nextPostAfter": "2026-12-24T18:08:29.958Z",
   "mechanismResults": {
     "fone": {
       "posts": 10,
@@ -10444,7 +10624,7 @@
       "updatedAt": "2026-12-23T18:14:14.368Z"
     },
     "caneca": {
-      "posts": 1,
+      "posts": 2,
       "clicks": 0,
       "entries": 0,
       "sales": 0,
@@ -10458,8 +10638,8 @@
       "approvedCommission": 0,
       "refundAmount": 0,
       "calibration": 0,
-      "lastPostedAt": "2026-12-21T15:03:57.551Z",
-      "updatedAt": "2026-12-23T18:14:14.368Z"
+      "lastPostedAt": "2026-12-24T17:53:29.958Z",
+      "updatedAt": "2026-12-24T17:53:29.958Z"
     },
     "bracos-musculosos-pet": {
       "posts": 1,
@@ -19364,7 +19544,7 @@
   "lastResultImportAt": "2026-12-23T18:14:14.368Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-24T17:52:58.973Z"
+    "checkedAt": "2026-12-24T17:53:29.958Z"
   },
   "channelMembersHistory": [
     {
