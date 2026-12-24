@@ -459,7 +459,7 @@ Correções implementadas no código e testadas (tests/audit-2026-12-23):
   `data/keywords.json` e variantes duplicadas deduplicadas.
 
 **Pisos originais intactos:** preço R$15–500, desconto ≥20% (lane
-comum), nota ≥4,6, vendas ≥100, score ≥60, link de afiliado,
+comum; supersedido para ≥10% em 2026-12-24 13:31 — ver última seção), nota ≥4,6, vendas ≥100, score ≥60, link de afiliado,
 anti-repetição de item/título/mecanismo, itens banidos, janela
 07–22h, teto 20/dia, trava pré-envio, alerta de pausa.
 
@@ -546,7 +546,7 @@ Ordem expressa do Fábio em 2026-12-24 09:50, durante a varredura ampliada rodad
 
 - O viés de público do destrave de perfil de 2026-12-23 (homem brasileiro 25–54 como público primário; mix 70% homem 25–54 / 20% outlier universal / 10% feminino forte) **não se aplica mais à descoberta nem à seleção de produtos** do robô. A descoberta volta ao **público amplo de antes do destrave**: beleza/cuidado feminino, moda, bebê/criança, casa, pet, presentes e demais nichos entram na busca e na fila **sem despriorização por público**.
 - O que muda na prática: keywords de nicho feminino/família/geral voltam ao rodízio e às varreduras com o mesmo peso dos demais; nenhum candidato é rebaixado, descartado ou despriorizado por ser "de mulher", "de criança" ou fora do perfil 25–54 masculino.
-- O que **não** muda: pisos originais intactos (preço R$15–500, desconto ≥20%, nota ≥4,6, vendas ≥100, score ≥60), diferencial, anti-lojinha/commodity, fidelidade, anti-repetição, tetos/cooldown por mecanismo/categoria, trava classe B+ na lane comum, ShôRadar e demais portões das seções anteriores. A mudança é só de PÚBLICO-ALVO da descoberta/seleção, não de qualidade.
+- O que **não** muda: pisos originais intactos (preço R$15–500, desconto ≥20% — supersedido para ≥10% em 2026-12-24 13:31, ver última seção —, nota ≥4,6, vendas ≥100, score ≥60), diferencial, anti-lojinha/commodity, fidelidade, anti-repetição, tetos/cooldown por mecanismo/categoria, trava classe B+ na lane comum, ShôRadar e demais portões das seções anteriores. A mudança é só de PÚBLICO-ALVO da descoberta/seleção, não de qualidade.
 - O destrave de perfil (grade, posicionamento editorial do Instagram) é frente separada e não é alterado por esta seção; esta regra vale para o que o robô DESCOBRE e SELECIONA.
 - Critérios originais nunca são apagados: esta seção agrega a remoção do filtro de público, preservado o histórico acima.
 
@@ -559,5 +559,14 @@ Vale SOMENTE nestes nichos (identificados pela keyword de origem da oferta): **b
 - **Mínimo de vendas = 300 nesses nichos** (nos demais nichos segue o piso original de 100). Julgamento do mínimo adequado: 300 filtra listagem fria sem estrangular nicho de ticket menor, onde 500 seria alto demais como piso geral.
 - **500+ vendas com nota ≥4,6 é PROVA FORTE**: produto com essa prova não pode ser descartado por margem pequena de desconto.
 - **Exceção registrada**: se o ÚNICO corte do item for o desconto entre **15% e 19%** (piso geral 20%) e ele tiver **500+ vendas e nota ≥4,6**, ele **PASSA para a fila** com a exceção registrada no item (`deepNicheException`, visível no log de enfileiramento e no estado). Qualquer outro corte (preço fora de R$15–500, nota <4,6, vendas <300, sem diferencial, commodity, score, classe, anti-repetição/tetos) continua cortando normalmente — a exceção afrouxa UM piso só, e só com prova forte.
-- Fora desses nichos, nada muda: pisos originais (preço R$15–500, desconto ≥20%, nota ≥4,6, vendas ≥100, score ≥60) intactos.
+- Fora desses nichos, nada muda: pisos originais (preço R$15–500, desconto ≥20% — supersedido para ≥10% em toda a seleção em 2026-12-24 13:31, ver próxima seção —, nota ≥4,6, vendas ≥100, score ≥60) intactos.
 - Implementação: `src/run.ts` (`isDeepNicheKeyword`, `effectiveMinSold`, `deepNicheExceptionNote` em `filterReason`), testes em `tests/deep-niche.test.mjs`. Critérios originais agregados, nunca apagados — esta seção é a exceção expressa do Fábio para os nichos profundos.
+
+## Desconto mínimo 10% em TODA a seleção (Fábio, 2026-12-24 13:31) — supersede o piso de 20%
+
+Ordem expressa do Fábio em 2026-12-24 13:31, durante a varredura rodada 3: **a régua de desconto desceu — desconto mínimo agora é 10% (não mais 20%) em toda a seleção.**
+
+- **Novo piso geral: desconto ≥10%** para todos os nichos e lanes (comum e varreduras), substituindo o piso de 20% vigente desde a auditoria de 2026-12-23. Itens com desconto de 10–19% que cumpram o restante (preço R$15–500, nota ≥4,6, vendas conforme o nicho, score ≥60, diferencial, anti-repetição/tetos) **passam**.
+- **Efeito sobre a exceção dos nichos profundos (seção anterior)**: a faixa de 15–19% deixa de precisar de exceção — passa pelo piso geral. A exceção registrada em `deepNicheException` fica como mecanismo histórico/dormente enquanto o piso for 10% (ela foi escrita contra o piso de 20%); o **mínimo de vendas de 300 nos nichos profundos e a leitura de 500+ vendas como prova forte seguem valendo** — não foram supersedidos.
+- O que **não** muda: preço R$15–500, nota ≥4,6, vendas ≥100 (geral) / ≥300 (nichos profundos), score ≥60, diferencial obrigatório, anti-lojinha/commodity, fidelidade, anti-repetição, tetos/cooldown, trava classe B+ na lane comum e ShôRadar.
+- Implementação: `src/config.ts` — default de `MIN_DISCOUNT_PCT` de 20 para **10** (o workflow não fixa o valor; vale o default do código). Histórico preservado: o piso de 20% consta nas seções anteriores como registro da época, supersedido por esta seção a partir de 2026-12-24 13:31.

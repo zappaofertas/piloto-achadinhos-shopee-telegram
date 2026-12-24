@@ -231,7 +231,9 @@ export function loadConfig(envObj: Record<string, string | undefined> = process.
     windowEndHour: getInt('WINDOW_END_HOUR', 22),
     maxPostsPerDay: getInt('MAX_POSTS_PER_DAY', 20),
     dedupDays: getInt('DEDUP_DAYS', 7),
-    minDiscountPct: getInt('MIN_DISCOUNT_PCT', 20),
+    // Piso de desconto 10% — ordem expressa do Fábio em 2026-12-24 13:31
+    // ("pode descer a régua"), supersede o piso original de 20%.
+    minDiscountPct: getInt('MIN_DISCOUNT_PCT', 10),
     minPrice: getInt('MIN_PRICE_BRL', 15),
     maxPrice: getInt('MAX_PRICE_BRL', 500),
     minRating: Number(envObj['MIN_RATING'] ?? '4.6'),

@@ -7,14 +7,19 @@
  *  - 500+ vendas com nota ≥ 4,6 é PROVA FORTE: se o único corte for
  *    desconto entre 15% e 19% (piso 20%), o item PASSA com a exceção
  *    registrada (deepNicheExceptionNote / campo deepNicheException).
- * Fora dos nichos, nada muda. Estes testes travam a regra.
+ * ATUALIZAÇÃO 2026-12-24 13:31 (ordem expressa do Fábio): o piso geral
+ * de desconto desceu para 10% em TODA a seleção — a faixa 15–19% passa
+ * pelo piso geral em qualquer nicho e a exceção fica dormente no
+ * default; ela continua travada aqui com o piso explicitamente em 20%.
+ * Estes testes travam as duas regras.
  */
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { deepNicheExceptionNote, effectiveMinSold, filterReason, isDeepNicheKeyword } from '../dist/run.js';
 import { makeOffer, testConfig } from './helpers.mjs';
 
-const cfg = testConfig(); // pisos: desconto 20, nota 4.6, vendas 100, preço 15–500
+const cfg = testConfig(); // pisos: desconto 10 (desde 2026-12-24 13:31), nota 4.6, vendas 100, preço 15–500
+const cfg20 = testConfig({ MIN_DISCOUNT_PCT: '20' }); // piso antigo, p/ travar a exceção dormente
 
 const petForte = (extra = {}) => makeOffer({
   itemId: '58260000001',
@@ -56,20 +61,33 @@ test('nichos profundos: piso de vendas 300 só nesses nichos', () => {
   assert.doesNotMatch(filterReason(foraDoNicho(), cfg) ?? '', /vendas/);
 });
 
-test('nichos profundos: exceção de desconto 15–19% com prova forte (500+ vendas)', () => {
-  // Único corte seria o desconto (17% < 20%): passa, com exceção registrada.
+test('piso de desconto 10% em toda a seleção (Fábio, 2026-12-24 13:31)', () => {
+  assert.equal(cfg.minDiscountPct, 10);
+  // 17% passa pelo piso geral em qualquer nicho, sem precisar de exceção.
   assert.equal(filterReason(petForte(), cfg), null);
-  assert.match(deepNicheExceptionNote(petForte(), cfg), /exceção nichos profundos/);
+  assert.equal(deepNicheExceptionNote(petForte(), cfg), null); // dormente no piso 10
+  const fora = foraDoNicho({ itemId: '58260000003', discountPct: 17, sold: 800 });
+  assert.equal(filterReason(fora, cfg), null);
+  // 12% também passa (acima do novo piso); 9% corta pelo novo piso.
+  assert.equal(filterReason(petForte({ discountPct: 12 }), cfg), null);
+  assert.match(filterReason(petForte({ discountPct: 9 }), cfg), /desconto 9% abaixo do mínimo 10%/);
+  assert.match(filterReason(foraDoNicho({ itemId: '58260000004', discountPct: 9, sold: 800 }), cfg), /desconto 9% abaixo do mínimo 10%/);
+});
+
+test('nichos profundos: exceção de desconto 15–19% com prova forte (500+ vendas) — dormente, travada com piso 20 explícito', () => {
+  // Único corte seria o desconto (17% < 20%): passa, com exceção registrada.
+  assert.equal(filterReason(petForte(), cfg20), null);
+  assert.match(deepNicheExceptionNote(petForte(), cfg20), /exceção nichos profundos/);
   // Fora do nicho, o mesmo desconto corta.
   const fora = foraDoNicho({ itemId: '58260000003', discountPct: 17, sold: 800 });
-  assert.match(filterReason(fora, cfg), /desconto 17% abaixo do mínimo 20%/);
-  assert.equal(deepNicheExceptionNote(fora, cfg), null);
+  assert.match(filterReason(fora, cfg20), /desconto 17% abaixo do mínimo 20%/);
+  assert.equal(deepNicheExceptionNote(fora, cfg20), null);
   // Sem prova forte (400 vendas), a exceção não se aplica.
-  assert.match(filterReason(petForte({ sold: 400 }), cfg), /desconto 17% abaixo do mínimo 20%/);
+  assert.match(filterReason(petForte({ sold: 400 }), cfg20), /desconto 17% abaixo do mínimo 20%/);
   // Desconto abaixo de 15% não é "margem pequena": corta mesmo com prova forte.
-  assert.match(filterReason(petForte({ discountPct: 14 }), cfg), /desconto 14% abaixo do mínimo 20%/);
+  assert.match(filterReason(petForte({ discountPct: 14 }), cfg20), /desconto 14% abaixo do mínimo 20%/);
   // Nota abaixo do piso: a exceção não se aplica (nota segue valendo) e
   // o item continua cortado.
-  assert.equal(deepNicheExceptionNote(petForte({ rating: 4.5 }), cfg), null);
-  assert.notEqual(filterReason(petForte({ rating: 4.5 }), cfg), null);
+  assert.equal(deepNicheExceptionNote(petForte({ rating: 4.5 }), cfg20), null);
+  assert.notEqual(filterReason(petForte({ rating: 4.5 }), cfg20), null);
 });
