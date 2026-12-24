@@ -11,6 +11,13 @@
  * pesam mais que desconto puro; desconto 35 (antes 40), comissão 20
  * (antes 25), avaliação 15. O piso de qualidade NÃO muda: desconto real
  * >= 20% e avaliação >= 4,0 continuam obrigatórios nos filtros.
+ *
+ * NEUTRALIDADE DE PÚBLICO (Fábio, 2026-12-24): a seleção NÃO pontua nem
+ * filtra por público/gênero/persona. O viés "homem 25–54" do destrave de
+ * perfil (2026-12-23) nunca vira componente deste score e foi removido
+ * de vez da descoberta/seleção por ordem expressa do Fábio: vale
+ * qualidade/desejo/fidelidade para público amplo, como era antes do
+ * destrave. Regressão travada em tests/audience-neutrality.test.mjs.
  */
 import { mechanismOf } from './dedup.js';
 import type { MechanismResult, Offer, ValidatedTier } from './types.js';

@@ -539,3 +539,13 @@ registrado sem forçar outra rota)**: arquivo completo em
 - Caneca coador, scooter aquática e tênis Homem-Aranha: oferta
   6–11/100 livre, tração fraca, +2,0 de total pela descoberta
   medida (componente de saturação 7 vs 5 do fallback neutro).
+
+## Público amplo de volta — filtro masculino 25–54 do destrave REMOVIDO da descoberta/seleção (Fábio, 2026-12-24)
+
+Ordem expressa do Fábio em 2026-12-24 09:50, durante a varredura ampliada rodada 2: **"Desconsidere ofertas só para aquele público masculino que foi definido, volte ao que era antes."**
+
+- O viés de público do destrave de perfil de 2026-12-23 (homem brasileiro 25–54 como público primário; mix 70% homem 25–54 / 20% outlier universal / 10% feminino forte) **não se aplica mais à descoberta nem à seleção de produtos** do robô. A descoberta volta ao **público amplo de antes do destrave**: beleza/cuidado feminino, moda, bebê/criança, casa, pet, presentes e demais nichos entram na busca e na fila **sem despriorização por público**.
+- O que muda na prática: keywords de nicho feminino/família/geral voltam ao rodízio e às varreduras com o mesmo peso dos demais; nenhum candidato é rebaixado, descartado ou despriorizado por ser "de mulher", "de criança" ou fora do perfil 25–54 masculino.
+- O que **não** muda: pisos originais intactos (preço R$15–500, desconto ≥20%, nota ≥4,6, vendas ≥100, score ≥60), diferencial, anti-lojinha/commodity, fidelidade, anti-repetição, tetos/cooldown por mecanismo/categoria, trava classe B+ na lane comum, ShôRadar e demais portões das seções anteriores. A mudança é só de PÚBLICO-ALVO da descoberta/seleção, não de qualidade.
+- O destrave de perfil (grade, posicionamento editorial do Instagram) é frente separada e não é alterado por esta seção; esta regra vale para o que o robô DESCOBRE e SELECIONA.
+- Critérios originais nunca são apagados: esta seção agrega a remoção do filtro de público, preservado o histórico acima.
