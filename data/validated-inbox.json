@@ -420,7 +420,7 @@
   },
   {
     "id": "marmita-eletrica-gamelo-2026-12-24",
-    "status": "pending",
+    "status": "discarded",
     "searchKeyword": "marmita elétrica sem fio",
     "terms": [
       "marmita elétrica sem fio",
@@ -472,7 +472,9 @@
     "expansionSourceId": "",
     "expansionSourceStatus": "",
     "expansionNeed": "",
-    "evidenceKind": "referencia-enviada-pelo-fabio"
+    "evidenceKind": "referencia-enviada-pelo-fabio",
+    "outcome": "sem anúncio com termos de fidelidade na busca",
+    "consumedAt": "2026-12-25T22:33:42.026Z"
   },
   {
     "candidateEvidenceJson": "{\"buscaProfundaShopeeWeb\": [{\"anuncio\": \"Caneca Cerâmica E Aquecedor Elétrico Indução Portátil 380ml Base USB Esquentar\", \"preco\": 95.02, \"nota\": 4.6, \"vendas\": 156, \"fonte\": \"curadoria presentepraquem, dados Shopee dez/2026\"}, {\"anuncio\": \"mesmo anúncio, outra captura\", \"preco\": \"98.99 (94.05 no Pix)\", \"nota\": 4.6, \"vendas\": 88, \"avaliacoes\": 36}, {\"fonte\": \"Seleção TechTudo dez/2026\", \"evidencia\": \"kit Aquecedor De Xícaras Elétrico (caneca 400ml + base, mantém 45-55°C) a partir de R$ 82 na Shopee, média 4,7 estrelas\"}], \"conclusao\": \"anúncio fiel confirmado na Shopee BR: kit caneca de cerâmica 380ml + base aquecedora elétrica USB (indução, sensor de gravidade, ~55°C); confirmação final de preço/nota/vendas via API oficial de afiliados no ciclo do robô\"}",
@@ -515,7 +517,7 @@
     "searchKeyword": "aquecedor de caneca",
     "snapshotAt": "2026-12-24T14:43:00-03:00",
     "source": "reference-profile",
-    "status": "pending",
+    "status": "discarded",
     "terms": [
       "aquecedor de caneca",
       "caneca ceramica",
@@ -531,7 +533,9 @@
       "aquecedor|base",
       "base|ceramica|380ml"
     ],
-    "minSold": 100
+    "minSold": 100,
+    "outcome": "nenhum candidato passou: vendas 11 abaixo do mínimo do validado 100",
+    "consumedAt": "2026-12-25T22:33:42.026Z"
   },
   {
     "candidateEvidenceJson": "{\"buscaProfundaShopeeWeb\": [{\"anuncio\": \"Mini Impressora Térmica Portátil De Bolso Impressão Sem Fio Fotos Notas Bluetooth Para Android Ios\", \"plataforma\": \"Shopee BR\", \"preco\": 47.99, \"desconto\": \"29%\", \"fonte\": \"posts de afiliados Shopee conferidos em 24/12/2026 (busca web)\"}, {\"anuncio\": \"Mini Impressora Térmica Portátil Desenho Animado Foto Impressora De Impressão Sem Fio\", \"plataforma\": \"Shopee BR\", \"preco\": 49.99, \"menorPrecoRegistrado\": 37.99, \"fonte\": \"mestresdainformatica/Top Ofertas, histórico dez/2026\"}, {\"anuncio\": \"Mini impressora térmica portátil Bluetooth (fotos P&B, adesivos, notas) — faixa de mercado Shopee/Amazon/ML\", \"preco\": \"135-220 (kits) / 41,98 (post de venda Threads @achou.levou585, 17/12/2026)\", \"fonte\": \"busca web 24/12/2026\"}, {\"anuncio\": \"Xiaomi Mi Portable Photo Printer (ZINK, foto colorida adesiva, bluetooth) — vendida no Brasil (ML R$ 631,08; também na Shopee BR)\", \"fonte\": \"busca web 24/12/2026\"}, {\"anuncio\": \"Impressora fotográfica portátil NELKO — Fujioka vende a R$ 499 com comentários 'eu quero'/'qual o valor' dominantes (15/12/2026)\", \"fonte\": \"Instagram/Facebook Fujioka via busca web\"}], \"conclusao\": \"mecanismo fiel amplamente vendido na Shopee BR (impressora portátil de FOTOS via app/bluetooth, sem tinta) dentro dos pisos R$15-1.000 e desconto >=10%; confirmação final de anúncio/preço/nota/vendas pela API oficial de afiliados no ciclo do robô\", \"nuance\": \"a referência é dock rosa de foto colorida (estilo Kodak Dock/ZINK); na Shopee BR os fiéis dominantes são a pocket ZINK colorida (Xiaomi) e a térmica de bolso P&B (Peripage/Phomemo) — ambos imprimem foto do celular via app, sem tinta\"}",
