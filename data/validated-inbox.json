@@ -644,5 +644,61 @@
     "evidenceKind": "referencia-enviada-pelo-fabio",
     "consumedAt": "2026-12-24T15:07:27-03:00",
     "outcome": "VALIDADO E POSTADO no Telegram (msg 245, 24/12 15:07 SP): item 40866781986, Impressora Portátil de Mão 12.7mm Inkjet, R$ 369,99, desconto 44%, nota 4,8, comissão R$ 18,50, loja GZQIANJI.br, link https://s.shopee.com.br/8fUxMBtfyM (ciclo dedicado run 51640572947, após correções de taxonomia impressora-inkjet-mao e da isenção de carona fiel no telegramApprovalBlocks). Candidato fortíssimo a Reel de demonstração (arte própria/texto, sem logos de marcas)."
+  },
+  {
+    "id": "piscina-estrutural-armacao-2026-12-25",
+    "status": "pending",
+    "searchKeyword": "piscina estrutural armação retangular",
+    "terms": [
+      "piscina estrutural armação retangular",
+      "piscina estrutural mor",
+      "piscina armação 1000 litros",
+      "piscina desmontável estrutura"
+    ],
+    "tier": "recent",
+    "plays": 0,
+    "comments": 218,
+    "profileMedianPlays": 0,
+    "form": true,
+    "mechanism": true,
+    "imageDescription": true,
+    "curatedProfile": true,
+    "publishedAt": "2026-12-21T11:01:32-03:00",
+    "snapshotAt": "2026-12-25T16:24:41-03:00",
+    "previousPlays": 0,
+    "previousComments": 0,
+    "previousSnapshotAt": "",
+    "referenceProfile": "promosdanaila",
+    "referencePostUrl": "https://www.instagram.com/p/DhOLnLRIJkN/",
+    "source": "reference-profile",
+    "videoDemonstrated": true,
+    "videoSales": 0,
+    "videoCreators": 0,
+    "commentSamples": [
+      "Eu quero",
+      "Quero",
+      "Eu quero manda o link",
+      "Me dá o link dela por favor",
+      "Onde a gente pode comprar",
+      "Valor"
+    ],
+    "productKey": "piscina-estrutural-armacao-retangular",
+    "observationsJson": "{\"enviadoPor\": \"Fabio\", \"curtidas\": 1056, \"comentarios\": 218, \"seguidoresPerfil\": 12613, \"colaboracao\": \"floresca_aondefor (981.963 seguidores)\", \"intencao\": \"amostra de 50 comentarios recentes: ~94% pedido de link/'eu quero'; onde comprar 3; preco 1; reclamacao de produto 0; comentarios ainda chegando em 25/12 (ultimo 11:23), 4 dias apos o post\", \"taxaComentarioLike\": \"218/1056 = 20,6%\"}",
+    "referenceTitle": "Piscina portátil desmontável de armação (sem inflar) — carrossel @promosdanaila (Achados da Naila), collab @floresca_aondefor",
+    "referenceCategory": "casa/verão/lazer",
+    "referenceForm": "piscina retangular de armação: tubos brancos de encaixe + lona/liner de PVC azul-claro, pacote compacto dobrado azul, vários tamanhos",
+    "referenceMechanism": "montagem por encaixe da estrutura tubular sem inflar nada: desdobra a lona, encaixa os tubos, enche de mangueira; desmonta e dobra para guardar",
+    "referenceImageDescription": "vídeo em primeira pessoa: mãos seguram o pacote dobrado azul, desdobram num pátio de concreto sob pergolado, montam a armação branca peça a peça, enchem de mangueira e a piscina aparece cheia; slide 2 = foto da piscina montada",
+    "distinctiveFeatures": [
+      "não inflável: estrutura tubular de encaixe",
+      "dobra e guarda compacta depois do uso",
+      "vários tamanhos/litragens",
+      "montagem demonstrada em uso real no vídeo"
+    ],
+    "candidateEvidenceJson": "{\"buscaProfundaShopeeWeb\": [{\"anuncio\": \"Piscina Estrutural Armação Retangular Infantil 1000L Mor\", \"loja\": \"Mor loja oficial (Shopee)\", \"preco\": 217.9, \"nota\": 4.9, \"vendas\": 109, \"fonte\": \"achadinhosdamilah.com.br/preco/piscina-estrutural, preços Shopee conferidos em 25/12/2026 14h05\"}, {\"anuncio\": \"Piscina Estrutural Armação Retangular Infantil 1500L Mor\", \"loja\": \"Mor loja oficial (Shopee)\", \"preco\": 310.9, \"nota\": 4.9, \"vendas\": 151, \"fonte\": \"idem\"}, {\"anuncio\": \"Piscina Estrutural 400/1000/1500/2000 Litros Mor\", \"loja\": \"Mor loja oficial (Shopee)\", \"preco\": \"a partir de 152.90\", \"nota\": 4.9, \"vendas\": 1400, \"fonte\": \"idem\"}, {\"anuncio\": \"Piscina Estrutural Retangular 5000 Litros Mor\", \"loja\": \"Shopee\", \"preco\": 946.59, \"nota\": 4.9, \"vendas\": 174, \"fonte\": \"idem\"}], \"conclusao\": \"mecanismo fiel (armação tubular branca + liner PVC azul, retangular, sem inflar) amplamente vendido na Shopee BR, notas 4,9 e vendas 109-1,4 mil, preços R$ 152,90-946,59 dentro do teto; desconto % de cada anúncio a revalidar pelo ciclo via API no consumo\", \"antiRepeticao\": \"state.posted/queue sem nenhuma ocorrência de piscina: mecanismo nunca postado, sem cooldown\"}",
+    "expansionSourceId": "",
+    "expansionSourceStatus": "",
+    "expansionNeed": "",
+    "evidenceKind": "referencia-enviada-pelo-fabio"
   }
 ]
