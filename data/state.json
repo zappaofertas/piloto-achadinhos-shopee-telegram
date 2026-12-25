@@ -8231,6 +8231,178 @@
         "learning": 0,
         "total": 68
       }
+    },
+    "21198324024": {
+      "postedAt": "2026-12-25T12:14:03.799Z",
+      "telegramMessageId": 248,
+      "price": 45.48,
+      "title": "Campainha Com Câmera Vídeo Porteiro Sem Fio Wi-Fi HD Inteligente Smart Home Vê Pelo Celular Recarregável",
+      "category": "campainha com camera sem fio",
+      "mechanism": "campainha-video",
+      "broadCategory": "seguranca",
+      "shopName": "zapshop2",
+      "shopId": "1630740918",
+      "channel": "telegram",
+      "subIds": [
+        "zappa",
+        "telegram",
+        "campainha-video",
+        "achadinhoschef"
+      ],
+      "shortUrl": "https://s.shopee.com.br/2BHUqcwnA2",
+      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-824g2-mfp40jf6ohe71d",
+      "affiliateUrl": "https://s.shopee.com.br/2BHUqcwnA2",
+      "originalPrice": 45.48,
+      "discountPct": 50,
+      "rating": 4.7,
+      "sold": 287,
+      "discoveryLane": "validated",
+      "validatedTier": "recent",
+      "referenceProfile": "achadinhoschef",
+      "referencePostUrl": "https://www.instagram.com/reel/DhVd9oyz9ET/",
+      "referencePublishedAt": "2026-12-24T07:01:03-03:00",
+      "referenceSnapshotAt": "2026-12-25T12:11:00.000Z",
+      "validatedAgeHours": 26.2,
+      "validatedPlaysPerHour": 1062,
+      "validatedCommentsPerHour": 15.7,
+      "validatedMomentumScore": 76,
+      "radarSourceScore": 82.9,
+      "radarSourceRole": "especialista",
+      "radarCommentIntentScore": 97.5,
+      "radarPurchaseIntentRate": 0.75,
+      "identification": {
+        "level": "forte",
+        "score": 75,
+        "eligibleForValidatedPriority": true,
+        "checks": {
+          "category": "unknown",
+          "form": "match",
+          "mechanism": "match",
+          "imageDescription": "match",
+          "distinctiveFeatures": "unknown"
+        },
+        "matchedFeatures": [],
+        "missingFeatures": [
+          "sem wifi",
+          "sem assinatura",
+          "instalação adesiva sem furar",
+          "áudio bidirecional",
+          "visão noturna",
+          "foto automática do visitante"
+        ],
+        "conflictingFeatures": [],
+        "reasons": [
+          "forma+mecanismo conferem com imagem/descrição ou característica distintiva",
+          "características não provadas: sem wifi, sem assinatura, instalação adesiva sem furar, áudio bidirecional, visão noturna, foto automática do visitante"
+        ]
+      },
+      "listingComparison": {
+        "score": 56.1,
+        "rank": 1,
+        "candidatesConsidered": 81,
+        "finalPrice": 45.48,
+        "finalPriceKnown": false,
+        "dataCompleteness": 50,
+        "components": {
+          "finalPrice": 23.6,
+          "rating": 10.5,
+          "sold": 10.7,
+          "commission": 8.3,
+          "seller": 1,
+          "shippingDelivery": 0,
+          "stockVariantsPresentation": 2
+        },
+        "missingFields": [
+          "frete",
+          "prazo",
+          "estoque"
+        ],
+        "reasons": [
+          "preço final sem frete conhecido R$ 45.48",
+          "nota 4.7; vendidos 287; comissão R$ 5.46",
+          "sem dado real: frete, prazo, estoque"
+        ]
+      },
+      "opportunity": {
+        "total": 62.8,
+        "dimensions": {
+          "demand": 21,
+          "discovery": 18.3,
+          "commercial": 15.5,
+          "editorial": 8
+        },
+        "classification": "B",
+        "type": "oferta-superior",
+        "types": [
+          "oferta-superior",
+          "carona-competitiva"
+        ],
+        "confidence": "alta",
+        "justification": [
+          "demanda 21/30 (desejo 13/35, prova 21/25, 1062 plays/h, intenção 75%)",
+          "descoberta 18.3/25 (sem disseminação medida; mecanismo com 0 post(s) anterior(es))",
+          "concorrência: ShôRadar não medido",
+          "Meta Ads: tempo no ar não medido",
+          "comercial 15.5/25; editorial 8/20",
+          "classe B (62.8/100), tipo oferta-superior, confiança alta",
+          "aprovações: comercial aprovado, editorial monitorar, Telegram monitorar, Reel rejeitado"
+        ],
+        "missingEvidence": [
+          "disseminação/saturação de mercado",
+          "resultado próprio (clique/pedido/comissão)",
+          "concorrência/saturação ShôRadar (não medido)",
+          "tempo no ar de anúncio Meta (não medido)"
+        ],
+        "approvals": {
+          "commercial": {
+            "status": "aprovado",
+            "score": 15.5,
+            "reasons": [
+              "comercial 15.5/25 (desconto oficial provisório 38%, comissão R$ 5.46)",
+              "anúncio 1/81, score 56.1/100"
+            ]
+          },
+          "editorial": {
+            "status": "monitorar",
+            "score": 8,
+            "reasons": [
+              "editorial 8/20; sinais independentes: demonstracao, comercial"
+            ]
+          },
+          "distribution": {
+            "telegram": {
+              "status": "monitorar",
+              "score": 23.5,
+              "reasons": [
+                "classe B; comercial aprovado, editorial monitorar"
+              ]
+            },
+            "reel": {
+              "status": "rejeitado",
+              "score": 8,
+              "reasons": [
+                "demonstração/uau filmável presente; Reel review de uso real é o formato"
+              ]
+            }
+          }
+        },
+        "exploration": {
+          "mode": "confirmar",
+          "targetConfirmPct": 75,
+          "targetExplorePct": 25,
+          "reason": "confirmar/aprofundar: anúncio superior entre fiéis comparados"
+        },
+        "assessedAt": "2026-12-25T12:14:03.799Z"
+      },
+      "discoverySource": "reference-profile",
+      "scoreComponents": {
+        "desire": 13,
+        "proof": 21.22262170076062,
+        "commercial": 16.136425687922262,
+        "freshnessRisk": 15,
+        "learning": 0,
+        "total": 59
+      }
     }
   },
   "queue": [
@@ -8410,7 +8582,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: anúncio superior entre fiéis comparados"
         },
-        "assessedAt": "2026-12-25T12:10:05.483Z"
+        "assessedAt": "2026-12-25T12:14:03.799Z"
       }
     },
     {
@@ -8587,7 +8759,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: carona fiel de referência"
         },
-        "assessedAt": "2026-12-25T12:10:05.483Z"
+        "assessedAt": "2026-12-25T12:14:03.799Z"
       }
     }
   ],
@@ -8595,9 +8767,9 @@
   "paused": false,
   "postsToday": {
     "date": "2026-12-25",
-    "count": 1
+    "count": 2
   },
-  "lastRunAt": "2026-12-25T12:10:05.483Z",
+  "lastRunAt": "2026-12-25T12:14:03.799Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -10472,9 +10644,19 @@
         "price": 19.99,
         "at": "2026-12-25T10:10:15.650Z"
       }
+    ],
+    "21198324024": [
+      {
+        "price": 45.48,
+        "at": "2026-12-25T12:14:09.612Z"
+      },
+      {
+        "price": 45.48,
+        "at": "2026-12-25T12:14:03.799Z"
+      }
     ]
   },
-  "nextPostAfter": "2026-12-25T10:27:15.650Z",
+  "nextPostAfter": "2026-12-25T12:33:03.799Z",
   "mechanismResults": {
     "fone": {
       "posts": 10,
@@ -12149,6 +12331,15 @@
       "commission": 0,
       "lastPostedAt": "2026-12-25T10:10:15.650Z",
       "updatedAt": "2026-12-25T10:10:15.650Z"
+    },
+    "campainha-video": {
+      "posts": 1,
+      "clicks": 0,
+      "entries": 0,
+      "sales": 0,
+      "commission": 0,
+      "lastPostedAt": "2026-12-25T12:14:03.799Z",
+      "updatedAt": "2026-12-25T12:14:03.799Z"
     }
   },
   "radarObservations": {
@@ -20359,7 +20550,7 @@
   "lastResultImportAt": "2026-12-24T17:59:46.837Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-25T12:10:05.483Z"
+    "checkedAt": "2026-12-25T12:14:03.799Z"
   },
   "channelMembersHistory": [
     {
