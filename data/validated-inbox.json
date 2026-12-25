@@ -942,5 +942,61 @@
   "expansionSourceId": "",
   "expansionSourceStatus": "",
   "expansionNeed": ""
+ },
+ {
+  "id": "esterilizador-escova-uv-parede-2026-12-25",
+  "status": "pending",
+  "searchKeyword": "esterilizador escova de dentes uv",
+  "terms": [
+   "esterilizador escova de dentes uv",
+   "esterilizador escova display led",
+   "esterilizador de armazenamento escova de dentes uv",
+   "suporte escova de dentes uv recarregavel parede"
+  ],
+  "tier": "outlier",
+  "plays": 330009,
+  "comments": 990,
+  "profileMedianPlays": 0,
+  "form": true,
+  "mechanism": true,
+  "imageDescription": true,
+  "curatedProfile": false,
+  "publishedAt": "2026-12-01T11:54:17-03:00",
+  "snapshotAt": "2026-12-25T16:40:00-03:00",
+  "previousPlays": 0,
+  "previousComments": 0,
+  "previousSnapshotAt": "",
+  "referenceProfile": "achadinhosdabella._",
+  "referencePostUrl": "https://www.instagram.com/reel/Dgaxn0GuXaY/",
+  "source": "reference-profile",
+  "evidenceKind": "referencia-enviada-pelo-fabio",
+  "videoDemonstrated": true,
+  "videoSales": 0,
+  "videoCreators": 0,
+  "commentSamples": [
+   "Escova",
+   "Eu quero",
+   "Quero",
+   "Where is available",
+   "Precio donde lo puedo comprar"
+  ],
+  "productKey": "esterilizador-escova-uv-parede",
+  "observationsJson": "{\"enviadoPor\": \"Fabio\", \"perfil\": \"@achadinhosdabella._ (Achadinhos da bella, 4.757 seguidores, perfil pequeno de achadinhos de casa; NAO e um dos 13 monitorados)\", \"publicacao\": \"2026-12-01T11:54:17-03:00 (instagram-cli)\", \"snapshot\": \"2026-12-25T16:40-03:00: 330.009 plays, 4.606 curtidas, 990 comentarios, video de 10s\", \"intencao\": \"amostra dos ~50 comentarios mais recentes (22-25/12): cerca de metade sao respostas da autora confirmando envio de link na DM; dos comentarios de usuarios, a dominancia e pedido de link/compra via palavra-chave ('Escova', 'Eu quero', 'Quero', 'quiero'), ~4 perguntas de preco/disponibilidade ('Where is available', 'Hw much', 'Precio donde lo puedo comprar', 'Shop address'), 0 duvidas de funcionamento e 0 reclamacoes na amostra; comentarios ativos ate hoje (25/12), 24 dias depois da publicacao — impulso tardio sustentado\", \"julgamentoNivel\": \"ESTA NO NIVEL pela regua de comentarios/intencao e pela definicao de outlier do playbook (>=100 mil plays + >=300 comentarios): 990 comentarios superam inkjet (761) e caneca (631); plays 330 mil = ~45% das reguas de plays (inkjet 739 mil, gimbal 710 mil) — ressalva registrada; perfil de 4,7 mil seguidores com 330 mil plays = ~70x a base\", \"fidelidadeRessalva\": \"variante dominante na Shopee BR e o modelo retangular com dispenser de pasta e/ou painel solar (tipo K8) — forma DIFERENTE do video; os termos miram a variante caixa de armazenamento com tampa + display LED (mesma familia de forma/mecanismo do video); nota/vendas/desconto item a item serao revalidados pela API oficial no consumo do inbox\"}",
+  "referenceTitle": "Esterilizador de escovas de dentes UV de parede (caixa oval p/ 5 escovas com display) — demonstracao @achadinhosdabella._",
+  "referenceCategory": "casa/banheiro/higiene",
+  "referenceForm": "caixa oval branca de parede com tampa flip, fixacao por adesivo 3M sem furar, 5 vagas de escova, LEDs UV internos, display digital com contagem regressiva de 360s (6 min), botao de ligar na tampa; SEM dispenser de pasta e sem painel solar visivel",
+  "referenceMechanism": "escovas ficam guardadas fechadas dentro da caixa e um ciclo de luz UV de ~6 minutos (display conta 360s) esteriliza as cerdas; a tampa fechada tambem protege de respingos, bacterias e baratas do banheiro",
+  "referenceImageDescription": "maos retiram o adesivo 3M e colam a caixa oval branca no azulejo cinza do banheiro, abrem a tampa mostrando vagas e LEDs, colocam 5 escovas coloridas, fecham, apertam o botao e a luz UV roxa acende com animacao de bacterias sumindo; display conta a partir de 360",
+  "distinctiveFeatures": [
+   "caixa oval com tampa flip (nao e suporte aberto)",
+   "display digital com contagem regressiva de 360s",
+   "5 escovas guardadas fechadas",
+   "fixacao adesiva 3M sem furar",
+   "sem dispenser de pasta de dente"
+  ],
+  "candidateEvidenceJson": "{\"buscaProfundaShopeeWeb\": [{\"anuncio\": \"Esterilizador De Armazenamento De Escova De Dentes UV Suporte Recarregavel Para Montagem Na Parede Com Display LED\", \"loja\": \"Shopee BR (vendedor nao exibido na fonte)\", \"preco\": 215.77, \"fonte\": \"ocompra.com (dados Shopee consultados 2026-06-25)\", \"obs\": \"caixa de armazenamento com tampa + display LED — mesma familia de forma/mecanismo do video\"}, {\"anuncio\": \"Suporte UV Para Esterilizador De Escova De Dentes, Recarregavel, Armazenamento De Secagem Rapida Com Display LED\", \"loja\": \"Shopee BR (vendedor nao exibido na fonte)\", \"preco\": 208.0, \"fonte\": \"ocompra.com (dados Shopee consultados 2026-06-25)\", \"obs\": \"mesma familia caixa+display\"}, {\"anuncio\": \"2X Esterilizador De Armazenamento De Escova De Dentes UV Recarregavel Suporte Montagem Na Parede Com Display LED Branco\", \"loja\": \"Shopee BR (vendedor nao exibido na fonte)\", \"preco\": 356.97, \"fonte\": \"ocompra.com (dados Shopee consultados 2026-06-25)\", \"obs\": \"kit 2 unidades da mesma familia\"}], \"ressalvaForma\": \"a oferta dominante de 'esterilizador UV' na Shopee BR e o modelo retangular com dispenser automatico de pasta e/ou painel solar (tipo K8, R$ 15-50) — forma diferente do video (caixa oval fechada com display); fidelidade depende da variante caixa+display, por isso os termos incluem 'armazenamento' e 'display led'\", \"conclusao\": \"mecanismo fiel (caixa de parede com tampa, UV, timer com display) vendido na Shopee BR entre R$ 208 e R$ 357 nas fontes web, dentro da faixa R$ 15-1.000; nota/vendas/desconto item a item serao revalidados pela API oficial no consumo do inbox (pisos do ciclo: nota >=4,6, vendas >=100, desconto >=10%, score >=60)\"}",
+  "expansionSourceId": "",
+  "expansionSourceStatus": "",
+  "expansionNeed": ""
  }
 ]
