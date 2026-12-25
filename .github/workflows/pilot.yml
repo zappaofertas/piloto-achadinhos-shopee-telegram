@@ -134,6 +134,12 @@ jobs:
       # intervalo entre posts nunca funcionavam (o rodízio de keyword
       # ficava travado e a mesma oferta podia ser repostada todo ciclo).
       # O commit de estado NÃO dispara o workflow (só schedule/dispatch).
+      # CORREÇÃO 2026-12-25: o passo passa a persistir TAMBÉM o
+      # data/validated-inbox.json, no mesmo commit. Sem isso, o consumo
+      # do inbox (status/outcome/consumedAt que o ciclo grava) morria
+      # com o runner e TODA run reprocessava as 2 primeiras pendentes
+      # para sempre — nenhuma entrada além da 2ª posição era alcançada
+      # (deadlock do inbox; fila de validados travada em 2026-12-25).
       - name: Persistir estado do piloto (dedup/contadores)
         if: always()
         run: |
@@ -141,19 +147,24 @@ jobs:
           # porque data/state.json está no .gitignore — run 48570132958).
           git config user.name "github-actions[bot]" || true
           git config user.email "github-actions[bot]@users.noreply.github.com" || true
-          git add -f data/state.json || { echo "::warning::Não consegui preparar o estado para commit."; exit 0; }
+          git add -f data/state.json data/validated-inbox.json || { echo "::warning::Não consegui preparar o estado para commit."; exit 0; }
           if git diff --cached --quiet; then echo "Estado sem mudanças."; exit 0; fi
           git commit -m "chore: estado do piloto $(date -u +%Y-%m-%dT%H:%M:%SZ)" || { echo "::warning::Não consegui commitar o estado."; exit 0; }
           if git push origin main; then exit 0; fi
           # Perdeu a corrida para outro commit: une os estados sem
           # perder postado/fila de nenhum lado (rebase puro conflita
           # em state.json e já apagou dedup de post real no Telegram).
+          # O inbox segue a mesma regra: merge por id sem perder
+          # consumo marcado nem entrada nova (scripts/merge-inbox.mjs).
           for i in 1 2 3; do
             cp data/state.json /tmp/state-local.json
+            cp data/validated-inbox.json /tmp/inbox-local.json
             git fetch origin main && git reset --hard origin/main || break
             git show origin/main:data/state.json > /tmp/state-remote.json || break
+            git show origin/main:data/validated-inbox.json > /tmp/inbox-remote.json || break
             node scripts/merge-state.mjs /tmp/state-local.json /tmp/state-remote.json data/state.json || break
-            git add -f data/state.json
+            node scripts/merge-inbox.mjs /tmp/inbox-local.json /tmp/inbox-remote.json data/validated-inbox.json || break
+            git add -f data/state.json data/validated-inbox.json
             if git diff --cached --quiet; then echo "Estado já unido no remoto."; exit 0; fi
             git commit -m "chore: estado do piloto (merge) $(date -u +%Y-%m-%dT%H:%M:%SZ)" || break
             if git push origin main; then exit 0; fi
