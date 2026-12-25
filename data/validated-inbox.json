@@ -715,7 +715,7 @@
   },
   {
     "id": "copo-automotivo-quente-frio-12v-2026-12-25",
-    "status": "pending",
+    "status": "discarded",
     "searchKeyword": "copo automotivo quente e frio 12v",
     "terms": [
       "copo automotivo quente e frio",
@@ -771,11 +771,13 @@
       "fontesIndependentes": "multiplas (rede Isaias Campos + afiliados Shopee independentes)",
       "shopeeVideos": "NAO MEDIDO",
       "metaAds": "NAO MEDIDO"
-    }
+    },
+    "outcome": "nenhum candidato passou: limite de caronas validadas: 4/dia",
+    "consumedAt": "2026-12-25T23:10:06.942Z"
   },
   {
     "id": "desincrustante-acido-azulejo-2026-12-25",
-    "status": "pending",
+    "status": "discarded",
     "searchKeyword": "desincrustante acido",
     "terms": [
       "desincrustante acido",
@@ -839,7 +841,9 @@
       "longestDaysRunning": 0,
       "activeAdsCount": 0,
       "advertisersCount": 0
-    }
+    },
+    "outcome": "erro na busca: Shopee Open API erro GraphQL: error [10000]: System Error",
+    "consumedAt": "2026-12-25T23:10:06.942Z"
   },
   {
     "id": "suporte-rastreamento-facial-xo-ss20-2026-12-25",
