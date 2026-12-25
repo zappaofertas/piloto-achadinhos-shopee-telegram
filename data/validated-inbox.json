@@ -700,5 +700,133 @@
     "expansionSourceStatus": "",
     "expansionNeed": "",
     "evidenceKind": "referencia-enviada-pelo-fabio"
+  },
+  {
+    "id": "copo-automotivo-quente-frio-12v-2026-12-25",
+    "status": "pending",
+    "searchKeyword": "copo automotivo quente e frio 12v",
+    "terms": [
+      "copo automotivo quente e frio",
+      "porta copos termico 12v",
+      "VPL-3242",
+      "porta copo eletrico carro gela esquenta"
+    ],
+    "tier": "outlier",
+    "plays": 0,
+    "comments": 1149,
+    "profileMedianPlays": 0,
+    "form": true,
+    "mechanism": true,
+    "imageDescription": true,
+    "curatedProfile": true,
+    "publishedAt": "2026-12-19T13:23:18-03:00",
+    "snapshotAt": "2026-12-25T16:24:27-03:00",
+    "previousPlays": 0,
+    "previousComments": 0,
+    "previousSnapshotAt": "",
+    "referenceProfile": "cardapiofito",
+    "referencePostUrl": "https://www.instagram.com/p/DhJSPxLoIp2/",
+    "source": "reference-profile",
+    "videoDemonstrated": true,
+    "videoSales": 0,
+    "videoCreators": 0,
+    "commentSamples": [
+      "Eu quero",
+      "Eu quero por gentileza",
+      "Isso não existe. Se existir, eu só acredito vendo."
+    ],
+    "productKey": "copo-automotivo-quente-frio-12v",
+    "observationsJson": "",
+    "referenceTitle": "Porta-copos automotivo que gela e esquenta (Heat + Cool Cup Holder 12V)",
+    "referenceCategory": "Automotivo / acessorios",
+    "referenceForm": "Cilindro vertical que encaixa no porta-copos do console central; display digital no topo com icones touch de chama (aquecer) e floco de neve (resfriar); cabo na tomada 12V do carro",
+    "referenceMechanism": "Termoeletrico 12V 2 em 1: resfria a lata (display 2C no video, geada visivel na lata) e aquece/mantem o cafe quente (icone de chama vermelha); demonstracao em uso dentro do carro",
+    "referenceImageDescription": "Unidade amarela com marca DeWalt no video da referencia (unboxing + demo no console com latas Monster/Red Bull/Bud Light e copo de cafe); slide 2 (imagem destacada pelo Fabio) e a foto do cafe aquecido com CTA de comentar QUERO",
+    "distinctiveFeatures": [
+      "gela e esquenta no mesmo aparelho",
+      "display digital de temperatura",
+      "icone chama vermelha e floco de neve azul",
+      "geada formando na lata",
+      "encaixa no porta-copos do console"
+    ],
+    "candidateEvidenceJson": "{\"enviadoPor\":\"Fabio em 2026-12-25 16:24 como exemplo do nivel (prints inkjet/caneca)\",\"performance\":{\"perfil\":\"@cardapiofito (rede Isaias Campos, 820.262 seguidores)\",\"likes\":938,\"comentarios\":1149,\"comentariosSobreLikes\":\"122% — intencao dominante, padrao EU QUERO\",\"publicado\":\"2026-12-19\",\"comentariosAindaAtivosEm\":\"2026-12-25 (6 dias depois, velocidade sustentada)\",\"plays\":\"nao exposto em carrossel — nao inventado\"},\"intencaoAmostra\":\"amostra de comentarios dominada por Eu quero/Quero + respostas do autor enviando link no direct; 1 cetico (isso nao existe) e 1 citando preco ~R$430 (nao confirmado)\",\"buscaProfundaShopeeWeb\":[{\"fonte\":\"@achadinhoslardossonhos27 (IG, 11/12)\",\"achado\":\"mesmo video/produto promovido com link Shopee a R$ 135,99\"},{\"fonte\":\"Achados Bauru / Rafael Achados (24/12)\",\"achado\":\"copo termico automotivo 12V preto, display 5C/55C, CTA EU QUERO, link Shopee\"},{\"fonte\":\"grafico de anuncio Nuvem br (Threads, 25/12)\",\"achado\":\"Copo Automotivo Termico 12V VPL-3242, R$ 190,00 no Pix, nota 4,9, 24 avaliacoes, link Shopee\"},{\"fonte\":\"@beatrizteixeira850 (Threads, 16/12)\",\"achado\":\"versao Nuvem preta demonstrada no carro com link Shopee\"},{\"fonte\":\"@brasil_ofertas_ (IG, 12/12, 870 mil seguidores)\",\"achado\":\"mesmo mecanismo, 200 comentarios, link Shopee\"}],\"fidelidadeFase2\":{\"forma\":\"confere (cilindro p/ porta-copos, display no topo, icones chama/floco)\",\"mecanismo\":\"confere (termoeletrico 12V gela+esquenta, ~2-5C / ~58C)\",\"imagemDescricao\":\"confere no modelo VPL-3242/generico preto vendido na Shopee BR\",\"divergencia\":\"COR/MARCA: referencia usa unidade amarela DeWalt; anuncio fiel BR e preto (Torquehammer VPL-3242 / generico Nuvem). Identificacao FORTE com ressalva — criativo/Reel deve usar a foto do anuncio preto e nunca prometer DeWalt/amarelo\",\"classe\":\"forte\"},\"pisos\":\"preco observado em fontes Shopee de terceiros R$ 135,99–190 (dentro de R$15–1.000); nota 4,9 na listagem grafica (avaliacoes 24 — vendas item a item nao legiveis na web; paginas shopee.com.br nao indexadas nesta rota, mesmo padrao de 24/12). Nota/vendas/desconto/score finais sao revalidados pela API oficial no consumo do inbox\",\"antiRepeticao\":\"mecanismo porta-copos-termico-automotivo novo: nenhum dos 218 posted usa esse mecanismo; sem cooldown conflitante\",\"saturacao\":\"media-alta (muitos afiliados pequenos postando o mecanismo entre 10–25/12), mas a fonte e perfil grande da mesma rede que validou a caneca, com a maior intencao observada do mecanismo (1.149 comentarios)\"}",
+    "expansionSourceId": "",
+    "expansionSourceStatus": "",
+    "expansionNeed": "",
+    "evidenceKind": "",
+    "competition": {
+      "saturacao": "media-alta",
+      "fontesIndependentes": "multiplas (rede Isaias Campos + afiliados Shopee independentes)",
+      "shopeeVideos": "NAO MEDIDO",
+      "metaAds": "NAO MEDIDO"
+    }
+  },
+  {
+    "id": "desincrustante-acido-azulejo-2026-12-25",
+    "status": "pending",
+    "searchKeyword": "desincrustante acido",
+    "terms": [
+      "desincrustante acido",
+      "desincrustante concentrado",
+      "limpa azulejo",
+      "desincrustante limpa piso"
+    ],
+    "tier": "outlier",
+    "plays": 26935,
+    "comments": 363,
+    "profileMedianPlays": 237000,
+    "form": true,
+    "mechanism": true,
+    "imageDescription": true,
+    "curatedProfile": true,
+    "publishedAt": "2026-12-25T08:29:57-03:00",
+    "snapshotAt": "2026-12-25T16:25:00-03:00",
+    "previousPlays": 0,
+    "previousComments": 0,
+    "previousSnapshotAt": "",
+    "referenceProfile": "achadinhos_imperr",
+    "referencePostUrl": "https://www.instagram.com/reel/DhYNZ-Etb4m/",
+    "source": "reference-profile",
+    "videoDemonstrated": true,
+    "videoSales": 0,
+    "videoCreators": 0,
+    "commentSamples": [
+      "Quero",
+      "Eu quero",
+      "Manda link",
+      "Onde eu encontro?"
+    ],
+    "productKey": "desincrustante-acido-azulejo",
+    "observationsJson": "{\"fonte\": \"@achadinhos_imperr (844.429 seguidores no snapshot; co-referencia principal de formato)\", \"collab\": \"@eu_vi_primeiro_ofc (co-autor; nao conta como fonte independente)\", \"publicacao\": \"2026-12-25T08:29:57-03:00 (como retornado pelo instagram-cli)\", \"snapshot\": \"2026-12-25T16:25:00-03:00: 26.935 plays, 363 comentarios, 216 curtidas\", \"velocidade\": \"~3,4 mil plays/h e ~45 comentarios/h em ~8h (quente, acelerando)\", \"camada\": \"outlier por velocidade (<=48h, >=2.500 plays/h ou >=25 comentarios/h, >=10 mil plays) mesmo com total abaixo da mediana do perfil (~237 mil)\", \"intencaoComentarios\": \"amostra de 25 comentarios de usuarios: quase todos pedido de link ('Quero', 'Eu quero', 'Manda link', 'Onde eu encontro?'); restante reacao positiva curta; autora responde enviando link no direct — intencao forte dominante, mesmo padrao da inkjet (761) e da caneca (631)\", \"saturacao\": \"media: mecanismo conhecido em Shopee Videos/Facebook (INTER MAX AC, ALU-STAR), mas 1 unica fonte entre os 13 perfis monitorados nesta janela\", \"shoradar\": \"referencias medidas (1 video, 26.935 plays); Shopee Videos NAO MEDIDO; Meta Ads NAO MEDIDO (neutros)\", \"antiRepeticao\": \"mecanismo desincrustante-acido nunca postado pela Zappa; limpador-vapor (23/12) e mecanismo distinto e fora do cooldown de 48h; categoria limpeza dentro dos tetos a revalidar no ciclo\"}",
+    "referenceTitle": "Desincrustante acido para azulejo e piso (liquido roxo) — demonstracao @achadinhos_imperr",
+    "referenceCategory": "casa/limpeza pesada",
+    "referenceForm": "garrafa de detergente desincrustante acido concentrado (liquido roxo), aplicacao direta no azulejo/piso",
+    "referenceMechanism": "desincrustacao quimica acida: aplica, deixa agir, esfrega leve e enxagua; dissolve crosta amarelada e encardido de azulejo, rejunte e piso devolvendo o brilho original",
+    "referenceImageDescription": "mulher borrifa o liquido roxo em azulejo de banheiro muito encardido, esfrega e enxagua revelando antes/depois dramatico",
+    "distinctiveFeatures": [
+      "liquido roxo",
+      "antes e depois no azulejo encardido",
+      "remove crosta sem esfregar forte",
+      "azulejo, rejunte e piso"
+    ],
+    "candidateEvidenceJson": "{\"buscaProfundaShopeeWeb\": [{\"anuncio\": \"Dissocret Desincrustante Acido Concentrado 5L Limpa Remove Tira Cimento Concreto Ferrugem Argamassa\", \"loja\": \"Distribuidora Virtual (Shopee, nota 4,8)\", \"preco\": 99.9, \"desconto\": \"50%\", \"fonte\": \"cupompravoce.com.br (espelho Shopee, item 58224357649), consultado em 23/12\"}, {\"anuncio\": \"Solubrilho Desincrustante Acido Limpa Piso 5L\", \"preco\": 101.27, \"vendas\": \"1000+\", \"nota\": 4.9, \"fonte\": \"anuncio de divulgacao com link Shopee (busca web 25/12)\"}, {\"anuncio\": \"INTER MAX AC Detergente Desincrustante Acido (liquido roxo, garrafa preta)\", \"fonte\": \"multiplas demonstracoes identicas (pia/azulejo, antes/depois) dirigindo para Shopee — familia fiel do mesmo mecanismo/forma\"}, {\"anuncio\": \"Desincrustante Concentrado ALU-STAR 500ml (liquido roxo)\", \"preco\": 25.98, \"fonte\": \"divulgacao com link Shopee (busca web 25/12)\"}], \"conclusao\": \"mecanismo fiel amplamente vendido na Shopee BR (desincrustante acido concentrado para azulejo/piso/rejunte, liquido roxo, antes/depois); anuncios da familia dentro dos pisos (R$15-1.000, desconto >=10%) — matching exato de nota/vendas/score pela API no ciclo do robo via keyword/termos\"}",
+    "expansionSourceId": "",
+    "expansionSourceStatus": "",
+    "expansionNeed": "",
+    "evidenceKind": "caca-produtos-nesse-nivel-ordem-fabio-2026-12-25",
+    "competition": {
+      "productKey": "desincrustante-acido-azulejo",
+      "collectedAt": "2026-12-25T16:25:00-03:00",
+      "sourceKind": "referencia",
+      "referenceVideoCount": 1,
+      "referencePlaysTotal": 26935
+    },
+    "metaAd": {
+      "productKey": "desincrustante-acido-azulejo",
+      "collectedAt": "2026-12-25T16:25:00-03:00",
+      "longestDaysRunning": 0,
+      "activeAdsCount": 0,
+      "advertisersCount": 0
+    }
   }
 ]
