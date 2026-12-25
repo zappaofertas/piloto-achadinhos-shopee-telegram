@@ -828,5 +828,62 @@
       "activeAdsCount": 0,
       "advertisersCount": 0
     }
+  },
+  {
+    "id": "suporte-rastreamento-facial-xo-ss20-2026-12-25",
+    "status": "pending",
+    "searchKeyword": "suporte celular rastreamento facial",
+    "terms": [
+      "rastreamento facial",
+      "reconhecimento facial gesto",
+      "gimbal suporte celular 360",
+      "suporte de selfie inteligente",
+      "xo ss20"
+    ],
+    "tier": "outlier",
+    "plays": 710199,
+    "comments": 1359,
+    "profileMedianPlays": 0,
+    "form": true,
+    "mechanism": true,
+    "imageDescription": true,
+    "curatedProfile": false,
+    "publishedAt": "2026-10-23T06:37:47Z",
+    "snapshotAt": "2026-12-25T16:26:00-03:00",
+    "previousPlays": 0,
+    "previousComments": 0,
+    "previousSnapshotAt": "",
+    "referenceProfile": "veltrvate_store",
+    "referencePostUrl": "https://www.instagram.com/reel/De1rm-vj3Ds/",
+    "source": "reference-profile",
+    "evidenceKind": "referencia-enviada-pelo-fabio",
+    "videoDemonstrated": true,
+    "videoSales": 0,
+    "videoCreators": 0,
+    "commentSamples": [
+      "Link plz",
+      "How much",
+      "Interested in buying.",
+      "price and place where can buy this ?",
+      "Info please"
+    ],
+    "productKey": "suporte-celular-rastreamento-facial-360",
+    "observationsJson": "{\"enviadoPor\": \"Fabio\", \"curtidas\": 12701, \"comentarios\": 1359, \"seguidoresPerfil\": 661779, \"intencao\": \"amostra de 26 comentarios recentes: ~65% pedido de preco/link/compra (How much, Link plz, Interested in buying, Where can I get it), 0 reclamacoes, 0 duvidas de funcionamento; audiencia internacional da loja, comentarios ativos ate 24/12 (impulso tardio)\", \"recencia\": \"post de 23/10/2026 pela API, comentarios novos 17-24/12 — velho com impulso tardio sustentado\"}",
+    "referenceTitle": "Suporte de celular com rastreamento facial automatico XO SS20 — demonstracao @veltrvate_store",
+    "referenceCategory": "acessorios de celular/criacao de conteudo",
+    "referenceForm": "unidade de mesa cilindrica preta (~18cm) com camera IA no painel frontal, botoes fisicos, anel vermelho, base redonda vazada, alca de couro marrom e clamp de celular no topo (modelo XO SS20 impresso no corpo)",
+    "referenceMechanism": "camera IA embutida reconhece rosto/corpo e gira a base 360 graus seguindo a pessoa sem aplicativo; controle por gestos (palma pausa/retoma); clamp gira vertical/horizontal",
+    "referenceImageDescription": "mao tira a unidade preta do plastico bolha, mostra o painel com lente e botoes, encaixa o celular e a unidade segue a mulher pela sala mantendo ela no centro do quadro enquanto ela anda e faz gestos",
+    "distinctiveFeatures": [
+      "camera IA embutida no corpo (nao usa a camera do celular p/ rastrear)",
+      "gira 360 seguindo a pessoa sem aplicativo",
+      "controle por gestos com a palma",
+      "base de mesa redonda + alca de couro",
+      "modelo XO SS20"
+    ],
+    "candidateEvidenceJson": "{\"buscaProfundaShopeeWeb\": [{\"anuncio\": \"Gimbal Suporte Celular 360º Reconhecimento Facial Gesto\", \"loja\": \"Shopee BR (vendedor nao exibido na fonte)\", \"preco\": 89.99, \"precoRegular\": 179.99, \"descontoPct\": 50, \"fonte\": \"shopee.com.br via busca web 25/12/2026\", \"obs\": \"ficha identica ao mecanismo: camera, gesto palma inicia/pausa, bateria 1200mAh, clamp 40-80mm, giro 360/180\"}, {\"anuncio\": \"Suporte De Selfie Inteligente Com Rastreamento Facial\", \"loja\": \"Shopee BR (vendedor nao exibido na fonte)\", \"preco\": 174.0, \"fonte\": \"shopee.com.br via busca web 25/12/2026\", \"obs\": \"mesma ficha tecnica (1200mAh, gesto, camera) — mesma familia de mesa\"}, {\"anuncio\": \"Suporte rastreamento facial c/ luz LED (KWN IMPORTS)\", \"loja\": \"KWN IMPORTS (Shopee)\", \"preco\": 79.9, \"nota\": 5.0, \"vendas\": 199, \"fonte\": \"playstorebaixar.com.br, dados Shopee lidos 28/10/2026\", \"obs\": \"mesmo mecanismo; variante pode ter luz/haste — fidelidade de forma a confirmar no ciclo\"}, {\"anuncio\": \"Oberon OR-1683 (Keedi Eletronicos)\", \"loja\": \"Keedi Eletronicos (Shopee)\", \"preco\": 96.9, \"fonte\": \"classificadosd.com.br, dados Shopee\", \"obs\": \"unidade compacta 95x95x187mm, rastreamento facial + gestos + controle remoto; forma de mesa proxima\"}], \"conclusao\": \"mecanismo fiel (unidade de mesa com camera IA, rastreamento 360 e gestos) vendido na Shopee BR entre R$ 79,90 e R$ 174,00; nota/vendas item a item e desconto serao revalidados pela API oficial no consumo do inbox (pisos do ciclo)\", \"formaExata\": \"XO SS20 confirmado como modelo do video (logo XO no corpo, 'Model XO-SS20' impresso, caixa 'AUTO FACE TRACKING / GESTURE FUNCTION')\"}",
+    "expansionSourceId": "",
+    "expansionSourceStatus": "",
+    "expansionNeed": ""
   }
 ]
