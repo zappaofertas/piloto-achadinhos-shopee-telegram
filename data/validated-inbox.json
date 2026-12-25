@@ -847,7 +847,7 @@
   },
   {
     "id": "suporte-rastreamento-facial-xo-ss20-2026-12-25",
-    "status": "pending",
+    "status": "discarded",
     "searchKeyword": "suporte celular rastreamento facial",
     "terms": [
       "rastreamento facial",
@@ -900,11 +900,13 @@
     "candidateEvidenceJson": "{\"buscaProfundaShopeeWeb\": [{\"anuncio\": \"Gimbal Suporte Celular 360º Reconhecimento Facial Gesto\", \"loja\": \"Shopee BR (vendedor nao exibido na fonte)\", \"preco\": 89.99, \"precoRegular\": 179.99, \"descontoPct\": 50, \"fonte\": \"shopee.com.br via busca web 25/12/2026\", \"obs\": \"ficha identica ao mecanismo: camera, gesto palma inicia/pausa, bateria 1200mAh, clamp 40-80mm, giro 360/180\"}, {\"anuncio\": \"Suporte De Selfie Inteligente Com Rastreamento Facial\", \"loja\": \"Shopee BR (vendedor nao exibido na fonte)\", \"preco\": 174.0, \"fonte\": \"shopee.com.br via busca web 25/12/2026\", \"obs\": \"mesma ficha tecnica (1200mAh, gesto, camera) — mesma familia de mesa\"}, {\"anuncio\": \"Suporte rastreamento facial c/ luz LED (KWN IMPORTS)\", \"loja\": \"KWN IMPORTS (Shopee)\", \"preco\": 79.9, \"nota\": 5.0, \"vendas\": 199, \"fonte\": \"playstorebaixar.com.br, dados Shopee lidos 28/10/2026\", \"obs\": \"mesmo mecanismo; variante pode ter luz/haste — fidelidade de forma a confirmar no ciclo\"}, {\"anuncio\": \"Oberon OR-1683 (Keedi Eletronicos)\", \"loja\": \"Keedi Eletronicos (Shopee)\", \"preco\": 96.9, \"fonte\": \"classificadosd.com.br, dados Shopee\", \"obs\": \"unidade compacta 95x95x187mm, rastreamento facial + gestos + controle remoto; forma de mesa proxima\"}], \"conclusao\": \"mecanismo fiel (unidade de mesa com camera IA, rastreamento 360 e gestos) vendido na Shopee BR entre R$ 79,90 e R$ 174,00; nota/vendas item a item e desconto serao revalidados pela API oficial no consumo do inbox (pisos do ciclo)\", \"formaExata\": \"XO SS20 confirmado como modelo do video (logo XO no corpo, 'Model XO-SS20' impresso, caixa 'AUTO FACE TRACKING / GESTURE FUNCTION')\"}",
     "expansionSourceId": "",
     "expansionSourceStatus": "",
-    "expansionNeed": ""
+    "expansionNeed": "",
+    "outcome": "nenhum candidato passou: vendas 1 abaixo de 100",
+    "consumedAt": "2026-12-25T23:25:05.373Z"
   },
   {
     "id": "giz-cabelo-infantil-12-cores-2026-12-25",
-    "status": "pending",
+    "status": "discarded",
     "searchKeyword": "giz de cabelo temporario infantil 12 cores",
     "terms": [
       "giz de cabelo",
@@ -957,7 +959,9 @@
     "candidateEvidenceJson": "{\"buscaProfundaShopeeWeb\": [{\"fonte\": \"disseminacao do kit viral via Shopee\", \"obs\": \"o mesmo video/produto (blister 12 aplicadores coracao) e empurrado com link Shopee por varios perfis BR: @toda_feminina_afins (1M seg, 2,9K curtidas/1,2K comentarios, 'deixei o link na sacolinha'), @ofertasdaflorzinha (540K seg, 4,5K curtidas/2,4K comentarios, comentario cita preco ~R$15), @_lovers_achadinhos.2 (110K seg, post 20/12 com a mesma legenda da referencia), @garimpaeachadinhos_ (01/12)\"}, {\"anuncio\": \"Kit 6 Pente Colorido Giz De Cabelo Com 06 Cores Temporarias Para Festas Criativo\", \"loja\": \"Shopee BR (varios vendedores)\", \"preco\": 22.88, \"precoMax\": 24.99, \"fonte\": \"posts de afiliados Shopee via busca web 25/12/2026\", \"obs\": \"NAO FIEL: aplicador tipo pente, 6 cores - adjacente de categoria, nao substitui o kit coracao 12 cores\"}, {\"anuncio\": \"Zippy Style Kit Mechas Divertidas 6 Cores (Brinquedo Menina Mechas Coloridas Pinta Cabelo Giz Lavavel Antialergico 6 Cores)\", \"loja\": \"Shopee BR / Shopee Videos\", \"preco\": 64.8, \"fonte\": \"anuncio Shopee Video via busca web 25/12/2026\", \"obs\": \"NAO FIEL: blocos quadrados + ferramenta aplicadora, 6 cores - adjacente\"}, {\"anuncio\": \"Giz De Cabelo Temporario Lavavel De Graduacao 12 Cores\", \"loja\": \"Mercado Livre (fora da Shopee)\", \"preco\": 98.89, \"fonte\": \"mercadolivre.com.br via busca web 25/12/2026\", \"obs\": \"forma proxima (12 cores lavavel) fora da Shopee; referencia de preco do mecanismo\"}], \"conclusao\": \"mecanismo amplamente vendido na Shopee BR via links de afiliado (kit viral empurrado por perfis de 110K-1M seguidores); o item exato do blister coracao 12 cores nao pode ser lido item a item nesta rota (paginas shopee.com.br nao abrem - mesmo padrao de 24-25/12); preco/nota/vendas/desconto serao revalidados pela API oficial no consumo do inbox, exigindo a forma fiel (12 aplicadores/blister 12 cores) e os pisos do ciclo (nota >=4,6, vendas >=100, desconto >=10%, R$15-1.000, score >=60)\"}",
     "expansionSourceId": "",
     "expansionSourceStatus": "",
-    "expansionNeed": ""
+    "expansionNeed": "",
+    "outcome": "sem anúncio com termos de fidelidade na busca",
+    "consumedAt": "2026-12-25T23:25:05.373Z"
   },
   {
     "id": "esterilizador-escova-uv-parede-2026-12-25",
