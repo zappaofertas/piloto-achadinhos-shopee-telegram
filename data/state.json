@@ -8403,6 +8403,175 @@
         "learning": 0,
         "total": 59
       }
+    },
+    "26276653224": {
+      "postedAt": "2026-12-25T22:55:08.064Z",
+      "telegramMessageId": 249,
+      "price": 24.6,
+      "title": "Mini Impressora Fotográfica E Desenho Animado : Portátil Sem Fio Para Android iOS+5 Rolo Papel",
+      "category": "impressora fotografica portatil",
+      "mechanism": "mini-impressora",
+      "broadCategory": "papelaria",
+      "shopName": "Tudo  Box",
+      "shopId": "1419220836",
+      "channel": "telegram",
+      "subIds": [
+        "zappa",
+        "telegram",
+        "mini-impressora",
+        "achadinhos-imperr"
+      ],
+      "shortUrl": "https://s.shopee.com.br/4fyqXFOQfS",
+      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-7rcfb-m67x4ay2vdsn4c",
+      "affiliateUrl": "https://s.shopee.com.br/4fyqXFOQfS",
+      "originalPrice": 24.6,
+      "discountPct": 76,
+      "rating": 5,
+      "sold": 0,
+      "discoveryLane": "validated",
+      "validatedTier": "outlier",
+      "referenceProfile": "achadinhos_imperr",
+      "referencePostUrl": "https://www.instagram.com/reel/DgLvOhBN4rc/",
+      "referencePublishedAt": "2026-11-25T15:44:29-03:00",
+      "referenceSnapshotAt": "2026-12-24T17:55:00.000Z",
+      "validatedAgeHours": 695.2,
+      "validatedPlaysPerHour": 3996,
+      "validatedCommentsPerHour": 26.8,
+      "validatedMomentumScore": 60,
+      "identification": {
+        "level": "forte",
+        "score": 75,
+        "eligibleForValidatedPriority": true,
+        "checks": {
+          "category": "unknown",
+          "form": "match",
+          "mechanism": "match",
+          "imageDescription": "match",
+          "distinctiveFeatures": "unknown"
+        },
+        "matchedFeatures": [],
+        "missingFeatures": [
+          "imprime FOTOS do celular em papel fotográfico em segundos, sem tinta",
+          "foto sai da impressora na hora (efeito visual imediato)",
+          "portátil, conecta no celular por bluetooth/app",
+          "presente de memória: público nomeável (mães/família, Natal)"
+        ],
+        "conflictingFeatures": [],
+        "reasons": [
+          "forma+mecanismo conferem com imagem/descrição ou característica distintiva",
+          "características não provadas: imprime FOTOS do celular em papel fotográfico em segundos, sem tinta, foto sai da impressora na hora (efeito visual imediato), portátil, conecta no celular por bluetooth/app, presente de memória: público nomeável (mães/família, Natal)"
+        ]
+      },
+      "listingComparison": {
+        "score": 49.2,
+        "rank": 1,
+        "candidatesConsidered": 15,
+        "finalPrice": 24.6,
+        "finalPriceKnown": false,
+        "dataCompleteness": 50,
+        "components": {
+          "finalPrice": 26.1,
+          "rating": 15,
+          "sold": 0,
+          "commission": 5.1,
+          "seller": 1,
+          "shippingDelivery": 0,
+          "stockVariantsPresentation": 2
+        },
+        "missingFields": [
+          "frete",
+          "prazo",
+          "estoque"
+        ],
+        "reasons": [
+          "preço final sem frete conhecido R$ 24.60",
+          "nota 5; vendidos 0; comissão R$ 2.46",
+          "sem dado real: frete, prazo, estoque"
+        ]
+      },
+      "opportunity": {
+        "total": 56.3,
+        "dimensions": {
+          "demand": 17,
+          "discovery": 15.4,
+          "commercial": 15.9,
+          "editorial": 8
+        },
+        "classification": "C",
+        "type": "carona-competitiva",
+        "types": [
+          "carona-competitiva",
+          "aceleracao",
+          "madura"
+        ],
+        "confidence": "baixa",
+        "justification": [
+          "demanda 17/30 (desejo 11/35, prova 20/25, 3996 plays/h)",
+          "descoberta 15.4/25 (sem disseminação medida; mecanismo com 0 post(s) anterior(es))",
+          "concorrência: ShôRadar não medido",
+          "Meta Ads: tempo no ar não medido",
+          "comercial 15.9/25; editorial 8/20",
+          "classe C (56.3/100), tipo carona-competitiva, confiança baixa",
+          "aprovações: comercial aprovado, editorial monitorar, Telegram monitorar, Reel rejeitado"
+        ],
+        "missingEvidence": [
+          "score de fonte",
+          "disseminação/saturação de mercado",
+          "amostra de intenção nos comentários",
+          "resultado próprio (clique/pedido/comissão)",
+          "concorrência/saturação ShôRadar (não medido)",
+          "tempo no ar de anúncio Meta (não medido)"
+        ],
+        "approvals": {
+          "commercial": {
+            "status": "aprovado",
+            "score": 15.9,
+            "reasons": [
+              "comercial 15.9/25 (desconto oficial provisório 57%, comissão R$ 2.46)",
+              "anúncio 1/15, score 49.2/100"
+            ]
+          },
+          "editorial": {
+            "status": "monitorar",
+            "score": 8,
+            "reasons": [
+              "editorial 8/20; sinais independentes: demonstracao, comercial"
+            ]
+          },
+          "distribution": {
+            "telegram": {
+              "status": "monitorar",
+              "score": 23.9,
+              "reasons": [
+                "classe C; comercial aprovado, editorial monitorar"
+              ]
+            },
+            "reel": {
+              "status": "rejeitado",
+              "score": 8,
+              "reasons": [
+                "demonstração/uau filmável presente; Reel review de uso real é o formato"
+              ]
+            }
+          }
+        },
+        "exploration": {
+          "mode": "confirmar",
+          "targetConfirmPct": 75,
+          "targetExplorePct": 25,
+          "reason": "confirmar/aprofundar: carona fiel de referência"
+        },
+        "assessedAt": "2026-12-25T22:55:08.064Z"
+      },
+      "discoverySource": "reference-profile",
+      "scoreComponents": {
+        "desire": 11,
+        "proof": 20,
+        "commercial": 17.60504670221348,
+        "freshnessRisk": 15,
+        "learning": 0,
+        "total": 57
+      }
     }
   },
   "queue": [
@@ -8582,7 +8751,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: anúncio superior entre fiéis comparados"
         },
-        "assessedAt": "2026-12-25T22:33:42.026Z"
+        "assessedAt": "2026-12-25T22:55:08.064Z"
       }
     },
     {
@@ -8759,7 +8928,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: carona fiel de referência"
         },
-        "assessedAt": "2026-12-25T22:33:42.026Z"
+        "assessedAt": "2026-12-25T22:55:08.064Z"
       }
     }
   ],
@@ -8767,9 +8936,9 @@
   "paused": false,
   "postsToday": {
     "date": "2026-12-25",
-    "count": 2
+    "count": 3
   },
-  "lastRunAt": "2026-12-25T22:33:42.026Z",
+  "lastRunAt": "2026-12-25T22:55:08.064Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -10654,9 +10823,19 @@
         "price": 45.48,
         "at": "2026-12-25T12:14:09.612Z"
       }
+    ],
+    "26276653224": [
+      {
+        "price": 24.6,
+        "at": "2026-12-25T22:55:08.064Z"
+      },
+      {
+        "price": 24.6,
+        "at": "2026-12-25T22:55:08.064Z"
+      }
     ]
   },
-  "nextPostAfter": "2026-12-25T12:33:03.799Z",
+  "nextPostAfter": "2026-12-25T23:10:08.064Z",
   "mechanismResults": {
     "fone": {
       "posts": 10,
@@ -12367,6 +12546,15 @@
       "calibration": 0,
       "lastPostedAt": "2026-12-21T14:56:57.740Z",
       "updatedAt": "2026-12-22T18:15:21.115Z"
+    },
+    "mini-impressora": {
+      "posts": 1,
+      "clicks": 0,
+      "entries": 0,
+      "sales": 0,
+      "commission": 0,
+      "lastPostedAt": "2026-12-25T22:55:08.064Z",
+      "updatedAt": "2026-12-25T22:55:08.064Z"
     }
   },
   "radarObservations": {
@@ -20775,7 +20963,7 @@
   "lastResultImportAt": "2026-12-25T17:58:45.931Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-25T22:33:42.026Z"
+    "checkedAt": "2026-12-25T22:55:08.064Z"
   },
   "channelMembersHistory": [
     {

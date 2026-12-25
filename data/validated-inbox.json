@@ -580,7 +580,7 @@
     "searchKeyword": "impressora fotografica portatil",
     "snapshotAt": "2026-12-24T14:55:00-03:00",
     "source": "reference-profile",
-    "status": "pending",
+    "status": "queued",
     "terms": [
       "impressora fotografica",
       "impressora de fotos",
@@ -591,7 +591,9 @@
     "tier": "recent",
     "videoCreators": 0,
     "videoDemonstrated": true,
-    "videoSales": 0
+    "videoSales": 0,
+    "outcome": "enfileirado item 26276653224 camada outlier",
+    "consumedAt": "2026-12-25T22:55:08.064Z"
   },
   {
     "id": "impressora-inkjet-mao-2026-12-24",
@@ -655,7 +657,7 @@
   },
   {
     "id": "piscina-estrutural-armacao-2026-12-25",
-    "status": "pending",
+    "status": "discarded",
     "searchKeyword": "piscina estrutural armação retangular",
     "terms": [
       "piscina estrutural armação retangular",
@@ -707,7 +709,9 @@
     "expansionSourceId": "",
     "expansionSourceStatus": "",
     "expansionNeed": "",
-    "evidenceKind": "referencia-enviada-pelo-fabio"
+    "evidenceKind": "referencia-enviada-pelo-fabio",
+    "outcome": "nenhum candidato passou: limite de caronas validadas: 4/dia",
+    "consumedAt": "2026-12-25T22:55:08.064Z"
   },
   {
     "id": "copo-automotivo-quente-frio-12v-2026-12-25",
