@@ -98,6 +98,9 @@ export interface PilotConfig {
   validatedCompetitionJson: string;
   validatedMetaAdJson: string;
   validatedProductKey: string;
+  /** Id da entrada do inbox que originou o validado ('' fora do inbox):
+   * amarra exceções por entrada (ex.: piso de preço do LED de tubo). */
+  validatedEntryId: string;
   /** Radar fase 2: evidência do produto de referência e candidatos. */
   validatedReferenceTitle: string;
   validatedReferenceCategory: string;
@@ -343,6 +346,7 @@ export function loadConfig(envObj: Record<string, string | undefined> = process.
     validatedMetaAdJson: get('VALIDATED_META_AD_JSON')
       || payloadJson(payload, 'metaAd', 'metaAdJson', 'validatedMetaAd', 'validatedMetaAdJson', 'validated_meta_ad_json'),
     validatedProductKey: get('VALIDATED_PRODUCT_KEY') || pString('productKey', 'validatedProductKey', 'validated_product_key'),
+    validatedEntryId: get('VALIDATED_ENTRY_ID') || pString('entryId', 'validatedEntryId', 'validated_entry_id'),
     validatedReferenceTitle: get('VALIDATED_REFERENCE_TITLE')
       || pString('referenceTitle', 'validatedReferenceTitle', 'validated_reference_title')
       || payloadString(reference, 'title'),

@@ -88,6 +88,12 @@ export interface Offer {
   /** >1 acelera, <1 esfria (velocidade do intervalo / velocidade anterior). */
   validatedImpulseRatio?: number;
   validatedMomentumScore?: number;
+  /** Entrada do inbox que originou esta carona (id + productKey):
+   * amarra exceções aprovadas por Fábio a UMA entrada específica,
+   * sem vazar para outros produtos/entradas (ex.: exceção de piso
+   * de preço do LED de tubo, 2026-12-25). */
+  validatedEntryId?: string;
+  validatedProductKey?: string;
   radarSourceScore?: number;
   radarSourceRole?: string;
   radarCommentIntentScore?: number;

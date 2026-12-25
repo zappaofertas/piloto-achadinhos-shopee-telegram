@@ -148,6 +148,7 @@ export function inboxEntryToConfig(base: PilotConfig, e: ValidatedInboxEntry): P
     validatedCommentSamples: e.commentSamples ?? [],
     validatedObservationsJson: e.observationsJson ?? '',
     validatedProductKey: e.productKey ?? '',
+    validatedEntryId: e.id,
     validatedReferenceTitle: e.referenceTitle ?? '',
     validatedReferenceCategory: e.referenceCategory ?? '',
     validatedReferenceForm: e.referenceForm ?? '',

@@ -226,6 +226,36 @@ export const CORE_CLASS_C_GRANDFATHERED_ITEM_IDS = new Set([
   '23095162038', // lixeira com sensor 16L
   '22594222138', // bolsa de viagem impermeável
 ]);
+/** Exceção de piso de preço SÓ do LED de tubo (Fábio, 2026-12-25 18:52:
+ * "Fazer exceção de piso só para este item"). A entrada do inbox
+ * led-valvula-tubo-neon-2026-12-25 (productKey led-valvula-tubo) é a
+ * carona do vídeo de 9,9M de plays do @wheelzglow.club; os anúncios
+ * fiéis do tubo custam R$ 9,70–10,80, abaixo do piso geral de R$ 15.
+ * A exceção reduz SÓ o piso DESTA entrada para R$ 9 — desconto,
+ * fidelidade, anti-repetição, tetos e janela continuam valendo, e
+ * nenhum outro produto/entrada herda o piso menor: a amarração é
+ * id da entrada + productKey + mecanismo 'led', lidos da config do
+ * ciclo (consumo do inbox) ou do carimbo na oferta (revalidações da
+ * fila com a config base). */
+export const PRICE_FLOOR_EXCEPTION_ENTRY_ID = 'led-valvula-tubo-neon-2026-12-25';
+export const PRICE_FLOOR_EXCEPTION_PRODUCT_KEY = 'led-valvula-tubo';
+export const PRICE_FLOOR_EXCEPTION_MIN_PRICE_BRL = 9;
+
+export function priceFloorExceptionApplies(offer: Offer, cfg: PilotConfig): boolean {
+  const entryId = offer.validatedEntryId ?? cfg.validatedEntryId;
+  const productKey = offer.validatedProductKey ?? cfg.validatedProductKey;
+  if (entryId !== PRICE_FLOOR_EXCEPTION_ENTRY_ID) return false;
+  if (productKey !== PRICE_FLOOR_EXCEPTION_PRODUCT_KEY) return false;
+  return mechanismOf(offer) === 'led';
+}
+
+/** Piso de preço efetivo desta oferta: o geral, ou o da exceção
+ * quando (e só quando) a exceção do LED de tubo se aplica. */
+export function effectiveMinPrice(offer: Offer, cfg: PilotConfig): number {
+  return priceFloorExceptionApplies(offer, cfg)
+    ? Math.min(cfg.minPrice, PRICE_FLOOR_EXCEPTION_MIN_PRICE_BRL)
+    : cfg.minPrice;
+}
 /** Trava 2026-12-22: lane comum só classe B ou acima. Classe C/D/E
  * comum não entra nem permanece na fila; validado/manual seguem suas
  * regras próprias (carona fiel nunca é eliminada por classe). */
@@ -682,8 +712,11 @@ export function isValidatedCandidateTitle(title: string, terms: string[], requir
 
 export function filterReason(offer: Offer, cfg: PilotConfig, priceHistory: number[] = []): string | null {
   if (BLOCKED_ITEM_IDS.has(offer.itemId)) return 'item retirado por ordem de Fábio (bloqueado)';
-  if (offer.price < cfg.minPrice || offer.price > cfg.maxPrice) {
-    return `preço R$ ${offer.price.toFixed(2)} fora da faixa R$ ${cfg.minPrice}–R$ ${cfg.maxPrice}`;
+  // Piso efetivo: o geral, salvo a exceção única do LED de tubo
+  // (Fábio, 2026-12-25) — ver priceFloorExceptionApplies.
+  const minPrice = effectiveMinPrice(offer, cfg);
+  if (offer.price < minPrice || offer.price > cfg.maxPrice) {
+    return `preço R$ ${offer.price.toFixed(2)} fora da faixa R$ ${minPrice}–R$ ${cfg.maxPrice}`;
   }
   // Produto validado por perfil grande (Fábio, 2026-12-16): a validação
   // deles substitui nota/pontuação e vendas exibidas; desconto entra
@@ -845,6 +878,8 @@ export async function processValidatedInbox(args: {
             validated: tier !== 'adjacent', validatedTier: tier,
             validatedPlays: vcfg.validatedPlays || undefined,
             validatedComments: vcfg.validatedComments || undefined,
+            validatedEntryId: entry.id,
+            validatedProductKey: entry.productKey || undefined,
             validatedCuratedProfile: isCuratedReference(vcfg) || undefined,
             referenceProfile: vcfg.referenceProfile || undefined,
             referencePostUrl: vcfg.referencePostUrl || undefined,
@@ -1160,6 +1195,7 @@ export async function runCycle(opts: RunCycleOptions = {}): Promise<RunCycleResu
         if (existing) {
           const refreshed = enrichOffer({ ...raw, firstSeenAt: existing.firstSeenAt,
             validated: existing.validated, validatedTier: existing.validatedTier,
+            validatedEntryId: existing.validatedEntryId, validatedProductKey: existing.validatedProductKey,
             validatedPlays: existing.validatedPlays, validatedComments: existing.validatedComments,
             validatedCuratedProfile: existing.validatedCuratedProfile,
             referenceProfile: existing.referenceProfile, referencePostUrl: existing.referencePostUrl,
@@ -1199,6 +1235,8 @@ export async function runCycle(opts: RunCycleOptions = {}): Promise<RunCycleResu
       const scored: Offer = enrichOffer(cfg.validatedProduct
         ? { ...raw, validated: tier !== 'adjacent', validatedTier: tier, validatedPlays: cfg.validatedPlays || undefined,
             validatedComments: cfg.validatedComments || undefined,
+            validatedEntryId: cfg.validatedEntryId || undefined,
+            validatedProductKey: cfg.validatedProductKey || undefined,
             validatedCuratedProfile: isCuratedReference(cfg) || undefined,
             referenceProfile: cfg.referenceProfile || undefined,
             referencePostUrl: cfg.referencePostUrl || undefined,
@@ -1448,6 +1486,7 @@ async function tryPostOffer(
     // descoberta/camada e recalculando score separado + filtros.
     offer = enrichOffer({ ...fresh, firstSeenAt: offer.firstSeenAt, validated: offer.validated,
       validatedTier: offer.validatedTier, validatedPlays: offer.validatedPlays,
+      validatedEntryId: offer.validatedEntryId, validatedProductKey: offer.validatedProductKey,
       validatedComments: offer.validatedComments, validatedCuratedProfile: offer.validatedCuratedProfile,
       referenceProfile: offer.referenceProfile, referencePostUrl: offer.referencePostUrl,
       referencePublishedAt: offer.referencePublishedAt, referenceSnapshotAt: offer.referenceSnapshotAt,
