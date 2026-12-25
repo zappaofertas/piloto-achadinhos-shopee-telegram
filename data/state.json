@@ -8303,7 +8303,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: anúncio superior entre fiéis comparados"
         },
-        "assessedAt": "2026-12-25T05:10:04.602Z"
+        "assessedAt": "2026-12-25T05:25:21.976Z"
       }
     },
     {
@@ -8480,7 +8480,119 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: carona fiel de referência"
         },
-        "assessedAt": "2026-12-25T05:10:04.602Z"
+        "assessedAt": "2026-12-25T05:25:21.976Z"
+      }
+    },
+    {
+      "id": "shopee:58222304352",
+      "source": "shopee",
+      "itemId": "58222304352",
+      "title": "Alicate de Eletricista Multifuncional, Descascador de Fios Alicate Profissional para Manutenção Elétrica, Cabo em PVC",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820l4-mv5w98taof0jaf",
+      "price": 19.99,
+      "originalPrice": 19.99,
+      "discountPct": 90,
+      "rating": 4.9,
+      "sold": 340,
+      "commissionRate": 10,
+      "commission": 1.999,
+      "affiliateUrl": "https://s.shopee.com.br/3BA1aVTYNy",
+      "keyword": "descascador eletrico",
+      "category": "descascador eletrico",
+      "score": 68,
+      "firstSeenAt": "2026-12-25T05:27:02.300Z",
+      "lastPrice": 19.99,
+      "lastCheckedAt": "2026-12-25T05:27:02.300Z",
+      "sourceDetail": "api",
+      "shopName": "rael003",
+      "shopId": "1927647112",
+      "sellerCommissionRate": 7.000000000000001,
+      "shopeeCommissionRate": 3,
+      "variantPriceMin": 19.99,
+      "variantPriceMax": 35.99,
+      "offerPeriodStart": "1794218482",
+      "offerPeriodEnd": "32503651199",
+      "discoveryLane": "core",
+      "scoreComponents": {
+        "desire": 20,
+        "proof": 18.497725806129832,
+        "commercial": 19.234050371880986,
+        "freshnessRisk": 15,
+        "learning": 0,
+        "total": 68
+      },
+      "opportunity": {
+        "total": 62.1,
+        "dimensions": {
+          "demand": 16.5,
+          "discovery": 14.5,
+          "commercial": 16.6,
+          "editorial": 14.5
+        },
+        "classification": "B",
+        "type": "madura",
+        "types": [
+          "madura"
+        ],
+        "confidence": "baixa",
+        "justification": [
+          "demanda 16.5/30 (desejo 20/35, prova 18/25)",
+          "descoberta 14.5/25 (sem disseminação medida; mecanismo com 0 post(s) anterior(es))",
+          "concorrência: ShôRadar não medido",
+          "Meta Ads: tempo no ar não medido",
+          "comercial 16.6/25; editorial 14.5/20",
+          "classe B (62.1/100), tipo madura, confiança baixa",
+          "aprovações: comercial aprovado, editorial aprovado, Telegram aprovado, Reel aprovado"
+        ],
+        "missingEvidence": [
+          "score de fonte",
+          "disseminação/saturação de mercado",
+          "amostra de intenção nos comentários",
+          "comparação de anúncios",
+          "resultado próprio (clique/pedido/comissão)",
+          "concorrência/saturação ShôRadar (não medido)",
+          "tempo no ar de anúncio Meta (não medido)"
+        ],
+        "approvals": {
+          "commercial": {
+            "status": "aprovado",
+            "score": 16.6,
+            "reasons": [
+              "comercial 16.6/25 (desconto oficial provisório 68%, comissão R$ 2.00)",
+              "sem comparação de anúncios"
+            ]
+          },
+          "editorial": {
+            "status": "aprovado",
+            "score": 14.5,
+            "reasons": [
+              "editorial 14.5/20; sinais independentes: uau, problema, demonstracao, comercial"
+            ]
+          },
+          "distribution": {
+            "telegram": {
+              "status": "aprovado",
+              "score": 31.1,
+              "reasons": [
+                "classe B; comercial aprovado, editorial aprovado"
+              ]
+            },
+            "reel": {
+              "status": "aprovado",
+              "score": 14.5,
+              "reasons": [
+                "demonstração/uau filmável presente; Reel review de uso real é o formato"
+              ]
+            }
+          }
+        },
+        "exploration": {
+          "mode": "confirmar",
+          "targetConfirmPct": 75,
+          "targetExplorePct": 25,
+          "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
+        },
+        "assessedAt": "2026-12-25T05:25:21.976Z"
       }
     }
   ],
@@ -8490,7 +8602,7 @@
     "date": "2026-12-25",
     "count": 0
   },
-  "lastRunAt": "2026-12-25T05:10:04.602Z",
+  "lastRunAt": "2026-12-25T05:25:21.976Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -10354,6 +10466,12 @@
       {
         "price": 22.99,
         "at": "2026-12-24T18:23:35.580Z"
+      }
+    ],
+    "58222304352": [
+      {
+        "price": 19.99,
+        "at": "2026-12-25T05:27:02.300Z"
       }
     ]
   },
@@ -20233,7 +20351,7 @@
   "lastResultImportAt": "2026-12-24T17:59:46.837Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-25T05:10:04.602Z"
+    "checkedAt": "2026-12-25T05:25:21.976Z"
   },
   "channelMembersHistory": [
     {
