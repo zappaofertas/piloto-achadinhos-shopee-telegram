@@ -1059,7 +1059,7 @@
   },
   {
     "id": "piscina-estrutural-armacao-2026-12-26",
-    "status": "pending",
+    "status": "discarded",
     "searchKeyword": "piscina estrutural armação retangular",
     "terms": [
       "piscina estrutural armação retangular",
@@ -1111,11 +1111,13 @@
     "expansionSourceId": "",
     "expansionSourceStatus": "",
     "expansionNeed": "",
-    "evidenceKind": "referencia-enviada-pelo-fabio"
+    "evidenceKind": "referencia-enviada-pelo-fabio",
+    "outcome": "nenhum candidato passou: fila: mecanismo outros já tem 2 ofertas",
+    "consumedAt": "2026-12-26T12:40:07.291Z"
   },
   {
     "id": "desincrustante-acido-azulejo-2026-12-26",
-    "status": "pending",
+    "status": "discarded",
     "searchKeyword": "desincrustante acido",
     "terms": [
       "desincrustante acido",
@@ -1179,6 +1181,8 @@
       "longestDaysRunning": 0,
       "activeAdsCount": 0,
       "advertisersCount": 0
-    }
+    },
+    "outcome": "erro na busca: Shopee Open API erro GraphQL: error [10000]: System Error",
+    "consumedAt": "2026-12-26T12:40:07.291Z"
   }
 ]
