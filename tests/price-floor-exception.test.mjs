@@ -1,7 +1,7 @@
 /**
  * EXCEÇÃO DE PISO DE PREÇO SÓ DO LED DE TUBO (Fábio, 2026-12-25 18:52 —
  * "Fazer exceção de piso só para este item"):
- * a entrada do inbox led-valvula-tubo-neon-2026-12-25 (productKey
+ * a entrada do inbox led-valvula-tubo-neon-2026-12-26 (productKey
  * led-valvula-tubo) é a carona do vídeo de 9,9M de plays do
  * @wheelzglow.club; os anúncios fiéis do tubo custam R$ 9,70–10,80,
  * abaixo do piso geral de R$ 15 (MIN_PRICE_BRL), e o portão de preço
@@ -23,7 +23,7 @@ import { makeOffer, testConfig } from './helpers.mjs';
 
 const TITULO_TUBO = 'Kit 2 Lâmpadas Led Para Roda Válvula Bico Pneu Bicicleta Moto Carro Caminhão Neon Colorido';
 const ENTRADA_TUBO = {
-  id: 'led-valvula-tubo-neon-2026-12-25',
+  id: 'led-valvula-tubo-neon-2026-12-26',
   status: 'pending',
   searchKeyword: 'lampadas led para roda valvula bico pneu',
   terms: ['lâmpadas led', 'lampada led', 'bico pneu', 'neon colorido', 'led para roda'],

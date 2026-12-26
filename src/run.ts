@@ -228,8 +228,10 @@ export const CORE_CLASS_C_GRANDFATHERED_ITEM_IDS = new Set([
 ]);
 /** Exceção de piso de preço SÓ do LED de tubo (Fábio, 2026-12-25 18:52:
  * "Fazer exceção de piso só para este item"). A entrada do inbox
- * led-valvula-tubo-neon-2026-12-25 (productKey led-valvula-tubo) é a
- * carona do vídeo de 9,9M de plays do @wheelzglow.club; os anúncios
+ * led-valvula-tubo-neon-2026-12-26 (productKey led-valvula-tubo —
+ * re-registro da entrada de 2026-12-25, descartada por cota de
+ * caronas/dia e não por produto; decisão do Fábio de 2026-12-25 19:53)
+ * é a carona do vídeo de 9,9M de plays do @wheelzglow.club; os anúncios
  * fiéis do tubo custam R$ 9,70–10,80, abaixo do piso geral de R$ 15.
  * A exceção reduz SÓ o piso DESTA entrada para R$ 9 — desconto,
  * fidelidade, anti-repetição, tetos e janela continuam valendo, e
@@ -237,7 +239,7 @@ export const CORE_CLASS_C_GRANDFATHERED_ITEM_IDS = new Set([
  * id da entrada + productKey + mecanismo 'led', lidos da config do
  * ciclo (consumo do inbox) ou do carimbo na oferta (revalidações da
  * fila com a config base). */
-export const PRICE_FLOOR_EXCEPTION_ENTRY_ID = 'led-valvula-tubo-neon-2026-12-25';
+export const PRICE_FLOOR_EXCEPTION_ENTRY_ID = 'led-valvula-tubo-neon-2026-12-26';
 export const PRICE_FLOOR_EXCEPTION_PRODUCT_KEY = 'led-valvula-tubo';
 export const PRICE_FLOOR_EXCEPTION_MIN_PRICE_BRL = 9;
 
