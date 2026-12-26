@@ -8751,7 +8751,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: anúncio superior entre fiéis comparados"
         },
-        "assessedAt": "2026-12-26T14:14:22.655Z"
+        "assessedAt": "2026-12-26T14:25:10.513Z"
       }
     },
     {
@@ -8928,7 +8928,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: carona fiel de referência"
         },
-        "assessedAt": "2026-12-26T14:14:22.655Z"
+        "assessedAt": "2026-12-26T14:25:10.513Z"
       }
     }
   ],
@@ -8938,7 +8938,7 @@
     "date": "2026-12-26",
     "count": 0
   },
-  "lastRunAt": "2026-12-26T14:14:22.655Z",
+  "lastRunAt": "2026-12-26T14:25:10.513Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -20963,7 +20963,7 @@
   "lastResultImportAt": "2026-12-25T17:58:45.931Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-26T14:14:22.655Z"
+    "checkedAt": "2026-12-26T14:25:10.513Z"
   },
   "channelMembersHistory": [
     {
