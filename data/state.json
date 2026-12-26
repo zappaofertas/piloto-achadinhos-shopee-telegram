@@ -8572,6 +8572,170 @@
         "learning": 0,
         "total": 57
       }
+    },
+    "58206205542": {
+      "postedAt": "2026-12-26T16:55:12.841Z",
+      "telegramMessageId": 250,
+      "price": 9.88,
+      "title": "BESTAR LOJA Kit 2 Lâmpadas Led Para Roda Válvula Bico Pneu Bicicleta Moto Carro Caminhão Neon Colorido",
+      "category": "lampadas led para roda valvula bico pneu",
+      "mechanism": "led",
+      "broadCategory": "iluminacao",
+      "shopName": "BESTAR LOJA",
+      "shopId": "1675761412",
+      "channel": "telegram",
+      "subIds": [
+        "zappa",
+        "telegram",
+        "led",
+        "wheelzglow-club"
+      ],
+      "shortUrl": "https://s.shopee.com.br/3BA0Sl73TR",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820lx-mp500vkaclxd69",
+      "affiliateUrl": "https://s.shopee.com.br/3BA0Sl73TR",
+      "originalPrice": 9.88,
+      "discountPct": 78,
+      "rating": 4.7,
+      "sold": 967,
+      "discoveryLane": "validated",
+      "validatedTier": "outlier",
+      "referenceProfile": "wheelzglow.club",
+      "referencePostUrl": "https://www.instagram.com/reel/DgQt5ZQIRhm/",
+      "referencePublishedAt": "2026-11-27T00:00:00.000Z",
+      "referenceSnapshotAt": "2026-12-25T20:50:00.000Z",
+      "validatedAgeHours": 692.8,
+      "validatedPlaysPerHour": 14418,
+      "validatedCommentsPerHour": 3.1,
+      "validatedMomentumScore": 46,
+      "identification": {
+        "level": "forte",
+        "score": 85,
+        "eligibleForValidatedPriority": true,
+        "checks": {
+          "category": "unknown",
+          "form": "match",
+          "mechanism": "match",
+          "imageDescription": "match",
+          "distinctiveFeatures": "unknown"
+        },
+        "matchedFeatures": [],
+        "missingFeatures": [],
+        "conflictingFeatures": [],
+        "reasons": [
+          "forma+mecanismo conferem com imagem/descrição ou característica distintiva"
+        ]
+      },
+      "listingComparison": {
+        "score": 60.3,
+        "rank": 1,
+        "candidatesConsidered": 49,
+        "finalPrice": 9.88,
+        "finalPriceKnown": false,
+        "dataCompleteness": 50,
+        "components": {
+          "finalPrice": 30,
+          "rating": 10.5,
+          "sold": 12.1,
+          "commission": 4.7,
+          "seller": 1,
+          "shippingDelivery": 0,
+          "stockVariantsPresentation": 2
+        },
+        "missingFields": [
+          "frete",
+          "prazo",
+          "estoque"
+        ],
+        "reasons": [
+          "preço final sem frete conhecido R$ 9.88",
+          "nota 4.7; vendidos 967; comissão R$ 0.99",
+          "sem dado real: frete, prazo, estoque"
+        ]
+      },
+      "opportunity": {
+        "total": 59.8,
+        "dimensions": {
+          "demand": 23.1,
+          "discovery": 11.3,
+          "commercial": 15.4,
+          "editorial": 10
+        },
+        "classification": "C",
+        "type": "oferta-superior",
+        "types": [
+          "oferta-superior",
+          "carona-competitiva",
+          "aceleracao",
+          "madura"
+        ],
+        "confidence": "media",
+        "justification": [
+          "demanda 23.1/30 (desejo 20/35, prova 25/25, 14418 plays/h)",
+          "descoberta 11.3/25 (sem disseminação medida; mecanismo com 8 post(s) anterior(es))",
+          "concorrência: ShôRadar não medido",
+          "Meta Ads: tempo no ar não medido",
+          "comercial 15.4/25; editorial 10/20",
+          "classe C (59.8/100), tipo oferta-superior, confiança media",
+          "aprovações: comercial aprovado, editorial monitorar, Telegram monitorar, Reel monitorar"
+        ],
+        "missingEvidence": [
+          "score de fonte",
+          "disseminação/saturação de mercado",
+          "amostra de intenção nos comentários",
+          "resultado próprio (clique/pedido/comissão)",
+          "concorrência/saturação ShôRadar (não medido)",
+          "tempo no ar de anúncio Meta (não medido)"
+        ],
+        "approvals": {
+          "commercial": {
+            "status": "aprovado",
+            "score": 15.4,
+            "reasons": [
+              "comercial 15.4/25 (desconto oficial provisório 59%, comissão R$ 0.99)",
+              "anúncio 1/49, score 60.3/100"
+            ]
+          },
+          "editorial": {
+            "status": "monitorar",
+            "score": 10,
+            "reasons": [
+              "editorial 10/20; sinais independentes: uau, especializado, comercial"
+            ]
+          },
+          "distribution": {
+            "telegram": {
+              "status": "monitorar",
+              "score": 25.4,
+              "reasons": [
+                "classe C; comercial aprovado, editorial monitorar"
+              ]
+            },
+            "reel": {
+              "status": "monitorar",
+              "score": 10,
+              "reasons": [
+                "demonstração/uau filmável presente; Reel review de uso real é o formato"
+              ]
+            }
+          }
+        },
+        "exploration": {
+          "mode": "confirmar",
+          "targetConfirmPct": 75,
+          "targetExplorePct": 25,
+          "reason": "confirmar/aprofundar: anúncio superior entre fiéis comparados"
+        },
+        "assessedAt": "2026-12-26T16:55:12.841Z"
+      },
+      "discoverySource": "reference-profile",
+      "scoreComponents": {
+        "desire": 20,
+        "proof": 25,
+        "commercial": 15.519878086327232,
+        "freshnessRisk": 15,
+        "learning": 0,
+        "total": 70
+      }
     }
   },
   "queue": [
@@ -8676,7 +8840,7 @@
         "desire": 13,
         "proof": 25,
         "commercial": 19.80357142857143,
-        "freshnessRisk": 11,
+        "freshnessRisk": 6,
         "learning": 0,
         "total": 67
       },
@@ -8751,7 +8915,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: anúncio superior entre fiéis comparados"
         },
-        "assessedAt": "2026-12-26T16:40:30.880Z"
+        "assessedAt": "2026-12-26T16:55:12.841Z"
       }
     },
     {
@@ -8928,7 +9092,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: carona fiel de referência"
         },
-        "assessedAt": "2026-12-26T16:40:30.880Z"
+        "assessedAt": "2026-12-26T16:55:12.841Z"
       }
     }
   ],
@@ -8936,9 +9100,9 @@
   "paused": false,
   "postsToday": {
     "date": "2026-12-26",
-    "count": 0
+    "count": 1
   },
-  "lastRunAt": "2026-12-26T16:40:30.880Z",
+  "lastRunAt": "2026-12-26T16:55:12.841Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -10833,9 +10997,19 @@
         "price": 24.6,
         "at": "2026-12-25T22:55:08.064Z"
       }
+    ],
+    "58206205542": [
+      {
+        "price": 9.88,
+        "at": "2026-12-26T16:55:12.841Z"
+      },
+      {
+        "price": 9.88,
+        "at": "2026-12-26T16:55:12.841Z"
+      }
     ]
   },
-  "nextPostAfter": "2026-12-25T23:10:08.064Z",
+  "nextPostAfter": "2026-12-26T17:10:12.841Z",
   "mechanismResults": {
     "fone": {
       "posts": 10,
@@ -10874,7 +11048,7 @@
       "updatedAt": "2026-12-25T17:58:45.931Z"
     },
     "led": {
-      "posts": 13,
+      "posts": 14,
       "clicks": 0,
       "entries": 0,
       "sales": 0,
@@ -10888,8 +11062,8 @@
       "approvedCommission": 0,
       "refundAmount": 0,
       "calibration": 0,
-      "lastPostedAt": "2026-12-24T16:36:44.731Z",
-      "updatedAt": "2026-12-25T17:58:45.931Z"
+      "lastPostedAt": "2026-12-26T16:55:12.841Z",
+      "updatedAt": "2026-12-26T16:55:12.841Z"
     },
     "outros": {
       "posts": 34,
@@ -20963,7 +21137,7 @@
   "lastResultImportAt": "2026-12-25T17:58:45.931Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-26T16:40:30.880Z"
+    "checkedAt": "2026-12-26T16:55:12.841Z"
   },
   "channelMembersHistory": [
     {
