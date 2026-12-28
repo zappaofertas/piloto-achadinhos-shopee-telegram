@@ -8736,47 +8736,32 @@
         "learning": 0,
         "total": 70
       }
-    }
-  },
-  "queue": [
-    {
-      "id": "shopee:58271880092",
-      "source": "shopee",
-      "itemId": "58271880092",
-      "title": "KEL Afiador Elétrico Facas Tesouras 4 Guias 110V Profissional Cozinha Churrasco Doméstico Rápido Multifuncional",
-      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820lz-mw81upuunoxs13",
+    },
+    "58271880092": {
+      "postedAt": "2026-12-28T14:43:36.961Z",
+      "telegramMessageId": 251,
       "price": 122.89,
+      "title": "KEL Afiador Elétrico Facas Tesouras 4 Guias 110V Profissional Cozinha Churrasco Doméstico Rápido Multifuncional",
+      "category": "afiador facas eletrico",
+      "mechanism": "tesoura",
+      "broadCategory": "utilidades",
+      "shopName": "KEL Casa Store",
+      "shopId": "1934538157",
+      "channel": "telegram",
+      "subIds": [
+        "zappa",
+        "telegram",
+        "tesoura",
+        "core"
+      ],
+      "shortUrl": "https://s.shopee.com.br/5frRL5tRAe",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820lz-mw81upuunoxs13",
+      "affiliateUrl": "https://s.shopee.com.br/5frRL5tRAe",
       "originalPrice": 122.89,
       "discountPct": 59,
       "rating": 4.9,
       "sold": 105,
-      "commissionRate": 8,
-      "commission": 9.8312,
-      "affiliateUrl": "https://s.shopee.com.br/5frRL5tRAe",
-      "keyword": "afiador facas eletrico",
-      "category": "afiador facas eletrico",
-      "score": 78,
-      "firstSeenAt": "2026-12-28T05:17:09.381Z",
-      "lastPrice": 122.89,
-      "lastCheckedAt": "2026-12-28T05:17:09.381Z",
-      "sourceDetail": "api",
-      "shopName": "KEL Casa Store",
-      "shopId": "1934538157",
-      "sellerCommissionRate": 5,
-      "shopeeCommissionRate": 3,
-      "variantPriceMin": 122.89,
-      "variantPriceMax": 122.89,
-      "offerPeriodStart": "1797839323",
-      "offerPeriodEnd": "32503651199",
       "discoveryLane": "core",
-      "scoreComponents": {
-        "desire": 30,
-        "proof": 16.594814539214465,
-        "commercial": 19.482142857142858,
-        "freshnessRisk": 15,
-        "learning": 0,
-        "total": 78
-      },
       "opportunity": {
         "total": 64.1,
         "dimensions": {
@@ -8848,9 +8833,19 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-28T05:15:48.661Z"
+        "assessedAt": "2026-12-28T14:43:36.961Z"
+      },
+      "scoreComponents": {
+        "desire": 30,
+        "proof": 16.594814539214465,
+        "commercial": 19.482142857142858,
+        "freshnessRisk": 15,
+        "learning": 0,
+        "total": 78
       }
-    },
+    }
+  },
+  "queue": [
     {
       "id": "shopee:58222393483",
       "source": "shopee",
@@ -8960,7 +8955,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-28T05:15:48.661Z"
+        "assessedAt": "2026-12-28T14:43:36.961Z"
       }
     }
   ],
@@ -8968,9 +8963,9 @@
   "paused": false,
   "postsToday": {
     "date": "2026-12-28",
-    "count": 0
+    "count": 1
   },
-  "lastRunAt": "2026-12-28T05:15:48.661Z",
+  "lastRunAt": "2026-12-28T14:43:36.961Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -10880,6 +10875,10 @@
       {
         "price": 122.89,
         "at": "2026-12-28T05:17:09.381Z"
+      },
+      {
+        "price": 122.89,
+        "at": "2026-12-28T14:43:36.961Z"
       }
     ],
     "58222393483": [
@@ -10889,7 +10888,7 @@
       }
     ]
   },
-  "nextPostAfter": "2026-12-26T17:10:12.841Z",
+  "nextPostAfter": "2026-12-28T15:00:36.961Z",
   "mechanismResults": {
     "fone": {
       "posts": 10,
@@ -11540,7 +11539,7 @@
       "updatedAt": "2026-12-27T17:30:22.259Z"
     },
     "tesoura": {
-      "posts": 1,
+      "posts": 2,
       "clicks": 0,
       "entries": 0,
       "sales": 0,
@@ -11554,8 +11553,8 @@
       "approvedCommission": 0,
       "refundAmount": 0,
       "calibration": 0,
-      "lastPostedAt": "2026-12-21T15:07:48.757Z",
-      "updatedAt": "2026-12-27T17:30:22.259Z"
+      "lastPostedAt": "2026-12-28T14:43:36.961Z",
+      "updatedAt": "2026-12-28T14:43:36.961Z"
     },
     "barraca-camping": {
       "posts": 1,
@@ -21158,7 +21157,7 @@
   "lastResultImportAt": "2026-12-27T17:30:22.259Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-28T05:15:48.661Z"
+    "checkedAt": "2026-12-28T14:43:36.961Z"
   },
   "channelMembersHistory": [
     {
