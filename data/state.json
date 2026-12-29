@@ -8843,47 +8843,32 @@
         "learning": 0,
         "total": 78
       }
-    }
-  },
-  "queue": [
-    {
-      "id": "shopee:58222393483",
-      "source": "shopee",
-      "itemId": "58222393483",
-      "title": "Massageador Cervical Pescoço e Ombro Elétrico Recarregável Shiatsu Aquecimento Alivia Tensão Dor Muscular Relaxante",
-      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820m2-mvbcb15xv85f54",
+    },
+    "58222393483": {
+      "postedAt": "2026-12-28T23:59:00.841Z",
+      "telegramMessageId": 252,
       "price": 75.9,
+      "title": "Massageador Cervical Pescoço e Ombro Elétrico Recarregável Shiatsu Aquecimento Alivia Tensão Dor Muscular Relaxante",
+      "category": "massageador cervical elétrico",
+      "mechanism": "massageador",
+      "broadCategory": "bem-estar",
+      "shopName": "Onda do Papagaio",
+      "shopId": "1934099558",
+      "channel": "telegram",
+      "subIds": [
+        "zappa",
+        "telegram",
+        "massageador",
+        "core"
+      ],
+      "shortUrl": "https://s.shopee.com.br/AUwh61rQMC",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820m2-mvbcb15xv85f54",
+      "affiliateUrl": "https://s.shopee.com.br/AUwh61rQMC",
       "originalPrice": 75.9,
       "discountPct": 77,
       "rating": 4.9,
-      "sold": 125,
-      "commissionRate": 11,
-      "commission": 8.349,
-      "affiliateUrl": "https://s.shopee.com.br/AUwh61rQMC",
-      "keyword": "massageador cervical elétrico",
-      "category": "massageador cervical elétrico",
-      "score": 81,
-      "firstSeenAt": "2026-12-28T05:17:55.160Z",
-      "lastPrice": 75.9,
-      "lastCheckedAt": "2026-12-28T05:17:55.160Z",
-      "sourceDetail": "api",
-      "shopName": "Onda do Papagaio",
-      "shopId": "1934099558",
-      "sellerCommissionRate": 8,
-      "shopeeCommissionRate": 3,
-      "variantPriceMin": 75.9,
-      "variantPriceMax": 129,
-      "offerPeriodStart": "1794391135",
-      "offerPeriodEnd": "32503651199",
+      "sold": 127,
       "discoveryLane": "core",
-      "scoreComponents": {
-        "desire": 31,
-        "proof": 16.876304032581896,
-        "commercial": 22.082651597807676,
-        "freshnessRisk": 15,
-        "learning": 0,
-        "total": 81
-      },
       "opportunity": {
         "total": 63.9,
         "dimensions": {
@@ -8955,17 +8940,26 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-28T14:43:36.961Z"
+        "assessedAt": "2026-12-28T23:59:00.841Z"
+      },
+      "scoreComponents": {
+        "desire": 31,
+        "proof": 16.90195159611958,
+        "commercial": 22.082651597807676,
+        "freshnessRisk": 15,
+        "learning": 0,
+        "total": 81
       }
     }
-  ],
+  },
+  "queue": [],
   "failures": 0,
   "paused": false,
   "postsToday": {
     "date": "2026-12-28",
-    "count": 1
+    "count": 2
   },
-  "lastRunAt": "2026-12-28T14:43:36.961Z",
+  "lastRunAt": "2026-12-28T23:59:00.841Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -10885,10 +10879,14 @@
       {
         "price": 75.9,
         "at": "2026-12-28T05:17:55.160Z"
+      },
+      {
+        "price": 75.9,
+        "at": "2026-12-28T23:59:00.841Z"
       }
     ]
   },
-  "nextPostAfter": "2026-12-28T15:00:36.961Z",
+  "nextPostAfter": "2026-12-29T00:18:00.841Z",
   "mechanismResults": {
     "fone": {
       "posts": 10,
@@ -11143,7 +11141,7 @@
       "updatedAt": "2026-12-28T21:41:16.241Z"
     },
     "massageador": {
-      "posts": 8,
+      "posts": 9,
       "clicks": 0,
       "entries": 0,
       "sales": 0,
@@ -11157,8 +11155,8 @@
       "approvedCommission": 0,
       "refundAmount": 0,
       "calibration": 0,
-      "lastPostedAt": "2026-12-20T20:57:44.466Z",
-      "updatedAt": "2026-12-28T21:41:16.241Z"
+      "lastPostedAt": "2026-12-28T23:59:00.841Z",
+      "updatedAt": "2026-12-28T23:59:00.841Z"
     },
     "seladora-vacuo": {
       "posts": 3,
@@ -21179,7 +21177,7 @@
   "lastResultImportAt": "2026-12-28T21:41:16.241Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-28T14:43:36.961Z"
+    "checkedAt": "2026-12-28T23:59:00.841Z"
   },
   "channelMembersHistory": [
     {
