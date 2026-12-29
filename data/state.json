@@ -8952,14 +8952,127 @@
       }
     }
   },
-  "queue": [],
+  "queue": [
+    {
+      "id": "shopee:58220622668",
+      "source": "shopee",
+      "itemId": "58220622668",
+      "title": "Árvore de Natal LED Acrílica Transparente, Mini Luz Noturna com Estrela, Luz Quente,Decoração de Mesa, Presente Natalino",
+      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-82591-mudmjxqsi70m67",
+      "price": 25.8,
+      "originalPrice": 25.8,
+      "discountPct": 50,
+      "rating": 4.8,
+      "sold": 321,
+      "commissionRate": 13,
+      "commission": 3.354,
+      "affiliateUrl": "https://s.shopee.com.br/3qPoOwSzhQ",
+      "keyword": "feed recomendados vendidos",
+      "category": "feed recomendados vendidos",
+      "score": 64,
+      "firstSeenAt": "2026-12-29T06:55:23.910Z",
+      "lastPrice": 25.8,
+      "lastCheckedAt": "2026-12-29T06:56:34.529Z",
+      "sourceDetail": "api",
+      "shopName": "Lunexis",
+      "shopId": "1323203204",
+      "sellerCommissionRate": 10,
+      "shopeeCommissionRate": 3,
+      "variantPriceMin": 25.8,
+      "variantPriceMax": 60.6,
+      "offerPeriodStart": "1792160363",
+      "offerPeriodEnd": "32503651199",
+      "discoveryLane": "occasion",
+      "scoreComponents": {
+        "desire": 23,
+        "proof": 17.404357417451042,
+        "commercial": 14.42459853276504,
+        "freshnessRisk": 15,
+        "learning": 0,
+        "total": 64
+      },
+      "opportunity": {
+        "total": 53.3,
+        "dimensions": {
+          "demand": 17.5,
+          "discovery": 12,
+          "commercial": 13.3,
+          "editorial": 10.5
+        },
+        "classification": "C",
+        "type": "madura",
+        "types": [
+          "madura"
+        ],
+        "confidence": "baixa",
+        "justification": [
+          "demanda 17.5/30 (desejo 23/35, prova 17/25)",
+          "descoberta 12/25 (sem disseminação medida; mecanismo com 9 post(s) anterior(es))",
+          "concorrência: ShôRadar não medido",
+          "Meta Ads: tempo no ar não medido",
+          "comercial 13.3/25; editorial 10.5/20",
+          "classe C (53.3/100), tipo madura, confiança baixa",
+          "aprovações: comercial monitorar, editorial monitorar, Telegram monitorar, Reel monitorar"
+        ],
+        "missingEvidence": [
+          "score de fonte",
+          "disseminação/saturação de mercado",
+          "amostra de intenção nos comentários",
+          "comparação de anúncios",
+          "resultado próprio (clique/pedido/comissão)",
+          "concorrência/saturação ShôRadar (não medido)",
+          "tempo no ar de anúncio Meta (não medido)"
+        ],
+        "approvals": {
+          "commercial": {
+            "status": "monitorar",
+            "score": 13.3,
+            "reasons": [
+              "comercial 13.3/25 (desconto oficial provisório 38%, comissão R$ 3.35)",
+              "sem comparação de anúncios"
+            ]
+          },
+          "editorial": {
+            "status": "monitorar",
+            "score": 10.5,
+            "reasons": [
+              "editorial 10.5/20; sinais independentes: uau, especializado, comercial"
+            ]
+          },
+          "distribution": {
+            "telegram": {
+              "status": "monitorar",
+              "score": 23.8,
+              "reasons": [
+                "classe C; comercial monitorar, editorial monitorar"
+              ]
+            },
+            "reel": {
+              "status": "monitorar",
+              "score": 10.5,
+              "reasons": [
+                "demonstração/uau filmável presente; Reel review de uso real é o formato"
+              ]
+            }
+          }
+        },
+        "exploration": {
+          "mode": "explorar",
+          "targetConfirmPct": 75,
+          "targetExplorePct": 25,
+          "reason": "explorar ocasião/emoção/identidade dentro da cota de 10%"
+        },
+        "assessedAt": "2026-12-29T06:55:19.077Z"
+      }
+    }
+  ],
   "failures": 0,
   "paused": false,
   "postsToday": {
-    "date": "2026-12-28",
-    "count": 2
+    "date": "2026-12-29",
+    "count": 0
   },
-  "lastRunAt": "2026-12-28T23:59:00.841Z",
+  "lastRunAt": "2026-12-29T06:55:19.077Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -10883,6 +10996,12 @@
       {
         "price": 75.9,
         "at": "2026-12-28T23:59:00.841Z"
+      }
+    ],
+    "58220622668": [
+      {
+        "price": 25.8,
+        "at": "2026-12-29T06:55:23.910Z"
       }
     ]
   },
@@ -21177,7 +21296,7 @@
   "lastResultImportAt": "2026-12-28T21:41:16.241Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-28T23:59:00.841Z"
+    "checkedAt": "2026-12-29T06:55:19.077Z"
   },
   "channelMembersHistory": [
     {
