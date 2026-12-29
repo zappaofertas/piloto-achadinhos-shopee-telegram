@@ -9057,6 +9057,113 @@
         "learning": 0,
         "total": 64
       }
+    },
+    "58258507693": {
+      "postedAt": "2026-12-29T21:56:07.701Z",
+      "telegramMessageId": 254,
+      "price": 159.91,
+      "title": "KIT 2  Câmera Lâmpada Wifi Giratória Segurança Full HD + 2 Micro SD 16GB",
+      "category": "câmera wifi giratória segurança",
+      "mechanism": "camera-seguranca",
+      "broadCategory": "seguranca",
+      "shopName": "Inovar Top",
+      "shopId": "944725778",
+      "channel": "telegram",
+      "subIds": [
+        "zappa",
+        "telegram",
+        "camera-seguranca",
+        "core"
+      ],
+      "shortUrl": "https://s.shopee.com.br/6AnhKCxBti",
+      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-81zvm-mmuhvs4cg1l24a",
+      "affiliateUrl": "https://s.shopee.com.br/6AnhKCxBti",
+      "originalPrice": 159.91,
+      "discountPct": 57,
+      "rating": 4.9,
+      "sold": 206,
+      "discoveryLane": "core",
+      "opportunity": {
+        "total": 63.2,
+        "dimensions": {
+          "demand": 20.8,
+          "discovery": 13,
+          "commercial": 14.9,
+          "editorial": 14.5
+        },
+        "classification": "B",
+        "type": "madura",
+        "types": [
+          "madura"
+        ],
+        "confidence": "baixa",
+        "justification": [
+          "demanda 20.8/30 (desejo 30/35, prova 18/25)",
+          "descoberta 13/25 (sem disseminação medida; mecanismo com 1 post(s) anterior(es))",
+          "concorrência: ShôRadar não medido",
+          "Meta Ads: tempo no ar não medido",
+          "comercial 14.9/25; editorial 14.5/20",
+          "classe B (63.2/100), tipo madura, confiança baixa",
+          "aprovações: comercial monitorar, editorial aprovado, Telegram monitorar, Reel aprovado"
+        ],
+        "missingEvidence": [
+          "score de fonte",
+          "disseminação/saturação de mercado",
+          "amostra de intenção nos comentários",
+          "comparação de anúncios",
+          "resultado próprio (clique/pedido/comissão)",
+          "concorrência/saturação ShôRadar (não medido)",
+          "tempo no ar de anúncio Meta (não medido)"
+        ],
+        "approvals": {
+          "commercial": {
+            "status": "monitorar",
+            "score": 14.9,
+            "reasons": [
+              "comercial 14.9/25 (desconto oficial provisório 43%, comissão R$ 4.80)",
+              "sem comparação de anúncios"
+            ]
+          },
+          "editorial": {
+            "status": "aprovado",
+            "score": 14.5,
+            "reasons": [
+              "editorial 14.5/20; sinais independentes: uau, problema, demonstracao, comercial"
+            ]
+          },
+          "distribution": {
+            "telegram": {
+              "status": "monitorar",
+              "score": 29.4,
+              "reasons": [
+                "classe B; comercial monitorar, editorial aprovado"
+              ]
+            },
+            "reel": {
+              "status": "aprovado",
+              "score": 14.5,
+              "reasons": [
+                "demonstração/uau filmável presente; Reel review de uso real é o formato"
+              ]
+            }
+          }
+        },
+        "exploration": {
+          "mode": "confirmar",
+          "targetConfirmPct": 75,
+          "targetExplorePct": 25,
+          "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
+        },
+        "assessedAt": "2026-12-29T21:56:07.701Z"
+      },
+      "scoreComponents": {
+        "desire": 30,
+        "proof": 17.684794506219568,
+        "commercial": 16.792972034934195,
+        "freshnessRisk": 15,
+        "learning": 0,
+        "total": 76
+      }
     }
   },
   "queue": [],
@@ -9064,9 +9171,9 @@
   "paused": false,
   "postsToday": {
     "date": "2026-12-29",
-    "count": 1
+    "count": 2
   },
-  "lastRunAt": "2026-12-29T15:38:56.789Z",
+  "lastRunAt": "2026-12-29T21:56:07.701Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -11001,9 +11108,19 @@
         "price": 25.8,
         "at": "2026-12-29T15:38:56.789Z"
       }
+    ],
+    "58258507693": [
+      {
+        "price": 159.91,
+        "at": "2026-12-29T22:00:36.815Z"
+      },
+      {
+        "price": 159.91,
+        "at": "2026-12-29T21:56:07.701Z"
+      }
     ]
   },
-  "nextPostAfter": "2026-12-29T15:57:56.789Z",
+  "nextPostAfter": "2026-12-29T22:12:07.701Z",
   "mechanismResults": {
     "fone": {
       "posts": 10,
@@ -12320,7 +12437,7 @@
       "updatedAt": "2026-12-29T19:06:19.740Z"
     },
     "camera-seguranca": {
-      "posts": 1,
+      "posts": 2,
       "clicks": 0,
       "entries": 0,
       "sales": 0,
@@ -12334,8 +12451,8 @@
       "approvedCommission": 0,
       "refundAmount": 0,
       "calibration": 0,
-      "lastPostedAt": "2026-12-23T13:40:12.143Z",
-      "updatedAt": "2026-12-29T19:06:19.740Z"
+      "lastPostedAt": "2026-12-29T21:56:07.701Z",
+      "updatedAt": "2026-12-29T21:56:07.701Z"
     },
     "tenis-led": {
       "posts": 1,
@@ -21338,7 +21455,7 @@
   "lastResultImportAt": "2026-12-29T19:06:19.740Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-29T15:38:56.789Z"
+    "checkedAt": "2026-12-29T21:56:07.701Z"
   },
   "channelMembersHistory": [
     {
