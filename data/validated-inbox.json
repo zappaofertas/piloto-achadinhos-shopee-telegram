@@ -965,7 +965,7 @@
   },
   {
     "id": "esterilizador-escova-uv-parede-2026-12-25",
-    "status": "pending",
+    "status": "discarded",
     "searchKeyword": "esterilizador escova de dentes uv",
     "terms": [
       "esterilizador escova de dentes uv",
@@ -1020,7 +1020,9 @@
     "expansionNeed": "",
     "attempts": 1,
     "lastOutcome": "erro na busca: Shopee Open API erro GraphQL: error [10000]: System Error",
-    "lastAttemptAt": "2026-12-30T21:42:54.217Z"
+    "lastAttemptAt": "2026-12-30T21:42:54.217Z",
+    "outcome": "sem anúncio com termos de fidelidade na busca",
+    "consumedAt": "2026-12-30T21:50:03.839Z"
   },
   {
     "id": "led-valvula-tubo-neon-2026-12-25",
@@ -1060,7 +1062,7 @@
   },
   {
     "id": "piscina-estrutural-armacao-2026-12-26",
-    "status": "pending",
+    "status": "queued",
     "searchKeyword": "piscina estrutural armação retangular",
     "terms": [
       "piscina estrutural armação retangular",
@@ -1112,7 +1114,9 @@
     "expansionSourceId": "",
     "expansionSourceStatus": "",
     "expansionNeed": "",
-    "evidenceKind": "referencia-enviada-pelo-fabio"
+    "evidenceKind": "referencia-enviada-pelo-fabio",
+    "outcome": "enfileirado item 23494520515 camada recent",
+    "consumedAt": "2026-12-30T21:50:03.839Z"
   },
   {
     "id": "desincrustante-acido-azulejo-2026-12-26",
