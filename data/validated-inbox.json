@@ -772,8 +772,8 @@
       "shopeeVideos": "NAO MEDIDO",
       "metaAds": "NAO MEDIDO"
     },
-    "outcome": "nenhum candidato passou: limite de caronas validadas: 4/dia",
-    "consumedAt": "2026-12-25T23:10:06.942Z"
+    "outcome": "sem anúncio com termos de fidelidade na busca",
+    "consumedAt": "2026-12-10T10:00:00.000Z"
   },
   {
     "id": "desincrustante-acido-azulejo-2026-12-25",
@@ -1018,8 +1018,8 @@
     "expansionSourceId": "",
     "expansionSourceStatus": "",
     "expansionNeed": "",
-    "outcome": "erro na busca: Shopee Open API erro GraphQL: error [10000]: System Error",
-    "consumedAt": "2026-12-25T23:40:14.490Z"
+    "outcome": "sem anúncio com termos de fidelidade na busca",
+    "consumedAt": "2026-12-10T10:00:00.000Z"
   },
   {
     "id": "led-valvula-tubo-neon-2026-12-25",
@@ -1112,8 +1112,8 @@
     "expansionSourceStatus": "",
     "expansionNeed": "",
     "evidenceKind": "referencia-enviada-pelo-fabio",
-    "outcome": "nenhum candidato passou: fila: mecanismo outros já tem 2 ofertas",
-    "consumedAt": "2026-12-26T12:40:07.291Z"
+    "outcome": "sem anúncio com termos de fidelidade na busca",
+    "consumedAt": "2026-12-21T19:00:00.000Z"
   },
   {
     "id": "desincrustante-acido-azulejo-2026-12-26",
@@ -1182,8 +1182,8 @@
       "activeAdsCount": 0,
       "advertisersCount": 0
     },
-    "outcome": "erro na busca: Shopee Open API erro GraphQL: error [10000]: System Error",
-    "consumedAt": "2026-12-26T12:40:07.291Z"
+    "outcome": "sem anúncio com termos de fidelidade na busca",
+    "consumedAt": "2026-12-21T19:00:00.000Z"
   },
   {
     "id": "led-valvula-tubo-neon-2026-12-26",

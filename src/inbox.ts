@@ -37,7 +37,13 @@
  *   "expansionNeed": "", "evidenceKind": ""
  * }
  * Entradas consumidas ganham status queued/discarded + motivo e
- * consumedAt; nunca são reprocessadas.
+ * consumedAt. Correção 2026-12-30 (destrave dos validados): desfecho
+ * REPETÍVEL — erro de busca, cota diária, teto de fila/mecanismo ou
+ * cooldown — NÃO é rejeição do produto: a entrada PERMANECE 'pending'
+ * com lastOutcome/lastAttemptAt/attempts e é tentada de novo nos
+ * ciclos seguintes. O portão continua valendo a cada tentativa; só
+ * não vira sentença permanente. Rejeição de mérito (piso, commodity,
+ * classe, fidelidade, duplicidade) segue discarded definitivo.
  */
 import { readFileSync, writeFileSync } from 'node:fs';
 import type { PilotConfig } from './config.js';
@@ -91,6 +97,12 @@ export interface ValidatedInboxEntry {
   metaAd?: Record<string, unknown>;
   consumedAt?: string;
   outcome?: string;
+  /** Correção 2026-12-30: desfecho da última tentativa quando o
+   * bloqueio foi repetível (erro de busca, cota, teto, cooldown) —
+   * a entrada segue 'pending' para nova tentativa. */
+  lastOutcome?: string;
+  lastAttemptAt?: string;
+  attempts?: number;
 }
 
 export function loadValidatedInbox(path: string): ValidatedInboxEntry[] {

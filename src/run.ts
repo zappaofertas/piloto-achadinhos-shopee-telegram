@@ -872,11 +872,43 @@ export async function alertAutoPause(
 export const DEFAULT_INBOX_PATH = resolve('data/validated-inbox.json');
 
 /**
+ * Motivos de TEMPO/CAPACIDADE (correção 2026-12-30, destrave dos
+ * validados): cota do dia, teto de fila/mecanismo/categoria e cooldown
+ * NÃO são rejeição do produto — são o portão dizendo "agora não".
+ * Em 25–26/12 eles viraram `discarded` PERMANENTE e mataram caronas
+ * fortes (copo automotivo por cota; piscina por teto de fila de
+ * 'outros'; desincrustante e esterilizador por erro transitório da
+ * API). Desfecho com um destes motivos — ou erro da busca — mantém a
+ * entrada 'pending' para nova tentativa; o bloqueio é reavaliado a
+ * cada ciclo, sem afrouxar nenhum portão.
+ */
+const RETRYABLE_INBOX_REASON_PREFIXES = [
+  'limite de caronas validadas',
+  'limite zona provável-bom',
+  'limite Shopee Vídeos',
+  'cota expansão fase 5',
+  'fila: ',
+  'teto ',
+  'cooldown ',
+] as const;
+
+/** O desfecho do consumo é repetível (tempo/capacidade/erro), não mérito? */
+export function isRetryableInboxOutcome(outcome: string): boolean {
+  if (outcome.startsWith('erro na busca:')) return true;
+  const reason = outcome.startsWith('nenhum candidato passou: ')
+    ? outcome.slice('nenhum candidato passou: '.length)
+    : outcome;
+  return RETRYABLE_INBOX_REASON_PREFIXES.some((p) => reason.startsWith(p));
+}
+
+/**
  * Auditoria 2026-12-23 (§9.1/P0): consumo AUTOMÁTICO do inbox de
  * carona pelo próprio ciclo — sem workflow_dispatch manual. Até 2
  * entradas por ciclo; cada uma roda a MESMA classificação, filtros,
  * limites e dedup do dispatch validado. Entrada consumida ganha
- * status/outcome e nunca é reprocessada (em dry-run, não persiste).
+ * status/outcome; desfecho repetível (erro/cota/teto/cooldown) NÃO
+ * consome — a entrada segue pending (correção 2026-12-30). Em
+ * dry-run, não persiste.
  */
 export async function processValidatedInbox(args: {
   cfg: PilotConfig;
@@ -971,11 +1003,28 @@ export async function processValidatedInbox(args: {
     } catch (err) {
       outcome = `erro na busca: ${err instanceof Error ? err.message : String(err)}`;
     }
-    entry.status = outcome.startsWith('enfileirado') ? 'queued' : 'discarded';
-    entry.outcome = outcome;
-    entry.consumedAt = now.toISOString();
+    if (outcome.startsWith('enfileirado')) {
+      entry.status = 'queued';
+      entry.outcome = outcome;
+      entry.consumedAt = now.toISOString();
+      log(`[piloto] Inbox de carona: "${entry.id}" -> ${outcome}.`);
+    } else if (isRetryableInboxOutcome(outcome)) {
+      // Bloqueio de tempo/capacidade ou erro transitório: NÃO é
+      // rejeição — a entrada fica pending e o portão é reavaliado
+      // no próximo ciclo (correção 2026-12-30).
+      entry.status = 'pending';
+      entry.lastOutcome = outcome;
+      entry.lastAttemptAt = now.toISOString();
+      entry.attempts = (entry.attempts ?? 0) + 1;
+      delete entry.consumedAt;
+      log(`[piloto] Inbox de carona: "${entry.id}" segurada para nova tentativa -> ${outcome} (tentativa ${entry.attempts}).`);
+    } else {
+      entry.status = 'discarded';
+      entry.outcome = outcome;
+      entry.consumedAt = now.toISOString();
+      log(`[piloto] Inbox de carona: "${entry.id}" -> ${outcome}.`);
+    }
     changed = true;
-    log(`[piloto] Inbox de carona: "${entry.id}" -> ${outcome}.`);
   }
   if (changed && !dryRun) {
     try { saveValidatedInbox(inboxPath, entries); } catch { /* inbox ilegível não para o ciclo */ }
