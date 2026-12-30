@@ -146,9 +146,44 @@ export const OCCASION_KEYWORDS = [
   'album prensa flores viagem','kit laser tag familia','patinhos pelucia cachorro presente',
   'projetor galaxia presente','bola inteligente pet presente','caneta varias cores presente',
 ] as const;
+/** Corte de data das ocasiões (auditoria 2026-12-30): produto de
+ * ocasião NÃO posta depois da data da ocasião. Natal vale até 25/12
+ * (SP) — depois disso os termos natalinos saem da rotação e dezembro
+ * vira ano-novo/verão. Sem o corte, o robô postou árvore de Natal em
+ * 29/12, 4 dias depois do Natal. */
+export const NATAL_CUTOFF_MONTH = 12;
+export const NATAL_CUTOFF_DAY = 25;
+const NATAL_KEYWORD_RE = /natal|ceia/;
+function spMonthDay(now: Date): { month: number; day: number } {
+  const parts = new Intl.DateTimeFormat('en-US',{timeZone:'America/Sao_Paulo',month:'numeric',day:'numeric'}).formatToParts(now);
+  return {
+    month: Number(parts.find(p=>p.type==='month')?.value),
+    day: Number(parts.find(p=>p.type==='day')?.value),
+  };
+}
+/** Já passou da data de Natal (SP)? */
+export function isAfterNatalCutoff(now = new Date()): boolean {
+  const { month, day } = spMonthDay(now);
+  return month === NATAL_CUTOFF_MONTH && day > NATAL_CUTOFF_DAY;
+}
+/** A oferta é produto de Natal (termo natalino na keyword ou no título)? */
+export function isNatalOffer(offer: Offer): boolean {
+  const text = `${offer.keyword ?? ''} ${offer.title ?? ''}`.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+  return NATAL_KEYWORD_RE.test(text);
+}
+/** Portão de data de ocasião: produto de Natal não entra nem permanece
+ * na fila depois de 25/12. Validado fiel e manual seguem suas regras
+ * próprias (mesma isenção do portão de classe). */
+export function occasionDateGateReason(offer: Offer, now = new Date()): string | null {
+  if (offer.sourceDetail === 'manual' || offer.validated) return null;
+  if (!isAfterNatalCutoff(now)) return null;
+  if (!isNatalOffer(offer)) return null;
+  return `ocasião vencida: produto de Natal após ${NATAL_CUTOFF_DAY}/12 (corte de data da ocasião)`;
+}
 /** Keywords de ocasião/emoção rotacionadas por calendário (SP). */
 export function occasionKeywordsForDate(now = new Date()): string[] {
-  const month = Number(new Intl.DateTimeFormat('en-US',{timeZone:'America/Sao_Paulo',month:'numeric'}).format(now));
+  const { month } = spMonthDay(now);
+  const afterNatal = isAfterNatalCutoff(now);
   const seasonal: Record<number,string[]> = {
     1:['kit gel infantil sem tela','album prensa flores viagem'],
     2:['caneca termossensivel muda de cor','projetor galaxia presente'],
@@ -161,9 +196,15 @@ export function occasionKeywordsForDate(now = new Date()): string[] {
     9:['kit gel infantil sem tela','caneta varias cores presente'],
     10:['kit gel infantil sem tela','patinhos pelucia cachorro presente'],
     11:['tesoura 5 laminas ceia','caneca termossensivel muda de cor'],
-    12:['tesoura 5 laminas ceia','patinhos pelucia cachorro presente'],
+    // Pós-25/12: dezembro vira ano-novo/verão (viagem/férias), sem
+    // nenhum termo de Natal na rotação.
+    12: afterNatal
+      ? ['kit gel infantil sem tela','album prensa flores viagem']
+      : ['tesoura 5 laminas ceia','patinhos pelucia cachorro presente'],
   };
-  return [...(seasonal[month] ?? []), ...OCCASION_KEYWORDS.filter(k=>!(seasonal[month]??[]).includes(k))];
+  const all = [...(seasonal[month] ?? []), ...OCCASION_KEYWORDS.filter(k=>!(seasonal[month]??[]).includes(k))];
+  // Pós-corte, termo natalino não volta nem pela lista geral.
+  return afterNatal ? all.filter(k=>!NATAL_KEYWORD_RE.test(k)) : all;
 }
 function priceHistoryFor(state: PilotState, offer: Offer): number[] {
   const firstSeen = Date.parse(offer.firstSeenAt ?? '');
@@ -259,12 +300,15 @@ export function effectiveMinPrice(offer: Offer, cfg: PilotConfig): number {
     ? Math.min(cfg.minPrice, PRICE_FLOOR_EXCEPTION_MIN_PRICE_BRL)
     : cfg.minPrice;
 }
-/** Trava 2026-12-22: lane comum só classe B ou acima. Classe C/D/E
- * comum não entra nem permanece na fila; validado/manual seguem suas
- * regras próprias (carona fiel nunca é eliminada por classe). */
+/** Trava 2026-12-22, ESTENDIDA em 2026-12-30: TODAS as lanes de
+ * descoberta (core E occasion) só postam classe B ou acima. Classe
+ * C/D/E comum não entra nem permanece na fila; validado/manual seguem
+ * suas regras próprias (carona fiel nunca é eliminada por classe).
+ * A versão original isentava quem não fosse lane 'core' — e a lane
+ * 'occasion', inferida do título, virou porta dos fundos: a árvore de
+ * Natal classe C postou em 29/12 por estar "em ocasião". */
 export function coreClassGateReason(offer: Offer): string | null {
   if (offer.sourceDetail === 'manual' || offer.validated) return null;
-  if (discoveryLaneOf(offer) !== 'core') return null;
   if (CORE_CLASS_C_GRANDFATHERED_ITEM_IDS.has(offer.itemId)) return null;
   const cls = offer.opportunity?.classification;
   if (!cls || cls === 'A' || cls === 'B') return null;
@@ -978,7 +1022,7 @@ export async function runCycle(opts: RunCycleOptions = {}): Promise<RunCycleResu
     const before = state.queue.length;
     state.queue = state.queue.filter((o) => {
       if (o.sourceDetail === 'manual' || o.price <= 0) return true; // manual sem preço validado fica (nunca posta assim)
-      const reason = coreClassGateReason(o) ?? filterReason(o, cfg, priceHistoryFor(state,o)) ??
+      const reason = coreClassGateReason(o) ?? occasionDateGateReason(o, now) ?? filterReason(o, cfg, priceHistoryFor(state,o)) ??
         (o.score < minScoreFor(o,cfg) ? `score separado ${o.score} abaixo de ${minScoreFor(o,cfg)}` : null);
       if (reason) log(`[piloto] Fila limpa pelo critério atual: "${o.title.slice(0, 50)}" (${reason}).`);
       return !reason;
@@ -1288,6 +1332,8 @@ export async function runCycle(opts: RunCycleOptions = {}): Promise<RunCycleResu
       }
       const classGate = coreClassGateReason(scored);
       if (classGate) { reject(classGate); result.filtered += 1; continue; }
+      const dateGate = occasionDateGateReason(scored, now);
+      if (dateGate) { reject(dateGate); result.filtered += 1; continue; }
       const exploration = explorationQuotaReason(scored,
         [...recentPostedLanes, ...state.queue, ...toQueue], { postableQueue: postableCount() });
       if (exploration) { reject(exploration.split(':')[0]); log(`[piloto] ${exploration}: "${scored.title.slice(0,50)}".`); result.filtered += 1; continue; }

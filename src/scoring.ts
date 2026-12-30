@@ -102,6 +102,11 @@ export const COMMODITY_MECHANISMS = new Set([
   // higiênica comum (22/12), o mop/rodo giratório (22/12, item que o
   // Fábio mandou apagar do Telegram) e o para-sol automotivo comum.
   'processador', 'ducha-higienica', 'mop-giratorio', 'para-sol-automotivo',
+  // Auditoria 2026-12-30: "mochila genérica" já tinha sido listada
+  // como commodity POSTADA na auditoria de 24/12, mas o mecanismo
+  // 'mochila' nunca entrou nesta lista — a mochila de 30/12 passou
+  // com classe B puxada por vendas/nota e reprovou no desejo.
+  'mochila',
 ]);
 
 export function isCommodityMechanism(input: { title?: string; category?: string; keyword?: string }): boolean {

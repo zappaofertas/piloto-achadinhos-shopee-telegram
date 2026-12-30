@@ -333,7 +333,9 @@ test('diversidade: categoria com 2 posts hoje não posta mais hoje; outra catego
   state.posted['61'] = { postedAt: umaHoraAtras, price: 50, title: 'Fone A', category: 'fone de ouvido' };
   state.posted['62'] = { postedAt: umaHoraAtras, price: 40, title: 'Fone B', category: 'fone de ouvido' };
   const fone = makeOffer({ itemId: '63', title: 'Fone C bluetooth', category: 'fone de ouvido', keyword: 'fone de ouvido', score: 90, validated: true, validatedTier: 'outlier' }); // outlier em teto fica segurado
-  const mochila = makeOffer({ itemId: '64', title: 'Mochila impermeável viagem', category: 'mochila', keyword: 'mochila', score: 70 });
+  // Auditoria 2026-12-30: mochila genérica virou commodity bloqueada;
+  // o produto neutro deste teste de diversidade é a mala de viagem.
+  const mochila = makeOffer({ itemId: '64', title: 'Mala de viagem dobrável impermeável', category: 'mala viagem', keyword: 'mala viagem', score: 70 });
   state.queue = [fone, mochila];
   saveState(state, paths.statePath);
   const client = new MockShopeeClient({
@@ -344,7 +346,7 @@ test('diversidade: categoria com 2 posts hoje não posta mais hoje; outra catego
   const result = await runCycle({ ...paths, now: NOW, log: silent, cfg: testConfig(), client, sender });
   assert.equal(result.posted, 1);
   assert.equal(sender.calls.length, 1);
-  assert.equal(sender.calls[0].offer.itemId, '64'); // a mochila, não o fone
+  assert.equal(sender.calls[0].offer.itemId, '64'); // a mala, não o fone
   assert.deepEqual(loadState(paths.statePath).queue.map((o) => o.itemId), ['63']);
 });
 
@@ -364,7 +366,7 @@ test('diversitySets: bloqueia mecanismo com 1 post hoje; evita a do último post
 test('abastecimento: keyword sem oferta aprovada gira para a próxima no mesmo ciclo', async () => {
   const dir = makeTempDir();
   const paths = setupPaths(dir, ['beleza', 'mochila', 'cozinha']);
-  const oferta = makeOffer({ itemId: '901', title: 'Mochila impermeável viagem grande', category: 'mochila', keyword: 'mochila' });
+  const oferta = makeOffer({ itemId: '901', title: 'Mala de viagem dobrável grande', category: 'mala viagem', keyword: 'mala viagem' });
   const client = new MockShopeeClient({ search: [oferta], revalidate: new Map([['901', oferta]]) });
   const orig = client.searchOffers.bind(client);
   let calls = 0;

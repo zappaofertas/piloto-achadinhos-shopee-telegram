@@ -158,7 +158,11 @@ test('trava 22/12: classe C comum fora da lane core, B e validado passam, exceç
   assert.equal(coreClassGateReason(base({ opportunity:{classification:'B'} })), null);
   assert.equal(coreClassGateReason(base({ opportunity:{classification:'A'} })), null);
   assert.equal(coreClassGateReason(base({ validated:true, opportunity:{classification:'C'} })), null);
-  assert.equal(coreClassGateReason(base({ discoveryLane:'occasion', opportunity:{classification:'C'} })), null);
+  // Auditoria 2026-12-30: a isenção da lane 'occasion' era a porta dos
+  // fundos (árvore de Natal classe C postou em 29/12). Classe B+ vale
+  // para core E occasion; só validado/manual/grandfathered escapam.
+  assert.match(coreClassGateReason(base({ discoveryLane:'occasion', opportunity:{classification:'C'} })), /classe C fora/);
+  assert.equal(coreClassGateReason(base({ discoveryLane:'occasion', opportunity:{classification:'B'} })), null);
   for (const id of ['22493620066','23095162038','22594222138'])
     assert.equal(coreClassGateReason(base({ itemId:id, opportunity:{classification:'C'} })), null);
 });

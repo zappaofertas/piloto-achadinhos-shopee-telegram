@@ -188,12 +188,19 @@ const MECHANISM_RULES: [RegExp, string][] = [
   [/raquete.*(mosquito|inseto).*dobravel|raquete.*uv/, 'raquete-mosquito'],
   [/varal.*(chao|dobravel|3 andares)/, 'varal-dobravel'],
   [/capa.*celular.*impermeavel|bolsa.*celular.*agua/, 'capa-celular-impermeavel'],
-  [/barraca.*praia.*automatica|tenda.*praia.*automatica/, 'barraca-praia-automatica'],
+  // Família barraca UNIFICADA (auditoria 2026-12-30): camping e praia
+  // automática eram mecanismos distintos ('barraca-camping' ×
+  // 'barraca-praia-automatica') e postaram 2× no mesmo dia (30/12,
+  // 24 min de intervalo) sem disparar teto nem cooldown de 48h — o
+  // mesmo padrão reclamado em 23/12 e registrado em 24/12. Barraca é
+  // UM mecanismo só: teto 1/dia, 3/7d e cooldown de 48h valem para a
+  // família inteira.
+  [/barraca.*praia.*automatica|tenda.*praia.*automatica/, 'barraca'],
   // Taxonomia anti-'outros' (auditoria 2026-12-24, Fábio: "está
   // repetindo ofertas e caindo nas commodities"): 17 das últimas 40
   // postagens caíam em 'outros' — sem mecanismo, escapavam de teto,
   // cooldown e família. Cada mecanismo que POSTOU ganha regra própria.
-  [/barraca|tenda.*camping/, 'barraca-camping'],
+  [/barraca|tenda.*camping/, 'barraca'],
   // Subdivisão projetor (2026-12-24, referência enviada pelo Fábio —
   // carrossel @achadinhosda.manaa 09/12, CTA "PROJETOR"): projetor
   // INTERATIVO de chão (jogo/movimento/fitness projetado no piso, a
@@ -312,7 +319,15 @@ const MECHANISM_RULES: [RegExp, string][] = [
   [/guarda[- ]?chuva/, 'guarda-chuva'],
   [/travesseiro/, 'travesseiro'],
   [/caneca/, 'caneca'],
-  [/tesoura/, 'tesoura'],
+  // Afiador é mecanismo PRÓPRIO (auditoria 2026-12-30): a regra solta
+  // [/tesoura/] classificava um AFIADOR de facas e tesouras como
+  // 'tesoura', gastando os tetos do mecanismo errado e poluindo o
+  // aprendizado por mecanismo. A regra do afiador vem ANTES da da
+  // tesoura, e a da tesoura agora exige contexto (multi-lâminas,
+  // cebolinha/ervas, cozinha, ceia) — "tesoura" solta no título de um
+  // acessório não classifica mais.
+  [/afiador|amolador/, 'afiador'],
+  [/tesoura.*(5 laminas|cinco laminas|cebolinha|ceia|ervas|cozinha|multifuncional|multiplas laminas|multi[- ]?laminas)|picador.*tesoura/, 'tesoura'],
   [/drone/, 'drone'],
   // Ventilador/climatizador/mini ar são o MESMO mecanismo de resfriamento
   // portátil. A ordem importa: títulos com umidificador/LED/luminária
@@ -340,7 +355,7 @@ const BROAD: Record<string,string> = {
   organizador:'casa',aspirador:'casa','escova-limpeza':'casa',umidificador:'casa','ventilador-climatizador-portatil':'casa','ar-condicionado-portatil':'casa','ventilador-portatil':'casa','guarda-chuva':'utilidades',travesseiro:'sono',
   luminaria:'iluminacao',led:'iluminacao',massageador:'bem-estar','garrafa-termica':'utilidades','escova-dental':'higiene',
   carregador:'eletronicos','suporte-celular':'eletronicos',drone:'eletronicos',chuveiro:'banho',torneira:'banho',
-  'descascador-abacaxi':'cozinha','espremedor-alho-tambor':'cozinha','cortina-pia':'casa','porta-ovos-andares':'cozinha','raquete-mosquito':'casa','varal-dobravel':'casa','capa-celular-impermeavel':'viagem','barraca-praia-automatica':'viagem','bomba-inflar':'viagem','colchao-inflavel':'viagem','escova-vapor-pet':'pet','pipoqueira':'cozinha','acendedor-churrasqueira':'churrasco','saca-rolhas-eletrico':'cozinha','peneira-tapioca':'cozinha','mop-agua-separada':'casa','limpador-cravos':'beleza','camera-seguranca':'seguranca','lixeira-sensor':'casa',lanterna:'utilidades','irrigador-oral':'higiene',depilador:'beleza','cabelo-barba':'beleza','escova-secadora':'beleza','modelador-cachos':'beleza','compressor-pneu':'automotivo','lavadora-pressao':'casa','furadeira-parafusadeira':'ferramentas','trena-laser':'ferramentas','casa-inteligente':'eletronicos','fechadura-digital':'seguranca','campainha-video':'seguranca','maquina-algodao-doce':'cozinha',crepeira:'cozinha','grill-eletrico':'cozinha',cafeteira:'cozinha','moedor-cafe':'cozinha','espumador-leite':'cozinha','abridor-eletrico':'cozinha','ralador-giratorio':'cozinha','balanca-cozinha':'cozinha','lousa-magica':'infantil','bolhas-sabao':'infantil','bolsa-praia-termica':'viagem','mosquiteiro-dobravel':'casa','anti-mofo':'casa','rocadeira-eletrica':'jardim','pato-pelucia-pet':'pet','almofada-giratoria':'bem-estar','barraca-camping':'viagem',projetor:'decoracao','projetor-interativo':'infantil','mop-giratorio':'casa','ducha-higienica':'banho','mini-lavadora':'casa','limpador-vapor':'casa','fogareiro-camping':'viagem',mochila:'viagem',termometro:'utilidades','para-sol-automotivo':'automotivo','secador-sapatos':'casa','cama-pet':'pet',motosserra:'ferramentas','bomba-aquario':'pet','roupa-esportiva':'moda','capa-tenis-chuva':'utilidades','cinto-termico-colica':'bem-estar','bide-portatil':'higiene','protetor-auricular-pet':'pet','colher-medidora-digital':'cozinha','porta-sanfonada':'casa','brinquedo-construcao-magnetico':'infantil','escova-pet':'pet','tapete-pet':'pet','cortador-unha-pet':'pet','secador-pet':'pet','aspirador-nasal':'saude','massageador-olhos':'bem-estar','aquecedor-pes':'bem-estar','tenis-led':'infantil','espelho-led':'beleza','globo-levitante':'decoracao','fonte-chocolate':'cozinha','mini-impressora':'papelaria','caneta-3d':'papelaria','impressora-inkjet-mao':'ferramentas',
+  'descascador-abacaxi':'cozinha','espremedor-alho-tambor':'cozinha','cortina-pia':'casa','porta-ovos-andares':'cozinha','raquete-mosquito':'casa','varal-dobravel':'casa','capa-celular-impermeavel':'viagem','barraca':'viagem','barraca-praia-automatica':'viagem','bomba-inflar':'viagem','colchao-inflavel':'viagem','escova-vapor-pet':'pet','pipoqueira':'cozinha','acendedor-churrasqueira':'churrasco','saca-rolhas-eletrico':'cozinha','peneira-tapioca':'cozinha','mop-agua-separada':'casa','limpador-cravos':'beleza','camera-seguranca':'seguranca','lixeira-sensor':'casa',lanterna:'utilidades','irrigador-oral':'higiene',depilador:'beleza','cabelo-barba':'beleza','escova-secadora':'beleza','modelador-cachos':'beleza','compressor-pneu':'automotivo','lavadora-pressao':'casa','furadeira-parafusadeira':'ferramentas','trena-laser':'ferramentas','casa-inteligente':'eletronicos','fechadura-digital':'seguranca','campainha-video':'seguranca','maquina-algodao-doce':'cozinha',crepeira:'cozinha','grill-eletrico':'cozinha',cafeteira:'cozinha','moedor-cafe':'cozinha','espumador-leite':'cozinha','abridor-eletrico':'cozinha','ralador-giratorio':'cozinha','balanca-cozinha':'cozinha','lousa-magica':'infantil','bolhas-sabao':'infantil','bolsa-praia-termica':'viagem','mosquiteiro-dobravel':'casa','anti-mofo':'casa','rocadeira-eletrica':'jardim','pato-pelucia-pet':'pet','almofada-giratoria':'bem-estar','barraca-camping':'viagem',projetor:'decoracao','projetor-interativo':'infantil','mop-giratorio':'casa','ducha-higienica':'banho','mini-lavadora':'casa','limpador-vapor':'casa','fogareiro-camping':'viagem',mochila:'viagem',afiador:'utilidades',termometro:'utilidades','para-sol-automotivo':'automotivo','secador-sapatos':'casa','cama-pet':'pet',motosserra:'ferramentas','bomba-aquario':'pet','roupa-esportiva':'moda','capa-tenis-chuva':'utilidades','cinto-termico-colica':'bem-estar','bide-portatil':'higiene','protetor-auricular-pet':'pet','colher-medidora-digital':'cozinha','porta-sanfonada':'casa','brinquedo-construcao-magnetico':'infantil','escova-pet':'pet','tapete-pet':'pet','cortador-unha-pet':'pet','secador-pet':'pet','aspirador-nasal':'saude','massageador-olhos':'bem-estar','aquecedor-pes':'bem-estar','tenis-led':'infantil','espelho-led':'beleza','globo-levitante':'decoracao','fonte-chocolate':'cozinha','mini-impressora':'papelaria','caneta-3d':'papelaria','impressora-inkjet-mao':'ferramentas',
 };
 const GENERIC_CATEGORY = new Set(['','outros','achadinhos','eletronicos','cozinha','casa','utilidades','fitness','beleza','sono','cabelo','papelaria','decoracao','livros']);
 function plain(s=''): string { return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''); }
@@ -414,6 +429,14 @@ export function mechanismCapReason(offer: MechanismInput, state: PilotState, now
   }
   const mech7 = entries.filter(x=>x.mech===mech && now.getTime()-x.at < 7*86400000 && x.at<=now.getTime()).length;
   if (mech7 >= MAX_MECHANISM_PER_7_DAYS) return `cooldown mecanismo ${mech}: ${mech7} posts em 7 dias (máx ${MAX_MECHANISM_PER_7_DAYS})`;
+  // Teto de FAMÍLIA por similaridade para TODOS os mecanismos
+  // (auditoria 2026-12-30): antes ele só existia no ramo 'outros' —
+  // mecanismo classificado não tinha teto de família nenhum, e foi
+  // assim que variantes do mesmo produto/família postaram juntas.
+  if (offer.title) {
+    const family = entries.filter(x=>x.p.title && now.getTime()-x.at < FAMILY_WINDOW_DAYS*86400000 && x.at<=now.getTime() && isSimilarTitle(offer.title!, x.p.title)).length;
+    if (family >= FAMILY_MAX_IN_WINDOW) return `teto família similar (30 dias): ${family} posts similares (máx ${FAMILY_MAX_IN_WINDOW})`;
+  }
   const broadToday = entries.filter(x=>x.broad===broad && spDay(new Date(x.at))===today).length;
   if (broadToday >= MAX_BROAD_PER_DAY) return `teto categoria ampla ${broad}: ${broadToday} posts hoje (máx ${MAX_BROAD_PER_DAY}/dia)`;
   const broad40 = entries.slice(0,40).filter(x=>x.broad===broad).length;

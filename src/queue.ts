@@ -103,7 +103,12 @@ const OCCASION_TERMS = ['presente','personalizado','engracado','engracada','humo
 export function discoveryLaneOf(offer: Offer): DiscoveryLane {
   if (offer.discoveryLane) return offer.discoveryLane;
   if (offer.validated && offer.validatedTier !== 'adjacent') return 'validated';
-  const text = `${offer.keyword ?? ''} ${offer.category ?? ''} ${offer.title ?? ''}`.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+  // Lane nasce da FONTE da descoberta (keyword/categoria da busca),
+  // NUNCA do título do produto (auditoria 2026-12-30): "Natal" no
+  // título transformava qualquer produto em lane 'occasion', ganhando
+  // a cota de ocasião e escapando do portão de classe da lane comum —
+  // foi assim que uma árvore de Natal classe C postou em 29/12.
+  const text = `${offer.keyword ?? ''} ${offer.category ?? ''}`.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
   return OCCASION_TERMS.some((t) => text.includes(t)) ? 'occasion' : 'core';
 }
 /**
