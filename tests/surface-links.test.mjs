@@ -129,15 +129,16 @@ test('resolveSurfaceLinks: falha da geração não grava cache nem derruba os de
   assert.equal(cache.links['falha'], undefined);
 });
 
-test('resolveSurfaceLinks: geração devolvendo a própria origem não conta como link novo', async () => {
+test('resolveSurfaceLinks: geração devolvendo a própria origem não conta como link novo e conta como falha', async () => {
   const cache = emptySurfaceLinkCache();
-  const { links, generated, changed } = await resolveSurfaceLinks({
+  const { links, generated, changed, failed } = await resolveSurfaceLinks({
     targets: [{ itemId: '333', record: rec() }],
     canal: 'vitrine',
     cache,
     generate: async (origin) => origin,
   });
   assert.equal(generated, 0);
+  assert.equal(failed, 1);
   assert.equal(changed, false);
   assert.ok(!links.has('333'));
 });

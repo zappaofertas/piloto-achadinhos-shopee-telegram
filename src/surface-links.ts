@@ -79,6 +79,12 @@ export interface ResolveSurfaceLinksResult {
   links: Map<string, string>;
   /** Quantos links novos foram gerados nesta resolução. */
   generated: number;
+  /**
+   * Quantas gerações voltaram sem link novo (a API do encurtador
+   * devolve a própria origem em qualquer erro — generateShortLink
+   * engole a exceção). Ficam fora do cache e tentam no próximo ciclo.
+   */
+  failed: number;
   /** True se o cache mudou (algo novo foi gravado). */
   changed: boolean;
 }
@@ -103,6 +109,7 @@ export async function resolveSurfaceLinks(opts: {
   const maxNew = opts.maxNew ?? SURFACE_LINK_MAX_NEW_PER_RUN;
   const links = new Map<string, string>();
   let generated = 0;
+  let failed = 0;
   let changed = false;
   const ordered = [...opts.targets].sort((a, b) => b.record.postedAt.localeCompare(a.record.postedAt));
   for (const { itemId, record } of ordered) {
@@ -121,12 +128,18 @@ export async function resolveSurfaceLinks(opts: {
         links.set(itemId, url);
         generated++;
         changed = true;
+      } else {
+        // Encurtador devolveu a própria origem = erro engolido na API
+        // (janela de erro transitório da Shopee é comum). Não grava
+        // nada: o próximo ciclo tenta de novo.
+        failed++;
       }
     } catch (err) {
+      failed++;
       log(`[surface-links] geração falhou (${opts.canal}/${itemId}): ${err instanceof Error ? err.message : String(err)}`);
     }
   }
-  return { links, generated, changed };
+  return { links, generated, failed, changed };
 }
 
 export interface SurfaceLinksForStateResult extends ResolveSurfaceLinksResult {
@@ -196,6 +209,9 @@ export async function surfaceLinksForState(opts: {
   }
   if (result.generated > 0) {
     log(`[surface-links] ${opts.canal}: ${result.generated} link(s) novo(s) com a cadeia zappa|${opts.canal}|…`);
+  }
+  if (result.failed > 0) {
+    log(`[surface-links] ${opts.canal}: ${result.failed} geração(ões) sem link novo (API devolveu a origem) — tentam de novo no próximo ciclo.`);
   }
   return { ...result, canal: opts.canal };
 }
