@@ -1,0 +1,59 @@
+# Links das DMs do Instagram (ManyChat) com a cadeia de Sub IDs,
+# canal `instagram` (auditoria de superfícies 2026-12-30).
+# Manual (workflow_dispatch): gera os links curtos dos produtos das
+# automações de DM pela rota oficial de superfície
+# (surfaceLinksForState → generateShortLinkStrict), grava o cache
+# data/surface-links.json e imprime os links no log para colar nas
+# automações do ManyChat. Sem agendamento: DM é superfície manual.
+name: instagram-dm-links
+
+on:
+  workflow_dispatch:
+    inputs:
+      items:
+        description: 'itemIds separados por vírgula (vazio = os 4 produtos das DMs)'
+        required: false
+        type: string
+
+permissions:
+  contents: write
+
+# Mesmo grupo do piloto: nunca disputar escrita de data/ com um ciclo.
+concurrency:
+  group: pilot-shopee-telegram
+  cancel-in-progress: false
+
+jobs:
+  instagram-links:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      TZ: America/Sao_Paulo
+      SHOPEE_APP_ID: ${{ secrets.SHOPEE_APP_ID }}
+      SHOPEE_APP_SECRET: ${{ secrets.SHOPEE_APP_SECRET }}
+      INSTAGRAM_DM_ITEMS: ${{ inputs.items }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: bash scripts/check-secrets.sh
+      - run: npm ci
+      - run: |
+          npm run typecheck
+          npm run build
+      - name: Gerar links de DM (canal instagram)
+        run: node dist/instagram-links.js
+      - name: Persistir cache de links de superfície
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]" || true
+          git config user.email "github-actions[bot]@users.noreply.github.com" || true
+          git add data/surface-links.json || { echo "::warning::Não consegui preparar o cache de links."; exit 0; }
+          if git diff --cached --quiet; then echo "Cache sem mudanças."; exit 0; fi
+          git commit -m "chore: links de DM Instagram com cadeia Sub ID $(date -u +%Y-%m-%dT%H:%M:%SZ)" || { echo "::warning::Não consegui commitar o cache."; exit 0; }
+          git push origin main || { git fetch origin main && { git rebase origin/main || git rebase --abort; } && git push origin main; } || echo "::warning::Não consegui publicar o cache; a próxima execução tenta de novo (geração é idempotente pelo cache)."
