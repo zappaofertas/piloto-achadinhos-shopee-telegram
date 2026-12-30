@@ -22,6 +22,7 @@ import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { canPostReally, config as defaultConfig, hasShopeeCredentials, loadKeywords, type PilotConfig } from './config.js';
 import { BLOCKED_ITEM_IDS, broadCategoryOf, dedupReason, mechanismCapReason, mechanismOf, pruneDuplicateQueue, MAX_BROAD_LAST_40, MAX_BROAD_PER_DAY, MAX_MECHANISM_PER_7_DAYS, MAX_MECHANISM_PER_DAY, MAX_OUTROS_PER_DAY } from './dedup.js';
+import { subIdsForOffer } from './chain.js';
 import { inboxEntryToConfig, loadValidatedInbox, pendingInboxEntries, saveValidatedInbox } from './inbox.js';
 import { loadManualOffers } from './manual.js';
 import { dequeueDiverse, discoveryLaneOf, discoveryQuotaReason, enqueue, isQueueExpired, needsQueueRevalidation, queueAgeHours } from './queue.js';
@@ -1523,9 +1524,9 @@ async function tryPostOffer(
     try {
       // Fase 4: cadeia explícita zappa|canal|mecanismo|fonte no
       // utmContent/Sub ID. Sem isso, conversão vira agregado sem dono.
-      const source = (offer.referenceProfile ?? offer.discoverySource ?? offer.discoveryLane ?? 'core')
-        .toLowerCase().replace(/^@/, '').replace(/[^a-z0-9]+/g, '-').slice(0, 40);
-      offer.subIds = ['zappa', 'telegram', mechanismOf(offer).slice(0, 40), source].filter(Boolean);
+      // Montagem única em chain.ts — a mesma usada pelas páginas
+      // (vitrine/whatsapp) com o canal de cada superfície.
+      offer.subIds = subIdsForOffer('telegram', offer);
       offer.shortUrl = await client.generateShortLink(offer.affiliateUrl, offer.keyword, offer.subIds);
     } catch {
       // Falha no encurtador não bloqueia: usa o link longo.

@@ -11,6 +11,12 @@
  * utm_source=instagram&utm_medium=vitrine. Busca por texto e filtro
  * por categoria no próprio navegador (sem servidor).
  *
+ * Marcação (2026-12-30): o link do cartão é o link curto PRÓPRIO da
+ * vitrine, gerado com a cadeia zappa|vitrine|mecanismo|fonte e
+ * cacheado em data/surface-links.json (ver surface-links.ts); o UTM
+ * acima segue como convenção de analytics. Sem link de superfície
+ * resolvido, cai no link do post (comportamento antigo).
+ *
  * Preço honesto: só preço + % oficial; nunca de/por inventado (a API
  * não devolve preço de lista). O preço é o do momento da postagem e a
  * página avisa que pode mudar na loja.
@@ -25,6 +31,8 @@ import { fileURLToPath } from 'node:url';
 import { DEFAULT_STATE_PATH, loadState } from './state.js';
 import { escapeHtml, formatBRL, formatCompactNumber, offerLink, truncate } from './templates.js';
 import { downloadPackImages, postedOffersForPacks, sanitizeImageBase, type FetchLike } from './whatsapp-page.js';
+import { applySurfaceLinks, surfaceLinksForState } from './surface-links.js';
+import type { ShopeeClient } from './shopee.js';
 import { normalizeTitle } from './dedup.js';
 import type { Offer } from './types.js';
 
@@ -306,6 +314,12 @@ export interface GenerateVitrineOptions {
   log?: (msg: string) => void;
   now?: Date;
   fetchFn?: FetchLike;
+  /** Cache de links por superfície (testes). Padrão: data/surface-links.json. */
+  surfaceCachePath?: string;
+  /** Cliente Shopee injetável (testes: mock, nunca rede). */
+  surfaceClient?: Pick<ShopeeClient, 'generateShortLink'>;
+  /** Teto de links novos de superfície por geração (testes). */
+  surfaceMaxNew?: number;
 }
 
 export interface GenerateVitrineResult {
@@ -322,6 +336,24 @@ export async function generateVitrinePage(
   const outDir = resolve(opts.outDir ?? DEFAULT_VITRINE_OUT_DIR);
   const state = loadState(statePath);
   const offers = dedupeSimilarOffers(postedOffersForPacks(state, VITRINE_LIMIT));
+  // Links da superfície com a cadeia zappa|vitrine|mecanismo|fonte
+  // (auditoria 2026-12-30): sem isso o cartão reusava o link do post
+  // do Telegram — clique creditado ao canal errado — ou link antigo
+  // sem cadeia nenhuma. Best-effort: qualquer falha mantém o link do
+  // post e a página sai igual.
+  try {
+    const { links } = await surfaceLinksForState({
+      state,
+      statePath,
+      canal: 'vitrine',
+      itemIds: offers.map((o) => o.itemId),
+      cachePath: opts.surfaceCachePath,
+      ...(opts.surfaceClient ? { client: opts.surfaceClient } : {}),
+      maxNew: opts.surfaceMaxNew,
+      log: opts.log,
+    });
+    applySurfaceLinks(offers, links);
+  } catch { /* link de superfície nunca derruba a vitrine */ }
   const packsImgDir = join(outDir, '..', 'pacotes', 'img');
   // Cache local permanente: baixa o que falta para a vitrine nunca depender
   // de URL remota temporária (CDN do Telegram expira e o cartão caía no logo).
