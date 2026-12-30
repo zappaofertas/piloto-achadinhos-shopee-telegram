@@ -480,6 +480,24 @@ export class ShopeeClient {
   }
 
   /**
+   * Igual ao generateShortLink, mas NÃO engole o erro: lança com a
+   * mensagem da API. Usado pelas superfícies (vitrine/pacotes) para o
+   * log do ciclo mostrar POR QUE a geração falhou, em vez de silêncio.
+   */
+  async generateShortLinkStrict(url: string, subIds?: string[]): Promise<string> {
+    if (!this.cfg.shopeeAppId || !this.cfg.shopeeAppSecret) {
+      throw new Error('sem credenciais Shopee configuradas');
+    }
+    const data = await this.graphql<{ generateShortLink?: { shortLink?: string } }>(
+      SHORT_LINK_MUTATION,
+      { originUrl: url, subIds: (subIds?.length ? subIds : ['telegram']).filter(Boolean).slice(0, 5) },
+    );
+    const shortLink = data.generateShortLink?.shortLink;
+    if (!shortLink) throw new Error('API não devolveu shortLink na resposta');
+    return shortLink;
+  }
+
+  /**
    * Fase 4: conversionReport oficial. Janela máxima ~90 dias por chamada;
    * scrollId expira rápido, por isso paginação imediata e sequencial.
    * Cliques NÃO têm endpoint nesta API — vêm do CSV oficial de cliques.

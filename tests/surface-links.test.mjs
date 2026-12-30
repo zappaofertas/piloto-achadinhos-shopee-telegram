@@ -284,3 +284,44 @@ test('applySurfaceLinks troca affiliateUrl e limpa shortUrl só onde há link', 
   assert.equal(offers[0].shortUrl, '');
   assert.equal(offers[1].affiliateUrl, 'https://s.shopee.com.br/B');
 });
+
+test('surfaceLinksForState: cliente com generateShortLinkStrict tem o erro real logado e nada é gravado', async () => {
+  const dir = makeTempDir();
+  const cachePath = join(dir, 'surface-links.json');
+  const logs = [];
+  const result = await surfaceLinksForState({
+    state: { posted: { '900': rec() } },
+    canal: 'vitrine',
+    itemIds: ['900'],
+    cachePath,
+    client: {
+      generateShortLink: async (url) => url,
+      generateShortLinkStrict: async () => {
+        throw new Error('Shopee Open API erro GraphQL: error [10000]: System Error');
+      },
+    },
+    log: (m) => logs.push(m),
+  });
+  assert.equal(result.generated, 0);
+  assert.equal(result.failed, 1);
+  assert.ok(logs.some((l) => l.includes('10000')), 'o erro real da API aparece no log');
+  assert.ok(!existsSync(cachePath), 'nada é gravado quando a geração falha');
+});
+
+test('resolveSurfaceLinks: teto de tentativas limita chamadas numa janela de erro', async () => {
+  let calls = 0;
+  const targets = Array.from({ length: 10 }, (_, i) => ({ itemId: String(1000 + i), record: rec() }));
+  const { generated, failed } = await resolveSurfaceLinks({
+    targets,
+    canal: 'vitrine',
+    cache: emptySurfaceLinkCache(),
+    maxNew: 2,
+    generate: async (origin) => {
+      calls++;
+      return origin;
+    },
+  });
+  assert.equal(generated, 0);
+  assert.equal(failed, 4, 'teto de tentativas = 2× maxNew');
+  assert.equal(calls, 4);
+});

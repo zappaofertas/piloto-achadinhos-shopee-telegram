@@ -111,6 +111,10 @@ export async function resolveSurfaceLinks(opts: {
   let generated = 0;
   let failed = 0;
   let changed = false;
+  // Teto de TENTATIVAS por ciclo (sucessos + falhas): numa janela de
+  // erro da API, não martela a API com todos os itens — o que faltar
+  // tenta no próximo ciclo.
+  const maxAttempts = maxNew * 2;
   const ordered = [...opts.targets].sort((a, b) => b.record.postedAt.localeCompare(a.record.postedAt));
   for (const { itemId, record } of ordered) {
     const cached = opts.cache.links[itemId]?.[opts.canal];
@@ -118,7 +122,7 @@ export async function resolveSurfaceLinks(opts: {
       links.set(itemId, cached);
       continue;
     }
-    if (!opts.generate || generated >= maxNew) continue;
+    if (!opts.generate || generated >= maxNew || generated + failed >= maxAttempts) continue;
     const origin = record.affiliateUrl ?? record.shortUrl ?? '';
     if (!/^https?:\/\//i.test(origin)) continue;
     try {
@@ -136,7 +140,11 @@ export async function resolveSurfaceLinks(opts: {
       }
     } catch (err) {
       failed++;
-      log(`[surface-links] geração falhou (${opts.canal}/${itemId}): ${err instanceof Error ? err.message : String(err)}`);
+      // Só as 3 primeiras falhas ganham linha própria (o erro costuma
+      // ser o mesmo para todas); o resumo final traz o total.
+      if (failed <= 3) {
+        log(`[surface-links] geração falhou (${opts.canal}/${itemId}): ${err instanceof Error ? err.message : String(err)}`);
+      }
     }
   }
   return { links, generated, failed, changed };
@@ -161,7 +169,8 @@ export async function surfaceLinksForState(opts: {
   cachePath?: string;
   /** Sem cachePath, o cache mora ao lado do state (data/surface-links.json). */
   statePath?: string;
-  client?: Pick<ShopeeClient, 'generateShortLink'>;
+  client?: Pick<ShopeeClient, 'generateShortLink'> &
+    Partial<Pick<ShopeeClient, 'generateShortLinkStrict'>>;
   maxNew?: number;
   log?: (msg: string) => void;
 }): Promise<SurfaceLinksForStateResult> {
@@ -187,7 +196,10 @@ export async function surfaceLinksForState(opts: {
             return hasShopeeCredentials(cfg) ? new ShopeeClient(cfg) : undefined;
           })();
     if (client) {
-      generate = (originUrl, subIds) => client.generateShortLink(originUrl, '', subIds);
+      generate =
+        typeof client.generateShortLinkStrict === 'function'
+          ? (originUrl, subIds) => client.generateShortLinkStrict!(originUrl, subIds)
+          : (originUrl, subIds) => client.generateShortLink(originUrl, '', subIds);
     }
   } catch (err) {
     log(`[surface-links] cliente indisponível (${opts.canal}): ${err instanceof Error ? err.message : String(err)}`);
