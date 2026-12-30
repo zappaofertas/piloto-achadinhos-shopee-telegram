@@ -6172,36 +6172,36 @@
       }
     },
     "22497773735": {
-      "postedAt": "2026-12-23T16:22:02.179Z",
-      "telegramMessageId": 229,
+      "postedAt": "2026-12-30T17:10:10.194Z",
+      "telegramMessageId": 255,
       "price": 109.99,
       "title": "ROMANTIC CROWN Mochila Viagem Feminina Masculina Multifuncional Reforçada Impermeável Expansível, Notebook Antifurto USB",
       "category": "mochila antifurto usb",
-      "mechanism": "mochil-antifurt",
-      "broadCategory": "mochil-antifurt",
+      "mechanism": "mochila",
+      "broadCategory": "viagem",
       "shopName": "Romantic Crown 02",
       "shopId": "1345043704",
       "channel": "telegram",
       "subIds": [
         "zappa",
         "telegram",
-        "mochil-antifurt",
+        "mochila",
         "core"
       ],
-      "shortUrl": "https://s.shopee.com.br/20y1jhXrlD",
+      "shortUrl": "https://s.shopee.com.br/AKdKOaYEaT",
       "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820lv-mt38wyvxh81x6a",
-      "affiliateUrl": "https://s.shopee.com.br/20y1jhXrlD",
+      "affiliateUrl": "https://s.shopee.com.br/AKdKOaYEaT",
       "originalPrice": 109.99,
       "discountPct": 63,
       "rating": 5,
-      "sold": 6104,
+      "sold": 5966,
       "discoveryLane": "core",
       "opportunity": {
-        "total": 74.3,
+        "total": 65.9,
         "dimensions": {
           "demand": 25.2,
-          "discovery": 14.5,
-          "commercial": 17.1,
+          "discovery": 13,
+          "commercial": 10.2,
           "editorial": 17.5
         },
         "classification": "B",
@@ -6212,24 +6212,28 @@
         "confidence": "baixa",
         "justification": [
           "demanda 25.2/30 (desejo 34/35, prova 24/25)",
-          "descoberta 14.5/25 (sem disseminação medida; mecanismo com 0 post(s) anterior(es))",
-          "comercial 17.1/25; editorial 17.5/20",
-          "classe B (74.3/100), tipo madura, confiança baixa",
-          "aprovações: comercial aprovado, editorial aprovado, Telegram aprovado, Reel aprovado"
+          "descoberta 13/25 (sem disseminação medida; mecanismo com 1 post(s) anterior(es))",
+          "concorrência: ShôRadar não medido",
+          "Meta Ads: tempo no ar não medido",
+          "comercial 10.2/25; editorial 17.5/20",
+          "classe B (65.9/100), tipo madura, confiança baixa",
+          "aprovações: comercial monitorar, editorial aprovado, Telegram monitorar, Reel aprovado"
         ],
         "missingEvidence": [
           "score de fonte",
           "disseminação/saturação de mercado",
           "amostra de intenção nos comentários",
           "comparação de anúncios",
-          "resultado próprio (clique/pedido/comissão)"
+          "resultado próprio (clique/pedido/comissão)",
+          "concorrência/saturação ShôRadar (não medido)",
+          "tempo no ar de anúncio Meta (não medido)"
         ],
         "approvals": {
           "commercial": {
-            "status": "aprovado",
-            "score": 17.1,
+            "status": "monitorar",
+            "score": 10.2,
             "reasons": [
-              "comercial 17.1/25 (desconto oficial provisório 47%, comissão R$ 8.80)",
+              "comercial 10.2/25 (desconto oficial provisório 0%, comissão R$ 8.80)",
               "sem comparação de anúncios"
             ]
           },
@@ -6242,10 +6246,10 @@
           },
           "distribution": {
             "telegram": {
-              "status": "aprovado",
-              "score": 34.6,
+              "status": "monitorar",
+              "score": 27.7,
               "reasons": [
-                "classe B; comercial aprovado, editorial aprovado"
+                "classe B; comercial monitorar, editorial aprovado"
               ]
             },
             "reel": {
@@ -6263,15 +6267,15 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-23T16:22:02.179Z"
+        "assessedAt": "2026-12-30T17:10:10.194Z"
       },
       "scoreComponents": {
         "desire": 34,
-        "proof": 24.196167130833285,
-        "commercial": 20.036906216346033,
+        "proof": 24.15893142095664,
+        "commercial": 9.911906216346031,
         "freshnessRisk": 15,
         "learning": 0,
-        "total": 93
+        "total": 80
       }
     },
     "58266564736": {
@@ -9171,9 +9175,9 @@
   "paused": false,
   "postsToday": {
     "date": "2026-12-30",
-    "count": 0
+    "count": 1
   },
-  "lastRunAt": "2026-12-30T16:55:10.325Z",
+  "lastRunAt": "2026-12-30T17:10:10.194Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -10895,6 +10899,14 @@
       {
         "price": 109.99,
         "at": "2026-12-23T16:24:03.650Z"
+      },
+      {
+        "price": 109.99,
+        "at": "2026-12-30T17:11:22.045Z"
+      },
+      {
+        "price": 109.99,
+        "at": "2026-12-30T17:10:10.194Z"
       }
     ],
     "55509343731": [
@@ -11120,7 +11132,7 @@
       }
     ]
   },
-  "nextPostAfter": "2026-12-29T22:12:07.701Z",
+  "nextPostAfter": "2026-12-30T17:26:10.194Z",
   "mechanismResults": {
     "fone": {
       "posts": 10,
@@ -11213,7 +11225,7 @@
       "updatedAt": "2026-12-29T19:06:19.740Z"
     },
     "mochila": {
-      "posts": 1,
+      "posts": 2,
       "clicks": 0,
       "entries": 0,
       "sales": 0,
@@ -11227,8 +11239,8 @@
       "approvedCommission": 0,
       "refundAmount": 0,
       "calibration": 0,
-      "lastPostedAt": "2026-12-10T16:05:51.855Z",
-      "updatedAt": "2026-12-29T19:06:19.740Z"
+      "lastPostedAt": "2026-12-30T17:10:10.194Z",
+      "updatedAt": "2026-12-30T17:10:10.194Z"
     },
     "caixa-de-som": {
       "posts": 11,
@@ -21455,7 +21467,7 @@
   "lastResultImportAt": "2026-12-29T19:06:19.740Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-30T16:55:10.325Z"
+    "checkedAt": "2026-12-30T17:10:10.194Z"
   },
   "channelMembersHistory": [
     {
