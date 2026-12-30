@@ -113,7 +113,10 @@ export function normalizeOrderStatus(raw: unknown): OrderStatus {
   return 'UNKNOWN';
 }
 export function parseSubIds(raw: unknown): string[] {
-  if (Array.isArray(raw)) return raw.map(String).map((s) => s.trim()).filter(Boolean).slice(0, 5);
+  // O Portal do Afiliado marca "sem Sub ID" com '----' (ou campo vazio):
+  // token só de traços não é Sub ID — tratar como ausente (aggregate-only).
+  const usable = (x: string) => Boolean(x) && !/^-+$/.test(x);
+  if (Array.isArray(raw)) return raw.map(String).map((s) => s.trim()).filter(usable).slice(0, 5);
   if (typeof raw !== 'string') return [];
   const s = raw.trim();
   if (!s) return [];
@@ -121,7 +124,7 @@ export function parseSubIds(raw: unknown): string[] {
     const parsed = JSON.parse(s) as unknown;
     if (Array.isArray(parsed)) return parseSubIds(parsed);
   } catch { /* formato comum é texto separado */ }
-  return s.split(/[|,;/]+/).map((x) => x.trim()).filter(Boolean).slice(0, 5);
+  return s.split(/[|,;/]+/).map((x) => x.trim()).filter(usable).slice(0, 5);
 }
 const slug = (s: string) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
   .replace(/^@/, '').replace(/[^a-z0-9_]+/g, '-').replace(/^-|-$/g, '');
@@ -571,8 +574,8 @@ export function conversionsFromCsv(text: string): RawConversion[] {
 }
 export function clicksFromCsv(text: string): RawClick[] {
   return parseCsv(text).map((row) => ({
-    clickId: pick(row, ['clickId', 'click id', 'id do clique']),
-    clickTime: pick(row, ['clickTime', 'click time', 'data do clique', 'hora do clique', 'data', 'date']),
+    clickId: pick(row, ['clickId', 'click id', 'id do clique', 'id dos cliques']),
+    clickTime: pick(row, ['clickTime', 'click time', 'data do clique', 'hora do clique', 'tempo dos cliques', 'data', 'date']),
     itemId: pick(row, ['itemId', 'item id', 'id do item', 'id do produto', 'product id']),
     itemName: pick(row, ['itemName', 'item name', 'nome do item', 'nome do produto', 'produto']),
     shopId: pick(row, ['shopId', 'shop id', 'id da loja']),
