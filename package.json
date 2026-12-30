@@ -22,6 +22,7 @@
     "vitrine-page": "node dist/vitrine-page.js",
     "ponte-page": "node dist/ponte-page.js",
     "import-results": "node dist/import-results.js",
+    "espia": "node dist/espia.js",
     "instagram-links": "node dist/instagram-links.js"
   },
   "type": "module",

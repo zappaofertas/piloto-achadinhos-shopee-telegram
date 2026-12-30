@@ -6,12 +6,22 @@
  *   node dist/import-results.js --validated 12345
  *   node dist/import-results.js --csv relatorio-vendas.csv
  *   node dist/import-results.js --csv relatorio-cliques.csv --type clicks
+ *   node dist/import-results.js --csv relatorio-comissao.csv --type commission
  *   node dist/import-results.js --api --days 90 --dry-run
  *
  * API: conversionReport oficial (pedidos/comissão estimada/status).
  * Cliques não têm endpoint na Affiliate Open API: só CSV oficial do
  * Portal do Afiliado (Relatório de Cliques). Sem credencial/arquivo,
  * falha limpa e não inventa métrica.
+ *
+ * Relatório de Comissão (Affiliate Commission Report, CSV do portal):
+ * é a fonte da Espiã Compradora (src/espia.ts) — traz Sub_id1..5, Canal
+ * e comissão líquida do afiliado por pedido+item, que a API não expõe
+ * nesse formato. Deduplicação por ID do pedido + ID do item faz o CSV
+ * convergir com o registro da API do mesmo pedido (atualiza, não
+ * duplica). Rotina: baixar junto de cada importação de cliques e rodar
+ * `npm run import-results -- --csv <arquivo> --type commission`; a
+ * leitura sai com `npm run espia`. Ver docs/espia-compradora.md.
  */
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -29,7 +39,7 @@ export interface ImportResultsOptions {
   days?: number;
   validatedId?: number;
   csvPath?: string;
-  csvType?: 'auto' | 'sales' | 'clicks';
+  csvType?: 'auto' | 'sales' | 'clicks' | 'commission';
   statePath?: string;
   dryRun?: boolean;
   now?: Date;
@@ -69,7 +79,11 @@ export async function importResults(opts: ImportResultsOptions = {}): Promise<Im
   if (opts.csvPath) {
     const text = opts.readCsv ? opts.readCsv(opts.csvPath) : readFileSync(opts.csvPath, 'utf-8');
     const kind = !opts.csvType || opts.csvType === 'auto' ? detectCsvKind(text) : opts.csvType;
-    if (kind === 'sales') {
+    if (kind === 'commission') {
+      const conversions = conversionsFromCsv(text);
+      summaries.push(importConversions(state, conversions, 'shopee-csv-commission', now.toISOString()));
+      log(`[resultados] CSV comissão (Espiã): ${conversions.length} linha(s).`);
+    } else if (kind === 'sales') {
       const conversions = conversionsFromCsv(text);
       summaries.push(importConversions(state, conversions, 'shopee-csv-sales', now.toISOString()));
       log(`[resultados] CSV vendas: ${conversions.length} linha(s).`);

@@ -27,7 +27,7 @@ import type {
   PostedRecord, ResultAggregate, ResultImportRecord,
 } from './types.js';
 
-export type ResultSourceKind = 'shopee-api-conversion' | 'shopee-api-validated' | 'shopee-csv-sales' | 'shopee-csv-clicks' | 'manual';
+export type ResultSourceKind = 'shopee-api-conversion' | 'shopee-api-validated' | 'shopee-csv-sales' | 'shopee-csv-clicks' | 'shopee-csv-commission' | 'manual';
 export type OrderStatus = 'UNPAID' | 'PENDING' | 'COMPLETED' | 'CANCELLED' | 'UNKNOWN';
 
 export interface RawConversionItem {
@@ -41,6 +41,10 @@ export interface RawConversion {
   netCommission?: number; sellerCommission?: number; shopeeCommissionCapped?: number;
   cappedCommission?: number; totalBrandCommission?: number;
   utmContent?: string; subIds?: string[]; device?: string; buyerType?: string;
+  /** Canal que a Shopee declara no Relatório de Comissão (ex.: Shopeevideo-Shopee). Descritivo: não prova cadeia Zappa. */
+  channel?: string;
+  /** Tipo de Conteúdo do Relatório de Comissão (quando preenchido). */
+  contentType?: string;
   validationId?: string;
   orders?: { orderId?: string; orderStatus?: string; items?: RawConversionItem[] }[];
 }
@@ -98,6 +102,16 @@ export function parseResultTime(raw: unknown): string | undefined {
   if (br) {
     // Portal BR exporta horário local; grava com offset -03:00 explícito.
     const iso = `${br[3]}-${br[2].padStart(2, '0')}-${br[1].padStart(2, '0')}T${(br[4] ?? '00').padStart(2, '0')}:${br[5] ?? '00'}:${br[6] ?? '00'}-03:00`;
+    const d = new Date(iso);
+    return Number.isNaN(d.getTime()) ? undefined : d.toISOString();
+  }
+  // 'YYYY-MM-DD HH:mm:ss' sem fuso é o formato dos relatórios do portal
+  // (cliques e comissão): também é horário local de São Paulo. Sem esta
+  // regra, o parse caía no fuso da máquina e o mesmo pedido ganhava
+  // instantes diferentes conforme o ambiente (API grava em UTC).
+  const naive = /^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})(?::(\d{2}))?$/.exec(s);
+  if (naive) {
+    const iso = `${naive[1]}-${naive[2]}-${naive[3]}T${naive[4]}:${naive[5]}:${naive[6] ?? '00'}-03:00`;
     const d = new Date(iso);
     return Number.isNaN(d.getTime()) ? undefined : d.toISOString();
   }
@@ -183,6 +197,13 @@ export function importConversions(
   ensureResultState(state);
   let rows = 0, inserted = 0, updated = 0, skipped = 0, direct = 0, subidChain = 0, aggregateOnly = 0;
   const times: string[] = [];
+  // Deduplicação por ID do pedido + ID do item: o mesmo pedido chega pela
+  // API (conversionReport) e pelo Relatório de Comissão (CSV do portal)
+  // com chaves primárias diferentes; o par (pedido, item) é a identidade.
+  const orderItemIndex = new Map<string, string>();
+  for (const [existingKey, rec] of Object.entries(state.conversionResults!)) {
+    if (rec.orderHash && rec.itemId) orderItemIndex.set(`${rec.orderHash}|${rec.itemId}`, existingKey);
+  }
   for (const conv of conversions) {
     const purchaseAt = parseResultTime(conv.purchaseTime);
     const clickAt = parseResultTime(conv.clickTime);
@@ -198,6 +219,8 @@ export function importConversions(
         const rawKey = [conv.conversionId ?? '', order.orderId ?? '', itemId ?? '', purchaseAt ?? '', item.itemName ?? ''].join('|');
         if (!conv.conversionId && !order.orderId && !itemId) { skipped++; continue; }
         const key = hashResultId(rawKey);
+        const dedupKey = order.orderId && itemId ? `${hashResultId(String(order.orderId))}|${itemId}` : undefined;
+        const recordKey = (dedupKey ? orderItemIndex.get(dedupKey) : undefined) ?? key;
         const directChain = postedChain(state, itemId, clickAt ?? purchaseAt);
         const attribution = directChain ? 'direct-item' as const
           : (subChain.channel || subChain.mechanism || subChain.source) ? 'subid-chain' as const
@@ -219,8 +242,10 @@ export function importConversions(
         const rawEstimated = finite(item.itemTotalCommission) ??
           (items.length === 1 ? finite(conv.estimatedTotalCommission ?? conv.totalCommission ?? conv.grossCommission) : undefined);
         const estimatedCommission = money(rawEstimated);
+        const netRaw = finite(conv.netCommission);
+        const netCommission = netRaw === undefined ? undefined : round2(money(netRaw)!);
         const record: ConversionResultRecord = {
-          key,
+          key: recordKey,
           conversionHash: conv.conversionId ? hashResultId(String(conv.conversionId)) : undefined,
           orderHash: order.orderId ? hashResultId(String(order.orderId)) : undefined,
           source, attribution, status,
@@ -233,7 +258,7 @@ export function importConversions(
           ...(mechanism ? { mechanism } : {}),
           ...(category ? { category } : {}),
           sourceProfile: directChain?.source ?? subChain.source,
-          channel: subChain.channel ?? directChain?.channel,
+          channel: subChain.channel ?? directChain?.channel ?? (conv.channel ? slug(conv.channel) : undefined),
           subIds,
           qty: Math.max(0, finite(item.qty) ?? 1),
           itemPrice: finite(item.itemPrice) !== undefined ? round2(api ? finite(item.itemPrice)! / 100 : finite(item.itemPrice)!) : undefined,
@@ -242,13 +267,15 @@ export function importConversions(
           // aprovada só no validatedReport.
           approvedCommission: validated
             ? round2(money(finite(conv.netCommission)) ?? estimatedCommission ?? 0) : undefined,
+          ...(netCommission !== undefined ? { netCommission } : {}),
+          ...(conv.contentType ? { contentType: conv.contentType } : {}),
           refundAmount: finite(item.refundAmount) !== undefined ? round2(money(finite(item.refundAmount))!) : undefined,
           ...(item.attributionType ? { attributionType: item.attributionType } : {}),
           ...(conv.validationId ? { validationId: String(conv.validationId) } : {}),
           importedAt,
           updatedAt: importedAt,
         };
-        const existing = state.conversionResults![key];
+        const existing = state.conversionResults![recordKey];
         if (existing) {
           updated++;
           // Validated report é a palavra final de comissão; conversion
@@ -256,9 +283,18 @@ export function importConversions(
           if ((existing.source === 'shopee-api-validated' || existing.validationId) && existing.approvedCommission !== undefined && record.approvedCommission === undefined) {
             record.approvedCommission = existing.approvedCommission;
           }
+          // Merge entre fontes (API x CSV): preserva o que a nova fonte
+          // não traz — hash de conversão da API, comissão líquida, canal
+          // e tipo de conteúdo já conhecidos do mesmo pedido+item.
+          if (!record.conversionHash && existing.conversionHash) record.conversionHash = existing.conversionHash;
+          if (!record.orderHash && existing.orderHash) record.orderHash = existing.orderHash;
+          if (record.netCommission === undefined && existing.netCommission !== undefined) record.netCommission = existing.netCommission;
+          if (!record.contentType && existing.contentType) record.contentType = existing.contentType;
+          if (!record.channel && existing.channel) record.channel = existing.channel;
           record.importedAt = existing.importedAt;
         } else inserted++;
-        state.conversionResults![key] = record;
+        state.conversionResults![recordKey] = record;
+        if (dedupKey) orderItemIndex.set(dedupKey, recordKey);
       }
     }
   }
@@ -526,7 +562,10 @@ export function parseCsv(text: string): Record<string, string>[] {
   const headers = nonEmpty[0].map((h) => h.trim());
   return nonEmpty.slice(1).map((cells) => Object.fromEntries(headers.map((h, i) => [h, (cells[i] ?? '').trim()])));
 }
-const headerKey = (s: string) => slug(s).replace(/-/g, '');
+// O '(R$)' dos cabeçalhos do portal ("Preço(R$)", "Comissão total do
+// pedido(R$)") é removido antes de slugificar: sem isso o sufixo vira um
+// 'r' fantasma e nenhum alias casa ('precor' em vez de 'preco').
+const headerKey = (s: string) => slug(s.replace(/\(R\$\)/gi, '')).replace(/-/g, '');
 function pick(row: Record<string, string>, aliases: string[]): string | undefined {
   const byKey = new Map(Object.entries(row).map(([k, v]) => [headerKey(k), v]));
   for (const alias of aliases) {
@@ -538,22 +577,37 @@ function pick(row: Record<string, string>, aliases: string[]): string | undefine
 export function conversionsFromCsv(text: string): RawConversion[] {
   return parseCsv(text).map((row) => {
     const status = pick(row, ['orderStatus', 'order status', 'status do pedido', 'status', 'situação', 'situacao']);
-    const commission = parseResultNumber(pick(row, [
-      'itemTotalCommission', 'totalCommission', 'estimatedTotalCommission', 'grossCommission',
-      'comissão total', 'comissao total', 'comissão estimada', 'comissao estimada', 'comissão', 'comissao',
-      'netCommission', 'comissão líquida', 'comissao liquida',
+    // Relatório de Comissão do portal traz três comissões distintas:
+    // total do item, total do pedido e líquida do afiliado. A líquida é
+    // o dinheiro final do afiliado; a do item é a base por linha.
+    const netCommission = parseResultNumber(pick(row, [
+      'netCommission', 'comissão líquida do afiliado', 'comissao liquida do afiliado',
+      'comissão líquida', 'comissao liquida',
     ]));
+    const itemCommission = parseResultNumber(pick(row, [
+      'itemTotalCommission', 'comissão total do item', 'comissao total do item',
+    ]));
+    const orderCommission = parseResultNumber(pick(row, [
+      'totalCommission', 'comissão total do pedido', 'comissao total do pedido',
+    ]));
+    const commission = itemCommission ?? orderCommission ?? parseResultNumber(pick(row, [
+      'estimatedTotalCommission', 'grossCommission',
+      'comissão total', 'comissao total', 'comissão estimada', 'comissao estimada', 'comissão', 'comissao',
+    ])) ?? netCommission;
     return {
       conversionId: pick(row, ['conversionId', 'conversion id', 'id da conversão', 'id conversao']),
-      purchaseTime: pick(row, ['purchaseTime', 'purchase time', 'data da compra', 'hora da compra', 'data do pedido', 'order time']),
-      clickTime: pick(row, ['clickTime', 'click time', 'data do clique', 'hora do clique']),
+      purchaseTime: pick(row, ['purchaseTime', 'purchase time', 'data da compra', 'hora da compra', 'data do pedido', 'order time', 'horário do pedido', 'horario do pedido']),
+      clickTime: pick(row, ['clickTime', 'click time', 'data do clique', 'hora do clique', 'tempo dos cliques']),
       utmContent: pick(row, ['utmContent', 'utm_content', 'subId', 'sub_id', 'sub id', 'Sub_id1', 'sub_id1']),
       subIds: parseSubIds([
         pick(row, ['sub_id1', 'Sub ID 1']), pick(row, ['sub_id2', 'Sub ID 2']),
         pick(row, ['sub_id3', 'Sub ID 3']), pick(row, ['sub_id4', 'Sub ID 4']),
         pick(row, ['sub_id5', 'Sub ID 5']),
       ].filter(Boolean).join('|') || pick(row, ['utmContent', 'utm_content', 'subId', 'sub_id'])),
-      totalCommission: commission,
+      totalCommission: orderCommission ?? commission,
+      ...(netCommission !== undefined ? { netCommission } : {}),
+      channel: pick(row, ['channel', 'canal']),
+      contentType: pick(row, ['contentType', 'content type', 'tipo de conteúdo', 'tipo de conteudo']),
       orders: [{
         orderId: pick(row, ['orderId', 'order id', 'id do pedido', 'número do pedido', 'numero do pedido']),
         orderStatus: status,
@@ -565,7 +619,7 @@ export function conversionsFromCsv(text: string): RawConversion[] {
           itemPrice: parseResultNumber(pick(row, ['itemPrice', 'preço do item', 'preco do item', 'preço', 'preco'])),
           qty: parseResultNumber(pick(row, ['qty', 'quantity', 'quantidade', 'qtd'])),
           itemTotalCommission: commission,
-          refundAmount: parseResultNumber(pick(row, ['refundAmount', 'reembolso', 'valor do reembolso'])),
+          refundAmount: parseResultNumber(pick(row, ['refundAmount', 'reembolso', 'valor do reembolso', 'valor de reembolso'])),
           attributionType: pick(row, ['attributionType', 'tipo de atribuição', 'tipo de atribuicao', 'atribuição']),
         }],
       }],
@@ -590,7 +644,11 @@ export function clicksFromCsv(text: string): RawClick[] {
     clicks: parseResultNumber(pick(row, ['clicks', 'cliques', 'total de cliques', 'click count'])),
   }));
 }
-export function detectCsvKind(text: string): 'sales' | 'clicks' {
+export function detectCsvKind(text: string): 'sales' | 'clicks' | 'commission' {
   const head = slug(text.slice(0, 2000));
+  // Relatório de Comissão (Affiliate Commission Report) tem as colunas
+  // de comissão do pedido/líquida do afiliado — é ele que alimenta a
+  // Espiã Compradora (direta x indireta), não o CSV genérico de vendas.
+  if (/comissao-liquida|comissao-total-do-pedido|comissao-total-do-item/.test(head)) return 'commission';
   return /order|pedido|commission|comissao|conversion|conversao/.test(head) ? 'sales' : 'clicks';
 }
