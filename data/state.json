@@ -4849,8 +4849,8 @@
       }
     },
     "58271665085": {
-      "postedAt": "2026-12-23T11:25:11.290Z",
-      "telegramMessageId": 217,
+      "postedAt": "2026-12-30T18:34:07.802Z",
+      "telegramMessageId": 257,
       "price": 76.9,
       "title": "Barraca de praia automática para 2 pessoas KINVO, com proteção UV UPF 50+ e revestimento prateado Leve 0,96kg",
       "category": "barraca praia automatica",
@@ -4865,20 +4865,20 @@
         "barraca-praia-automatica",
         "core"
       ],
-      "shortUrl": "https://s.shopee.com.br/8fUvLSgP2Y",
+      "shortUrl": "https://s.shopee.com.br/6VQcPUBBYx",
       "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820m4-mvlemrz70074ee",
-      "affiliateUrl": "https://s.shopee.com.br/8fUvLSgP2Y",
+      "affiliateUrl": "https://s.shopee.com.br/6VQcPUBBYx",
       "originalPrice": 76.9,
       "discountPct": 69,
       "rating": 4.9,
-      "sold": 318,
+      "sold": 486,
       "discoveryLane": "core",
       "opportunity": {
-        "total": 73.2,
+        "total": 64.4,
         "dimensions": {
-          "demand": 23.4,
-          "discovery": 14.5,
-          "commercial": 17.8,
+          "demand": 23.6,
+          "discovery": 13,
+          "commercial": 10.3,
           "editorial": 17.5
         },
         "classification": "B",
@@ -4888,25 +4888,29 @@
         ],
         "confidence": "baixa",
         "justification": [
-          "demanda 23.4/30 (desejo 35/35, prova 18/25)",
-          "descoberta 14.5/25 (sem disseminação medida; mecanismo com 0 post(s) anterior(es))",
-          "comercial 17.8/25; editorial 17.5/20",
-          "classe B (73.2/100), tipo madura, confiança baixa",
-          "aprovações: comercial aprovado, editorial aprovado, Telegram aprovado, Reel aprovado"
+          "demanda 23.6/30 (desejo 35/35, prova 19/25)",
+          "descoberta 13/25 (sem disseminação medida; mecanismo com 1 post(s) anterior(es))",
+          "concorrência: ShôRadar não medido",
+          "Meta Ads: tempo no ar não medido",
+          "comercial 10.3/25; editorial 17.5/20",
+          "classe B (64.4/100), tipo madura, confiança baixa",
+          "aprovações: comercial monitorar, editorial aprovado, Telegram monitorar, Reel aprovado"
         ],
         "missingEvidence": [
           "score de fonte",
           "disseminação/saturação de mercado",
           "amostra de intenção nos comentários",
           "comparação de anúncios",
-          "resultado próprio (clique/pedido/comissão)"
+          "resultado próprio (clique/pedido/comissão)",
+          "concorrência/saturação ShôRadar (não medido)",
+          "tempo no ar de anúncio Meta (não medido)"
         ],
         "approvals": {
           "commercial": {
-            "status": "aprovado",
-            "score": 17.8,
+            "status": "monitorar",
+            "score": 10.3,
             "reasons": [
-              "comercial 17.8/25 (desconto oficial provisório 52%, comissão R$ 10.00)",
+              "comercial 10.3/25 (desconto oficial provisório 0%, comissão R$ 10.00)",
               "sem comparação de anúncios"
             ]
           },
@@ -4919,10 +4923,10 @@
           },
           "distribution": {
             "telegram": {
-              "status": "aprovado",
-              "score": 35.3,
+              "status": "monitorar",
+              "score": 27.8,
               "reasons": [
-                "classe B; comercial aprovado, editorial aprovado"
+                "classe B; comercial monitorar, editorial aprovado"
               ]
             },
             "reel": {
@@ -4940,15 +4944,15 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-23T11:25:11.290Z"
+        "assessedAt": "2026-12-30T18:34:07.802Z"
       },
       "scoreComponents": {
         "desire": 35,
-        "proof": 18.389113125560634,
-        "commercial": 21.089285714285715,
+        "proof": 19.07812418818254,
+        "commercial": 10,
         "freshnessRisk": 15,
         "learning": 0,
-        "total": 89
+        "total": 75
       }
     },
     "42623430366": {
@@ -9282,9 +9286,9 @@
   "paused": false,
   "postsToday": {
     "date": "2026-12-30",
-    "count": 2
+    "count": 3
   },
-  "lastRunAt": "2026-12-30T18:25:13.933Z",
+  "lastRunAt": "2026-12-30T18:34:07.802Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -10896,6 +10900,14 @@
       {
         "price": 76.9,
         "at": "2026-12-23T11:25:40.532Z"
+      },
+      {
+        "price": 76.9,
+        "at": "2026-12-30T18:39:11.453Z"
+      },
+      {
+        "price": 76.9,
+        "at": "2026-12-30T18:34:07.802Z"
       }
     ],
     "23893383792": [
@@ -11249,7 +11261,7 @@
       }
     ]
   },
-  "nextPostAfter": "2026-12-30T18:24:06.335Z",
+  "nextPostAfter": "2026-12-30T18:53:07.802Z",
   "mechanismResults": {
     "fone": {
       "posts": 10,
@@ -12476,7 +12488,7 @@
       "updatedAt": "2026-12-30T17:21:17.512Z"
     },
     "barraca-praia-automatica": {
-      "posts": 1,
+      "posts": 2,
       "clicks": 0,
       "entries": 0,
       "sales": 0,
@@ -12490,8 +12502,8 @@
       "approvedCommission": 0,
       "refundAmount": 0,
       "calibration": 0,
-      "lastPostedAt": "2026-12-23T11:25:11.290Z",
-      "updatedAt": "2026-12-30T17:21:17.512Z"
+      "lastPostedAt": "2026-12-30T18:34:07.802Z",
+      "updatedAt": "2026-12-30T18:34:07.802Z"
     },
     "ralador-giratorio": {
       "posts": 1,
@@ -22428,7 +22440,7 @@
   "lastResultImportAt": "2026-12-30T17:21:17.512Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-30T18:25:13.933Z"
+    "checkedAt": "2026-12-30T18:34:07.802Z"
   },
   "channelMembersHistory": [
     {
