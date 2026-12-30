@@ -193,6 +193,13 @@ jobs:
           git config user.name "github-actions[bot]" || true
           git config user.email "github-actions[bot]@users.noreply.github.com" || true
           git add zappa/pacotes zappa/vitrine zappa/ponte || { echo "::warning::Não consegui preparar a página de pacotes para commit."; exit 0; }
+          # Cache de links por superfície (auditoria Sub ID 2026-12-30):
+          # os geradores de página gravam data/surface-links.json com os
+          # links curtos próprios de vitrine/whatsapp (cadeia
+          # zappa|canal|mecanismo|fonte). Persiste junto das páginas;
+          # `|| true` porque o arquivo pode não existir num ciclo sem
+          # geração nova.
+          git add data/surface-links.json || true
           if git diff --cached --quiet; then echo "Página de pacotes sem mudanças."; exit 0; fi
           git commit -m "chore: página de pacotes WhatsApp $(date -u +%Y-%m-%dT%H:%M:%SZ)" || { echo "::warning::Não consegui commitar a página de pacotes."; exit 0; }
           git push origin main || { git fetch origin main && { git rebase origin/main || git rebase --abort; } && git push origin main; } || echo "::warning::Não consegui publicar a página de pacotes; o próximo ciclo tenta de novo."
