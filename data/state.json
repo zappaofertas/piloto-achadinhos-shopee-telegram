@@ -9723,6 +9723,113 @@
         "learning": 0,
         "total": 41
       }
+    },
+    "23298106361": {
+      "postedAt": "2026-12-30T22:10:19.202Z",
+      "telegramMessageId": 261,
+      "price": 199,
+      "title": "Máquina de Café Expresso Portátil 3 em 1 Elétrica Preta Cafeteira cápsulas ou Café Moído",
+      "category": "cafeteira eletrica portatil",
+      "mechanism": "cafeteira",
+      "broadCategory": "cozinha",
+      "shopName": "MASTER EXPRESS LTDA",
+      "shopId": "1333478822",
+      "channel": "telegram",
+      "subIds": [
+        "zappa",
+        "telegram",
+        "cafeteira",
+        "core"
+      ],
+      "shortUrl": "https://s.shopee.com.br/8fV7EBytgN",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-7r98o-mckqspsyig4y8d",
+      "affiliateUrl": "https://s.shopee.com.br/7pvzu62ogm",
+      "originalPrice": 199,
+      "discountPct": 50,
+      "rating": 4.9,
+      "sold": 282,
+      "discoveryLane": "core",
+      "opportunity": {
+        "total": 64.9,
+        "dimensions": {
+          "demand": 21,
+          "discovery": 14.5,
+          "commercial": 15.4,
+          "editorial": 14
+        },
+        "classification": "B",
+        "type": "madura",
+        "types": [
+          "madura"
+        ],
+        "confidence": "baixa",
+        "justification": [
+          "demanda 21/30 (desejo 30/35, prova 18/25)",
+          "descoberta 14.5/25 (sem disseminação medida; mecanismo com 0 post(s) anterior(es))",
+          "concorrência: ShôRadar não medido",
+          "Meta Ads: tempo no ar não medido",
+          "comercial 15.4/25; editorial 14/20",
+          "classe B (64.9/100), tipo madura, confiança baixa",
+          "aprovações: comercial aprovado, editorial aprovado, Telegram aprovado, Reel aprovado"
+        ],
+        "missingEvidence": [
+          "score de fonte",
+          "disseminação/saturação de mercado",
+          "amostra de intenção nos comentários",
+          "comparação de anúncios",
+          "resultado próprio (clique/pedido/comissão)",
+          "concorrência/saturação ShôRadar (não medido)",
+          "tempo no ar de anúncio Meta (não medido)"
+        ],
+        "approvals": {
+          "commercial": {
+            "status": "aprovado",
+            "score": 15.4,
+            "reasons": [
+              "comercial 15.4/25 (desconto oficial provisório 38%, comissão R$ 7.96)",
+              "sem comparação de anúncios"
+            ]
+          },
+          "editorial": {
+            "status": "aprovado",
+            "score": 14,
+            "reasons": [
+              "editorial 14/20; sinais independentes: uau, demonstracao, especializado, comercial"
+            ]
+          },
+          "distribution": {
+            "telegram": {
+              "status": "aprovado",
+              "score": 29.4,
+              "reasons": [
+                "classe B; comercial aprovado, editorial aprovado"
+              ]
+            },
+            "reel": {
+              "status": "aprovado",
+              "score": 14,
+              "reasons": [
+                "demonstração/uau filmável presente; Reel review de uso real é o formato"
+              ]
+            }
+          }
+        },
+        "exploration": {
+          "mode": "confirmar",
+          "targetConfirmPct": 75,
+          "targetExplorePct": 25,
+          "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
+        },
+        "assessedAt": "2026-12-30T22:10:19.202Z"
+      },
+      "scoreComponents": {
+        "desire": 30,
+        "proof": 18.194099314541983,
+        "commercial": 17.558794382335538,
+        "freshnessRisk": 15,
+        "learning": 0,
+        "total": 77
+      }
     }
   },
   "queue": [
@@ -9907,119 +10014,7 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: carona fiel de referência"
         },
-        "assessedAt": "2026-12-30T21:54:32.761Z"
-      }
-    },
-    {
-      "id": "shopee:23298106361",
-      "source": "shopee",
-      "itemId": "23298106361",
-      "title": "Máquina de Café Expresso Portátil 3 em 1 Elétrica Preta Cafeteira cápsulas ou Café Moído",
-      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-7r98o-mckqspsyig4y8d",
-      "price": 199,
-      "originalPrice": 199,
-      "discountPct": 50,
-      "rating": 4.9,
-      "sold": 282,
-      "commissionRate": 4,
-      "commission": 7.96,
-      "affiliateUrl": "https://s.shopee.com.br/7pvzu62ogm",
-      "keyword": "cafeteira eletrica portatil",
-      "category": "cafeteira eletrica portatil",
-      "score": 77,
-      "firstSeenAt": "2026-12-30T21:55:29.702Z",
-      "lastPrice": 199,
-      "lastCheckedAt": "2026-12-30T21:55:29.702Z",
-      "sourceDetail": "api",
-      "shopName": "MASTER EXPRESS LTDA",
-      "shopId": "1333478822",
-      "sellerCommissionRate": 1,
-      "shopeeCommissionRate": 3,
-      "variantPriceMin": 199,
-      "variantPriceMax": 199,
-      "offerPeriodStart": "1787713200",
-      "offerPeriodEnd": "32503651199",
-      "discoveryLane": "core",
-      "scoreComponents": {
-        "desire": 30,
-        "proof": 18.194099314541983,
-        "commercial": 17.558794382335538,
-        "freshnessRisk": 15,
-        "learning": 0,
-        "total": 77
-      },
-      "opportunity": {
-        "total": 64.9,
-        "dimensions": {
-          "demand": 21,
-          "discovery": 14.5,
-          "commercial": 15.4,
-          "editorial": 14
-        },
-        "classification": "B",
-        "type": "madura",
-        "types": [
-          "madura"
-        ],
-        "confidence": "baixa",
-        "justification": [
-          "demanda 21/30 (desejo 30/35, prova 18/25)",
-          "descoberta 14.5/25 (sem disseminação medida; mecanismo com 0 post(s) anterior(es))",
-          "concorrência: ShôRadar não medido",
-          "Meta Ads: tempo no ar não medido",
-          "comercial 15.4/25; editorial 14/20",
-          "classe B (64.9/100), tipo madura, confiança baixa",
-          "aprovações: comercial aprovado, editorial aprovado, Telegram aprovado, Reel aprovado"
-        ],
-        "missingEvidence": [
-          "score de fonte",
-          "disseminação/saturação de mercado",
-          "amostra de intenção nos comentários",
-          "comparação de anúncios",
-          "resultado próprio (clique/pedido/comissão)",
-          "concorrência/saturação ShôRadar (não medido)",
-          "tempo no ar de anúncio Meta (não medido)"
-        ],
-        "approvals": {
-          "commercial": {
-            "status": "aprovado",
-            "score": 15.4,
-            "reasons": [
-              "comercial 15.4/25 (desconto oficial provisório 38%, comissão R$ 7.96)",
-              "sem comparação de anúncios"
-            ]
-          },
-          "editorial": {
-            "status": "aprovado",
-            "score": 14,
-            "reasons": [
-              "editorial 14/20; sinais independentes: uau, demonstracao, especializado, comercial"
-            ]
-          },
-          "distribution": {
-            "telegram": {
-              "status": "aprovado",
-              "score": 29.4,
-              "reasons": [
-                "classe B; comercial aprovado, editorial aprovado"
-              ]
-            },
-            "reel": {
-              "status": "aprovado",
-              "score": 14,
-              "reasons": [
-                "demonstração/uau filmável presente; Reel review de uso real é o formato"
-              ]
-            }
-          }
-        },
-        "exploration": {
-          "mode": "confirmar",
-          "targetConfirmPct": 75,
-          "targetExplorePct": 25,
-          "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
-        },
-        "assessedAt": "2026-12-30T21:54:32.761Z"
+        "assessedAt": "2026-12-30T22:10:19.202Z"
       }
     }
   ],
@@ -10027,9 +10022,9 @@
   "paused": false,
   "postsToday": {
     "date": "2026-12-30",
-    "count": 6
+    "count": 7
   },
-  "lastRunAt": "2026-12-30T21:54:32.761Z",
+  "lastRunAt": "2026-12-30T22:10:19.202Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -12041,10 +12036,14 @@
       {
         "price": 199,
         "at": "2026-12-30T21:55:29.702Z"
+      },
+      {
+        "price": 199,
+        "at": "2026-12-30T22:10:19.202Z"
       }
     ]
   },
-  "nextPostAfter": "2026-12-30T22:12:32.761Z",
+  "nextPostAfter": "2026-12-30T22:27:19.202Z",
   "mechanismResults": {
     "fone": {
       "posts": 10,
@@ -13809,6 +13808,15 @@
       "commission": 0,
       "lastPostedAt": "2026-12-30T21:54:32.761Z",
       "updatedAt": "2026-12-30T21:54:32.761Z"
+    },
+    "cafeteira": {
+      "posts": 1,
+      "clicks": 0,
+      "entries": 0,
+      "sales": 0,
+      "commission": 0,
+      "lastPostedAt": "2026-12-30T22:10:19.202Z",
+      "updatedAt": "2026-12-30T22:10:19.202Z"
     }
   },
   "radarObservations": {
@@ -23321,7 +23329,7 @@
   "lastResultImportAt": "2026-12-30T19:21:43.243Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-30T21:54:32.761Z"
+    "checkedAt": "2026-12-30T22:10:19.202Z"
   },
   "channelMembersHistory": [
     {
