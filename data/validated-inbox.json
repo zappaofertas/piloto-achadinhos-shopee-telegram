@@ -715,7 +715,7 @@
   },
   {
     "id": "copo-automotivo-quente-frio-12v-2026-12-25",
-    "status": "pending",
+    "status": "queued",
     "searchKeyword": "copo automotivo quente e frio 12v",
     "terms": [
       "copo automotivo quente e frio",
@@ -771,7 +771,9 @@
       "fontesIndependentes": "multiplas (rede Isaias Campos + afiliados Shopee independentes)",
       "shopeeVideos": "NAO MEDIDO",
       "metaAds": "NAO MEDIDO"
-    }
+    },
+    "outcome": "enfileirado item 58217714444 camada outlier",
+    "consumedAt": "2026-12-30T21:42:54.217Z"
   },
   {
     "id": "desincrustante-acido-azulejo-2026-12-25",
@@ -1015,7 +1017,10 @@
     "candidateEvidenceJson": "{\"buscaProfundaShopeeWeb\": [{\"anuncio\": \"Esterilizador De Armazenamento De Escova De Dentes UV Suporte Recarregavel Para Montagem Na Parede Com Display LED\", \"loja\": \"Shopee BR (vendedor nao exibido na fonte)\", \"preco\": 215.77, \"fonte\": \"ocompra.com (dados Shopee consultados 2026-06-25)\", \"obs\": \"caixa de armazenamento com tampa + display LED — mesma familia de forma/mecanismo do video\"}, {\"anuncio\": \"Suporte UV Para Esterilizador De Escova De Dentes, Recarregavel, Armazenamento De Secagem Rapida Com Display LED\", \"loja\": \"Shopee BR (vendedor nao exibido na fonte)\", \"preco\": 208.0, \"fonte\": \"ocompra.com (dados Shopee consultados 2026-06-25)\", \"obs\": \"mesma familia caixa+display\"}, {\"anuncio\": \"2X Esterilizador De Armazenamento De Escova De Dentes UV Recarregavel Suporte Montagem Na Parede Com Display LED Branco\", \"loja\": \"Shopee BR (vendedor nao exibido na fonte)\", \"preco\": 356.97, \"fonte\": \"ocompra.com (dados Shopee consultados 2026-06-25)\", \"obs\": \"kit 2 unidades da mesma familia\"}], \"ressalvaForma\": \"a oferta dominante de 'esterilizador UV' na Shopee BR e o modelo retangular com dispenser automatico de pasta e/ou painel solar (tipo K8, R$ 15-50) — forma diferente do video (caixa oval fechada com display); fidelidade depende da variante caixa+display, por isso os termos incluem 'armazenamento' e 'display led'\", \"conclusao\": \"mecanismo fiel (caixa de parede com tampa, UV, timer com display) vendido na Shopee BR entre R$ 208 e R$ 357 nas fontes web, dentro da faixa R$ 15-1.000; nota/vendas/desconto item a item serao revalidados pela API oficial no consumo do inbox (pisos do ciclo: nota >=4,6, vendas >=100, desconto >=10%, score >=60)\"}",
     "expansionSourceId": "",
     "expansionSourceStatus": "",
-    "expansionNeed": ""
+    "expansionNeed": "",
+    "attempts": 1,
+    "lastOutcome": "erro na busca: Shopee Open API erro GraphQL: error [10000]: System Error",
+    "lastAttemptAt": "2026-12-30T21:42:54.217Z"
   },
   {
     "id": "led-valvula-tubo-neon-2026-12-25",

@@ -8958,16 +8958,629 @@
         "learning": 0,
         "total": 74
       }
+    },
+    "58271665085": {
+      "postedAt": "2026-12-30T18:34:07.802Z",
+      "telegramMessageId": 257,
+      "price": 76.9,
+      "title": "Barraca de praia automática para 2 pessoas KINVO, com proteção UV UPF 50+ e revestimento prateado Leve 0,96kg",
+      "category": "barraca praia automatica",
+      "mechanism": "barraca-praia-automatica",
+      "broadCategory": "viagem",
+      "shopName": "Ferramentas Elétrica Manual Brasil",
+      "shopId": "1627066339",
+      "channel": "telegram",
+      "subIds": [
+        "zappa",
+        "telegram",
+        "barraca-praia-automatica",
+        "core"
+      ],
+      "shortUrl": "https://s.shopee.com.br/6VQcPUBBYx",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820m4-mvlemrz70074ee",
+      "affiliateUrl": "https://s.shopee.com.br/6VQcPUBBYx",
+      "originalPrice": 76.9,
+      "discountPct": 69,
+      "rating": 4.9,
+      "sold": 486,
+      "discoveryLane": "core",
+      "opportunity": {
+        "total": 64.4,
+        "dimensions": {
+          "demand": 23.6,
+          "discovery": 13,
+          "commercial": 10.3,
+          "editorial": 17.5
+        },
+        "classification": "B",
+        "type": "madura",
+        "types": [
+          "madura"
+        ],
+        "confidence": "baixa",
+        "justification": [
+          "demanda 23.6/30 (desejo 35/35, prova 19/25)",
+          "descoberta 13/25 (sem disseminação medida; mecanismo com 1 post(s) anterior(es))",
+          "concorrência: ShôRadar não medido",
+          "Meta Ads: tempo no ar não medido",
+          "comercial 10.3/25; editorial 17.5/20",
+          "classe B (64.4/100), tipo madura, confiança baixa",
+          "aprovações: comercial monitorar, editorial aprovado, Telegram monitorar, Reel aprovado"
+        ],
+        "missingEvidence": [
+          "score de fonte",
+          "disseminação/saturação de mercado",
+          "amostra de intenção nos comentários",
+          "comparação de anúncios",
+          "resultado próprio (clique/pedido/comissão)",
+          "concorrência/saturação ShôRadar (não medido)",
+          "tempo no ar de anúncio Meta (não medido)"
+        ],
+        "approvals": {
+          "commercial": {
+            "status": "monitorar",
+            "score": 10.3,
+            "reasons": [
+              "comercial 10.3/25 (desconto oficial provisório 0%, comissão R$ 10.00)",
+              "sem comparação de anúncios"
+            ]
+          },
+          "editorial": {
+            "status": "aprovado",
+            "score": 17.5,
+            "reasons": [
+              "editorial 17.5/20; sinais independentes: uau, problema, demonstracao, especializado, comercial"
+            ]
+          },
+          "distribution": {
+            "telegram": {
+              "status": "monitorar",
+              "score": 27.8,
+              "reasons": [
+                "classe B; comercial monitorar, editorial aprovado"
+              ]
+            },
+            "reel": {
+              "status": "aprovado",
+              "score": 17.5,
+              "reasons": [
+                "demonstração/uau filmável presente; Reel review de uso real é o formato"
+              ]
+            }
+          }
+        },
+        "exploration": {
+          "mode": "confirmar",
+          "targetConfirmPct": 75,
+          "targetExplorePct": 25,
+          "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
+        },
+        "assessedAt": "2026-12-30T18:34:07.802Z"
+      },
+      "scoreComponents": {
+        "desire": 35,
+        "proof": 19.07812418818254,
+        "commercial": 10,
+        "freshnessRisk": 15,
+        "learning": 0,
+        "total": 75
+      }
+    },
+    "22497773735": {
+      "postedAt": "2026-12-30T17:10:10.194Z",
+      "telegramMessageId": 255,
+      "price": 109.99,
+      "title": "ROMANTIC CROWN Mochila Viagem Feminina Masculina Multifuncional Reforçada Impermeável Expansível, Notebook Antifurto USB",
+      "category": "mochila antifurto usb",
+      "mechanism": "mochila",
+      "broadCategory": "viagem",
+      "shopName": "Romantic Crown 02",
+      "shopId": "1345043704",
+      "channel": "telegram",
+      "subIds": [
+        "zappa",
+        "telegram",
+        "mochila",
+        "core"
+      ],
+      "shortUrl": "https://s.shopee.com.br/AKdKOaYEaT",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820lv-mt38wyvxh81x6a",
+      "affiliateUrl": "https://s.shopee.com.br/AKdKOaYEaT",
+      "originalPrice": 109.99,
+      "discountPct": 63,
+      "rating": 5,
+      "sold": 5966,
+      "discoveryLane": "core",
+      "opportunity": {
+        "total": 65.9,
+        "dimensions": {
+          "demand": 25.2,
+          "discovery": 13,
+          "commercial": 10.2,
+          "editorial": 17.5
+        },
+        "classification": "B",
+        "type": "madura",
+        "types": [
+          "madura"
+        ],
+        "confidence": "baixa",
+        "justification": [
+          "demanda 25.2/30 (desejo 34/35, prova 24/25)",
+          "descoberta 13/25 (sem disseminação medida; mecanismo com 1 post(s) anterior(es))",
+          "concorrência: ShôRadar não medido",
+          "Meta Ads: tempo no ar não medido",
+          "comercial 10.2/25; editorial 17.5/20",
+          "classe B (65.9/100), tipo madura, confiança baixa",
+          "aprovações: comercial monitorar, editorial aprovado, Telegram monitorar, Reel aprovado"
+        ],
+        "missingEvidence": [
+          "score de fonte",
+          "disseminação/saturação de mercado",
+          "amostra de intenção nos comentários",
+          "comparação de anúncios",
+          "resultado próprio (clique/pedido/comissão)",
+          "concorrência/saturação ShôRadar (não medido)",
+          "tempo no ar de anúncio Meta (não medido)"
+        ],
+        "approvals": {
+          "commercial": {
+            "status": "monitorar",
+            "score": 10.2,
+            "reasons": [
+              "comercial 10.2/25 (desconto oficial provisório 0%, comissão R$ 8.80)",
+              "sem comparação de anúncios"
+            ]
+          },
+          "editorial": {
+            "status": "aprovado",
+            "score": 17.5,
+            "reasons": [
+              "editorial 17.5/20; sinais independentes: uau, problema, demonstracao, especializado, comercial"
+            ]
+          },
+          "distribution": {
+            "telegram": {
+              "status": "monitorar",
+              "score": 27.7,
+              "reasons": [
+                "classe B; comercial monitorar, editorial aprovado"
+              ]
+            },
+            "reel": {
+              "status": "aprovado",
+              "score": 17.5,
+              "reasons": [
+                "demonstração/uau filmável presente; Reel review de uso real é o formato"
+              ]
+            }
+          }
+        },
+        "exploration": {
+          "mode": "confirmar",
+          "targetConfirmPct": 75,
+          "targetExplorePct": 25,
+          "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
+        },
+        "assessedAt": "2026-12-30T17:10:10.194Z"
+      },
+      "scoreComponents": {
+        "desire": 34,
+        "proof": 24.15893142095664,
+        "commercial": 9.911906216346031,
+        "freshnessRisk": 15,
+        "learning": 0,
+        "total": 80
+      }
+    },
+    "58222393483": {
+      "postedAt": "2026-12-28T23:59:00.841Z",
+      "telegramMessageId": 252,
+      "price": 75.9,
+      "title": "Massageador Cervical Pescoço e Ombro Elétrico Recarregável Shiatsu Aquecimento Alivia Tensão Dor Muscular Relaxante",
+      "category": "massageador cervical elétrico",
+      "mechanism": "massageador",
+      "broadCategory": "bem-estar",
+      "shopName": "Onda do Papagaio",
+      "shopId": "1934099558",
+      "channel": "telegram",
+      "subIds": [
+        "zappa",
+        "telegram",
+        "massageador",
+        "core"
+      ],
+      "shortUrl": "https://s.shopee.com.br/AUwh61rQMC",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820m2-mvbcb15xv85f54",
+      "affiliateUrl": "https://s.shopee.com.br/AUwh61rQMC",
+      "originalPrice": 75.9,
+      "discountPct": 77,
+      "rating": 4.9,
+      "sold": 127,
+      "discoveryLane": "core",
+      "opportunity": {
+        "total": 63.9,
+        "dimensions": {
+          "demand": 20.9,
+          "discovery": 11,
+          "commercial": 18.5,
+          "editorial": 13.5
+        },
+        "classification": "B",
+        "type": "madura",
+        "types": [
+          "madura"
+        ],
+        "confidence": "baixa",
+        "justification": [
+          "demanda 20.9/30 (desejo 31/35, prova 17/25)",
+          "descoberta 11/25 (sem disseminação medida; mecanismo com 8 post(s) anterior(es))",
+          "concorrência: ShôRadar não medido",
+          "Meta Ads: tempo no ar não medido",
+          "comercial 18.5/25; editorial 13.5/20",
+          "classe B (63.9/100), tipo madura, confiança baixa",
+          "aprovações: comercial aprovado, editorial aprovado, Telegram aprovado, Reel monitorar"
+        ],
+        "missingEvidence": [
+          "score de fonte",
+          "disseminação/saturação de mercado",
+          "amostra de intenção nos comentários",
+          "comparação de anúncios",
+          "resultado próprio (clique/pedido/comissão)",
+          "concorrência/saturação ShôRadar (não medido)",
+          "tempo no ar de anúncio Meta (não medido)"
+        ],
+        "approvals": {
+          "commercial": {
+            "status": "aprovado",
+            "score": 18.5,
+            "reasons": [
+              "comercial 18.5/25 (desconto oficial provisório 58%, comissão R$ 8.35)",
+              "sem comparação de anúncios"
+            ]
+          },
+          "editorial": {
+            "status": "aprovado",
+            "score": 13.5,
+            "reasons": [
+              "editorial 13.5/20; sinais independentes: problema, demonstracao, especializado, comercial"
+            ]
+          },
+          "distribution": {
+            "telegram": {
+              "status": "aprovado",
+              "score": 32,
+              "reasons": [
+                "classe B; comercial aprovado, editorial aprovado"
+              ]
+            },
+            "reel": {
+              "status": "monitorar",
+              "score": 13.5,
+              "reasons": [
+                "demonstração/uau filmável presente; Reel review de uso real é o formato"
+              ]
+            }
+          }
+        },
+        "exploration": {
+          "mode": "confirmar",
+          "targetConfirmPct": 75,
+          "targetExplorePct": 25,
+          "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
+        },
+        "assessedAt": "2026-12-28T23:59:00.841Z"
+      },
+      "scoreComponents": {
+        "desire": 31,
+        "proof": 16.90195159611958,
+        "commercial": 22.082651597807676,
+        "freshnessRisk": 15,
+        "learning": 0,
+        "total": 81
+      }
+    },
+    "58220622668": {
+      "postedAt": "2026-12-29T15:38:56.789Z",
+      "telegramMessageId": 253,
+      "price": 25.8,
+      "title": "Árvore de Natal LED Acrílica Transparente, Mini Luz Noturna com Estrela, Luz Quente,Decoração de Mesa, Presente Natalino",
+      "category": "feed recomendados vendidos",
+      "mechanism": "led",
+      "broadCategory": "iluminacao",
+      "shopName": "Lunexis",
+      "shopId": "1323203204",
+      "channel": "telegram",
+      "subIds": [
+        "zappa",
+        "telegram",
+        "led",
+        "occasion"
+      ],
+      "shortUrl": "https://s.shopee.com.br/5frTcpq8Es",
+      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-82591-mudmjxqsi70m67",
+      "affiliateUrl": "https://s.shopee.com.br/5frTcpq8Es",
+      "originalPrice": 25.8,
+      "discountPct": 50,
+      "rating": 4.8,
+      "sold": 321,
+      "discoveryLane": "occasion",
+      "opportunity": {
+        "total": 53.3,
+        "dimensions": {
+          "demand": 17.5,
+          "discovery": 12,
+          "commercial": 13.3,
+          "editorial": 10.5
+        },
+        "classification": "C",
+        "type": "madura",
+        "types": [
+          "madura"
+        ],
+        "confidence": "baixa",
+        "justification": [
+          "demanda 17.5/30 (desejo 23/35, prova 17/25)",
+          "descoberta 12/25 (sem disseminação medida; mecanismo com 9 post(s) anterior(es))",
+          "concorrência: ShôRadar não medido",
+          "Meta Ads: tempo no ar não medido",
+          "comercial 13.3/25; editorial 10.5/20",
+          "classe C (53.3/100), tipo madura, confiança baixa",
+          "aprovações: comercial monitorar, editorial monitorar, Telegram monitorar, Reel monitorar"
+        ],
+        "missingEvidence": [
+          "score de fonte",
+          "disseminação/saturação de mercado",
+          "amostra de intenção nos comentários",
+          "comparação de anúncios",
+          "resultado próprio (clique/pedido/comissão)",
+          "concorrência/saturação ShôRadar (não medido)",
+          "tempo no ar de anúncio Meta (não medido)"
+        ],
+        "approvals": {
+          "commercial": {
+            "status": "monitorar",
+            "score": 13.3,
+            "reasons": [
+              "comercial 13.3/25 (desconto oficial provisório 38%, comissão R$ 3.35)",
+              "sem comparação de anúncios"
+            ]
+          },
+          "editorial": {
+            "status": "monitorar",
+            "score": 10.5,
+            "reasons": [
+              "editorial 10.5/20; sinais independentes: uau, especializado, comercial"
+            ]
+          },
+          "distribution": {
+            "telegram": {
+              "status": "monitorar",
+              "score": 23.8,
+              "reasons": [
+                "classe C; comercial monitorar, editorial monitorar"
+              ]
+            },
+            "reel": {
+              "status": "monitorar",
+              "score": 10.5,
+              "reasons": [
+                "demonstração/uau filmável presente; Reel review de uso real é o formato"
+              ]
+            }
+          }
+        },
+        "exploration": {
+          "mode": "explorar",
+          "targetConfirmPct": 75,
+          "targetExplorePct": 25,
+          "reason": "explorar ocasião/emoção/identidade dentro da cota de 10%"
+        },
+        "assessedAt": "2026-12-29T15:38:56.789Z"
+      },
+      "scoreComponents": {
+        "desire": 23,
+        "proof": 17.404357417451042,
+        "commercial": 14.42459853276504,
+        "freshnessRisk": 15,
+        "learning": 0,
+        "total": 64
+      }
     }
   },
-  "queue": [],
+  "queue": [
+    {
+      "id": "shopee:58217714444",
+      "source": "shopee",
+      "itemId": "58217714444",
+      "title": "Copo Automotivo Térmico Quente e Frio 12V Torquehammer (VPL-3242)",
+      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-8258p-msv7ve7lko3u66",
+      "price": 199.99,
+      "originalPrice": 199.99,
+      "discountPct": 50,
+      "rating": 5,
+      "sold": 37,
+      "commissionRate": 3,
+      "commission": 5.9997,
+      "affiliateUrl": "https://s.shopee.com.br/50bopLzr1R",
+      "keyword": "copo automotivo quente e frio 12v",
+      "category": "copo automotivo quente e frio 12v",
+      "score": 74,
+      "firstSeenAt": "2026-12-30T21:43:01.576Z",
+      "lastPrice": 199.99,
+      "lastCheckedAt": "2026-12-30T21:43:01.576Z",
+      "sourceDetail": "api",
+      "shopName": "ADS-store",
+      "shopId": "372103398",
+      "sellerCommissionRate": 0,
+      "shopeeCommissionRate": 3,
+      "variantPriceMin": 199.99,
+      "variantPriceMax": 199.99,
+      "offerPeriodStart": "1787713200",
+      "offerPeriodEnd": "32503651199",
+      "validated": true,
+      "validatedTier": "outlier",
+      "validatedComments": 1149,
+      "validatedEntryId": "copo-automotivo-quente-frio-12v-2026-12-25",
+      "validatedProductKey": "copo-automotivo-quente-frio-12v",
+      "validatedCuratedProfile": true,
+      "referenceProfile": "cardapiofito",
+      "referencePostUrl": "https://www.instagram.com/p/DhJSPxLoIp2/",
+      "fidelity": {
+        "form": true,
+        "mechanism": true,
+        "imageDescription": true
+      },
+      "identification": {
+        "level": "forte",
+        "score": 75,
+        "eligibleForValidatedPriority": true,
+        "checks": {
+          "category": "unknown",
+          "form": "match",
+          "mechanism": "match",
+          "imageDescription": "match",
+          "distinctiveFeatures": "unknown"
+        },
+        "matchedFeatures": [],
+        "missingFeatures": [
+          "gela e esquenta no mesmo aparelho",
+          "display digital de temperatura",
+          "icone chama vermelha e floco de neve azul",
+          "geada formando na lata",
+          "encaixa no porta-copos do console"
+        ],
+        "conflictingFeatures": [],
+        "reasons": [
+          "forma+mecanismo conferem com imagem/descrição ou característica distintiva",
+          "características não provadas: gela e esquenta no mesmo aparelho, display digital de temperatura, icone chama vermelha e floco de neve azul, geada formando na lata, encaixa no porta-copos do console"
+        ]
+      },
+      "listingComparison": {
+        "score": 70.4,
+        "rank": 1,
+        "candidatesConsidered": 1,
+        "finalPrice": 199.99,
+        "finalPriceKnown": false,
+        "dataCompleteness": 50,
+        "components": {
+          "finalPrice": 30,
+          "rating": 15,
+          "sold": 10,
+          "commission": 11.9,
+          "seller": 1,
+          "shippingDelivery": 0,
+          "stockVariantsPresentation": 2.5
+        },
+        "missingFields": [
+          "frete",
+          "prazo",
+          "estoque"
+        ],
+        "reasons": [
+          "preço final sem frete conhecido R$ 199.99",
+          "nota 5; vendidos 37; comissão R$ 6.00",
+          "sem dado real: frete, prazo, estoque"
+        ]
+      },
+      "referencePublishedAt": "2026-12-19T13:23:18-03:00",
+      "referenceSnapshotAt": "2026-12-25T19:24:27.000Z",
+      "validatedAgeHours": 147,
+      "validatedPlaysPerHour": 0,
+      "validatedCommentsPerHour": 7.8,
+      "validatedMomentumScore": 24,
+      "discoverySource": "reference-profile",
+      "videoDemonstrated": true,
+      "discoveryLane": "validated",
+      "scoreComponents": {
+        "desire": 22,
+        "proof": 25,
+        "commercial": 16.486508555661793,
+        "freshnessRisk": 15,
+        "learning": 0,
+        "total": 74
+      },
+      "opportunity": {
+        "total": 57.6,
+        "dimensions": {
+          "demand": 20.1,
+          "discovery": 9.7,
+          "commercial": 16.8,
+          "editorial": 11
+        },
+        "classification": "C",
+        "type": "carona-competitiva",
+        "types": [
+          "carona-competitiva"
+        ],
+        "confidence": "media",
+        "justification": [
+          "demanda 20.1/30 (desejo 22/35, prova 25/25)",
+          "descoberta 9.7/25 (sem disseminação medida; mecanismo com 33 post(s) anterior(es))",
+          "concorrência: ShôRadar não medido",
+          "Meta Ads: tempo no ar não medido",
+          "comercial 16.8/25; editorial 11/20",
+          "classe C (57.6/100), tipo carona-competitiva, confiança media",
+          "aprovações: comercial aprovado, editorial monitorar, Telegram monitorar, Reel monitorar"
+        ],
+        "missingEvidence": [
+          "score de fonte",
+          "disseminação/saturação de mercado",
+          "amostra de intenção nos comentários",
+          "resultado próprio (clique/pedido/comissão)",
+          "concorrência/saturação ShôRadar (não medido)",
+          "tempo no ar de anúncio Meta (não medido)"
+        ],
+        "approvals": {
+          "commercial": {
+            "status": "aprovado",
+            "score": 16.8,
+            "reasons": [
+              "comercial 16.8/25 (desconto oficial provisório 38%, comissão R$ 6.00)",
+              "anúncio 1/1, score 70.4/100"
+            ]
+          },
+          "editorial": {
+            "status": "monitorar",
+            "score": 11,
+            "reasons": [
+              "editorial 11/20; sinais independentes: demonstracao, especializado, comercial"
+            ]
+          },
+          "distribution": {
+            "telegram": {
+              "status": "monitorar",
+              "score": 27.8,
+              "reasons": [
+                "classe C; comercial aprovado, editorial monitorar"
+              ]
+            },
+            "reel": {
+              "status": "monitorar",
+              "score": 11,
+              "reasons": [
+                "demonstração/uau filmável presente; Reel review de uso real é o formato"
+              ]
+            }
+          }
+        },
+        "exploration": {
+          "mode": "confirmar",
+          "targetConfirmPct": 75,
+          "targetExplorePct": 25,
+          "reason": "confirmar/aprofundar: carona fiel de referência"
+        },
+        "assessedAt": "2026-12-30T21:42:54.217Z"
+      }
+    }
+  ],
   "failures": 0,
   "paused": false,
   "postsToday": {
     "date": "2026-12-30",
     "count": 4
   },
-  "lastRunAt": "2026-12-30T21:34:12.670Z",
+  "lastRunAt": "2026-12-30T21:42:54.217Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -10947,6 +11560,12 @@
       {
         "price": 129.99,
         "at": "2026-12-30T20:57:44.437Z"
+      }
+    ],
+    "58217714444": [
+      {
+        "price": 199.99,
+        "at": "2026-12-30T21:42:54.217Z"
       }
     ]
   },
@@ -22209,7 +22828,7 @@
   "lastResultImportAt": "2026-12-30T19:21:43.243Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-30T21:34:12.670Z"
+    "checkedAt": "2026-12-30T21:42:54.217Z"
   },
   "channelMembersHistory": [
     {
