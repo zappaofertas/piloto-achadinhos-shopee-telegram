@@ -45,6 +45,29 @@ test('pendente nos dois lados: vence o remoto (edição manual mais nova)', () =
   assert.equal(mergeInboxEntries(local, remote)[0].searchKeyword, 'kw editada');
 });
 
+test('pendente nos dois lados: tentativas do ciclo não se perdem na corrida (correção 2026-12-30)', () => {
+  // Caso real do ciclo 52844465284: o ciclo segurou a entrada para nova
+  // tentativa (attempts=1 + lastOutcome), um commit manual venceu a
+  // corrida e o merge "remoto vence" apagou a contabilidade.
+  const local = [{
+    ...pendente('a'), attempts: 1,
+    lastOutcome: 'erro na busca: Shopee Open API erro GraphQL: error [10000]: System Error',
+    lastAttemptAt: '2026-12-30T21:34:22.000Z',
+  }];
+  const remote = [{ ...pendente('a'), searchKeyword: 'kw editada' }];
+  const merged = mergeInboxEntries(local, remote)[0];
+  assert.equal(merged.searchKeyword, 'kw editada'); // base continua o remoto
+  assert.equal(merged.attempts, 1);
+  assert.match(merged.lastOutcome, /^erro na busca:/);
+  assert.equal(merged.lastAttemptAt, '2026-12-30T21:34:22.000Z');
+  // Remoto com MAIS tentativas: fica a contabilidade do remoto.
+  const local2 = [{ ...pendente('a'), attempts: 1, lastOutcome: 'x', lastAttemptAt: '2026-12-30T10:00:00.000Z' }];
+  const remote2 = [{ ...pendente('a'), attempts: 3, lastOutcome: 'y', lastAttemptAt: '2026-12-30T12:00:00.000Z' }];
+  const merged2 = mergeInboxEntries(local2, remote2)[0];
+  assert.equal(merged2.attempts, 3);
+  assert.equal(merged2.lastOutcome, 'y');
+});
+
 test('pendente só no local NÃO ressuscita (foi removida no remoto); consumida só no local fica', () => {
   const local = [pendente('removida'), consumida('processada', 'discarded', '2026-12-25T22:00:00.000Z')];
   const remote = [pendente('outra')];

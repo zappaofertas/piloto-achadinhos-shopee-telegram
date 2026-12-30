@@ -15,7 +15,11 @@
  *   descartada com motivo) e não pode ressuscitar como pendente;
  * - consumido nos dois lados: vence o de consumedAt mais recente;
  * - pendente nos dois lados: vence o REMOTO (edições manuais posteriores
- *   ao checkout são a intenção humana mais nova);
+ *   ao checkout são a intenção humana mais nova) — EXCETO a contabilidade
+ *   de tentativas do ciclo (attempts/lastOutcome/lastAttemptAt, correção
+ *   inbox 2026-12-30): é registro de trabalho já executado, e a versão
+ *   com MAIS tentativas a fornece (sem isso, toda corrida apagava o
+ *   histórico de tentativas das entradas seguradas para nova tentativa);
  * - id só no remoto: fica (entrada nova de commit manual);
  * - id só no local: só fica se estiver consumido (registro de trabalho
  *   já feito); pendente só no local foi removido no remoto de propósito
@@ -37,6 +41,19 @@ function pickWinner(local, remote) {
   if (rc && !lc) return remote;
   if (lc && rc) {
     return String(local.consumedAt ?? '') >= String(remote.consumedAt ?? '') ? local : remote;
+  }
+  // Pendente nos dois lados: base é o remoto (edição manual mais nova),
+  // mas a contabilidade de tentativas do ciclo não se perde na corrida:
+  // quem tem MAIS tentativas fornece attempts/lastOutcome/lastAttemptAt.
+  const la = Number(local.attempts ?? 0);
+  const ra = Number(remote.attempts ?? 0);
+  if (la > ra) {
+    return {
+      ...remote,
+      attempts: local.attempts,
+      lastOutcome: local.lastOutcome,
+      lastAttemptAt: local.lastAttemptAt,
+    };
   }
   return remote;
 }
