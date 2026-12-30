@@ -9168,6 +9168,113 @@
         "learning": 0,
         "total": 76
       }
+    },
+    "55209552919": {
+      "postedAt": "2026-12-30T18:10:06.335Z",
+      "telegramMessageId": 256,
+      "price": 239,
+      "title": "Barraca Camping Acampamento 4/5 Pessoas Automatica barraca de acampamento PortáTil Para Piquenique Ar Livre à Prova De",
+      "category": "barraca camping automatica",
+      "mechanism": "barraca-camping",
+      "broadCategory": "viagem",
+      "shopName": "Orbisol_Fora_Shop.br",
+      "shopId": "1797638206",
+      "channel": "telegram",
+      "subIds": [
+        "zappa",
+        "telegram",
+        "barraca-camping",
+        "core"
+      ],
+      "shortUrl": "https://s.shopee.com.br/70MsyUdknH",
+      "imageUrl": "https://cf.shopee.com.br/file/cn-11134207-820l4-mo97jprw61a9d7",
+      "affiliateUrl": "https://s.shopee.com.br/70MsyUdknH",
+      "originalPrice": 239,
+      "discountPct": 60,
+      "rating": 4.9,
+      "sold": 163,
+      "discoveryLane": "core",
+      "opportunity": {
+        "total": 63,
+        "dimensions": {
+          "demand": 20.2,
+          "discovery": 13,
+          "commercial": 16.3,
+          "editorial": 13.5
+        },
+        "classification": "B",
+        "type": "madura",
+        "types": [
+          "madura"
+        ],
+        "confidence": "baixa",
+        "justification": [
+          "demanda 20.2/30 (desejo 29/35, prova 17/25)",
+          "descoberta 13/25 (sem disseminação medida; mecanismo com 1 post(s) anterior(es))",
+          "concorrência: ShôRadar não medido",
+          "Meta Ads: tempo no ar não medido",
+          "comercial 16.3/25; editorial 13.5/20",
+          "classe B (63/100), tipo madura, confiança baixa",
+          "aprovações: comercial aprovado, editorial aprovado, Telegram aprovado, Reel monitorar"
+        ],
+        "missingEvidence": [
+          "score de fonte",
+          "disseminação/saturação de mercado",
+          "amostra de intenção nos comentários",
+          "comparação de anúncios",
+          "resultado próprio (clique/pedido/comissão)",
+          "concorrência/saturação ShôRadar (não medido)",
+          "tempo no ar de anúncio Meta (não medido)"
+        ],
+        "approvals": {
+          "commercial": {
+            "status": "aprovado",
+            "score": 16.3,
+            "reasons": [
+              "comercial 16.3/25 (desconto oficial provisório 45%, comissão R$ 7.17)",
+              "sem comparação de anúncios"
+            ]
+          },
+          "editorial": {
+            "status": "aprovado",
+            "score": 13.5,
+            "reasons": [
+              "editorial 13.5/20; sinais independentes: problema, demonstracao, especializado, comercial"
+            ]
+          },
+          "distribution": {
+            "telegram": {
+              "status": "aprovado",
+              "score": 29.8,
+              "reasons": [
+                "classe B; comercial aprovado, editorial aprovado"
+              ]
+            },
+            "reel": {
+              "status": "monitorar",
+              "score": 13.5,
+              "reasons": [
+                "demonstração/uau filmável presente; Reel review de uso real é o formato"
+              ]
+            }
+          }
+        },
+        "exploration": {
+          "mode": "confirmar",
+          "targetConfirmPct": 75,
+          "targetExplorePct": 25,
+          "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
+        },
+        "assessedAt": "2026-12-30T18:10:06.335Z"
+      },
+      "scoreComponents": {
+        "desire": 29,
+        "proof": 17.305574258060666,
+        "commercial": 18.765077708181302,
+        "freshnessRisk": 15,
+        "learning": 0,
+        "total": 77
+      }
     }
   },
   "queue": [],
@@ -9175,9 +9282,9 @@
   "paused": false,
   "postsToday": {
     "date": "2026-12-30",
-    "count": 1
+    "count": 2
   },
-  "lastRunAt": "2026-12-30T17:51:41.313Z",
+  "lastRunAt": "2026-12-30T18:10:06.335Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -11130,9 +11237,19 @@
         "price": 159.91,
         "at": "2026-12-29T22:00:36.815Z"
       }
+    ],
+    "55209552919": [
+      {
+        "price": 239,
+        "at": "2026-12-30T18:10:06.335Z"
+      },
+      {
+        "price": 239,
+        "at": "2026-12-30T18:11:21.889Z"
+      }
     ]
   },
-  "nextPostAfter": "2026-12-30T17:26:10.194Z",
+  "nextPostAfter": "2026-12-30T18:24:06.335Z",
   "mechanismResults": {
     "fone": {
       "posts": 10,
@@ -11801,7 +11918,7 @@
       "updatedAt": "2026-12-30T17:21:17.512Z"
     },
     "barraca-camping": {
-      "posts": 1,
+      "posts": 2,
       "clicks": 0,
       "entries": 0,
       "sales": 0,
@@ -11815,8 +11932,8 @@
       "approvedCommission": 0,
       "refundAmount": 0,
       "calibration": 0,
-      "lastPostedAt": "2026-12-21T15:40:13.484Z",
-      "updatedAt": "2026-12-30T17:21:17.512Z"
+      "lastPostedAt": "2026-12-30T18:10:06.335Z",
+      "updatedAt": "2026-12-30T18:10:06.335Z"
     },
     "brinquedo-pet": {
       "posts": 2,
@@ -22311,7 +22428,7 @@
   "lastResultImportAt": "2026-12-30T17:21:17.512Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-30T17:51:41.313Z"
+    "checkedAt": "2026-12-30T18:10:06.335Z"
   },
   "channelMembersHistory": [
     {
