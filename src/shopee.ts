@@ -149,7 +149,7 @@ function validatedReportQuery(scrollId?: string): string {
   }`;
 }
 const SHORT_LINK_MUTATION = `
-  mutation GenerateShortLink($originUrl: String!, $subIds: [String]) {
+  mutation GenerateShortLink($originUrl: String!, $subIds: [String!]) {
     generateShortLink(input: { originUrl: $originUrl, subIds: $subIds }) {
       shortLink
     }
