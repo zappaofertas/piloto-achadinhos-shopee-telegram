@@ -1120,7 +1120,7 @@
   },
   {
     "id": "desincrustante-acido-azulejo-2026-12-26",
-    "status": "pending",
+    "status": "queued",
     "searchKeyword": "desincrustante acido",
     "terms": [
       "desincrustante acido",
@@ -1184,7 +1184,9 @@
       "longestDaysRunning": 0,
       "activeAdsCount": 0,
       "advertisersCount": 0
-    }
+    },
+    "outcome": "enfileirado item 58203327696 camada outlier",
+    "consumedAt": "2026-12-30T21:54:32.761Z"
   },
   {
     "id": "led-valvula-tubo-neon-2026-12-26",
@@ -1225,7 +1227,7 @@
   },
   {
     "id": "campainha-monitor-sem-wifi-x8-2026-12-30",
-    "status": "pending",
+    "status": "discarded",
     "searchKeyword": "campainha com camera monitor sem wifi",
     "terms": [
       "monitor interno sem wifi",
@@ -1284,6 +1286,8 @@
       "fontesIndependentes": "multiplas (achadinhoschef, gabienaomi_br, guii.achados, demos FB EN/ES)",
       "shopeeVideos": "MEDIDA (a demonstracao principal circula como Shopee Video)",
       "metaAds": "NAO MEDIDO"
-    }
+    },
+    "outcome": "sem anúncio com termos de fidelidade na busca",
+    "consumedAt": "2026-12-30T21:54:32.761Z"
   }
 ]
