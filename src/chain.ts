@@ -16,12 +16,24 @@
 import { mechanismOf } from './dedup.js';
 import type { Offer, PostedRecord } from './types.js';
 
-/** Normaliza um trecho da cadeia: minúsculas, sem @ inicial, só [a-z0-9-], máx. 40. */
+/**
+ * Normaliza um trecho da cadeia: minúsculas, sem @ inicial, sem
+ * acentos, SÓ [a-z0-9] concatenado, máx. 40.
+ *
+ * Hífen é PROIBIDO: a API da Shopee rejeita subId com hífen (erro
+ * 11001 "invalid sub id", provado ao vivo em 2026-12-30 no run
+ * 52815544628 — 45 dos 60 itens mais novos falharam só por isso).
+ * O formato histórico com hífen (2026-12-21) fazia o generateShortLink
+ * falhar em silêncio e o post sair com o offerLink puro, sem cadeia —
+ * é a causa raiz dos 85 cliques 100% aggregate-only da fase 6.
+ */
 export function slugChainPart(raw: string): string {
   return raw
     .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
     .replace(/^@/, '')
-    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/[^a-z0-9]+/g, '')
     .slice(0, 40);
 }
 

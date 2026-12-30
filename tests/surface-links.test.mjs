@@ -29,9 +29,11 @@ const rec = (over = {}) => ({
   ...over,
 });
 
-test('slugChainPart normaliza como o fluxo histórico do Telegram', () => {
-  assert.equal(slugChainPart('@Achadinhos_Imperr'), 'achadinhos-imperr');
+test('slugChainPart: só [a-z0-9] concatenado — hífen é rejeitado pela Shopee (erro 11001)', () => {
+  assert.equal(slugChainPart('@Achadinhos_Imperr'), 'achadinhosimperr');
   assert.equal(slugChainPart('core'), 'core');
+  assert.equal(slugChainPart('barraca-praia-automatica'), 'barracapraiaautomatica');
+  assert.equal(slugChainPart('Câmera de Bocal'), 'cameradebocal');
   assert.equal(slugChainPart('a'.repeat(60)).length, 40);
 });
 
@@ -51,7 +53,7 @@ test('subIdsForPosted reaproveita mecanismo/fonte da cadeia do post quando ela e
 
 test('subIdsForPosted sem cadeia do post usa mecanismo e referenceProfile do snapshot', () => {
   const r = rec({ mechanism: 'camera-bocal', referenceProfile: '@VanessaDantask' });
-  assert.deepEqual(subIdsForPosted('vitrine', r), ['zappa', 'vitrine', 'camera-bocal', 'vanessadantask']);
+  assert.deepEqual(subIdsForPosted('vitrine', r), ['zappa', 'vitrine', 'camerabocal', 'vanessadantask']);
 });
 
 test('subIdsForPosted sem nada cai para mecanismo oferta e fonte core', () => {
@@ -87,7 +89,7 @@ test('resolveSurfaceLinks: gera com a cadeia da superfície e grava no cache', a
   assert.equal(changed, true);
   assert.equal(links.get('222'), 'https://s.shopee.com.br/NOVO2');
   assert.equal(cache.links['222'].whatsapp, 'https://s.shopee.com.br/NOVO2');
-  assert.deepEqual(seen[0][1], ['zappa', 'whatsapp', 'led', 'wheelzglow-club']);
+  assert.deepEqual(seen[0][1], ['zappa', 'whatsapp', 'led', 'wheelzglowclub']);
   assert.equal(seen[0][0], 'https://s.shopee.com.br/ORIGEM1');
 });
 
