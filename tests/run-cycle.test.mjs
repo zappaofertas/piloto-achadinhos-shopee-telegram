@@ -145,12 +145,38 @@ test('revalidação descarta quando o item SUMIU da API', async () => {
   assert.equal(sender.calls.length, 0);
 });
 
-test('repost: queda >= 5% após >= 3 dias posta com priceDropFrom = preço anterior real', async () => {
+test('repost: queda >= 5% após >= 3 dias NÃO posta dentro da memória de 30 dias (regra 29, 2026-12-31)', async () => {
+  // Até 2026-12-30 este caso postava (a elegibilidade de repost
+  // dispensava itemId/título e os tetos de mecanismo eram só de
+  // ritmo). A regra 29 do AGENTS.md (Fábio, 2026-12-31) encerrou
+  // isso: mesmo itemId, mesmo mecanismo, dentro de 30 dias é
+  // bloqueio duro — queda de preço nunca justifica repost.
   const dir = makeTempDir();
   const paths = setupPaths(dir);
   const state = emptyState();
   state.posted['21'] = {
     postedAt: new Date(NOW.getTime() - 4 * DAY).toISOString(),
+    price: 100,
+    title: 'Torneira elétrica visor temperatura giratória 360',
+  };
+  saveState(state, paths.statePath);
+  const oferta = makeOffer({ itemId: '21', title: 'Torneira elétrica visor temperatura giratória 360', price: 90, originalPrice: 100, discountPct: 10 });
+  oferta.originalPrice = 150;
+  oferta.discountPct = 40;
+  const client = new MockShopeeClient({ search: [oferta] });
+  const sender = makeMockSender();
+  const result = await runCycle({ ...paths, now: NOW, log: silent, cfg: testConfig(), client, sender });
+  assert.equal(result.posted, 0);
+  assert.equal(sender.calls.length, 0);
+  assert.equal(loadState(paths.statePath).posted['21'].price, 100);
+});
+
+test('repost: queda >= 5% posta DEPOIS da memória de 30 dias, com priceDropFrom = preço anterior real', async () => {
+  const dir = makeTempDir();
+  const paths = setupPaths(dir);
+  const state = emptyState();
+  state.posted['21'] = {
+    postedAt: new Date(NOW.getTime() - 31 * DAY).toISOString(),
     price: 100,
     title: 'Torneira elétrica visor temperatura giratória 360',
   };

@@ -632,3 +632,22 @@ Como ficou cada superfície:
 **Mapeamento produto→fonte (o elemento que saiu da cadeia):** a fonte de cada produto continua registrada em três lugares — (1) `data/state.json` → `posted[<itemId>]` nos campos `referenceProfile` / `discoverySource` / `discoveryLane` (gravados pelo `markPosted` a cada post); (2) `data/validated-inbox.json` (origem da validação de cada candidato); (3) o log de referências da operação. Na leitura de resultados, `sourceByProductSlug` (`src/results.ts`) resolve a fonte de um registro `subid-chain` da cadeia nova procurando o slug do produto entre os posts: só atribui quando TODOS os posts daquele produto concordam numa única fonte; ambíguo ou ausente = fonte em branco, nunca inventada. Para atribuição `direct-item`, a fonte sempre veio do snapshot do post (sem mudança).
 
 **O que NÃO mudou:** nenhum portão de seleção, anti-repetição, teto, cooldown ou comportamento de postagem — só a marcação dos links e a leitura dela. Se a geração de link falhar, o piloto segue com o comportamento anterior (link longo/fallback) e a migração nunca é motivo para o robô deixar de postar.
+
+## Memória anti-repetição de 30 dias — correção da janela de dedup (Fábio, 2026-12-31)
+
+Fábio apontou no canal ("O robô está repetindo produtos de novo?") e ordenou: "Aplique, salve e não se esqueça mais" — registrado como **regra 29 do AGENTS.md**. Diagnóstico confirmado ao vivo: as 3 postagens de 31/12 repetiam as de 24/12 porque a janela de dedup era de **7 dias exatos** e os casos venceram por minutos/horas:
+
+- **Msg 264** (31/12 10:40) — espelho LED p/ carro, item `58256558801`: MESMO PRODUTO e título idêntico à msg 236 (24/12, item `23293631183`), mecanismo `espelho-led`, 7d02h45 depois;
+- **Msg 265** (31/12 10:55) — lixeira c/ sensor, item `40283899492`: mesmo mecanismo `lixeira-sensor` da msg 237 (24/12), 7d02h30 depois;
+- **Msg 266** (31/12 13:55) — fita LED RGB 5m, item `22199141769`: mesmo mecanismo `led` e mesma categoria ampla da msg 241 (24/12), 7d00h18 depois — e o título NÃO é similar ao da 241 (0,3), então só a memória de mecanismo pega esse caso.
+
+Causa no código (`src/dedup.ts`, origin/main): `DEFAULT_DEDUP_DAYS = 7` com comparação estrita; `mechanismCapReason` só limitava ritmo (1/dia, gap 48h, 3/7d corridos — o contador zerava ao sair da janela de 7 dias); `FAMILY_MAX_IN_WINDOW` permite até 3 títulos similares em 30d, então a 2ª ocorrência de título idêntico passava pela família.
+
+**Correção aplicada:**
+1. **Exclusões:** msgs 264, 265 e 266 apagadas do canal pelo workflow `apagar-mensagem` (run 53007440152, 3/3, 0 falhas) e registros removidos de `state.posted` (mesmo tratamento da limpeza de 2026-12-30); originais de 24/12 (236, 237, 241) conferidas no ar na prévia pública.
+2. **Janela de produto/título: 30 dias** — `DEFAULT_DEDUP_DAYS` 7 → 30 em `src/dedup.ts` e default de `DEDUP_DAYS` 7 → 30 em `src/config.ts` (nenhum workflow define a variável; a produção usa o default do código).
+3. **Memória de mecanismo: 30 dias** — nova constante `MECHANISM_MEMORY_DAYS = 30` e trava nova em `mechanismCapReason`: mesmo mecanismo normalizado com post nos últimos 30 dias = bloqueio duro (`cooldown mecanismo … memória anti-repetição de 30 dias`), qualquer que seja itemId, loja ou preço — queda de preço nunca justifica repost (regra 13). Os tetos de ritmo (1/dia, gap 48h, 3/7d) e os de categoria ampla/fila continuam intactos e valendo DENTRO da janela; eles limitam frequência, não substituem a memória. O balde `outros` segue com a regra de família (30d, máx 3) e teto próprio.
+4. **Testes:** `tests/audit-2026-12-31.test.mjs` cobre os 3 casos reais com os dados de `state.json` (títulos e timestamps reais), a liberação do mecanismo aos 31 dias e a janela padrão de itemId aos 8/29/31 dias; `tests/config.test.mjs` atualizado para o novo default.
+5. **Repost por queda de preço:** a elegibilidade (`isRepostEligible`: ≥3 dias + queda ≥5%) NÃO foi apagada, mas dentro da memória de 30 dias o repost está bloqueado como qualquer repostagem (regra 29: "queda de preço nunca justifica repost") — inclusive do mesmo itemId. O repost volta a ser possível só depois que a memória expira (31+ dias). `tests/run-cycle.test.mjs` atualizado: o caso de repost aos 4 dias agora prova o bloqueio, e um caso novo prova o repost aos 31 dias com `priceDropFrom` real.
+
+**O que NÃO mudou:** nenhum outro portão (pisos, diferencial, fidelidade, classe, tetos de categoria/fila, cota de validados) — só a memória anti-repetição.

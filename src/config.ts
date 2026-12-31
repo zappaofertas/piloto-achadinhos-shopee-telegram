@@ -258,7 +258,10 @@ export function loadConfig(envObj: Record<string, string | undefined> = process.
     windowStartHour: getInt('WINDOW_START_HOUR', 7),
     windowEndHour: getInt('WINDOW_END_HOUR', 22),
     maxPostsPerDay: getInt('MAX_POSTS_PER_DAY', 20),
-    dedupDays: getInt('DEDUP_DAYS', 7),
+    // Janela de dedup: 30 dias desde 2026-12-31 (regra 29 do
+    // AGENTS.md) — a janela de 7 dias deixou o robô repetir em
+    // 31/12 os produtos de 24/12 (msgs 264/265/266, apagadas).
+    dedupDays: getInt('DEDUP_DAYS', 30),
     // Piso de desconto 10% — ordem expressa do Fábio em 2026-12-24 13:31
     // ("pode descer a régua"), supersede o piso original de 20%.
     minDiscountPct: getInt('MIN_DISCOUNT_PCT', 10),

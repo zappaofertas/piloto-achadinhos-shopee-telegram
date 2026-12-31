@@ -6,9 +6,9 @@
  * a regra antiga, Jaccard >= 0,8, deixou passar porque palavras de
  * marketing diluem o título: Jaccard dos dois mixers era só ~0,58):
  *
- * 1. Mesmo itemId postado nos últimos 7 dias -> bloqueado.
+ * 1. Mesmo itemId postado nos últimos 30 dias -> bloqueado.
  * 2. Título com similaridade forte de TOKENS CENTRAIS a um título
- *    postado nos últimos 7 dias OU presente na fila -> bloqueado.
+ *    postado nos últimos 30 dias OU presente na fila -> bloqueado.
  *    Similaridade central = |interseção| / min(|A|, |B|) sobre os
  *    tokens centrais (sem stopwords, sem enchimento de marketing tipo
  *    "portátil/recarregável/premium", com radical leve: plural e
@@ -26,6 +26,20 @@
  * 1/mecanismo e 8/ampla. Validado fura fila/intervalo, NUNCA
  * anti-repetição/teto/cooldown. Repost por preço não tem isenção
  * de mecanismo/categoria.
+ *
+ * MEMÓRIA DE 30 DIAS (Fábio, 2026-12-31 — regra 29 do AGENTS.md:
+ * "Aplique, salve e não se esqueça mais"): a janela de dedup era de
+ * 7 dias exatos e as 3 postagens de 31/12 repetiram as de 24/12
+ * vencendo a janela por minutos/horas — espelho LED de carro (msg
+ * 264 = mesmo produto/título da msg 236), lixeira com sensor (msg
+ * 265 = mecanismo da msg 237) e fita LED RGB (msg 266 = mecanismo/
+ * categoria da msg 241). As 3 foram apagadas do canal. Regra
+ * permanente: título idêntico/altamente similar OU mesmo mecanismo
+ * normalizado já postado dentro de 30 dias é BLOQUEIO DURO de
+ * repostagem, qualquer que seja o itemId, a loja ou o preço — queda
+ * de preço nunca justifica repost. Os tetos de frequência (1/dia,
+ * gap 48h, 3/7d) limitam o RITMO dentro da janela; NÃO substituem
+ * a memória de 30 dias (ver MECHANISM_MEMORY_DAYS).
  */
 import type { Offer, PilotState } from './types.js';
 
@@ -128,7 +142,12 @@ export function commonCoreTokens(titleA: string, titleB: string): number {
  */
 export const TITLE_SIMILARITY_THRESHOLD = 0.6;
 export const MIN_COMMON_CORE_TOKENS = 3;
-export const DEFAULT_DEDUP_DAYS = 7;
+/**
+ * Janela de memória do dedup (itemId e título): 30 dias desde
+ * 2026-12-31 (regra 29 do AGENTS.md). Era 7 até 2026-12-30 — e foi
+ * esse vencimento que deixou as msgs 264/265/266 repetirem 24/12.
+ */
+export const DEFAULT_DEDUP_DAYS = 30;
 
 /** Os dois títulos são o mesmo produto pela regra enrijecida? */
 export function isSimilarTitle(
@@ -405,6 +424,17 @@ export const MAX_MECHANISM_PER_7_DAYS = 3;
  * volta após 48h do último post.
  */
 export const MECHANISM_MIN_GAP_HOURS = 48;
+/**
+ * Memória anti-repetição do MECANISMO (Fábio, 2026-12-31 — regra 29
+ * do AGENTS.md): mesmo mecanismo normalizado já postado dentro de
+ * 30 dias é bloqueio duro de repostagem, qualquer que seja o
+ * itemId/loja/preço. Os tetos 1/dia, gap 48h e 3/7d continuam
+ * valendo como limite de RITMO dentro da janela, mas não a
+ * substituem: em 31/12 a fita LED (msg 266) passou porque o último
+ * post do mecanismo 'led' tinha 7 dias e 18 minutos — fora de
+ * todas as janelas de ritmo, dentro da memória de 30 dias.
+ */
+export const MECHANISM_MEMORY_DAYS = 30;
 export const MAX_BROAD_PER_DAY = 3;
 export const MAX_BROAD_LAST_40 = 8;
 export const MAX_MECHANISM_IN_QUEUE = 1;
@@ -447,6 +477,17 @@ export function mechanismCapReason(offer: MechanismInput, state: PilotState, now
   if (offer.title) {
     const family = entries.filter(x=>x.p.title && now.getTime()-x.at < FAMILY_WINDOW_DAYS*86400000 && x.at<=now.getTime() && isSimilarTitle(offer.title!, x.p.title)).length;
     if (family >= FAMILY_MAX_IN_WINDOW) return `teto família similar (30 dias): ${family} posts similares (máx ${FAMILY_MAX_IN_WINDOW})`;
+  }
+  // Memória de 30 dias do mecanismo (regra 29, 2026-12-31): passou
+  // dos tetos de ritmo e do teto de família mas o mecanismo já
+  // postou dentro da janela de memória -> bloqueio duro, sem
+  // isenção por item/loja/preço. Fica DEPOIS da família de
+  // propósito: a família é o sinal mais específico (o produto já
+  // repetiu 3x) e os dois bloqueios são duros — a ordem só escolhe
+  // o motivo reportado.
+  if (lastSameMech && now.getTime()-lastSameMech.at < MECHANISM_MEMORY_DAYS*86400000) {
+    const days = Math.floor((now.getTime()-lastSameMech.at)/86400000);
+    return `cooldown mecanismo ${mech}: último post há ${days}d (memória anti-repetição de ${MECHANISM_MEMORY_DAYS} dias — mesmo mecanismo não repete dentro da janela)`;
   }
   const broadToday = entries.filter(x=>x.broad===broad && spDay(new Date(x.at))===today).length;
   if (broadToday >= MAX_BROAD_PER_DAY) return `teto categoria ampla ${broad}: ${broadToday} posts hoje (máx ${MAX_BROAD_PER_DAY}/dia)`;

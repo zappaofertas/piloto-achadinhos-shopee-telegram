@@ -17,7 +17,7 @@ test('defaults seguros: dry-run ligado, postagem desligada, janela 07–22, teto
   assert.equal(cfg.minIntervalMinutes, 25);
   assert.equal(cfg.maxIntervalMinutes, 45);
   assert.equal(cfg.maxConsecutiveFailures, 3);
-  assert.equal(cfg.dedupDays, 7); // janela anti-repetição enrijecida 2026-12-14
+  assert.equal(cfg.dedupDays, 30); // memória anti-repetição de 30 dias (regra 29, 2026-12-31; era 7 até 2026-12-30)
   assert.equal(cfg.timezone, 'America/Sao_Paulo');
   assert.deepEqual(cfg.telegramAdminIds, []);
 });

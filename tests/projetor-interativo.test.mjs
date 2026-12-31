@@ -65,7 +65,14 @@ test('cooldown 48h segue valendo DENTRO do projetor-interativo', () => {
   const reason = mechanismCapReason(candidate, state, now);
   assert.ok(reason && reason.includes('cooldown mecanismo projetor-interativo'), `esperava cooldown do sub-mecanismo, veio: ${reason}`);
   const afterGap = new Date(new Date('2026-12-23T20:00:00.000Z').getTime() + (MECHANISM_MIN_GAP_HOURS + 2) * 3600000);
-  assert.equal(mechanismCapReason(candidate, state, afterGap), null);
+  // Até 2026-12-30, passar o gap de 48h LIBERAVA o sub-mecanismo.
+  // A regra 29 (Fábio, 2026-12-31) acabou com essa liberação: o gap
+  // é só ritmo — dentro da memória de 30 dias o mesmo mecanismo
+  // segue bloqueado, e a liberação é aos 31 dias.
+  const afterGapReason = mechanismCapReason(candidate, state, afterGap);
+  assert.ok(afterGapReason && afterGapReason.includes('memória anti-repetição de 30 dias'), `esperava memória de 30 dias após o gap, veio: ${afterGapReason}`);
+  const afterMemory = new Date(new Date('2026-12-23T20:00:00.000Z').getTime() + 31 * 24 * 3600000);
+  assert.equal(mechanismCapReason(candidate, state, afterMemory), null);
   // E no MESMO dia SP, o teto 1/dia do sub-mecanismo também bloqueia:
   const sameDay = emptyState();
   sameDay.posted['998'] = {
