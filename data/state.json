@@ -10237,6 +10237,113 @@
         "learning": 0,
         "total": 81
       }
+    },
+    "22199141769": {
+      "postedAt": "2026-12-31T16:55:17.832Z",
+      "telegramMessageId": 266,
+      "price": 19.99,
+      "title": "Fita LED RGB Digital  com Controle, 133 Efeitos, Bivolt 12V, 5m à Prova d'Água, Múltiplo Efeitos",
+      "category": "fita led rgb",
+      "mechanism": "led",
+      "broadCategory": "iluminacao",
+      "shopName": "YYYNN",
+      "shopId": "1382685526",
+      "channel": "telegram",
+      "subIds": [
+        "fabio",
+        "telegram",
+        "led",
+        "cliquepremiado"
+      ],
+      "shortUrl": "https://s.shopee.com.br/5frWuAEuW7",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-81z1k-mh14fbr99ath82",
+      "affiliateUrl": "https://s.shopee.com.br/70MuUCtXHO",
+      "originalPrice": 19.99,
+      "discountPct": 75,
+      "rating": 4.7,
+      "sold": 120,
+      "discoveryLane": "core",
+      "opportunity": {
+        "total": 62.6,
+        "dimensions": {
+          "demand": 19.2,
+          "discovery": 11,
+          "commercial": 15.9,
+          "editorial": 16.5
+        },
+        "classification": "B",
+        "type": "madura",
+        "types": [
+          "madura"
+        ],
+        "confidence": "baixa",
+        "justification": [
+          "demanda 19.2/30 (desejo 29/35, prova 15/25)",
+          "descoberta 11/25 (sem disseminação medida; mecanismo com 10 post(s) anterior(es))",
+          "concorrência: ShôRadar não medido",
+          "Meta Ads: tempo no ar não medido",
+          "comercial 15.9/25; editorial 16.5/20",
+          "classe B (62.6/100), tipo madura, confiança baixa",
+          "aprovações: comercial aprovado, editorial aprovado, Telegram aprovado, Reel aprovado"
+        ],
+        "missingEvidence": [
+          "score de fonte",
+          "disseminação/saturação de mercado",
+          "amostra de intenção nos comentários",
+          "comparação de anúncios",
+          "resultado próprio (clique/pedido/comissão)",
+          "concorrência/saturação ShôRadar (não medido)",
+          "tempo no ar de anúncio Meta (não medido)"
+        ],
+        "approvals": {
+          "commercial": {
+            "status": "aprovado",
+            "score": 15.9,
+            "reasons": [
+              "comercial 15.9/25 (desconto oficial provisório 56%, comissão R$ 3.20)",
+              "sem comparação de anúncios"
+            ]
+          },
+          "editorial": {
+            "status": "aprovado",
+            "score": 16.5,
+            "reasons": [
+              "editorial 16.5/20; sinais independentes: uau, problema, demonstracao, comercial"
+            ]
+          },
+          "distribution": {
+            "telegram": {
+              "status": "aprovado",
+              "score": 32.4,
+              "reasons": [
+                "classe B; comercial aprovado, editorial aprovado"
+              ]
+            },
+            "reel": {
+              "status": "aprovado",
+              "score": 16.5,
+              "reasons": [
+                "demonstração/uau filmável presente; Reel review de uso real é o formato"
+              ]
+            }
+          }
+        },
+        "exploration": {
+          "mode": "confirmar",
+          "targetConfirmPct": 75,
+          "targetExplorePct": 25,
+          "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
+        },
+        "assessedAt": "2026-12-31T16:55:17.832Z"
+      },
+      "scoreComponents": {
+        "desire": 29,
+        "proof": 14.810360343016434,
+        "commercial": 18.284409562166903,
+        "freshnessRisk": 15,
+        "learning": 0,
+        "total": 72
+      }
     }
   },
   "queue": [],
@@ -10244,9 +10351,9 @@
   "paused": false,
   "postsToday": {
     "date": "2026-12-31",
-    "count": 4
+    "count": 5
   },
-  "lastRunAt": "2026-12-31T16:40:12.722Z",
+  "lastRunAt": "2026-12-31T16:55:17.832Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -12297,9 +12404,19 @@
         "price": 79.99,
         "at": "2026-12-31T13:55:10.450Z"
       }
+    ],
+    "22199141769": [
+      {
+        "price": 19.99,
+        "at": "2026-12-31T16:55:58.744Z"
+      },
+      {
+        "price": 19.99,
+        "at": "2026-12-31T16:55:17.832Z"
+      }
     ]
   },
-  "nextPostAfter": "2026-12-31T14:09:10.450Z",
+  "nextPostAfter": "2026-12-31T17:10:17.832Z",
   "mechanismResults": {
     "fone": {
       "posts": 10,
@@ -12338,7 +12455,7 @@
       "updatedAt": "2026-12-30T19:21:43.243Z"
     },
     "led": {
-      "posts": 15,
+      "posts": 16,
       "clicks": 0,
       "entries": 0,
       "sales": 0,
@@ -12352,8 +12469,8 @@
       "approvedCommission": 0,
       "refundAmount": 0,
       "calibration": 0,
-      "lastPostedAt": "2026-12-29T15:38:56.789Z",
-      "updatedAt": "2026-12-30T19:21:43.243Z"
+      "lastPostedAt": "2026-12-31T16:55:17.832Z",
+      "updatedAt": "2026-12-31T16:55:17.832Z"
     },
     "outros": {
       "posts": 35,
@@ -23594,7 +23711,7 @@
   "lastResultImportAt": "2026-12-30T19:21:43.243Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-31T16:40:12.722Z"
+    "checkedAt": "2026-12-31T16:55:17.832Z"
   },
   "channelMembersHistory": [
     {
