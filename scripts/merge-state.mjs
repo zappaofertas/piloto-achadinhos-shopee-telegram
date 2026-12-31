@@ -6,7 +6,13 @@
  * sumiram do dedup, risco direto de repetição).
  *
  * Regra: nunca perder postado nem fila de nenhum dos lados.
- * - posted: união por itemId (postedAt mais recente vence);
+ * - posted: união por itemId (postedAt mais recente vence), EXCETO
+ *   item com lápide em removedPosted (removedAt >= postedAt): a
+ *   remoção vence a união. Sem isso, o merge ressuscitava registros
+ *   removidos de propósito — em 2026-12-31 as msgs 264/265/266,
+ *   removidas no commit 0afd4fa, voltaram 3 min depois no merge
+ *   3322169 porque o ciclo partiu de um checkout anterior à remoção;
+ * - removedPosted: união por itemId (removedAt mais recente vence);
  * - queue: união por itemId, fora quem já consta postado;
  * - postsToday: maior contagem do mesmo dia (dia mais novo vence);
  * - nextPostAfter/lastRunAt: o mais recente;
@@ -24,11 +30,28 @@ import { pathToFileURL } from 'node:url';
 export function mergeStates(local, remote) {
   const merged = { ...remote, ...local };
 
+  merged.removedPosted = { ...(remote.removedPosted ?? {}) };
+  for (const [itemId, tomb] of Object.entries(local.removedPosted ?? {})) {
+    const existing = merged.removedPosted[itemId];
+    if (!existing || String(tomb?.removedAt ?? '') >= String(existing?.removedAt ?? '')) {
+      merged.removedPosted[itemId] = tomb;
+    }
+  }
+
   merged.posted = { ...(remote.posted ?? {}) };
   for (const [itemId, rec] of Object.entries(local.posted ?? {})) {
     const existing = merged.posted[itemId];
     if (!existing || String(rec.postedAt ?? '') >= String(existing.postedAt ?? '')) {
       merged.posted[itemId] = rec;
+    }
+  }
+  // Lápide vence a união: registro removido (removedAt >= postedAt)
+  // não ressuscita via merge. Post novo do mesmo item (postedAt
+  // posterior à remoção) sobrevive e é legítimo.
+  for (const [itemId, tomb] of Object.entries(merged.removedPosted)) {
+    const rec = merged.posted[itemId];
+    if (rec && String(tomb?.removedAt ?? '') >= String(rec.postedAt ?? '')) {
+      delete merged.posted[itemId];
     }
   }
 

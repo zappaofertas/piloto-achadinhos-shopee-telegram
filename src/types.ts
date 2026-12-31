@@ -232,6 +232,18 @@ export interface PilotState {
    * categoria contam como '' e são ignorados pela contagem.
    */
   posted: Record<string, PostedRecord>;
+  /**
+   * Lápides de registros removidos de `posted` (itemId -> remoção).
+   * OBRIGATÓRIO para a remoção ser permanente: o merge de persistência
+   * (scripts/merge-state.mjs) une `posted` por itemId e, sem a lápide,
+   * um ciclo que partiu de um checkout anterior à remoção RESSUSCITA o
+   * registro — foi o que devolveu as msgs 264/265/266 ao estado em
+   * 2026-12-31 (commit 3322169, 3 min após a remoção 0afd4fa).
+   * `loadState` descarta postado com lápide de removedAt >= postedAt e
+   * `markPosted` limpa a lápide quando o item é postado de novo
+   * (postedAt mais novo que a remoção = post legítimo novo).
+   */
+  removedPosted?: Record<string, { removedAt: string; telegramMessageId?: number; reason?: string }>;
   queue: Offer[];
   failures: number;
   paused: boolean;

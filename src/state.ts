@@ -21,6 +21,7 @@ export function emptyState(): PilotState {
     priceHistory: {},
     nextPostAfter: null,
     mechanismResults: {}, radarObservations: {}, conversionResults: {}, clickResults: {}, resultImports: {}, resultAggregates: { mechanism:{}, category:{}, source:{}, channel:{}, product:{}, listing:{} }, expansionSourcePerformance: {},
+    removedPosted: {},
   };
 }
 
@@ -48,6 +49,7 @@ export function loadState(statePath: string = DEFAULT_STATE_PATH): PilotState {
       resultImports: parsed.resultImports && typeof parsed.resultImports === 'object' ? parsed.resultImports : {},
       resultAggregates: parsed.resultAggregates && typeof parsed.resultAggregates === 'object' ? parsed.resultAggregates : base.resultAggregates,
       expansionSourcePerformance: parsed.expansionSourcePerformance && typeof parsed.expansionSourcePerformance === 'object' ? parsed.expansionSourcePerformance : {},
+      removedPosted: parsed.removedPosted && typeof parsed.removedPosted === 'object' ? parsed.removedPosted : {},
       ...(typeof parsed.lastResultImportAt === 'string' ? { lastResultImportAt: parsed.lastResultImportAt } : {}),
       ...(parsed.channelMembers &&
       typeof parsed.channelMembers.count === 'number' &&
@@ -66,6 +68,16 @@ export function loadState(statePath: string = DEFAULT_STATE_PATH): PilotState {
           }
         : {}),
     };
+    // Lápides (removedPosted): postado removido NÃO volta — nem por um
+    // estado velho gravado por cima, nem pelo merge de união entre
+    // ciclos. Só cai a lápide se houver post NOVO do mesmo item
+    // (postedAt posterior à remoção), que é o caso legítimo.
+    for (const [itemId, tomb] of Object.entries(loaded.removedPosted ?? {})) {
+      const rec = loaded.posted[itemId];
+      if (rec && String(tomb?.removedAt ?? '') >= String(rec.postedAt ?? '')) {
+        delete loaded.posted[itemId];
+      }
+    }
     backfillMechanismPosts(loaded);
     return loaded;
   } catch {
@@ -121,6 +133,8 @@ export function recordPrice(
  *  antigos (antes só valia contra a fila viva), e a categoria, para a
  *  regra de diversidade (máx. 2 posts da mesma categoria por dia). */
 export function markPosted(state: PilotState, offer: Offer, at = new Date().toISOString(), telegramMessageId?: number): void {
+  // Post novo do item supera a lápide de uma remoção anterior.
+  if (state.removedPosted) delete state.removedPosted[offer.itemId];
   state.posted[offer.itemId] = {
     postedAt: at,
     ...(telegramMessageId ? { telegramMessageId } : {}),
