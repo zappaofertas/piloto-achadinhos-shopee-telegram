@@ -10032,7 +10032,7 @@
     "date": "2026-12-31",
     "count": 5
   },
-  "lastRunAt": "2026-12-31T19:55:15.706Z",
+  "lastRunAt": "2026-12-31T20:10:29.608Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -23814,18 +23814,6 @@
     }
   },
   "expansionSourcePerformance": {},
-  "lastResultImportAt": "2026-12-31T19:01:29.136Z",
-  "channelMembers": {
-    "count": 2,
-    "checkedAt": "2026-12-31T19:55:15.706Z"
-  },
-  "channelMembersHistory": [
-    {
-      "count": 2,
-      "checkedAt": "2026-12-14T12:59:04.863Z",
-      "delta": 0
-    }
-  ],
   "removedPosted": {
     "58256558801": {
       "removedAt": "2026-12-31T17:42:04.000Z",
@@ -23842,5 +23830,17 @@
       "telegramMessageId": 266,
       "reason": "fita LED RGB — repetição da msg 241 (24/12), apagada do canal"
     }
-  }
+  },
+  "lastResultImportAt": "2026-12-31T19:01:29.136Z",
+  "channelMembers": {
+    "count": 2,
+    "checkedAt": "2026-12-31T20:10:29.608Z"
+  },
+  "channelMembersHistory": [
+    {
+      "count": 2,
+      "checkedAt": "2026-12-14T12:59:04.863Z",
+      "delta": 0
+    }
+  ]
 }
