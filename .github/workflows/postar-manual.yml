@@ -1,0 +1,84 @@
+# Postagem manual única no canal (ordem direta do Fábio, fora do ciclo
+# de descoberta) — mesmo padrão do apagar-mensagem.yml, com a
+# persistência de estado do pilot.yml.
+#
+# Uso: produto com link de botão FIXO definido pelo Fábio (ex.:
+# clareador Clear Beauty do sistema clone, cadeia
+# fabio|instagram|clareadordevirilha|cliquepremiado). O ciclo normal
+# não serve: a revalidação pré-post geraria um link novo com a cadeia
+# do robô. O script src/postar-manual.ts busca os dados reais na API,
+# monta a legenda com templates.formatOfferMessage, envia com
+# telegram.postOffer e registra em state.posted via markPosted.
+name: postar-manual
+on:
+  workflow_dispatch:
+    inputs:
+      item_id:
+        description: 'itemId Shopee do produto'
+        required: true
+        type: string
+      post_url:
+        description: 'Link curto que sai no botão do post'
+        required: true
+        type: string
+      post_keyword:
+        description: 'Keyword/mecanismo do post (vazio = clareador)'
+        required: false
+        type: string
+      post_subids:
+        description: 'Cadeia Sub ID do link, separada por | (só registro)'
+        required: false
+        type: string
+permissions:
+  contents: write
+# Mesmo grupo do piloto: nunca roda junto de um ciclo (estado é um só).
+concurrency:
+  group: pilot-shopee-telegram
+  cancel-in-progress: false
+jobs:
+  postar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          SHOPEE_APP_ID: ${{ secrets.SHOPEE_APP_ID }}
+          SHOPEE_APP_SECRET: ${{ secrets.SHOPEE_APP_SECRET }}
+          ITEM_ID: ${{ inputs.item_id }}
+          POST_URL: ${{ inputs.post_url }}
+          POST_KEYWORD: ${{ inputs.post_keyword }}
+          POST_SUBIDS: ${{ inputs.post_subids }}
+        run: node dist/postar-manual.js
+      # Mesmo bloco de persistência do pilot.yml: commit do estado com
+      # merge (scripts/merge-state.mjs) se perder a corrida para um ciclo.
+      - name: Persistir estado do piloto (registro do post manual)
+        if: success()
+        run: |
+          git config user.name "github-actions[bot]" || true
+          git config user.email "github-actions[bot]@users.noreply.github.com" || true
+          git add -f data/state.json || { echo "::warning::Não consegui preparar o estado para commit."; exit 0; }
+          if git diff --cached --quiet; then echo "Estado sem mudanças."; exit 0; fi
+          git commit -m "chore: estado do piloto (post manual) $(date -u +%Y-%m-%dT%H:%M:%SZ)" || { echo "::warning::Não consegui commitar o estado."; exit 0; }
+          if git push origin main; then exit 0; fi
+          for i in 1 2 3; do
+            cp data/state.json /tmp/state-local.json
+            git fetch origin main && git reset --hard origin/main || break
+            git show origin/main:data/state.json > /tmp/state-remote.json || break
+            node scripts/merge-state.mjs /tmp/state-local.json /tmp/state-remote.json data/state.json || break
+            git add -f data/state.json
+            if git diff --cached --quiet; then echo "Estado já unido no remoto."; exit 0; fi
+            git commit -m "chore: estado do piloto (merge, post manual) $(date -u +%Y-%m-%dT%H:%M:%SZ)" || break
+            if git push origin main; then exit 0; fi
+          done
+          echo "::warning::Não consegui persistir o estado; o registro do post manual precisa ser refeito."
