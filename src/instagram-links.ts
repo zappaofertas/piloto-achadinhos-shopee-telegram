@@ -8,12 +8,17 @@
  * evidência de cadeia. Clique vindo de DM chegava aggregate-only e a
  * calibração do Radar não enxergava o canal instagram.
  *
- * Solução: gerar os links curtos DESSA superfície pela mesma rota
- * oficial das páginas (surfaceLinksForState → generateShortLinkStrict
- * → cache data/surface-links.json), com a cadeia
- * `zappa|instagram|mecanismo|fonte` do snapshot de `posted` de cada
- * item. Os links saem no log desta execução para serem colados nas
- * automações do ManyChat (a edição lá é manual, fora deste repo).
+ * Solução: gerar os links curtos DESSA superfície pela rota oficial
+ * de superfície (surfaceLinksForState → generateShortLinkStrict
+ * → cache data/surface-links.json), com a cadeia ÚNICA
+ * `fabio|instagram|produto|cliquepremiado` (migração 2026-12-31; até
+ * 2026-12-30 era `zappa|instagram|mecanismo|fonte`) do snapshot de
+ * `posted` de cada item. Os links saem no log desta execução para
+ * serem colados nas automações do ManyChat (a edição lá é manual,
+ * fora deste repo). ATENÇÃO pós-migração: os links de DM gerados em
+ * 2026-12-30 com a cadeia legada precisam ser REGERADOS por esta
+ * rota e recolados no ManyChat — o cache v1 foi invalidado de
+ * propósito (ver surface-links.ts).
  *
  * Uso:
  *   node dist/instagram-links.js                 (os 4 produtos das DMs)
@@ -46,7 +51,7 @@ export const INSTAGRAM_DM_DEFAULT_ITEMS: readonly string[] = [
 
 export interface InstagramDmLinkResult {
   itemId: string;
-  /** Cadeia completa aplicada (ex.: zappa|instagram|caneca|emagrecerpermanente). */
+  /** Cadeia completa aplicada (ex.: fabio|instagram|caneca|cliquepremiado). */
   chain: string;
   /** Link curto com a cadeia, ou null se a geração não resolveu. */
   url: string | null;

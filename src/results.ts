@@ -13,15 +13,24 @@
  *
  * Atribuição honesta:
  * - direct-item: itemId comprado/clicado casa com post anterior da Zappa;
- * - subid-chain: utmContent/Sub ID explícito traz canal/mecanismo/fonte;
+ * - subid-chain: utmContent/Sub ID explícito traz canal/mecanismo — e a
+ *   fonte, quando a cadeia a carrega ou o registro a resolve;
  * - aggregate-only: sem item nem Sub ID utilizável; entra no total, mas
  *   NÃO calibra mecanismo/fonte/categoria como se fosse atribuição.
+ *
+ * Cadeias reconhecidas (chainFromSubIds): a ÚNICA atual
+ * `fabio|canal|produto|cliquepremiado` (migração 2026-12-31 — sem
+ * elemento fonte; produto→fonte resolve pelo snapshot de `posted`,
+ * ver sourceByProductSlug) e a LEGADA `zappa|canal|mecanismo|fonte`
+ * (posts até 2026-12-31), que continua sendo lida para sempre —
+ * nenhum dado já coletado se perde na migração.
  * Compra indireta (item diferente do post) só credita fonte/canal quando
  * o Sub ID explícito prova a cadeia; mecanismo do item comprado é do
  * produto real, não do produto anunciado.
  */
 import { createHash } from 'node:crypto';
 import { broadCategoryOf, mechanismOf } from './dedup.js';
+import { slugChainPart } from './chain.js';
 import type {
   ClickResultRecord, ConversionResultRecord, MechanismResult, PilotState,
   PostedRecord, ResultAggregate, ResultImportRecord,
@@ -148,19 +157,64 @@ function chainFromSubIds(subIds: string[]): Chain {
   const tokens = subIds.map(slug).filter(Boolean);
   const channels = ['telegram', 'whatsapp', 'instagram', 'reel', 'reels', 'vitrine', 'linkbio', 'facebook', 'tiktok', 'youtube', 'shopee-videos'];
   const channel = tokens.find((t) => channels.includes(t));
-  // Formato futuro da Zappa: zappa|canal|mecanismo|fonte. Formato antigo:
-  // telegram|keyword. Keyword antiga não vira mecanismo inventado.
   let mechanism: string | undefined;
   let source: string | undefined;
-  if (tokens[0] === 'zappa') {
+  if (tokens[0] === 'fabio') {
+    // Cadeia ÚNICA (migração 2026-12-31): fabio|canal|produto|cliquepremiado.
+    // O 3º elemento é o PRODUTO (slug [a-z0-9] do mecanismo/produto) e
+    // entra como `mechanism` da leitura — mesma chave que a cadeia
+    // legada gravava. Fonte NÃO vem na cadeia: resolve pelo registro
+    // produto→fonte (sourceByProductSlug). O marcador 'cliquepremiado'
+    // é ignorado.
+    mechanism = tokens[2];
+  } else if (tokens[0] === 'zappa') {
+    // Cadeia LEGADA (até 2026-12-31): zappa|canal|mecanismo|fonte.
     mechanism = tokens[2];
     source = tokens[3];
   } else if (tokens.length >= 3 && channel) {
-    const rest = tokens.filter((t) => t !== channel && t !== 'zappa');
+    // Formato antigo: telegram|keyword. Keyword antiga não vira
+    // mecanismo inventado; marcadores das cadeias conhecidas nunca
+    // vazam para mecanismo/fonte.
+    const rest = tokens.filter(
+      (t) => t !== channel && t !== 'zappa' && t !== 'fabio' && t !== 'cliquepremiado',
+    );
     mechanism = rest[0];
     source = rest[1];
   }
   return { ...(channel ? { channel } : {}), ...(mechanism ? { mechanism } : {}), ...(source ? { source } : {}) };
+}
+
+/**
+ * Mapeamento produto→fonte FORA da cadeia (migração 2026-12-31): a
+ * cadeia única não carrega a fonte, mas ela continua registrada no
+ * snapshot de cada post em `state.posted` (referenceProfile /
+ * discoverySource / discoveryLane) e no validated-inbox. A leitura
+ * resolve a fonte de um registro 'subid-chain' da cadeia nova pelo
+ * slug do produto — SÓ quando todos os posts daquele produto
+ * concordam numa única fonte. Ambíguo ou ausente = sem fonte
+ * (undefined): a leitura nunca inventa atribuição de fonte.
+ */
+export function sourceByProductSlug(state: PilotState): Map<string, string> {
+  const byProduct = new Map<string, Set<string>>();
+  for (const posted of Object.values(state.posted)) {
+    const source = posted.referenceProfile
+      ? slug(posted.referenceProfile)
+      : posted.discoverySource ?? posted.discoveryLane;
+    if (!source) continue;
+    const key = slugChainPart(posted.mechanism ?? mechanismOf(posted));
+    if (!key) continue;
+    let set = byProduct.get(key);
+    if (!set) {
+      set = new Set<string>();
+      byProduct.set(key, set);
+    }
+    set.add(source);
+  }
+  const resolved = new Map<string, string>();
+  for (const [key, sources] of byProduct) {
+    if (sources.size === 1) resolved.set(key, [...sources][0]);
+  }
+  return resolved;
 }
 function postedChain(state: PilotState, itemId: string | undefined, atIso: string | undefined): Chain | null {
   if (!itemId) return null;
@@ -197,6 +251,8 @@ export function importConversions(
   ensureResultState(state);
   let rows = 0, inserted = 0, updated = 0, skipped = 0, direct = 0, subidChain = 0, aggregateOnly = 0;
   const times: string[] = [];
+  // Produto→fonte do registro (cadeia única não carrega fonte).
+  const productSources = sourceByProductSlug(state);
   // Deduplicação por ID do pedido + ID do item: o mesmo pedido chega pela
   // API (conversionReport) e pelo Relatório de Comissão (CSV do portal)
   // com chaves primárias diferentes; o par (pedido, item) é a identidade.
@@ -257,7 +313,8 @@ export function importConversions(
           ...(item.shopName ? { shopName: item.shopName.slice(0, 120) } : {}),
           ...(mechanism ? { mechanism } : {}),
           ...(category ? { category } : {}),
-          sourceProfile: directChain?.source ?? subChain.source,
+          sourceProfile: directChain?.source ?? subChain.source ??
+            (subChain.mechanism ? productSources.get(subChain.mechanism) : undefined),
           channel: subChain.channel ?? directChain?.channel ?? (conv.channel ? slug(conv.channel) : undefined),
           subIds,
           qty: Math.max(0, finite(item.qty) ?? 1),
@@ -317,6 +374,8 @@ export function importClicks(
   ensureResultState(state);
   let inserted = 0, updated = 0, skipped = 0, direct = 0, subidChain = 0, aggregateOnly = 0;
   const times: string[] = [];
+  // Produto→fonte do registro (cadeia única não carrega fonte).
+  const productSources = sourceByProductSlug(state);
   for (const click of clicks) {
     const clickAt = parseResultTime(click.clickTime);
     if (clickAt) times.push(clickAt);
@@ -347,7 +406,8 @@ export function importClicks(
       ...(mechanism ? { mechanism } : {}),
       category: directChain?.posted?.broadCategory ??
         (mechanism ? broadCategoryOf({ title: click.itemName ?? mechanism, category: mechanism, keyword: mechanism }) : undefined),
-      sourceProfile: directChain?.source ?? subChain.source,
+      sourceProfile: directChain?.source ?? subChain.source ??
+        (subChain.mechanism ? productSources.get(subChain.mechanism) : undefined),
       channel: slug(click.channel ?? '') || subChain.channel || directChain?.channel,
       subIds,
       clicks: Math.max(1, Math.round(finite(click.clicks) ?? 1)),

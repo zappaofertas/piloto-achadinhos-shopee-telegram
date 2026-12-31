@@ -37,27 +37,38 @@ test('slugChainPart: só [a-z0-9] concatenado — hífen é rejeitado pela Shope
   assert.equal(slugChainPart('a'.repeat(60)).length, 40);
 });
 
-test('buildSubIdChain monta zappa|canal|mecanismo|fonte', () => {
-  assert.deepEqual(buildSubIdChain('vitrine', 'caneca', '@EmagrecerPermanente'), [
-    'zappa',
-    'vitrine',
+test('buildSubIdChain monta a cadeia ÚNICA fabio|canal|produto|cliquepremiado (migração 2026-12-31)', () => {
+  assert.deepEqual(buildSubIdChain('instagram', 'Clareador de Virilha'), [
+    'fabio',
+    'instagram',
+    'clareadordevirilha',
+    'cliquepremiado',
+  ]);
+  assert.deepEqual(buildSubIdChain('telegram', 'caneca'), [
+    'fabio',
+    'telegram',
     'caneca',
-    'emagrecerpermanente',
+    'cliquepremiado',
   ]);
 });
 
-test('subIdsForPosted reaproveita mecanismo/fonte da cadeia do post quando ela existe', () => {
+test('subIdsForPosted reaproveita o produto da cadeia LEGADA do post (zappa|…|mecanismo|fonte)', () => {
   const r = rec({ subIds: ['zappa', 'telegram', 'caneca', 'emagrecerpermanente'], mechanism: 'outro' });
-  assert.deepEqual(subIdsForPosted('whatsapp', r), ['zappa', 'whatsapp', 'caneca', 'emagrecerpermanente']);
+  assert.deepEqual(subIdsForPosted('instagram', r), ['fabio', 'instagram', 'caneca', 'cliquepremiado']);
 });
 
-test('subIdsForPosted sem cadeia do post usa mecanismo e referenceProfile do snapshot', () => {
+test('subIdsForPosted reaproveita o produto da cadeia ÚNICA do post (fabio|…|produto|cliquepremiado)', () => {
+  const r = rec({ subIds: ['fabio', 'telegram', 'clareadordevirilha', 'cliquepremiado'], mechanism: 'clareador' });
+  assert.deepEqual(subIdsForPosted('instagram', r), ['fabio', 'instagram', 'clareadordevirilha', 'cliquepremiado']);
+});
+
+test('subIdsForPosted sem cadeia do post usa o mecanismo do snapshot', () => {
   const r = rec({ mechanism: 'camera-bocal', referenceProfile: '@VanessaDantask' });
-  assert.deepEqual(subIdsForPosted('vitrine', r), ['zappa', 'vitrine', 'camerabocal', 'vanessadantask']);
+  assert.deepEqual(subIdsForPosted('instagram', r), ['fabio', 'instagram', 'camerabocal', 'cliquepremiado']);
 });
 
-test('subIdsForPosted sem nada cai para mecanismo oferta e fonte core', () => {
-  assert.deepEqual(subIdsForPosted('vitrine', rec()), ['zappa', 'vitrine', 'oferta', 'core']);
+test('subIdsForPosted sem nada cai para produto oferta', () => {
+  assert.deepEqual(subIdsForPosted('instagram', rec()), ['fabio', 'instagram', 'oferta', 'cliquepremiado']);
 });
 
 test('resolveSurfaceLinks: cache hit não chama a geração', async () => {
@@ -89,7 +100,7 @@ test('resolveSurfaceLinks: gera com a cadeia da superfície e grava no cache', a
   assert.equal(changed, true);
   assert.equal(links.get('222'), 'https://s.shopee.com.br/NOVO2');
   assert.equal(cache.links['222'].whatsapp, 'https://s.shopee.com.br/NOVO2');
-  assert.deepEqual(seen[0][1], ['zappa', 'whatsapp', 'led', 'wheelzglowclub']);
+  assert.deepEqual(seen[0][1], ['fabio', 'whatsapp', 'led', 'cliquepremiado']);
   assert.equal(seen[0][0], 'https://s.shopee.com.br/ORIGEM1');
 });
 
@@ -145,6 +156,23 @@ test('resolveSurfaceLinks: geração devolvendo a própria origem não conta com
   assert.ok(!links.has('333'));
 });
 
+test('cache: versão antiga (v1, cadeia legada zappa|…) é DESCARTADA na leitura — migração 2026-12-31', () => {
+  const dir = makeTempDir();
+  const path = join(dir, 'surface-links.json');
+  // Cache como o da v1: links gerados com a cadeia zappa|canal|mecanismo|fonte.
+  writeFileSync(path, JSON.stringify({
+    version: 1,
+    links: { '1': { instagram: 'https://s.shopee.com.br/LEGADO1' } },
+  }), 'utf-8');
+  assert.deepEqual(loadSurfaceLinkCache(path), emptySurfaceLinkCache());
+  // Na versão atual, o mesmo conteúdo é servido normalmente.
+  writeFileSync(path, JSON.stringify({
+    version: 2,
+    links: { '1': { instagram: 'https://s.shopee.com.br/NOVO1' } },
+  }), 'utf-8');
+  assert.equal(loadSurfaceLinkCache(path).links['1'].instagram, 'https://s.shopee.com.br/NOVO1');
+});
+
 test('cache: salva e relê; arquivo corrompido vira cache vazio', () => {
   const dir = makeTempDir();
   const path = join(dir, 'surface-links.json');
@@ -182,7 +210,7 @@ test('surfaceLinksForState sem cliente: devolve só cache, sem gerar', async () 
   assert.ok(readFileSync(cachePath, 'utf-8').includes('C9'));
 });
 
-test('integração vitrine: cartão usa o link da superfície com a cadeia zappa|vitrine', async () => {
+test('integração vitrine: cartão usa o link marcado do PRÓPRIO produto (shortUrl do post) + UTM da vitrine — regra geral da migração 2026-12-31', async () => {
   const { emptyState } = await import('../dist/state.js');
   const { generateVitrinePage } = await import('../dist/vitrine-page.js');
   const dir = makeTempDir();
@@ -196,7 +224,9 @@ test('integração vitrine: cartão usa o link da superfície com a cadeia zappa
       mechanism: 'caneca',
       referenceProfile: '@emagrecerpermanente',
       imageUrl: 'https://cf.shopee.com.br/file/b',
-      affiliateUrl: 'https://s.shopee.com.br/POSTLINK',
+      affiliateUrl: 'https://shopee.com.br/product/111/4242',
+      shortUrl: 'https://s.shopee.com.br/PRODUTO1',
+      subIds: ['fabio', 'telegram', 'caneca', 'cliquepremiado'],
       discountPct: 20,
       rating: 5,
       sold: 200,
@@ -204,17 +234,9 @@ test('integração vitrine: cartão usa o link da superfície com a cadeia zappa
   };
   const statePath = join(dir, 'state.json');
   writeFileSync(statePath, JSON.stringify(state));
-  const seen = [];
   const result = await generateVitrinePage({
     statePath,
     outDir: join(dir, 'vitrine'),
-    surfaceCachePath: join(dir, 'surface-links.json'),
-    surfaceClient: {
-      generateShortLink: async (url, keyword, subIds) => {
-        seen.push([url, subIds]);
-        return 'https://s.shopee.com.br/VITRINE1';
-      },
-    },
     fetchFn: async () => ({
       ok: true,
       status: 200,
@@ -223,14 +245,15 @@ test('integração vitrine: cartão usa o link da superfície com a cadeia zappa
     }),
   });
   const html = readFileSync(result.pagePath, 'utf-8');
-  assert.ok(html.includes('https://s.shopee.com.br/VITRINE1'), 'cartão aponta para o link da vitrine');
-  assert.ok(!html.includes('https://s.shopee.com.br/POSTLINK'), 'link do post não vaza para o cartão');
-  assert.deepEqual(seen[0][1], ['zappa', 'vitrine', 'caneca', 'emagrecerpermanente']);
-  const cache = JSON.parse(readFileSync(join(dir, 'surface-links.json'), 'utf-8'));
-  assert.equal(cache.links['4242'].vitrine, 'https://s.shopee.com.br/VITRINE1');
+  assert.ok(
+    html.includes('https://s.shopee.com.br/PRODUTO1?utm_source=instagram&amp;utm_medium=vitrine'),
+    'cartão aponta para o link do produto + UTM da vitrine',
+  );
+  assert.ok(!html.includes('shopee.com.br/product/111/4242'), 'link longo sem cadeia não vaza para o cartão');
+  assert.ok(!existsSync(join(dir, 'surface-links.json')), 'vitrine não gera mais link de superfície');
 });
 
-test('integração pacotes: pacote usa o link da superfície com a cadeia zappa|whatsapp', async () => {
+test('integração pacotes: pacote usa o link marcado do PRÓPRIO produto (shortUrl do post) + UTM do whatsapp — regra geral da migração 2026-12-31', async () => {
   const { emptyState } = await import('../dist/state.js');
   const { generatePacksPage } = await import('../dist/whatsapp-page.js');
   const dir = makeTempDir();
@@ -243,7 +266,9 @@ test('integração pacotes: pacote usa o link da superfície com a cadeia zappa|
       category: 'casa',
       mechanism: 'led',
       imageUrl: 'https://cf.shopee.com.br/file/c',
-      affiliateUrl: 'https://s.shopee.com.br/POSTLINK2',
+      affiliateUrl: 'https://shopee.com.br/product/111/777',
+      shortUrl: 'https://s.shopee.com.br/PRODUTO2',
+      subIds: ['fabio', 'telegram', 'led', 'cliquepremiado'],
       discountPct: 20,
       rating: 5,
       sold: 200,
@@ -251,17 +276,9 @@ test('integração pacotes: pacote usa o link da superfície com a cadeia zappa|
   };
   const statePath = join(dir, 'state.json');
   writeFileSync(statePath, JSON.stringify(state));
-  const seen = [];
   const result = await generatePacksPage({
     statePath,
     outDir: join(dir, 'pacotes'),
-    surfaceCachePath: join(dir, 'surface-links.json'),
-    surfaceClient: {
-      generateShortLink: async (url, keyword, subIds) => {
-        seen.push([url, subIds]);
-        return 'https://s.shopee.com.br/ZAPZAP1';
-      },
-    },
     fetchFn: async () => ({
       ok: true,
       status: 200,
@@ -270,9 +287,10 @@ test('integração pacotes: pacote usa o link da superfície com a cadeia zappa|
     }),
   });
   const html = readFileSync(result.pagePath, 'utf-8');
-  assert.ok(html.includes('https://s.shopee.com.br/ZAPZAP1'), 'pacote aponta para o link do whatsapp');
-  assert.ok(!html.includes('https://s.shopee.com.br/POSTLINK2'), 'link do post não vaza para o pacote');
-  assert.deepEqual(seen[0][1], ['zappa', 'whatsapp', 'led', 'core']);
+  assert.ok(html.includes('https://s.shopee.com.br/PRODUTO2'), 'pacote aponta para o link marcado do produto');
+  assert.ok(html.includes('utm_source=whatsapp'), 'UTM de analytics da superfície presente');
+  assert.ok(!html.includes('shopee.com.br/product/111/777'), 'link longo sem cadeia não vaza para o pacote');
+  assert.ok(!existsSync(join(dir, 'surface-links.json')), 'pacotes não geram mais link de superfície');
 });
 
 test('applySurfaceLinks troca affiliateUrl e limpa shortUrl só onde há link', () => {

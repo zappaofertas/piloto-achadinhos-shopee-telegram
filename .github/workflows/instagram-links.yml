@@ -1,5 +1,8 @@
-# Links das DMs do Instagram (ManyChat) com a cadeia de Sub IDs,
-# canal `instagram` (auditoria de superfícies 2026-12-30).
+# Links das DMs do Instagram (ManyChat) com a cadeia ÚNICA de Sub IDs
+# fabio|instagram|produto|cliquepremiado, canal `instagram`
+# (auditoria de superfícies 2026-12-30; migração 2026-12-31 — o cache
+# v1 da cadeia legada foi invalidado, então a primeira execução após
+# a migração REGERA os links: recolá-los nas automações do ManyChat).
 # Manual (workflow_dispatch): gera os links curtos dos produtos das
 # automações de DM pela rota oficial de superfície
 # (surfaceLinksForState → generateShortLinkStrict), grava o cache

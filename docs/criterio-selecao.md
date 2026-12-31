@@ -366,7 +366,10 @@ exportado do portal. IDs de conversão/pedido/clique são gravados só como
 hash SHA-256; reimportar atualiza status sem duplicar agregado.
 
 Cadeia fonte → produto → anúncio → canal → resultado: posts novos geram
-short link com Sub IDs `zappa|telegram|mecanismo|fonte` (utmContent).
+short link com Sub IDs da cadeia vigente (até 2026-12-31,
+`zappa|telegram|mecanismo|fonte`; desde a migração de 2026-12-31,
+`fabio|telegram|produto|cliquepremiado` — ver a seção da migração no
+fim deste documento).
 Atribuição: **direct-item** quando itemId casa com post anterior dentro da
 janela de 7 dias; **subid-chain** quando Sub ID explícito prova
 canal/mecanismo/fonte (compra indireta credita fonte/canal, mecanismo é do
@@ -441,9 +444,12 @@ Correções implementadas no código e testadas (tests/audit-2026-12-23):
 - **Classe C/D/E fora da lane comum também na limpeza de fila**
   (trava de 22/12 aplicada no ciclo inteiro; exceções grandfathered
   de 22/12 registradas no código).
-- **Sub ID em todo post:** `zappa|telegram|<mecanismo>|<fonte>` no
-  link curto (fase 4 lê a cadeia; aprendizado calibra com dado real
-  futuro — sem dado, sem calibração inventada).
+- **Sub ID em todo post:** cadeia vigente no link curto (até 2026-12-31
+  era `zappa|telegram|<mecanismo>|<fonte>`; desde a migração de
+  2026-12-31, `fabio|telegram|<produto>|cliquepremiado` — ver a seção
+  da migração no fim deste documento). A fase 4 lê as duas cadeias;
+  aprendizado calibra com dado real futuro — sem dado, sem
+  calibração inventada.
 
 **P2 — suprimento e desejo real**
 - **Feed genérico ≤30% dos posts do dia** (teto aplicado na seleção;
@@ -605,4 +611,24 @@ Auditoria do mesmo dia ("Destrave dos validados"): **nenhuma das 6 entradas pend
 
 ## Post manual com link fixo — clareador do sistema clone (2026-12-30)
 
-Ordem direta do Fábio: postar no canal o clareador Clear Beauty (item `21699840214`, loja `1220447560`) com o link marcado do SISTEMA CLONE (`https://s.shopee.com.br/30qkcWD3n9`, cadeia `fabio|instagram|clareadordevirilha|cliquepremiado`) — o produto não veio da descoberta do robô. O ciclo normal NÃO serve para link fixo: a revalidação pré-post substitui a oferta pelos dados da API e gera link novo com a cadeia do robô. Rota criada no padrão das operações únicas existentes (apagar-mensagem/setup-canal): `src/postar-manual.ts` + workflow `postar-manual.yml` (dispatch, mesmo grupo de concorrência do piloto). O script busca os dados reais via `ShopeeClient.getOffer` (item fora da API = aborta), monta a legenda com `formatOfferMessage` (botão = `offer.shortUrl` fixo, precedência do próprio `offerLink()`), envia com `telegram.postOffer` e registra com `state.markPosted` + `recordPrice`; o workflow persiste o estado com o mesmo merge do pilot.yml. Trava anti-duplicata: item já em `state.posted` aborta. Nenhum portão de seleção muda — o caminho não enfileira nem descobre itens; é ordem direta registrada. Taxonomia: `clareador` virou mecanismo próprio em `src/dedup.ts` (categoria ampla `beleza`), fora do balde `outros`. Testes em `tests/postar-manual.test.mjs`.
+Ordem direta do Fábio: postar no canal o clareador Clear Beauty (item `21699840214`, loja `1220447560`) com o link marcado do SISTEMA CLONE (`https://s.shopee.com.br/30qkcWD3n9`, cadeia `fabio|instagram|clareadordevirilha|cliquepremiado`) — o produto não veio da descoberta do robô.
+
+O ciclo normal NÃO serve para link fixo: a revalidação pré-post substitui a oferta pelos dados da API e gera link novo com a cadeia do robô. Rota criada no padrão das operações únicas existentes (apagar-mensagem/setup-canal): `src/postar-manual.ts` + workflow `postar-manual.yml` (dispatch, mesmo grupo de concorrência do piloto). O script busca os dados reais via `ShopeeClient.getOffer` (item fora da API = aborta), monta a legenda com `formatOfferMessage` (botão = `offer.shortUrl` fixo, precedência do próprio `offerLink()`), envia com `telegram.postOffer` e registra com `state.markPosted` + `recordPrice`; o workflow persiste o estado com o mesmo merge do pilot.yml. Trava anti-duplicata: item já em `state.posted` aborta. Nenhum portão de seleção muda — o caminho não enfileira nem descobre itens; é ordem direta registrada. Taxonomia: `clareador` virou mecanismo próprio em `src/dedup.ts` (categoria ampla `beleza`), fora do balde `outros`. Testes em `tests/postar-manual.test.mjs`.
+
+## Migração da marcação — cadeia ÚNICA do sistema clone (Fábio, 2026-12-31)
+
+Decisão julgada e aprovada pelo Fábio em 2026-12-31 ("Aprovo trabalhar no repositório do robô e rodar a migração"): **toda a marcação de links da operação passa a ser a cadeia do sistema clone, `fabio|<canal>|<produto>|cliquepremiado`**, aposentando a cadeia `zappa|<canal>|<mecanismo>|<fonte>` na GERAÇÃO de links novos. Motivos registrados: (1) o dinheiro do modelo dissecado está no clique que marca o comprador por 7 dias na loja, e Telegram + Reels são as superfícies de maior volume de cliques — deixá-los fora do esquema era deixar a maior parte da marcação na mesa; (2) duas leituras com dados separados (Radar da Zappa × Espiã do clone) aprendiam devagar dos dois lados — com a cadeia única, todo clique marcado alimenta UMA leitura só (direta/indireta/sem atribuição); (3) a perda é pequena: sai da cadeia só o elemento FONTE, que continua registrado (ver mapeamento abaixo). Ressalva registrada na decisão: a janela de 7 dias é a premissa do sistema dissecado e a primeira prova real é o ciclo do clareador (janela até 06/01/2027); se a venda indireta não se materializar, a marcação reverte sem custo — link se troca na geração, não no que já foi postado.
+
+Como ficou cada superfície:
+
+- **Telegram (ciclo do piloto, `src/run.ts` + `src/chain.ts`):** post novo gera o link curto com `fabio|telegram|<produto>|cliquepremiado`. O elemento `<produto>` é o slug do mecanismo normalizado do produto, SOMENTE `[a-z0-9]` minúsculo, sem hífen (a Shopee rejeita hífen em subId — erro 11001; a correção de 2026-12-30 segue valendo).
+- **Instagram (DMs do ManyChat, `src/instagram-links.ts`):** mesma cadeia com canal `instagram`, por produto, gerada pela rota oficial de superfície (`surfaceLinksForState` → `generateShortLinkStrict`, cache `data/surface-links.json`). **Ação manual pendente pós-migração:** os links de DM gerados em 2026-12-30 com a cadeia legada precisam ser regerados pelo workflow `instagram-links` e recolados nas automações do ManyChat.
+- **Vitrine e pacotes:** o cartão usa o **link marcado do próprio produto** (o `shortUrl` do post, carregado do snapshot por `postedOffersForPacks`) + o UTM de analytics da superfície (`utm_source=instagram&utm_medium=vitrine`; `utm_source=whatsapp&utm_medium=group|channel`). A exceção criada em 2026-12-31 para o clareador (`data/vitrine-extra.json`) virou a regra geral; o mecanismo de extras continua existindo e intacto para produtos de fora do robô. A geração de link próprio de superfície da vitrine/pacotes (`zappa|vitrine|…`, `zappa|whatsapp|…`) foi aposentada.
+- **Post manual (`src/postar-manual.ts`):** sem mudança de comportamento — o link fixo definido pelo Fábio já é o da cadeia do clone; `POST_SUBIDS` segue só como registro contábil do post.
+- **Cache de links de superfície:** `SURFACE_LINKS_VERSION` subiu para 2 e o load DESCARTA cache de versão diferente — os links da v1 carregam a cadeia legada e não podem continuar sendo servidos nas DMs; a geração recomeça na cadeia única.
+
+**Leitura (Radar/Espiã) — as duas cadeias, para sempre:** `chainFromSubIds` (`src/results.ts`) reconhece a cadeia única (`fabio|…`: canal = 2º elemento, produto = 3º, marcador `cliquepremiado` ignorado) E a legada (`zappa|canal|mecanismo|fonte`). Nenhum dado já coletado se perde: cliques/conversões com a cadeia antiga continuam atribuindo canal/mecanismo/fonte como antes, e os agregados/calibração não mudam de semântica.
+
+**Mapeamento produto→fonte (o elemento que saiu da cadeia):** a fonte de cada produto continua registrada em três lugares — (1) `data/state.json` → `posted[<itemId>]` nos campos `referenceProfile` / `discoverySource` / `discoveryLane` (gravados pelo `markPosted` a cada post); (2) `data/validated-inbox.json` (origem da validação de cada candidato); (3) o log de referências da operação. Na leitura de resultados, `sourceByProductSlug` (`src/results.ts`) resolve a fonte de um registro `subid-chain` da cadeia nova procurando o slug do produto entre os posts: só atribui quando TODOS os posts daquele produto concordam numa única fonte; ambíguo ou ausente = fonte em branco, nunca inventada. Para atribuição `direct-item`, a fonte sempre veio do snapshot do post (sem mudança).
+
+**O que NÃO mudou:** nenhum portão de seleção, anti-repetição, teto, cooldown ou comportamento de postagem — só a marcação dos links e a leitura dela. Se a geração de link falhar, o piloto segue com o comportamento anterior (link longo/fallback) e a migração nunca é motivo para o robô deixar de postar.

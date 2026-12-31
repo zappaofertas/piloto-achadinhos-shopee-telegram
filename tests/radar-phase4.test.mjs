@@ -81,6 +81,70 @@ test('CSV oficial PT de vendas e cliques com delimitador, moeda e Sub IDs', () =
   assert.ok(resultCalibrationForOffer(state, { mechanism: 'descascador', category: 'cozinha', source: '@achadinhos_imperr' }).total <= 5);
 });
 
+test('migração 2026-12-31: cadeia ÚNICA fabio|canal|produto|cliquepremiado é lida — indireta credita canal e a fonte resolve pelo registro produto→fonte', () => {
+  const state = postedState();
+  const fabioConv = {
+    conversionId: 'conv-fabio-1', purchaseTime: '2026-12-21T15:00:00.000Z',
+    clickTime: '2026-12-21T14:00:00.000Z',
+    subIds: ['fabio', 'instagram', 'descascador', 'cliquepremiado'],
+    orders: [{ orderId: 'order-f1', orderStatus: 'COMPLETED', items: [{
+      itemId: '999', itemName: 'Caneca termossensível muda de cor', shopName: 'Loja Y',
+      itemPrice: 30, qty: 1, itemTotalCommission: 3,
+    }] }],
+  };
+  const summary = importConversions(state, [fabioConv], 'shopee-csv-commission', NOW);
+  assert.equal(summary.subidChain, 1);
+  const rec = Object.values(state.conversionResults)[0];
+  assert.equal(rec.attribution, 'subid-chain');
+  assert.equal(rec.channel, 'instagram');
+  assert.equal(rec.mechanism, 'descascador');
+  // Fonte NÃO está na cadeia nova: veio do snapshot de posted do produto.
+  assert.equal(rec.sourceProfile, 'achadinhos_imperr');
+  assert.equal(state.resultAggregates.channel.instagram.orders, 1);
+  assert.equal(state.resultAggregates.source.achadinhos_imperr.orders, 1);
+});
+
+test('migração 2026-12-31: clique com a cadeia ÚNICA atribui canal e fonte pelo registro; marcador cliquepremiado não vaza', () => {
+  const state = postedState();
+  importClicks(state, [{
+    clickId: 'ck-fabio-1', clickTime: '2026-12-21T14:00:00.000Z', itemId: '888',
+    itemName: 'Outro produto qualquer', clicks: 5,
+    subIds: ['fabio', 'telegram', 'descascador', 'cliquepremiado'],
+  }], 'shopee-csv-clicks', NOW);
+  const rec = Object.values(state.clickResults)[0];
+  assert.equal(rec.attribution, 'subid-chain');
+  assert.equal(rec.channel, 'telegram');
+  assert.equal(rec.mechanism, 'descascador');
+  assert.equal(rec.sourceProfile, 'achadinhos_imperr');
+  assert.equal(state.resultAggregates.source.achadinhos_imperr.clicks, 5);
+  assert.equal(state.resultAggregates.mechanism.cliquepremiado, undefined);
+});
+
+test('migração 2026-12-31: produto→fonte ambíguo no registro NÃO inventa fonte', () => {
+  const state = emptyState();
+  markPosted(state, makeOffer({
+    itemId: '100', title: 'Descascador elétrico automático de legumes',
+    category: 'cozinha', keyword: 'descascador', referenceProfile: '@perfil_a',
+  }), '2026-12-20T12:00:00.000Z');
+  markPosted(state, makeOffer({
+    itemId: '101', title: 'Descascador elétrico automático de legumes',
+    category: 'cozinha', keyword: 'descascador', referenceProfile: '@perfil_b',
+  }), '2026-12-21T12:00:00.000Z');
+  const fabioConv = {
+    conversionId: 'conv-fabio-2', purchaseTime: '2026-12-21T15:00:00.000Z',
+    clickTime: '2026-12-21T14:00:00.000Z',
+    subIds: ['fabio', 'instagram', 'descascador', 'cliquepremiado'],
+    orders: [{ orderId: 'order-f2', orderStatus: 'COMPLETED', items: [{
+      itemId: '999', itemName: 'Caneca termossensível muda de cor',
+      itemPrice: 30, qty: 1, itemTotalCommission: 3,
+    }] }],
+  };
+  importConversions(state, [fabioConv], 'shopee-csv-commission', NOW);
+  const rec = Object.values(state.conversionResults)[0];
+  assert.equal(rec.attribution, 'subid-chain');
+  assert.equal(rec.sourceProfile, undefined);
+});
+
 test('calibração exige amostra mínima', () => {
   const state = emptyState();
   markPosted(state, makeOffer({ itemId: '100', title: 'Descascador elétrico automático' }), '2026-12-21T12:00:00.000Z');

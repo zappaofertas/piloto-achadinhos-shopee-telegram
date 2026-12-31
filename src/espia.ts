@@ -12,10 +12,14 @@
  *   atribuição 'direct-item' do Radar (item casa com post da Zappa na
  *   janela de atribuição). É a venda do produto anunciado.
  * - INDIRETA: a origem é comprovada pela cadeia de Sub ID
- *   ('subid-chain': zappa|canal|mecanismo|fonte), mas o item comprado
- *   é OUTRO — o clique no post X rendeu a compra do produto Y. O Radar
- *   credita canal/fonte; o mecanismo registrado é o do item comprado,
- *   nunca o do anunciado.
+ *   ('subid-chain': fabio|canal|produto|cliquepremiado desde
+ *   2026-12-31; legada zappa|canal|mecanismo|fonte nos dados
+ *   anteriores), mas o item comprado é OUTRO — o clique no post X
+ *   rendeu a compra do produto Y. O Radar credita canal/fonte; o
+ *   mecanismo registrado é o do item comprado, nunca o do anunciado.
+ *   Na cadeia única a fonte não vem no link: ela é resolvida pelo
+ *   registro produto→fonte de `state.posted` (results.ts), e fica
+ *   ausente quando o registro é ambíguo — nunca inventada.
  * - SEM ATRIBUIÇÃO: sem Sub ID e sem item de origem conhecido
  *   ('aggregate-only') — o caso legado. Entra no total da conta, mas
  *   NÃO prova origem nenhuma: nem direta, nem indireta. O "Tipo de
@@ -195,7 +199,7 @@ export function renderEspiaMarkdown(reading: EspiaReading): string {
       lines.push(`| ${row.channel} | ${row.orders} | ${row.completedOrders} | ${brl(row.commission)} |`);
     }
     lines.push('');
-    lines.push('Canal vindo do Sub ID é a cadeia Zappa; canal vindo do Relatório de Comissão é o rótulo da própria Shopee (descritivo, não prova origem Zappa).');
+    lines.push('Canal vindo do Sub ID é a cadeia da operação (fabio|…|cliquepremiado; legada zappa|… nos dados até 2026-12-31); canal vindo do Relatório de Comissão é o rótulo da própria Shopee (descritivo, não prova origem).');
   } else {
     lines.push('Nenhum pedido com canal registrado.');
   }

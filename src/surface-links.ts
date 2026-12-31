@@ -1,23 +1,31 @@
 /**
- * Links por superfície com a cadeia de Sub IDs (auditoria 2026-12-30).
+ * Links por superfície com a cadeia de Sub IDs (auditoria 2026-12-30;
+ * cadeia ÚNICA do sistema clone desde 2026-12-31 — ver chain.ts).
  *
- * Problema: o Sub ID é gravado no link curto NO MOMENTO da geração
- * (API generateShortLink da Shopee). As páginas (vitrine/pacotes)
+ * Problema original: o Sub ID é gravado no link curto NO MOMENTO da
+ * geração (API generateShortLink da Shopee). As superfícies
  * reaproveitavam o link do post do Telegram — cliques nelas ou não
  * tinham cadeia (posts anteriores a 2026-12-21) ou eram creditados ao
  * canal errado (telegram). Resultado medido: 85 cliques reais em
  * 90 dias, 0 com Sub ID; calibração do Radar zerada.
  *
- * Solução: cada superfície gera os SEUS links curtos, com
- * `zappa|<canal-da-superfície>|mecanismo|fonte`, uma única vez por
- * produto/superfície, guardados em cache próprio
+ * Desenho atual (migração 2026-12-31): a cadeia é única
+ * (`fabio|canal|produto|cliquepremiado`) e o link que manda é o do
+ * PRODUTO. Vitrine e pacotes NÃO geram mais link próprio de
+ * superfície: o cartão usa o link marcado do próprio produto (o
+ * shortUrl do post) + o UTM de analytics da superfície (regra geral
+ * que nasceu como exceção do clareador em data/vitrine-extra.json).
+ * Quem continua gerando link por superfície neste módulo é o
+ * Instagram (DMs do ManyChat, canal `instagram` — src/instagram-links.ts):
+ * a DM é superfície própria, com cadeia `fabio|instagram|produto|cliquepremiado`,
+ * uma única vez por produto, guardada em cache próprio
  * (data/surface-links.json — arquivo separado do state.json para não
- * disputar escrita com o ciclo do piloto; quem commita é o passo de
- * páginas do workflow, junto das páginas).
+ * disputar escrita com o ciclo do piloto; quem commita é o workflow
+ * instagram-links).
  *
  * Sem credenciais Shopee ou com qualquer falha da API, a resolução
- * devolve o que houver em cache e a página cai no link do post —
- * página nunca quebra por causa de link de superfície.
+ * devolve o que houver em cache — a DM cai no link do post e nada
+ * quebra por causa de link de superfície.
  */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
@@ -26,7 +34,13 @@ import { ShopeeClient } from './shopee.js';
 import { subIdsForPosted } from './chain.js';
 import type { PilotState, PostedRecord } from './types.js';
 
-export const SURFACE_LINKS_VERSION = 1;
+/**
+ * Versão do cache. v2 = migração 2026-12-31: links gravados na v1
+ * carregam a cadeia LEGADA (zappa|canal|mecanismo|fonte) e NÃO podem
+ * mais ser servidos como link de DM/superfície — o load descarta o
+ * cache de versão diferente e a geração recomeça na cadeia única.
+ */
+export const SURFACE_LINKS_VERSION = 2;
 /** Caminho padrão do cache (mesma convenção do state: relativo à raiz do repo). */
 export const DEFAULT_SURFACE_LINKS_PATH = resolve('data/surface-links.json');
 /**
@@ -47,7 +61,12 @@ export function emptySurfaceLinkCache(): SurfaceLinkCache {
   return { version: SURFACE_LINKS_VERSION, links: {} };
 }
 
-/** Lê o cache; arquivo ausente/corrompido vira cache vazio (nunca lança). */
+/**
+ * Lê o cache; arquivo ausente/corrompido vira cache vazio (nunca
+ * lança). Cache de VERSÃO diferente da atual também é descartado:
+ * os links dele foram gerados com outra cadeia (v1 = legada zappa|…)
+ * e servi-los manteria a marcação antiga viva nas DMs.
+ */
 export function loadSurfaceLinkCache(path: string = DEFAULT_SURFACE_LINKS_PATH): SurfaceLinkCache {
   try {
     if (!existsSync(path)) return emptySurfaceLinkCache();
@@ -55,6 +74,7 @@ export function loadSurfaceLinkCache(path: string = DEFAULT_SURFACE_LINKS_PATH):
     if (
       typeof parsed === 'object' &&
       parsed !== null &&
+      (parsed as SurfaceLinkCache).version === SURFACE_LINKS_VERSION &&
       typeof (parsed as SurfaceLinkCache).links === 'object' &&
       (parsed as SurfaceLinkCache).links !== null
     ) {
@@ -220,7 +240,7 @@ export async function surfaceLinksForState(opts: {
     }
   }
   if (result.generated > 0) {
-    log(`[surface-links] ${opts.canal}: ${result.generated} link(s) novo(s) com a cadeia zappa|${opts.canal}|…`);
+    log(`[surface-links] ${opts.canal}: ${result.generated} link(s) novo(s) com a cadeia fabio|${opts.canal}|…|cliquepremiado`);
   }
   if (result.failed > 0) {
     log(`[surface-links] ${opts.canal}: ${result.failed} geração(ões) sem link novo (API devolveu a origem) — tentam de novo no próximo ciclo.`);
@@ -229,10 +249,13 @@ export async function surfaceLinksForState(opts: {
 }
 
 /**
- * Aplica os links de superfície sobre as ofertas reconstruídas do
- * estado (as páginas usam `affiliateUrl` como base do link do
- * cartão). Só troca onde há link resolvido; o resto fica com o link
- * do post. Devolve quantas ofertas foram trocadas.
+ * Aplica os links de superfície sobre ofertas reconstruídas do estado
+ * (quem consome usa `affiliateUrl` como base do link final). Só troca
+ * onde há link resolvido; o resto fica com o link do post. Devolve
+ * quantas ofertas foram trocadas. Desde a migração 2026-12-31 as
+ * páginas (vitrine/pacotes) não usam mais esta troca — o cartão delas
+ * é o link do próprio produto; a função segue disponível para
+ * consumidores de superfície (ex.: Instagram).
  */
 export function applySurfaceLinks<T extends { itemId: string; affiliateUrl: string; shortUrl?: string }>(
   offers: T[],

@@ -8,7 +8,7 @@ anunciado. Ela lê as conversões oficiais importadas no estado do robô
 | Classe | Significado |
 |---|---|
 | **DIRETA** | Item comprado = item do post/link de origem (atribuição `direct-item` do Radar: o item casa com um post da Zappa na janela de 7 dias). É a venda do produto anunciado. |
-| **INDIRETA** | A origem é comprovada pela cadeia de Sub ID (`zappa|canal|mecanismo|fonte`, atribuição `subid-chain`), mas o item comprado é **outro**. O clique no post X rendeu a compra do produto Y. Credita canal/fonte; o mecanismo contado é o do item comprado, nunca o do anunciado. |
+| **INDIRETA** | A origem é comprovada pela cadeia de Sub ID (`fabio|canal|produto|cliquepremiado` desde 2026-12-31; legada `zappa|canal|mecanismo|fonte` nos dados anteriores — atribuição `subid-chain`), mas o item comprado é **outro**. O clique no post X rendeu a compra do produto Y. Credita canal/fonte; o mecanismo contado é o do item comprado, nunca o do anunciado. |
 | **SEM ATRIBUIÇÃO** | Sem Sub ID e sem item de origem conhecido (`aggregate-only`) — o caso legado. Entra no total da conta, mas não prova origem nenhuma. |
 
 Regras honestas da leitura:

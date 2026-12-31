@@ -1617,10 +1617,12 @@ async function tryPostOffer(
   // Short link (só com credenciais; sem elas, usa a URL original).
   if (hasShopeeCredentials(cfg) && offer.affiliateUrl && !offer.shortUrl) {
     try {
-      // Fase 4: cadeia explícita zappa|canal|mecanismo|fonte no
-      // utmContent/Sub ID. Sem isso, conversão vira agregado sem dono.
-      // Montagem única em chain.ts — a mesma usada pelas páginas
-      // (vitrine/whatsapp) com o canal de cada superfície.
+      // Cadeia ÚNICA fabio|telegram|produto|cliquepremiado no
+      // utmContent/Sub ID (migração 2026-12-31; antes era
+      // zappa|canal|mecanismo|fonte). Sem isso, conversão vira
+      // agregado sem dono. Montagem única em chain.ts — a mesma
+      // usada pelo Instagram (DMs) com o canal de cada superfície;
+      // vitrine/pacotes reusam este link do post.
       offer.subIds = subIdsForOffer('telegram', offer);
       offer.shortUrl = await client.generateShortLink(offer.affiliateUrl, offer.keyword, offer.subIds);
     } catch {

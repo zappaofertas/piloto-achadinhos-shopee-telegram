@@ -11,11 +11,14 @@
  * utm_source=instagram&utm_medium=vitrine. Busca por texto e filtro
  * por categoria no próprio navegador (sem servidor).
  *
- * Marcação (2026-12-30): o link do cartão é o link curto PRÓPRIO da
- * vitrine, gerado com a cadeia zappa|vitrine|mecanismo|fonte e
- * cacheado em data/surface-links.json (ver surface-links.ts); o UTM
- * acima segue como convenção de analytics. Sem link de superfície
- * resolvido, cai no link do post (comportamento antigo).
+ * Marcação (migração 2026-12-31): o link do cartão é o link marcado
+ * do PRÓPRIO produto — o shortUrl do post, hoje na cadeia única
+ * fabio|telegram|produto|cliquepremiado (ver chain.ts) — + o UTM
+ * acima como convenção de analytics da superfície. A geração de
+ * link próprio da vitrine (zappa|vitrine|…, de 2026-12-30) foi
+ * aposentada: a exceção dos extras abaixo (link próprio do produto)
+ * virou a regra geral. Sem shortUrl no snapshot, cai na affiliateUrl
+ * do post.
  *
  * Produtos EXTRAS (2026-12-31): data/vitrine-extra.json lista produtos
  * cuja cadeia de rastreio NÃO é a do robô (ex.: sistema clone Clique
@@ -46,8 +49,6 @@ import { fileURLToPath } from 'node:url';
 import { DEFAULT_STATE_PATH, loadState } from './state.js';
 import { escapeHtml, formatBRL, formatCompactNumber, offerLink, truncate } from './templates.js';
 import { downloadPackImages, postedOffersForPacks, sanitizeImageBase, type FetchLike } from './whatsapp-page.js';
-import { applySurfaceLinks, surfaceLinksForState } from './surface-links.js';
-import type { ShopeeClient } from './shopee.js';
 import { normalizeTitle } from './dedup.js';
 import type { Offer } from './types.js';
 
@@ -420,12 +421,6 @@ export interface GenerateVitrineOptions {
   log?: (msg: string) => void;
   now?: Date;
   fetchFn?: FetchLike;
-  /** Cache de links por superfície (testes). Padrão: data/surface-links.json. */
-  surfaceCachePath?: string;
-  /** Cliente Shopee injetável (testes: mock, nunca rede). */
-  surfaceClient?: Pick<ShopeeClient, 'generateShortLink'>;
-  /** Teto de links novos de superfície por geração (testes). */
-  surfaceMaxNew?: number;
   /** Arquivo de produtos extras. Padrão: vitrine-extra.json ao lado do state. */
   extraPath?: string;
 }
@@ -444,28 +439,13 @@ export async function generateVitrinePage(
   const outDir = resolve(opts.outDir ?? DEFAULT_VITRINE_OUT_DIR);
   const state = loadState(statePath);
   const offers = dedupeSimilarOffers(postedOffersForPacks(state, VITRINE_LIMIT));
-  // Links da superfície com a cadeia zappa|vitrine|mecanismo|fonte
-  // (auditoria 2026-12-30): sem isso o cartão reusava o link do post
-  // do Telegram — clique creditado ao canal errado — ou link antigo
-  // sem cadeia nenhuma. Best-effort: qualquer falha mantém o link do
-  // post e a página sai igual.
-  try {
-    const { links } = await surfaceLinksForState({
-      state,
-      statePath,
-      canal: 'vitrine',
-      itemIds: offers.map((o) => o.itemId),
-      cachePath: opts.surfaceCachePath,
-      ...(opts.surfaceClient ? { client: opts.surfaceClient } : {}),
-      maxNew: opts.surfaceMaxNew,
-      log: opts.log,
-    });
-    applySurfaceLinks(offers, links);
-  } catch { /* link de superfície nunca derruba a vitrine */ }
-  // Extras (fora do robô) entram DEPOIS da marcação de superfície: o
-  // link deles é a cadeia própria do produto e não pode ser trocado
-  // pela cadeia zappa|vitrine (ver cabeçalho). Eles só ganham o UTM
-  // de analytics no render, como qualquer cartão.
+  // Marcação (migração 2026-12-31): sem troca de link — o cartão usa
+  // o link marcado do próprio produto (shortUrl do post, carregado
+  // por postedOffersForPacks) + UTM da vitrine no render. Extras
+  // (fora do robô) seguem a mesma regra pelo mesmo motivo: o link
+  // deles é a cadeia própria do produto e não pode ser trocado
+  // (ver cabeçalho). Eles só ganham o UTM de analytics no render,
+  // como qualquer cartão.
   const extraPath =
     opts.extraPath ?? join(dirname(resolve(statePath)), VITRINE_EXTRA_FILENAME);
   const allOffers = mergeVitrineExtras(offers, loadVitrineExtras(extraPath));

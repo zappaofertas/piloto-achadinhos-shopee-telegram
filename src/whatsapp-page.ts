@@ -60,8 +60,6 @@ import { curateDisplay } from './display-curation.js';
 import { DEFAULT_STATE_PATH, loadState } from './state.js';
 import { escapeHtml, formatBRL, truncate } from './templates.js';
 import { formatWhatsAppPack, WHATSAPP_CHANNEL_UTM_MEDIUM } from './whatsapp-pack.js';
-import { applySurfaceLinks, surfaceLinksForState } from './surface-links.js';
-import type { ShopeeClient } from './shopee.js';
 import type { Offer, PilotState } from './types.js';
 
 /** Grupo do WhatsApp da Zappa (criado pelo Fábio em 10/12/2026; antes era um canal). */
@@ -446,12 +444,6 @@ export interface GeneratePacksOptions {
   log?: (msg: string) => void;
   /** "Agora" injetável (testes). Padrão: new Date(). */
   now?: Date;
-  /** Cache de links por superfície (testes). Padrão: data/surface-links.json. */
-  surfaceCachePath?: string;
-  /** Cliente Shopee injetável (testes: mock, nunca rede). */
-  surfaceClient?: Pick<ShopeeClient, 'generateShortLink'>;
-  /** Teto de links novos de superfície por geração (testes). */
-  surfaceMaxNew?: number;
 }
 
 export interface GeneratePacksResult {
@@ -496,6 +488,12 @@ export function postedOffersForPacks(state: PilotState, limit = PACKS_POSTED_LIM
       commissionRate: 0,
       commission: 0,
       affiliateUrl: r.affiliateUrl as string,
+      // Link marcado do PRÓPRIO produto (o curto gerado na postagem,
+      // com a cadeia do post): desde a migração 2026-12-31 o cartão
+      // dos pacotes/vitrine usa ele (offerLink prioriza shortUrl) +
+      // UTM de analytics da superfície — sem link próprio de
+      // superfície. Sem shortUrl no snapshot, cai na affiliateUrl.
+      ...(r.shortUrl ? { shortUrl: r.shortUrl } : {}),
       keyword: r.category ?? '',
       category: r.category ?? '',
       score: 0,
@@ -526,26 +524,14 @@ export async function generatePacksPage(opts: GeneratePacksOptions = {}): Promis
     source === 'posted'
       ? posted
       : state.queue.filter((o) => !BLOCKED_ITEM_IDS.has(o.itemId)).sort((a, b) => b.score - a.score || b.discountPct - a.discountPct);
-  // Links da superfície com a cadeia zappa|whatsapp|mecanismo|fonte
-  // (auditoria 2026-12-30): sem isso o pacote reusava o link do post
-  // do Telegram — clique creditado ao canal errado — ou link antigo
-  // sem cadeia nenhuma. Best-effort: qualquer falha mantém o link do
-  // post e a página sai igual.
-  if (source === 'posted') {
-    try {
-      const { links } = await surfaceLinksForState({
-        state,
-        statePath,
-        canal: 'whatsapp',
-        itemIds: sorted.map((o) => o.itemId),
-        cachePath: opts.surfaceCachePath,
-        ...(opts.surfaceClient ? { client: opts.surfaceClient } : {}),
-        maxNew: opts.surfaceMaxNew,
-        log,
-      });
-      applySurfaceLinks(sorted, links);
-    } catch { /* link de superfície nunca derruba a página de pacotes */ }
-  }
+  // Marcação (migração 2026-12-31): o cartão usa o link marcado do
+  // PRÓPRIO produto — o shortUrl do post, hoje na cadeia única
+  // fabio|telegram|produto|cliquepremiado — carregado por
+  // postedOffersForPacks, + o UTM de analytics desta superfície no
+  // texto do pacote. A geração de link próprio de superfície
+  // (zappa|whatsapp|…, auditoria 2026-12-30) foi aposentada: a
+  // exceção do clareador (link próprio do produto na vitrine) virou
+  // a regra geral de vitrine e pacotes.
   const imageFiles = await downloadPackImages(sorted, imgDir, opts.fetchFn ?? fetch, log);
   const pruned = prunePackImages(imgDir, new Set(imageFiles.values()));
   const generatedAt = (opts.now ?? new Date()).toISOString();

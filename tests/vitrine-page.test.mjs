@@ -244,8 +244,6 @@ test('extras: página gerada traz o extra com o link PRÓPRIO (cadeia dele, sem 
       headers: { get: () => 'image/jpeg' },
       arrayBuffer: async () => new Uint8Array([255, 216, 255]).buffer,
     }),
-    surfaceClient: { generateShortLink: async () => 'https://s.shopee.com.br/SUPERFICIE' },
-    surfaceCachePath: join(dir, 'surface-links.json'),
   });
   assert.equal(result.offers, 2);
   const html = readFileSync(result.pagePath, 'utf-8');

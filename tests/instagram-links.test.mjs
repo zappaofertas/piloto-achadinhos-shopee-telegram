@@ -44,7 +44,7 @@ test('padrão são os 4 produtos das DMs, canal instagram', () => {
   ]);
 });
 
-test('gera pela rota de superfície com canal instagram e reporta a cadeia sem hífen', async () => {
+test('gera pela rota de superfície com canal instagram e reporta a cadeia ÚNICA sem hífen (migração 2026-12-31)', async () => {
   const calls = [];
   const results = await generateInstagramDmLinks({
     state,
@@ -70,12 +70,12 @@ test('gera pela rota de superfície com canal instagram e reporta a cadeia sem h
   assert.deepEqual(results, [
     {
       itemId: '58214463579',
-      chain: 'zappa|instagram|caneca|emagrecerpermanente',
+      chain: 'fabio|instagram|caneca|cliquepremiado',
       url: 'https://s.shopee.com.br/IGCANECA1',
     },
     {
       itemId: '23698370339',
-      chain: 'zappa|instagram|casainteligente|core',
+      chain: 'fabio|instagram|casainteligente|cliquepremiado',
       url: 'https://s.shopee.com.br/IGTOMADA1',
     },
   ]);
@@ -95,7 +95,7 @@ test('item fora do posted ou sem link resolvido volta url null', async () => {
     }),
   });
   assert.equal(results[0].url, null);
-  assert.equal(results[0].chain, 'zappa|instagram|caneca|emagrecerpermanente');
+  assert.equal(results[0].chain, 'fabio|instagram|caneca|cliquepremiado');
   assert.equal(results[1].url, null);
   assert.equal(results[1].chain, '');
 });
