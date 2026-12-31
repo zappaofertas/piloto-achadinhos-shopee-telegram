@@ -9830,6 +9830,31 @@
         "learning": 0,
         "total": 77
       }
+    },
+    "21699840214": {
+      "postedAt": "2026-12-31T03:09:03.954Z",
+      "telegramMessageId": 262,
+      "price": 28.99,
+      "title": "Clareador De Axilas, Virilhas, Corporal e Íntimo - Clear Beauty",
+      "category": "manual",
+      "mechanism": "clareador",
+      "broadCategory": "beleza",
+      "shopName": "Vision Express",
+      "shopId": "1220447560",
+      "channel": "telegram",
+      "subIds": [
+        "fabio",
+        "instagram",
+        "clareadordevirilha",
+        "cliquepremiado"
+      ],
+      "shortUrl": "https://s.shopee.com.br/30qkcWD3n9",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820lz-mt40v57jztomd3",
+      "affiliateUrl": "https://s.shopee.com.br/3LTbCgHU1R",
+      "originalPrice": 28.99,
+      "discountPct": 76,
+      "rating": 4.8,
+      "sold": 6848
     }
   },
   "queue": [
@@ -10021,8 +10046,8 @@
   "failures": 0,
   "paused": false,
   "postsToday": {
-    "date": "2026-12-30",
-    "count": 7
+    "date": "2026-12-31",
+    "count": 1
   },
   "lastRunAt": "2026-12-31T02:55:06.709Z",
   "priceHistory": {
@@ -12041,6 +12066,16 @@
         "price": 199,
         "at": "2026-12-30T22:10:19.202Z"
       }
+    ],
+    "21699840214": [
+      {
+        "price": 28.99,
+        "at": "2026-12-31T03:09:03.954Z"
+      },
+      {
+        "price": 28.99,
+        "at": "2026-12-31T03:09:03.954Z"
+      }
     ]
   },
   "nextPostAfter": "2026-12-30T22:27:19.202Z",
@@ -13817,6 +13852,15 @@
       "commission": 0,
       "lastPostedAt": "2026-12-30T22:10:19.202Z",
       "updatedAt": "2026-12-30T22:10:19.202Z"
+    },
+    "clareador": {
+      "posts": 1,
+      "clicks": 0,
+      "entries": 0,
+      "sales": 0,
+      "commission": 0,
+      "lastPostedAt": "2026-12-31T03:09:03.954Z",
+      "updatedAt": "2026-12-31T03:09:03.954Z"
     }
   },
   "radarObservations": {
