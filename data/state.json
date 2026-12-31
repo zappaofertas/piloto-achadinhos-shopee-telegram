@@ -10023,6 +10023,31 @@
         "learning": 0,
         "total": 74
       }
+    },
+    "22894684787": {
+      "postedAt": "2026-12-31T20:54:04.065Z",
+      "telegramMessageId": 267,
+      "price": 46.88,
+      "title": "Escova Secadora e Alisadora 3 em 1 — 110V e 220v – Cabelos Lisos e Brilhantes em Minutos!",
+      "category": "manual",
+      "mechanism": "escova-secadora",
+      "broadCategory": "beleza",
+      "shopName": "ESC BOUTIQUES",
+      "shopId": "371687721",
+      "channel": "telegram",
+      "subIds": [
+        "fabio",
+        "instagram",
+        "escovasecadora",
+        "cliquepremiado"
+      ],
+      "shortUrl": "https://s.shopee.com.br/6fk3zftOSv",
+      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-821fe-mh0k6qkyxb0t04",
+      "affiliateUrl": "https://s.shopee.com.br/7KzkmoSPPI",
+      "originalPrice": 46.88,
+      "discountPct": 33,
+      "rating": 4.8,
+      "sold": 5346
     }
   },
   "queue": [],
@@ -10030,7 +10055,7 @@
   "paused": false,
   "postsToday": {
     "date": "2026-12-31",
-    "count": 5
+    "count": 6
   },
   "lastRunAt": "2026-12-31T20:40:29.784Z",
   "priceHistory": {
@@ -12093,6 +12118,16 @@
         "price": 19.99,
         "at": "2026-12-31T16:55:58.744Z"
       }
+    ],
+    "22894684787": [
+      {
+        "price": 46.88,
+        "at": "2026-12-31T20:54:04.065Z"
+      },
+      {
+        "price": 46.88,
+        "at": "2026-12-31T20:54:04.065Z"
+      }
     ]
   },
   "nextPostAfter": "2026-12-31T17:10:17.832Z",
@@ -13932,6 +13967,15 @@
       "calibration": 0,
       "lastPostedAt": "2026-12-21T14:56:57.740Z",
       "updatedAt": "2026-12-22T18:15:21.115Z"
+    },
+    "escova-secadora": {
+      "posts": 1,
+      "clicks": 0,
+      "entries": 0,
+      "sales": 0,
+      "commission": 0,
+      "lastPostedAt": "2026-12-31T20:54:04.065Z",
+      "updatedAt": "2026-12-31T20:54:04.065Z"
     }
   },
   "radarObservations": {
