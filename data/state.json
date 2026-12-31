@@ -10353,7 +10353,7 @@
     "date": "2026-12-31",
     "count": 5
   },
-  "lastRunAt": "2026-12-31T18:40:06.837Z",
+  "lastRunAt": "2026-12-31T18:55:20.177Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -23711,7 +23711,7 @@
   "lastResultImportAt": "2026-12-30T19:21:43.243Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-31T18:40:06.837Z"
+    "checkedAt": "2026-12-31T18:55:20.177Z"
   },
   "channelMembersHistory": [
     {
