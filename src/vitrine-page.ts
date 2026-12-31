@@ -17,16 +17,31 @@
  * acima segue como convenção de analytics. Sem link de superfície
  * resolvido, cai no link do post (comportamento antigo).
  *
+ * Produtos EXTRAS (2026-12-31): data/vitrine-extra.json lista produtos
+ * cuja cadeia de rastreio NÃO é a do robô (ex.: sistema clone Clique
+ * Premiado do Fábio) e que precisam aparecer na vitrine — o destino
+ * do link da bio — com o link PRÓPRIO. Eles entram no TOPO da grade,
+ * NÃO passam pela curadoria de exibição nem pela marcação de
+ * superfície (trocar a cadeia quebraria o rastreio de origem) e, se
+ * houver registro postado do mesmo itemId, o extra SOBRESCREVE esse
+ * registro só na exibição da vitrine (o state, o dedup e as outras
+ * superfícies não são tocados). Arquivo ausente/inválido = sem
+ * extras; a geração nunca quebra por causa dele. A foto de um extra
+ * pode morar em zappa/vitrine/img-extra/ (URL pública do Pages no
+ * campo imageUrl): o cache local de imagens baixa dela como de
+ * qualquer outra.
+ *
  * Preço honesto: só preço + % oficial; nunca de/por inventado (a API
  * não devolve preço de lista). O preço é o do momento da postagem e a
  * página avisa que pode mudar na loja.
  *
  * Uso: npm run vitrine-page
  * Variáveis: STATE_PATH (padrão data/state.json), VITRINE_OUT_DIR
- * (padrão zappa/vitrine). Nunca escreve em data/state.json.
+ * (padrão zappa/vitrine), VITRINE_EXTRA_PATH (padrão:
+ * vitrine-extra.json ao lado do state). Nunca escreve em data/state.json.
  */
-import { existsSync, mkdirSync, readdirSync, writeFileSync } from 'node:fs';
-import { join, resolve } from 'node:path';
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { DEFAULT_STATE_PATH, loadState } from './state.js';
 import { escapeHtml, formatBRL, formatCompactNumber, offerLink, truncate } from './templates.js';
@@ -41,6 +56,97 @@ export const VITRINE_PAGE_URL =
 export const DEFAULT_VITRINE_OUT_DIR = 'zappa/vitrine';
 /** Todos os postados com snapshot; teto alto só evita página infinita. */
 export const VITRINE_LIMIT = 500;
+
+/** Nome do arquivo de produtos extras, ao lado do state (data/). */
+export const VITRINE_EXTRA_FILENAME = 'vitrine-extra.json';
+
+/** Entrada bruta de data/vitrine-extra.json (produto fora do robô). */
+export interface VitrineExtraEntry {
+  itemId?: unknown;
+  title?: unknown;
+  imageUrl?: unknown;
+  price?: unknown;
+  originalPrice?: unknown;
+  discountPct?: unknown;
+  rating?: unknown;
+  sold?: unknown;
+  category?: unknown;
+  affiliateUrl?: unknown;
+  postedAt?: unknown;
+  [key: string]: unknown;
+}
+
+function extraNumber(v: unknown, fallback: number): number {
+  return typeof v === 'number' && Number.isFinite(v) ? v : fallback;
+}
+
+/**
+ * Lê os produtos extras da vitrine (data/vitrine-extra.json).
+ * Best-effort: arquivo ausente, JSON inválido ou entrada sem
+ * itemId/título/link http/preço > 0 é ignorado — extra nunca quebra
+ * a geração. O link NÃO é reescrito por ninguém: é a cadeia do
+ * próprio produto (ex.: sistema clone), que o Fábio quer rastreando.
+ */
+export function loadVitrineExtras(extraPath: string): Offer[] {
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(readFileSync(extraPath, 'utf-8'));
+  } catch {
+    return [];
+  }
+  if (!Array.isArray(parsed)) return [];
+  const offers: Offer[] = [];
+  for (const raw of parsed as VitrineExtraEntry[]) {
+    if (!raw || typeof raw !== 'object') continue;
+    const itemId = typeof raw.itemId === 'string' ? raw.itemId.trim() : '';
+    const title = typeof raw.title === 'string' ? raw.title.trim() : '';
+    const affiliateUrl = typeof raw.affiliateUrl === 'string' ? raw.affiliateUrl.trim() : '';
+    const price = extraNumber(raw.price, 0);
+    if (!itemId || !title || !/^https?:\/\//i.test(affiliateUrl) || price <= 0) continue;
+    const postedAt =
+      typeof raw.postedAt === 'string' && !Number.isNaN(Date.parse(raw.postedAt))
+        ? raw.postedAt
+        : '1970-01-01T00:00:00.000Z';
+    const category = typeof raw.category === 'string' ? raw.category : '';
+    offers.push({
+      id: itemId,
+      source: 'shopee',
+      itemId,
+      title,
+      imageUrl: typeof raw.imageUrl === 'string' ? raw.imageUrl : '',
+      price,
+      originalPrice: extraNumber(raw.originalPrice, price),
+      discountPct: extraNumber(raw.discountPct, 0),
+      rating: extraNumber(raw.rating, 0),
+      sold: extraNumber(raw.sold, 0),
+      commissionRate: 0,
+      commission: 0,
+      affiliateUrl,
+      keyword: category,
+      category,
+      score: 0,
+      firstSeenAt: postedAt,
+      lastPrice: price,
+      lastCheckedAt: postedAt,
+      postedAt,
+    });
+  }
+  return offers;
+}
+
+/**
+ * Extras no topo da grade. Extra com itemId também postado SOBRESCREVE
+ * o registro postado na exibição (some a duplicata): é o mecanismo
+ * para preservar a cadeia própria do produto na vitrine — o registro
+ * postado continua mandando no state, no Telegram e nas outras
+ * superfícies. Respeita o teto da vitrine.
+ */
+export function mergeVitrineExtras(offers: Offer[], extras: Offer[]): Offer[] {
+  if (extras.length === 0) return offers;
+  const extraIds = new Set(extras.map((e) => e.itemId));
+  const rest = offers.filter((o) => !extraIds.has(o.itemId));
+  return [...extras, ...rest].slice(0, VITRINE_LIMIT);
+}
 
 /** Link de afiliado com UTM da vitrine ('' sem link http válido). */
 export function vitrineLink(offer: Offer): string {
@@ -320,6 +426,8 @@ export interface GenerateVitrineOptions {
   surfaceClient?: Pick<ShopeeClient, 'generateShortLink'>;
   /** Teto de links novos de superfície por geração (testes). */
   surfaceMaxNew?: number;
+  /** Arquivo de produtos extras. Padrão: vitrine-extra.json ao lado do state. */
+  extraPath?: string;
 }
 
 export interface GenerateVitrineResult {
@@ -354,21 +462,28 @@ export async function generateVitrinePage(
     });
     applySurfaceLinks(offers, links);
   } catch { /* link de superfície nunca derruba a vitrine */ }
+  // Extras (fora do robô) entram DEPOIS da marcação de superfície: o
+  // link deles é a cadeia própria do produto e não pode ser trocado
+  // pela cadeia zappa|vitrine (ver cabeçalho). Eles só ganham o UTM
+  // de analytics no render, como qualquer cartão.
+  const extraPath =
+    opts.extraPath ?? join(dirname(resolve(statePath)), VITRINE_EXTRA_FILENAME);
+  const allOffers = mergeVitrineExtras(offers, loadVitrineExtras(extraPath));
   const packsImgDir = join(outDir, '..', 'pacotes', 'img');
   // Cache local permanente: baixa o que falta para a vitrine nunca depender
   // de URL remota temporária (CDN do Telegram expira e o cartão caía no logo).
-  await downloadPackImages(offers, packsImgDir, opts.fetchFn ?? fetch, opts.log ?? (() => {}));
+  await downloadPackImages(allOffers, packsImgDir, opts.fetchFn ?? fetch, opts.log ?? (() => {}));
   const localImages = new Set(
     existsSync(packsImgDir) ? readdirSync(packsImgDir) : [],
   );
-  const html = renderVitrinePage(offers, {
+  const html = renderVitrinePage(allOffers, {
     generatedAt: (opts.now ?? new Date()).toISOString(),
     localImages,
   });
   mkdirSync(outDir, { recursive: true });
   const pagePath = join(outDir, 'index.html');
   writeFileSync(pagePath, html, 'utf-8');
-  return { offers: offers.length, outDir, pagePath };
+  return { offers: allOffers.length, outDir, pagePath };
 }
 
 export async function main(): Promise<number> {
@@ -376,6 +491,7 @@ export async function main(): Promise<number> {
     const result = await generateVitrinePage({
       statePath: process.env.STATE_PATH,
       outDir: process.env.VITRINE_OUT_DIR,
+      extraPath: process.env.VITRINE_EXTRA_PATH,
       log: (m) => console.log(m),
     });
     console.log(`[vitrine] página gerada: ${result.offers} oferta(s) → ${result.pagePath}`);

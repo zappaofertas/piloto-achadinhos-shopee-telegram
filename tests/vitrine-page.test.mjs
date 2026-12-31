@@ -7,6 +7,8 @@ import { emptyState } from '../dist/state.js';
 import {
   dedupeSimilarOffers,
   generateVitrinePage,
+  loadVitrineExtras,
+  mergeVitrineExtras,
   renderVitrinePage,
   strongSocialProof,
   vitrineLink,
@@ -169,4 +171,87 @@ test('dedup: produtos muito similares viram um só, fica o melhor', () => {
   assert.equal((html.match(/class="card"/g) ?? []).length, 1);
   assert.match(html, /R\$\s?35,49/);
   assert.doesNotMatch(html, /R\$\s?49,89/);
+});
+
+test('extras: loadVitrineExtras valida entradas e ignora arquivo ausente/inválido', () => {
+  const dir = makeTempDir();
+  const path = join(dir, 'vitrine-extra.json');
+  assert.deepEqual(loadVitrineExtras(path), []);
+  writeFileSync(path, 'não é json');
+  assert.deepEqual(loadVitrineExtras(path), []);
+  writeFileSync(path, JSON.stringify({ itemId: '1' }));
+  assert.deepEqual(loadVitrineExtras(path), []);
+  writeFileSync(path, JSON.stringify([
+    { itemId: '111', title: 'Produto Extra', affiliateUrl: 'https://s.shopee.com.br/extra', price: 10.5, category: 'beleza' },
+    { itemId: '', title: 'Sem item', affiliateUrl: 'https://s.shopee.com.br/x', price: 10 },
+    { itemId: '222', title: 'Sem preço', affiliateUrl: 'https://s.shopee.com.br/y', price: 0 },
+    { itemId: '333', title: 'Link inválido', affiliateUrl: 'javascript:alert(1)', price: 10 },
+  ]));
+  const extras = loadVitrineExtras(path);
+  assert.equal(extras.length, 1);
+  assert.equal(extras[0].itemId, '111');
+  assert.equal(extras[0].affiliateUrl, 'https://s.shopee.com.br/extra');
+  assert.equal(extras[0].price, 10.5);
+  assert.equal(extras[0].category, 'beleza');
+});
+
+test('extras: mergeVitrineExtras põe extras no topo e o extra sobrescreve o postado de mesmo itemId', () => {
+  const posted = [makeOffer({ itemId: '900', title: 'Produto do robô' })];
+  const extras = [
+    makeOffer({ itemId: '900', title: 'Extra do mesmo item', affiliateUrl: 'https://s.shopee.com.br/CADEIAPROPRIA' }),
+    makeOffer({ itemId: '901', title: 'Produto de fora' }),
+  ];
+  const merged = mergeVitrineExtras(posted, extras);
+  assert.deepEqual(merged.map((o) => o.itemId), ['900', '901']);
+  // Quem fica do item 900 é o EXTRA (link próprio), não o postado.
+  assert.equal(merged[0].title, 'Extra do mesmo item');
+  assert.equal(merged[0].affiliateUrl, 'https://s.shopee.com.br/CADEIAPROPRIA');
+  assert.deepEqual(mergeVitrineExtras(posted, []), posted);
+});
+
+test('extras: página gerada traz o extra com o link PRÓPRIO (cadeia dele, sem troca pela de superfície)', async () => {
+  const dir = makeTempDir();
+  const state = emptyState();
+  state.posted = {
+    robo: {
+      postedAt: '2026-12-13T10:00:00.000Z',
+      price: 20,
+      title: 'Produto do robô',
+      category: 'casa',
+      imageUrl: 'https://cf.shopee.com.br/file/b',
+      affiliateUrl: 'https://s.shopee.com.br/robo',
+      discountPct: 20,
+      rating: 5,
+      sold: 200,
+    },
+  };
+  const statePath = join(dir, 'state.json');
+  writeFileSync(statePath, JSON.stringify(state));
+  writeFileSync(join(dir, 'vitrine-extra.json'), JSON.stringify([
+    {
+      itemId: '777', title: 'Produto Clone XPTO', imageUrl: 'https://example.com/clone.jpg',
+      price: 28.99, discountPct: 76, rating: 4.8, sold: 6848, category: 'beleza',
+      affiliateUrl: 'https://s.shopee.com.br/CLONE', postedAt: '2026-12-31T02:41:00.000Z',
+    },
+  ]));
+  const outDir = join(dir, 'vitrine');
+  const result = await generateVitrinePage({
+    statePath,
+    outDir,
+    fetchFn: async () => ({
+      ok: true,
+      status: 200,
+      headers: { get: () => 'image/jpeg' },
+      arrayBuffer: async () => new Uint8Array([255, 216, 255]).buffer,
+    }),
+    surfaceClient: { generateShortLink: async () => 'https://s.shopee.com.br/SUPERFICIE' },
+    surfaceCachePath: join(dir, 'surface-links.json'),
+  });
+  assert.equal(result.offers, 2);
+  const html = readFileSync(result.pagePath, 'utf-8');
+  assert.match(html, /Produto Clone XPTO/);
+  // O link do extra é o curto dele + UTM de analytics da vitrine — a
+  // marcação de superfície (SUPERFICIE) NÃO pode tomar o cartão dele.
+  assert.match(html, /https:\/\/s\.shopee\.com\.br\/CLONE\?utm_source=instagram&amp;utm_medium=vitrine/);
+  assert.ok(html.indexOf('Produto Clone XPTO') < html.indexOf('Produto do robô'));
 });
