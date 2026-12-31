@@ -10130,47 +10130,32 @@
         "learning": 0,
         "total": 81
       }
-    }
-  },
-  "queue": [
-    {
-      "id": "shopee:40283899492",
-      "source": "shopee",
-      "itemId": "40283899492",
-      "title": "Lixeira Com Sensor Automática Inteligente 3 Modos Toque Abertura Silenciosa Anti Odor Quarto Banheiro",
-      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820lc-mscbi000stfo54",
+    },
+    "40283899492": {
+      "postedAt": "2026-12-31T13:55:10.450Z",
+      "telegramMessageId": 265,
       "price": 79.99,
+      "title": "Lixeira Com Sensor Automática Inteligente 3 Modos Toque Abertura Silenciosa Anti Odor Quarto Banheiro",
+      "category": "lixeira sensor automatica",
+      "mechanism": "lixeira-sensor",
+      "broadCategory": "casa",
+      "shopName": "Paw up",
+      "shopId": "1807752749",
+      "channel": "telegram",
+      "subIds": [
+        "zappa",
+        "telegram",
+        "lixeirasensor",
+        "core"
+      ],
+      "shortUrl": "https://s.shopee.com.br/1BP7LReEum",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820lc-mscbi000stfo54",
+      "affiliateUrl": "https://s.shopee.com.br/AAJvUjHvny",
       "originalPrice": 79.99,
       "discountPct": 73,
       "rating": 4.9,
       "sold": 544,
-      "commissionRate": 6,
-      "commission": 4.7994,
-      "affiliateUrl": "https://s.shopee.com.br/AAJvUjHvny",
-      "keyword": "lixeira sensor automatica",
-      "category": "lixeira sensor automatica",
-      "score": 81,
-      "firstSeenAt": "2026-12-31T13:44:48.696Z",
-      "lastPrice": 79.99,
-      "lastCheckedAt": "2026-12-31T13:44:48.696Z",
-      "sourceDetail": "api",
-      "shopName": "Paw up",
-      "shopId": "1807752749",
-      "sellerCommissionRate": 0,
-      "shopeeCommissionRate": 6,
-      "variantPriceMin": 79.99,
-      "variantPriceMax": 119,
-      "offerPeriodStart": "1782874800",
-      "offerPeriodEnd": "1798772399",
       "discoveryLane": "core",
-      "scoreComponents": {
-        "desire": 31,
-        "proof": 19.26137547763895,
-        "commercial": 19.365973499378825,
-        "freshnessRisk": 15,
-        "learning": 0,
-        "total": 81
-      },
       "opportunity": {
         "total": 63.1,
         "dimensions": {
@@ -10242,17 +10227,26 @@
           "targetExplorePct": 25,
           "reason": "confirmar/aprofundar: prova comercial ou carona fiel já presente"
         },
-        "assessedAt": "2026-12-31T13:40:05.410Z"
+        "assessedAt": "2026-12-31T13:55:10.450Z"
+      },
+      "scoreComponents": {
+        "desire": 31,
+        "proof": 19.26137547763895,
+        "commercial": 19.365973499378825,
+        "freshnessRisk": 15,
+        "learning": 0,
+        "total": 81
       }
     }
-  ],
+  },
+  "queue": [],
   "failures": 0,
   "paused": false,
   "postsToday": {
     "date": "2026-12-31",
-    "count": 3
+    "count": 4
   },
-  "lastRunAt": "2026-12-31T13:40:05.410Z",
+  "lastRunAt": "2026-12-31T13:55:10.450Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -12298,10 +12292,14 @@
       {
         "price": 79.99,
         "at": "2026-12-31T13:44:48.696Z"
+      },
+      {
+        "price": 79.99,
+        "at": "2026-12-31T13:55:10.450Z"
       }
     ]
   },
-  "nextPostAfter": "2026-12-31T13:55:05.410Z",
+  "nextPostAfter": "2026-12-31T14:09:10.450Z",
   "mechanismResults": {
     "fone": {
       "posts": 10,
@@ -12592,7 +12590,7 @@
       "updatedAt": "2026-12-30T19:21:43.243Z"
     },
     "lixeira-sensor": {
-      "posts": 3,
+      "posts": 4,
       "clicks": 0,
       "entries": 0,
       "sales": 0,
@@ -12606,8 +12604,8 @@
       "approvedCommission": 0,
       "refundAmount": 0,
       "calibration": 0,
-      "lastPostedAt": "2026-12-24T11:25:09.542Z",
-      "updatedAt": "2026-12-30T19:21:43.243Z"
+      "lastPostedAt": "2026-12-31T13:55:10.450Z",
+      "updatedAt": "2026-12-31T13:55:10.450Z"
     },
     "ventilador-climatizador-portatil": {
       "posts": 5,
@@ -23596,7 +23594,7 @@
   "lastResultImportAt": "2026-12-30T19:21:43.243Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-31T13:40:05.410Z"
+    "checkedAt": "2026-12-31T13:55:10.450Z"
   },
   "channelMembersHistory": [
     {
